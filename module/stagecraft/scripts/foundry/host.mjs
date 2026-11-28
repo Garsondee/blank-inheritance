@@ -39,7 +39,7 @@ import { lightCueOf, authoredLooksOf } from "./lighting.mjs";
 import { boxSpot, boxClear, DEFAULT_BOX } from "../core/chalk.mjs";
 import { onStage, mayPull } from "../core/party-deck.mjs";
 import { homeLook, viewOf, clampLook, zoomAt, panBy, wheelFactor, tweenLook, sameLook, marginsMoved } from "../core/look.mjs";
-import { marginsNow } from "./margins.mjs";
+import { marginsNow, obstaclesNow } from "./margins.mjs";
 
 /** flags.stage, but with the box of chalk's own spot zeroed out — #sceneChanged()'s own basis for "did anything
  * OTHER than the box's spot change", since the box moves on its own and never needs the full redraw that answer
@@ -703,11 +703,12 @@ export class StageHost {
     this.pace.poke(performance.now());
   }
 
-  /** The plan laid out again when what covers the window's edges moved (it is laid out on a resize as well). */
+  /** The plan laid out again when what covers the window's edges, or stands over its middle, moved (and on a resize). */
   #placeRooms() {
     if (!this.rooms?.shown) return;
     const m = marginsNow();
-    const key = `${m.left}|${m.right}|${m.top}|${m.bottom}|${window.innerWidth}|${window.innerHeight}`;
+    const over = obstaclesNow().map((o) => [o.x, o.y, o.w, o.h].map(Math.round).join(",")).join(";");
+    const key = `${m.left}|${m.right}|${m.top}|${m.bottom}|${window.innerWidth}|${window.innerHeight}|${over}`;
     if (key === this.roomsMargins) return;
     this.roomsMargins = key;
     this.rooms.place();

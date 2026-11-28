@@ -549,6 +549,53 @@ function legendHeight(keys, width, measure, say) {
   return 8 + rows * DRAW.legendLine + 8;
 }
 
+/**
+ * The boxes a plan may be laid out in, clear of what stands over the open middle without covering a whole edge: Foundry's
+ * chat input beside a folded sidebar, in the lower right, and the windows another module keeps over the plan (the
+ * adventure's round prompt and GM's desk, in the upper left). For a thing in the way, the box beside it on each of its
+ * four sides (to its left, above it, to its right, below it), with `breath` to spare; a box still under something else is
+ * split again the same way, so every box returned is clear of them all. Boxes too small to hold a plan (under `minW` x
+ * `minH`) and boxes inside another are dropped. The caller draws each and keeps the one that gives the larger scale. With
+ * nothing in the way, or no box that clears it, the box alone.
+ */
+export function boxesClearOf(box, obstacles = [], breath = 20, { minW = 200, minH = 160 } = {}) {
+  const all = (obstacles ?? []).filter((o) => o && o.w > 0 && o.h > 0 && overlaps(box, o));
+  if (!all.length) return [box];
+  const beside = (b, o) => [
+    { ...b, w: o.x - breath - b.x },
+    { ...b, h: o.y - breath - b.y },
+    { ...b, x: o.x + o.w + breath, w: b.x + b.w - (o.x + o.w + breath) },
+    { ...b, y: o.y + o.h + breath, h: b.y + b.h - (o.y + o.h + breath) }
+  ].filter((s) => s.w >= minW && s.h >= minH);
+  let boxes = [box];
+  for (let pass = 0; pass < all.length; pass++) {
+    let split = false;
+    boxes = boxes.flatMap((b) => {
+      const o = all.find((x) => overlaps(b, x));
+      if (!o) return [b];
+      split = true;
+      return beside(b, o);
+    });
+    if (!split) break;
+  }
+  const clear = boxes.filter((b) => !all.some((o) => overlaps(b, o)));
+  const key = (b) => `${b.x}|${b.y}|${b.w}|${b.h}`;
+  const unique = [...new Map(clear.map((b) => [key(b), b])).values()];
+  const kept = unique.filter((b) => !unique.some((c) => c !== b && within(c, b)));
+  return kept.length ? kept : [box];
+}
+
+/**
+ * The letter a token without a picture shows: the first letter of the person's name, past a title (Mr. Seki is S, Doctor
+ * Mordant is M, the porter is P), so two people are not both "M" for "Mr." and "Mrs.".
+ */
+export function tokenInitial(name) {
+  const words = String(name ?? "").trim().split(/\s+/).filter(Boolean);
+  const TITLES = /^(mr|mrs|ms|miss|mx|dr|doctor|the|sir|madam|captain|capt)\.?$/i;
+  const word = words.find((w) => !TITLES.test(w)) ?? words[0] ?? "?";
+  return (word.match(/\p{L}|\p{N}/u)?.[0] ?? "?").toUpperCase();
+}
+
 /** What a player can click on: the landings and ways drawn (by the ids the drawing carries). */
 export function clickables(drawn) {
   const landings = [...drawn.svg.matchAll(/data-landing="([^"]+)"/g)].map((m) => m[1]);

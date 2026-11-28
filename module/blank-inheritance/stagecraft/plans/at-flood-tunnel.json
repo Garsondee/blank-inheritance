@@ -1,0 +1,290 @@
+{
+  "id": "at-flood-tunnel",
+  "floors": [
+    {
+      "id": "cellar",
+      "label": "The drain",
+      "shell": [
+        [
+          0,
+          0
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          27,
+          6
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "outside",
+      "label": "The street",
+      "shell": [
+        [
+          0,
+          0
+        ],
+        [
+          10,
+          0
+        ],
+        [
+          10,
+          6
+        ],
+        [
+          0,
+          6
+        ]
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "ladder-head",
+      "outside": true,
+      "floors": [
+        "outside"
+      ],
+      "shapes": {
+        "outside": [
+          [
+            2,
+            1
+          ],
+          [
+            8,
+            1
+          ],
+          [
+            8,
+            5
+          ],
+          [
+            2,
+            5
+          ]
+        ]
+      },
+      "starts": "discovered"
+    },
+    {
+      "id": "panel",
+      "floors": [
+        "cellar"
+      ],
+      "shapes": {
+        "cellar": [
+          [
+            0,
+            0
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            6
+          ],
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      "starts": "discovered"
+    },
+    {
+      "id": "sluice",
+      "floors": [
+        "cellar"
+      ],
+      "shapes": {
+        "cellar": [
+          [
+            6,
+            0
+          ],
+          [
+            14,
+            0
+          ],
+          [
+            14,
+            6
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      },
+      "starts": "discovered"
+    },
+    {
+      "id": "nest",
+      "floors": [
+        "cellar"
+      ],
+      "shapes": {
+        "cellar": [
+          [
+            14,
+            0
+          ],
+          [
+            21,
+            0
+          ],
+          [
+            21,
+            6
+          ],
+          [
+            14,
+            6
+          ]
+        ]
+      },
+      "starts": "unfound"
+    },
+    {
+      "id": "outfall",
+      "floors": [
+        "cellar"
+      ],
+      "shapes": {
+        "cellar": [
+          [
+            21,
+            0
+          ],
+          [
+            27,
+            0
+          ],
+          [
+            27,
+            6
+          ],
+          [
+            21,
+            6
+          ]
+        ]
+      },
+      "starts": "unfound"
+    },
+    {
+      "id": "sea",
+      "label": "The sea",
+      "outside": true,
+      "floors": [
+        "cellar"
+      ],
+      "shapes": {
+        "cellar": [
+          [
+            28,
+            -1
+          ],
+          [
+            34,
+            -1
+          ],
+          [
+            34,
+            7
+          ],
+          [
+            28,
+            7
+          ]
+        ]
+      },
+      "starts": "discovered"
+    }
+  ],
+  "ways": [
+    {
+      "id": "ladder",
+      "kind": "climb",
+      "a": "ladder-head@outside",
+      "b": "panel@cellar"
+    },
+    {
+      "id": "panel--sluice",
+      "kind": "door",
+      "a": "panel@cellar",
+      "b": "sluice@cellar",
+      "at": [
+        [
+          6,
+          2
+        ],
+        [
+          6,
+          4
+        ]
+      ]
+    },
+    {
+      "id": "nest--sluice",
+      "kind": "door",
+      "a": "sluice@cellar",
+      "b": "nest@cellar",
+      "at": [
+        [
+          14,
+          2
+        ],
+        [
+          14,
+          4
+        ]
+      ],
+      "hidden": true
+    },
+    {
+      "id": "nest--outfall",
+      "kind": "door",
+      "a": "nest@cellar",
+      "b": "outfall@cellar",
+      "at": [
+        [
+          21,
+          2
+        ],
+        [
+          21,
+          4
+        ]
+      ],
+      "hidden": true
+    },
+    {
+      "id": "outfall--sea",
+      "kind": "exit",
+      "a": "outfall@cellar",
+      "b": "sea@cellar",
+      "at": [
+        [
+          27,
+          2
+        ],
+        [
+          27,
+          4
+        ]
+      ]
+    }
+  ]
+}

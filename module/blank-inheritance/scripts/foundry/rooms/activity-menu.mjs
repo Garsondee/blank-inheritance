@@ -6,7 +6,7 @@
  */
 
 import { activityChoices, activitiesOf, chooseActivity } from "./party.mjs";
-import { ACTIVITY_BADGES } from "../../core/rooms/live.mjs";
+import { ACTIVITY_BADGES, ROOMS_CORNERS } from "../../core/rooms/live.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const TEMPLATE = "modules/blank-inheritance/templates/rooms/activity.hbs";
@@ -32,7 +32,7 @@ class ActivityMenu extends HandlebarsApplicationMixin(ApplicationV2) {
     tag: "section",
     classes: ["bi-rooms-activity"],
     window: { title: "BLANKINHERITANCE.Rooms.ActivityTitle", icon: "fa-solid fa-person-walking", resizable: false, minimizable: false },
-    position: { width: 320, height: "auto", left: 72, top: 150 },
+    position: { width: ROOMS_CORNERS.player.w, height: "auto", left: ROOMS_CORNERS.player.x, top: ROOMS_CORNERS.player.y },
     actions: { choose: ActivityMenu.#onChoose }
   };
 
@@ -61,7 +61,9 @@ class ActivityMenu extends HandlebarsApplicationMixin(ApplicationV2) {
     const id = target.dataset.itemId;
     const doing = activitiesOf(actor).some((a) => a.id === id);
     await chooseActivity(actor, doing ? null : id);
-    this.render({});
+    // chosen: the window goes, so it stands over the plan no longer (regression: it hid the room its player had to press
+    // next); the token's badge shows the choice on every screen, and a press on the token opens it again to change or stop
+    await this.close();
   }
 
   /** @override */

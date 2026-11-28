@@ -1,0 +1,167 @@
+{
+  "id": "at-sea-wall",
+  "floors": [
+    {
+      "id": "ground",
+      "label": "The sea wall",
+      "shell": [
+        [
+          0,
+          0
+        ],
+        [
+          30,
+          0
+        ],
+        [
+          30,
+          3
+        ],
+        [
+          0,
+          3
+        ]
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "wall",
+      "outside": true,
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            30,
+            3
+          ],
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      "starts": "discovered"
+    },
+    {
+      "id": "rocks",
+      "outside": true,
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            4,
+            3
+          ],
+          [
+            13,
+            3
+          ],
+          [
+            13,
+            8
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      },
+      "starts": "unfound"
+    },
+    {
+      "id": "waterline",
+      "outside": true,
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            13,
+            3
+          ],
+          [
+            24,
+            3
+          ],
+          [
+            24,
+            7
+          ],
+          [
+            13,
+            7
+          ]
+        ]
+      },
+      "starts": "unfound"
+    },
+    {
+      "id": "end-pier",
+      "outside": true,
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            30,
+            -4
+          ],
+          [
+            35,
+            -4
+          ],
+          [
+            35,
+            5
+          ],
+          [
+            30,
+            5
+          ]
+        ]
+      },
+      "starts": "discovered"
+    }
+  ],
+  "ways": [
+    {
+      "id": "rocks--wall",
+      "kind": "exit",
+      "a": "wall@ground",
+      "b": "rocks@ground"
+    },
+    {
+      "id": "wall--waterline",
+      "kind": "exit",
+      "a": "wall@ground",
+      "b": "waterline@ground"
+    },
+    {
+      "id": "end-pier--wall",
+      "kind": "exit",
+      "a": "wall@ground",
+      "b": "end-pier@ground"
+    },
+    {
+      "id": "rocks--waterline",
+      "kind": "exit",
+      "a": "rocks@ground",
+      "b": "waterline@ground"
+    }
+  ]
+}

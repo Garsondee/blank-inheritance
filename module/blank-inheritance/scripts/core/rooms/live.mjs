@@ -53,6 +53,8 @@ const text = (value) => (typeof value === "string" && value.trim() ? value.trim(
  */
 export function roomsEntry(raw) {
   if (!raw || typeof raw !== "object" || !text(raw.plan)) return null;
+  const rooms = raw.rooms && typeof raw.rooms === "object" ? raw.rooms : {};
+  const wash = Number(raw.wash);
   const people = (Array.isArray(raw.people) ? raw.people : [])
     .filter((p) => p && text(p.id) && text(p.at))
     .map((p) => ({ id: text(p.id), at: text(p.at), name: text(p.name) ?? text(p.id), img: text(p.img), hidden: p.hidden === true }));
@@ -63,8 +65,45 @@ export function roomsEntry(raw) {
     finds: raw.finds === "auto" ? "auto" : "press",
     place: raw.place && typeof raw.place === "object" ? { ...raw.place } : null,
     people,
-    rooms: raw.rooms && typeof raw.rooms === "object" ? raw.rooms : {},
-    stages: raw.stages && typeof raw.stages === "object" ? raw.stages : {}
+    rooms,
+    stages: raw.stages && typeof raw.stages === "object" ? raw.stages : {},
+    // the place's ledger id, by which the table's memory of it is kept between visits (the page's `place:`), or none
+    placeId: text(raw.placeId),
+    // every room's label, from the page (the plan file holds no story words, rooms.md §8.1)
+    // every room's label, from the page (the plan file holds no story words, rooms.md §8.1); and the places its "(out)"
+    // ways lead to, named by the page's leads ("the island, by the door (out)")
+    labels: { ...Object.fromEntries(Object.entries(raw.outside && typeof raw.outside === "object" ? raw.outside : {}).filter(([, v]) => text(v)).map(([k, v]) => [k, text(v)])), ...Object.fromEntries(Object.entries(rooms).filter(([, r]) => text(r?.label)).map(([id, r]) => [id, text(r.label)])) },
+    // each floor's sheet title, from the page ("The drain" where CELLAR would be wrong), by floor id
+    sheets: Object.fromEntries(Object.entries(raw.sheets && typeof raw.sheets === "object" ? raw.sheets : {}).filter(([, v]) => text(v)).map(([k, v]) => [k, text(v)])),
+    // how dark the picture goes under the plan, from the stage's entry (0 to 0.85), or the skin's own
+    wash: raw.wash != null && Number.isFinite(wash) ? Math.min(0.85, Math.max(0, wash)) : null
+  };
+}
+
+/**
+ * The words the players may see now, which the GM's screen writes into the live record beside the ids (rooms.md §8.5):
+ * the label of every room the table has found, and the name and picture of every person standing in one, not hidden.
+ * Nothing else of the page reaches a player's screen (a doctor behind a screen nobody has looked behind is not named).
+ */
+export function publicWords(entry, state) {
+  const found = new Set(state?.rooms ?? []);
+  const labels = Object.fromEntries(Object.entries(entry?.labels ?? {}).filter(([id]) => found.has(id)));
+  // a floor's title once the table has reached it (a floor not reached is drawn untitled, or not at all)
+  const reached = new Set(state?.floors ?? []);
+  const sheets = Object.fromEntries(Object.entries(entry?.sheets ?? {}).filter(([id]) => reached.has(id)));
+  const people = (entry?.people ?? [])
+    .filter((p) => { const t = state?.tokens?.[p.id]; return t && !t.hidden && found.has(String(t.at ?? "").split("@")[0]); })
+    .map((p) => ({ id: p.id, at: p.at, name: p.name, img: p.img ?? null, hidden: false }));
+  return { labels, sheets, people };
+}
+
+/** The plan as a screen draws it: the labels it is given put on its rooms, and the titles on its floors' sheets (none given: the plan's own). */
+export function labelledPlan(plan, labels = {}, sheets = {}) {
+  if (!plan) return plan;
+  return {
+    ...plan,
+    floors: (plan.floors ?? []).map((f) => (text(sheets?.[f.id]) ? { ...f, label: text(sheets[f.id]) } : f)),
+    rooms: (plan.rooms ?? []).map((r) => (text(labels?.[r.id]) ? { ...r, label: text(labels[r.id]) } : r))
   };
 }
 
@@ -205,4 +244,28 @@ export function lookLine({ who, where, kind = "search" } = {}) {
 /** The record's line for a find she revealed on the plan. */
 export function revealLine({ what, by = [] } = {}) {
   return by.length ? `Revealed on the plan: ${what}, found by ${names(by)}.` : `Revealed on the plan: ${what}.`;
+}
+
+/**
+ * Where rooms mode's windows open, in window pixels, by seat (rooms.md §4.3): a player's round prompt (and the activity
+ * menu, which opens over it), and the GM's desk below the session rail. One place for both the windows and the plan.
+ */
+export const ROOMS_CORNERS = Object.freeze({
+  player: Object.freeze({ x: 72, y: 8, w: 320, h: 190 }),
+  gm: Object.freeze({ x: 80, y: 80, w: 380, h: 250 })
+});
+
+const isBox = (b) => !!b && [b.x, b.y, b.w, b.h].every(Number.isFinite) && b.w > 0 && b.h > 0;
+
+/**
+ * What rooms mode's windows keep over the plan while it is up, for Stagecraft to lay the plan out clear of them: every
+ * open one where it stands, and this seat's corner while its own window there is shut (a player's prompt comes back every
+ * round, so the plan keeps still for the whole visit instead of moving twice a round), at the size it last had (`last`).
+ * `own` is this seat's corner window's box when it is open, wherever it was dragged; `open` the other rooms windows.
+ */
+export function roomsObstacles({ seat = "player", own = null, open = [], last = null } = {}) {
+  const corner = ROOMS_CORNERS[seat === "gm" ? "gm" : "player"];
+  const out = isBox(own) ? [own] : [{ ...corner, ...(isBox(last) ? { w: last.w, h: last.h } : {}) }];
+  for (const b of open ?? []) if (isBox(b)) out.push({ x: b.x, y: b.y, w: b.w, h: b.h });
+  return out;
 }

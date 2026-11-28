@@ -15,7 +15,7 @@
 <div class="bi-choice">
     {{#if question}}
     <p class="bi-choice__question">{{question}}</p>
-    <p class="bi-choice__intro">{{intro}}</p>
+    {{#if intro}}<p class="bi-choice__intro">{{intro}}</p>{{/if}}
     {{#if myPick}}<p class="bi-choice__mine"><i class="fa-solid fa-check" aria-hidden="true"></i> {{myPick}}</p>{{/if}}
     <div class="bi-choice__options">
         {{#each options}}

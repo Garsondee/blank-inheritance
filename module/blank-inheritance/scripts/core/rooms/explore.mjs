@@ -11,7 +11,7 @@
  * The inputs, all plain data:
  *   rooms   room id -> { hidden, investigate, magic, environment, notice, crowd } (the GM Book page's ## Rooms lines)
  *     hidden       [{ id, name, dc | stealthDc, hazard?: { minRank }, knows?: [slug], thorough?, reveals?, tell? }]
- *     investigate  { id, name, skills: [slug], dc, degrees: { criticalSuccess, success, failure, criticalFailure } }
+ *     investigate  { id, name, skills: [slug], dc, dcBySkill?: { slug: dc }, degrees: { criticalSuccess, success, failure, criticalFailure } }
  *     magic        { here, rank?, source?, hidden? }      environment { heat?, air?, radiation?, hazard? }
  *     notice       [{ who, name, dc }]  (each person's Perception DC, from their statblock)    crowd  true where 10+
  *   pcs     token id -> { activities: [slug], feats: [slug], knows: [slug], perceptionRank, detectMagicRank,
@@ -153,13 +153,17 @@ export function roundTriggers({ round = { kind: "explore", n: 1 }, positions = {
     const inv = room.investigate;
     if (acts.has(ACTIVITY.investigate) && inv && !listed(h.investigated, who).includes(roomId) && !done.has(inv.id)) {
       const skills = inv.skills ?? [];
+      // a DC for each skill where the page gives one (the screen: Medicine 15, or Hospital Lore 13), else the one DC; the
+      // best skill is the one with the most to spare over its own DC
+      const dcOf = (s) => inv.dcBySkill?.[s] ?? inv.dc;
       const chosen = pc.investigateSkill && skills.includes(pc.investigateSkill) ? pc.investigateSkill : null;
-      const best = [...skills].sort((a, b) => (pc.skills?.[b] ?? -99) - (pc.skills?.[a] ?? -99))[0] ?? null;
+      const spare = (s) => (pc.skills?.[s] ?? -99) - dcOf(s);
+      const best = [...skills].sort((a, b) => spare(b) - spare(a))[0] ?? null;
       const skill = chosen ?? best;
       if (skill) {
         checks.push({
           kind: "investigate", who, room: roomId, landing, statistic: skill, action: "recall-knowledge",
-          traits: ["secret", "concentrate"], secret: true, dcs: [{ id: inv.id, name: inv.name, dc: inv.dc }], degrees: inv.degrees ?? {},
+          traits: ["secret", "concentrate"], secret: true, dcs: [{ id: inv.id, name: inv.name, dc: dcOf(skill) }], degrees: inv.degrees ?? {},
           ...(pc.investigateSkill && !chosen ? { note: `their chosen skill, ${pc.investigateSkill}, is not one this room lists` } : {})
         });
         h = { ...h, investigated: add(h.investigated, who, roomId) };

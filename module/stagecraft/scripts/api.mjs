@@ -13,7 +13,7 @@ import { publishMoves, arrange, backToPlaces, keepPlaces, setChalkBox, editStage
 import { EMOTE_ORDER } from "./core/emotes.mjs";
 import { labelsOf } from "./core/titleblock.mjs";
 import { TOOL_NAMES } from "./core/brush.mjs";
-import { registerMargins } from "./foundry/margins.mjs";
+import { registerMargins, registerObstacles } from "./foundry/margins.mjs";
 import { setControlsHome, refreshControls } from "./foundry/rail.mjs";
 import { registerWings, registerFinder } from "./foundry/wings.mjs";
 import { registerCardActions } from "./foundry/card-menu.mjs";
@@ -29,7 +29,7 @@ import {
   setTokenHidden, setFocus, viewFor, landingOf, parseLanding, indexPlan, landingVisible
 } from "./core/rooms.mjs";
 
-export const API_VERSION = "0.24.0";
+export const API_VERSION = "0.25.0";
 
 export function createApi({ skins, current }) {
   return {
@@ -212,7 +212,7 @@ export function createApi({ skins, current }) {
         if (!roomsOn()) current.host?.rooms?.hide();
         return roomsOn();
       },
-      /** Show the plan on this screen: { plan, state, seat?, tokens?, picks?, words? }. Returns whether it is shown. */
+      /** Show the plan on this screen: { plan, state, seat?, tokens?, picks?, words?, wash? } (wash: how dark the picture goes, 0 to 0.85). Returns whether it is shown. */
       show: (payload) => current.host?.roomsLayer?.show(payload) ?? false,
       /** The same plan with a new state, tokens or picks: what is new unfolds, a token that moved glides. */
       update: (payload) => current.host?.roomsLayer?.update(payload) ?? false,
@@ -220,6 +220,12 @@ export function createApi({ skins, current }) {
       hide: () => current.host?.rooms?.hide() ?? false,
       /** The GM's key: the cards for a moment, under the plan (true), and hidden again (false). */
       peekCards: (on) => current.host?.rooms?.peek(on) ?? false,
+      /**
+       * What a calling module keeps over the open middle while a plan is up (its round prompt, the GM's desk): provider() ->
+       * [{ x, y, w, h }] in window pixels. The plan is laid out clear of them, as of Foundry's chat box, and again when they
+       * move. Returns a function that takes the provider away.
+       */
+      setObstacles: (provider) => registerObstacles(provider),
       /** Is a plan up on this screen? */
       showing: () => !!current.host?.rooms?.shown,
       /** The drawing as it stands on this screen (its report, tokens and picks), for checks; null when none is up. */

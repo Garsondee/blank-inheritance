@@ -41,8 +41,22 @@ const SHOTS = args.includes("--shots") ? path.resolve(args[args.indexOf("--shots
 const KEEP = args.includes("--keep");
 const PLAYERS = ["Rooms test player A", "Rooms test player B"];
 const RECRUITS = ["Rooms test recruit A", "Rooms test recruit B"];
-const SCENE = "Rooms test (rig)";
-const STAGE = "test-bed-rooms";
+// --scene <stage id>: a real scene of the adventure instead of the test house: its stage, its GM Book page's `## Rooms`
+// and its plan file, on a scene of the run's own carrying that stage (so the run never touches a scene the sync made)
+const REAL = args.includes("--scene") ? args[args.indexOf("--scene") + 1] : null;
+const SCENE = REAL ? `Rooms test: ${REAL} (rig)` : "Rooms test (rig)";
+const STAGE = REAL ?? "test-bed-rooms";
+// for each real scene: where the six arrive, a room behind a door to go into, what must stay off a player's page until it
+// is found, and the page's labels the GM's plan must carry
+const REAL_SCENES = {
+  "b1c1e1s3-intake-medicals": {
+    arrive: "intake-hall@ground", into: "behind-the-screen@ground", intoLabel: "Behind the screen",
+    leaks: ["Behind the screen", "BEHIND THE SCREEN", "behind-the-screen", "desk", "DESK", "Mordant", "MORDANT"],
+    stillHidden: ["desk", "DESK", "doctors-desk"], gmWords: ["THE INTAKE HALL", "BEHIND THE SCREEN", "DESK"], person: "Mordant", place: "at-medical"
+  }
+};
+const R = REAL ? REAL_SCENES[REAL] : null;
+if (REAL && !R) throw new Error(`no real-scene flow for ${REAL}: add it to REAL_SCENES`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const results = [];
 const check = (name, pass, detail = "") => {
@@ -58,7 +72,7 @@ for (const part of ["dist", "lang", "styles", "module.json"]) cpSync(path.join(S
 const stages = JSON.parse(readFileSync(path.join(REPO, "module", "blank-inheritance", "stagecraft", "stages.json"), "utf8"));
 const night = stages.stages["b1c1e1s1-night"];
 // a stage of the rig's own: the tea house at night's picture and light, no people of the scene's, and the test house's rooms
-stages.stages[STAGE] = {
+if (!REAL) stages.stages[STAGE] = {
   description: { ...night.description, marks: [] },
   rooms: {
     plan: PLAN.id,
@@ -74,6 +88,8 @@ stages.stages[STAGE] = {
 mkdirSync(path.join(MODULE_DIR, "stagecraft", "plans"), { recursive: true });
 writeFileSync(path.join(MODULE_DIR, "stagecraft", "stages.json"), JSON.stringify(stages, null, 2));
 writeFileSync(path.join(MODULE_DIR, "stagecraft", "plans", `${PLAN.id}.json`), JSON.stringify(PLAN, null, 2));
+// the adventure's own plans (push-rig does not copy stagecraft/)
+cpSync(path.join(REPO, "module", "blank-inheritance", "stagecraft", "plans"), path.join(MODULE_DIR, "stagecraft", "plans"), { recursive: true });
 if (SHOTS) mkdirSync(SHOTS, { recursive: true });
 
 /* ---------------------------------------------------------------- the rig is free? */
@@ -174,8 +190,20 @@ const plan = (p) => p.evaluate(() => {
     tokens: Object.fromEntries((d?.tokens ?? []).map((t) => [t.id, t.landing])),
     badges: Object.fromEntries([...(root?.querySelectorAll(".rooms-token") ?? [])].map((el) => [el.dataset.token, el.dataset.badge ?? ""])),
     floors: [...(root?.querySelectorAll('.rooms-sheet[data-unfolded="1"]') ?? [])].map((g) => g.dataset.floor),
+    // Foundry's chat box, floated in the lower right beside a folded sidebar: how many sheets lie under it
+    chatClash: (() => {
+      const c = [...document.querySelectorAll("#chat-notifications .chat-input")].find((el) => !el.closest("#sidebar"))?.getBoundingClientRect();
+      if (!c || !c.width) return 0;
+      return [...(root?.querySelectorAll(".rooms-paper") ?? [])].map((p) => p.getBoundingClientRect()).filter((p) => c.left < p.right && c.right > p.left && c.top < p.bottom && c.bottom > p.top).length;
+    })(),
+    // rooms mode's own windows (the round's prompt, the activity menu, the GM's desk): how many sheets lie under them
+    windowClash: (() => {
+      const wins = [...document.querySelectorAll(".bi-choice-window--rooms, #bi-rooms-activity, #bi-rooms-desk")].map((el) => el.getBoundingClientRect()).filter((r) => r.width > 0);
+      const papers = [...(root?.querySelectorAll(".rooms-paper") ?? [])].map((p) => p.getBoundingClientRect());
+      return papers.filter((p) => wins.some((c) => c.left < p.right && c.right > p.left && c.top < p.bottom && c.bottom > p.top)).length;
+    })(),
     html: root?.innerHTML ?? "",
-    window: document.querySelector(".bi-choice__intro")?.textContent?.trim() ?? null,
+    window: document.querySelector(".bi-choice-window--rooms .bi-choice__hint")?.textContent?.trim() ?? null,
     mine: document.querySelector(".bi-choice__mine")?.textContent?.trim() ?? null
   };
 });
@@ -193,6 +221,7 @@ const before = await gm.evaluate(async ({ PLAYERS, RECRUITS, SCENE, STAGE, descr
     messages: game.messages.map((m) => m.id),
     active: game.scenes.active?.id ?? null,
     mode: game.settings.get("blank-inheritance", "roomsMode"),
+    places: foundry.utils.deepClone(game.settings.get("blank-inheritance", "roomsPlaces")),
     paused: game.paused
   };
   const users = [];
@@ -220,6 +249,7 @@ const before = await gm.evaluate(async ({ PLAYERS, RECRUITS, SCENE, STAGE, descr
     });
   }
   await game.settings.set("blank-inheritance", "roomsLive", { v: 1, live: null });
+  await game.settings.set("blank-inheritance", "roomsPlaces", { v: 1, places: {} });
   await game.settings.set("blank-inheritance", "roomsMode", true);
   // a world left paused shows every player its pause banner over the plan: the round is played with the game running
   if (game.paused) game.togglePause(false, { broadcast: true });
@@ -250,17 +280,21 @@ try {
   for (const p of [gm, pa, pb]) await until(p, () => game.modules.get("stagecraft").api.rooms.showing(), null, 20000);
   let g = await plan(gm), a = await plan(pa), b = await plan(pb);
   check("Show the rooms: the plan is up on all three screens", g.showing && a.showing && b.showing);
-  const LEAKS = ["Top room", "TOP ROOM", "Outside wall", "OUTSIDE WALL", "attic@", "wall@", "w-coal", "stair:", "Cellar room", "CELLAR ROOM", "Ledger room"];
+  const LEAKS = R ? R.leaks : ["Top room", "TOP ROOM", "Outside wall", "OUTSIDE WALL", "attic@", "wall@", "w-coal", "stair:", "Cellar room", "CELLAR ROOM", "Ledger room"];
   const leaked = [a, b].flatMap((x) => LEAKS.filter((w) => x.html.includes(w)));
   check("nothing the table has not found is in a player's page", leaked.length === 0, leaked.join(",") || "clean");
+  check("Foundry's chat box lies on no sheet of either player's plan", a.chatClash === 0 && b.chatClash === 0, `${a.chatClash} and ${b.chatClash} sheets under it`);
   await shot(gm, "1-gm-rooms-in"); await shot(pa, "1-player-a"); await shot(pb, "1-player-b-laptop");
+  if (R) await realFlow({ gm, pa, pb, A, B });
+  else {
 
   /* ---------------------------------------------------------------- 2. where do you go? */
 
   await press(gm, '#bi-rooms-desk [data-action="round"]', "Where do you go?");
-  for (const p of [pa, pb]) await until(p, () => !!document.querySelector(".bi-choice__intro") && document.querySelectorAll(".stagecraft-rooms .is-target").length > 0, null, 20000);
+  for (const p of [pa, pb]) await until(p, () => !!document.querySelector(".bi-choice-window--rooms") && document.querySelectorAll(".stagecraft-rooms .is-target").length > 0, null, 20000);
   g = await plan(gm); a = await plan(pa); b = await plan(pb);
-  check("Where do you go?: each player's window is one line, and the places they may go light up", /Pick a room on the plan/.test(a.window ?? "") && /Pick a room on the plan/.test(b.window ?? "") && a.lit > 0 && b.lit > 0 && g.lit === 0, `lit ${a.lit} and ${b.lit}; the GM's ${g.lit}`);
+  check("Where do you go?: each player's window is one line, and the places they may go light up", /Press a lit room/.test(a.window ?? "") && /Press a lit room/.test(b.window ?? "") && a.lit > 0 && b.lit > 0 && g.lit === 0, `lit ${a.lit} and ${b.lit}; the GM's ${g.lit}`);
+  check("the round's prompt and the GM's desk lie on no sheet of the plan, on any of the three screens", a.windowClash === 0 && b.windowClash === 0 && g.windowClash === 0, `sheets under them: A ${a.windowClash}, B ${b.windowClash}, the GM ${g.windowClash}`);
   await shot(pa, "2-player-a-picking"); await shot(pb, "2-player-b-picking");
 
   /* ---------------------------------------------------------------- 3. picks, on the plan */
@@ -321,7 +355,11 @@ try {
   await until(pb, (A) => document.querySelector(`.stagecraft-rooms .rooms-token[data-token="${A}"]`)?.dataset.badge === "fa-user-secret", A, 15000);
   const stealthy = await gm.evaluate((A) => game.actors.get(A)?.system?.initiative?.statistic, A);
   b = await plan(pb);
+  const shut = await until(pa, () => !document.querySelector("#bi-rooms-activity"), null, 5000);
+  check("a choice shuts the activity menu, leaving the plan free to press", shut, shut ? "shut" : "still open");
   await shot(pa, "6-player-a-avoid-notice");
+  await press(pa, aToken, "A's own token, again");
+  await until(pa, () => !!document.querySelector("#bi-rooms-activity"), null, 10000);
   await press(pa, await avoidKey(), "Avoid Notice again (stops it)");
   await until(gm, (A) => (game.actors.get(A)?.system?.initiative?.statistic ?? "perception") === "perception", A, 15000);
   const back = await gm.evaluate((A) => game.actors.get(A)?.system?.initiative?.statistic ?? "perception", A);
@@ -332,6 +370,10 @@ try {
 
   await press(gm, '#bi-rooms-desk [data-action="round"]', "Where do you go? (round two)");
   for (const p of [pa, pb]) await until(p, () => document.querySelectorAll(".stagecraft-rooms .is-target").length > 0, null, 20000);
+  await sleep(1500);
+  a = await plan(pa); b = await plan(pb);
+  check("round two, the cellar unfolded: the round's prompt lies on no sheet of either player's plan, nor the chat box", a.windowClash === 0 && b.windowClash === 0 && a.chatClash === 0 && b.chatClash === 0, `under the prompt: ${a.windowClash} and ${b.windowClash}; under the chat box: ${a.chatClash} and ${b.chatClash}`);
+  await shot(pb, "7-player-b-round-two");
   await press(pb, await roomPoint(pb, "store@cellar"), "the cellar room");
   await press(pa, await roomPoint(pa, "front@ground"), "Stay (her own room)");
   await until(gm, () => document.querySelectorAll(".stagecraft-rooms .rooms-pick").length >= 2, null, 20000);
@@ -433,6 +475,7 @@ try {
   const distinct = [...new Set(errors.map((e) => e.split("\n")[0].slice(0, 300)))];
   check("no screen logged an error", errors.length === 0, distinct.length ? `${errors.length} errors, ${distinct.length} distinct` : "");
   for (const e of distinct) console.log(`  error: ${e}`);
+  }
 } catch (err) {
   check("the run reached its end", false, String(err?.stack ?? err).split("\n").slice(0, 3).join(" | "));
 } finally {
@@ -442,6 +485,7 @@ try {
       await game.settings.set("blank-inheritance", "roomsMode", false);
       if (snapshot.paused && !game.paused) game.togglePause(true, { broadcast: true });
       await game.settings.set("blank-inheritance", "roomsLive", { v: 1, live: null });
+      await game.settings.set("blank-inheritance", "roomsPlaces", snapshot.places);
       await game.settings.set("blank-inheritance", "choicePrompt", { version: 1, prompt: null });
       await game.settings.set("blank-inheritance", "bookState", snapshot.book);
       const fresh = game.messages.filter((m) => !snapshot.messages.includes(m.id)).map((m) => m.id);
@@ -455,6 +499,65 @@ try {
   }
   await browser.close().catch(() => {});
 }
+/**
+ * A real scene, end to end (--scene): the page's words on the GM's plan; a round in which A goes through the door into a
+ * room not found yet and B stays; the room and its person reach the players' plans only once found; the record names the
+ * room as the page does; back to the stage keeps what was found, and the next showing starts from it.
+ */
+async function realFlow({ gm, pa, pb, A }) {
+  // a room is named on a screen when its drawing labels it (in its room, on one line or two, or by a key in the legend)
+  const named = (p) => p.evaluate((into) => { const r = game.modules.get("stagecraft").api.rooms.drawn()?.report; return !!(r?.labels?.some((l) => l.landing === into) || r?.keys?.some((k) => k.landing === into)); }, R.into);
+  let g = await plan(gm);
+  const gmMissing = R.gmWords.filter((w) => !g.html.toUpperCase().includes(w));
+  check("the GM's plan names every room as the page does (the plan file holds no labels)", gmMissing.length === 0, gmMissing.join(", ") || R.gmWords.join(" | "));
+  await press(gm, '#bi-rooms-desk [data-action="round"]', "Where do you go?");
+  for (const p of [pa, pb]) await until(p, () => !!document.querySelector(".bi-choice-window--rooms") && document.querySelectorAll(".stagecraft-rooms .is-target").length > 0, null, 20000);
+  await sleep(1200);
+  g = await plan(gm); let a = await plan(pa), b = await plan(pb);
+  check("Where do you go?: the places each player may go light up, the GM's none", a.lit > 0 && b.lit > 0 && g.lit === 0, `lit ${a.lit} and ${b.lit}; the GM's ${g.lit}`);
+  check("the round's prompt, the GM's desk and the chat box lie on no sheet of the plan, on any of the three screens", [a, b, g].every((x) => x.windowClash === 0 && x.chatClash === 0), `prompt/desk: ${a.windowClash}, ${b.windowClash}, ${g.windowClash}; chat: ${a.chatClash}, ${b.chatClash}, ${g.chatClash}`);
+  await shot(pa, "2-player-a-picking"); await shot(pb, "2-player-b-picking");
+  // A presses the lit door into the room not found yet; B presses their own room (stay)
+  const door = await pa.evaluate(() => {
+    const el = [...document.querySelectorAll(".stagecraft-rooms .rooms-way.is-target")][0];
+    const r = el?.getBoundingClientRect();
+    return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : null;
+  });
+  await press(pa, door, "the lit door");
+  await press(pb, await roomPoint(pb, R.arrive), "Stay (B's own room)");
+  await until(gm, () => document.querySelectorAll(".stagecraft-rooms .rooms-pick").length >= 2, null, 20000);
+  await press(gm, '#bi-rooms-desk [data-action="go"]', "Go");
+  await until(pa, (into) => game.modules.get("stagecraft").api.rooms.drawn()?.report?.labels?.some((l) => l.landing === into), R.into, 30000);
+  await sleep(1500);
+  a = await plan(pa); b = await plan(pb);
+  a.named = await named(pa); b.named = await named(pb);
+  const shows = (x) => x.named;
+  check(`Go: A is through the door, and "${R.intoLabel}" is named on both players' plans now it is found`, a.tokens[A] === R.into && shows(a) && shows(b), `A in ${a.tokens[A]}; named for A ${shows(a)}, for B ${shows(b)}`);
+  const hiddenLeft = R.stillHidden.filter((w) => a.html.includes(w) || b.html.includes(w));
+  check(`${R.person}, who stands there, is on the players' plans now, and what is still unfound is not`, [a, b].every((x) => x.html.toUpperCase().includes(R.person.toUpperCase())) && hiddenLeft.length === 0, hiddenLeft.join(",") || "clean");
+  await shot(pa, "3-player-a-through"); await shot(pb, "3-player-b-laptop-after");
+  // the round is in the record in words: a way into a room not found is written as what it is ("Through the door"),
+  // never where it leads, and no id or landing reaches the record
+  const lines = await gm.evaluate(() => JSON.stringify(game.settings.get("blank-inheritance", "bookState") ?? {}));
+  const inWords = /Through the door/.test(lines) && !/behind-the-screen|doctors-desk|intake-hall@/.test(lines);
+  check("the record holds the round in words: the door A went through, and no id", inWords, inWords ? "in words" : lines.slice(-300));
+  await press(gm, '#bi-rooms-desk [data-action="back"]', "Back to the stage");
+  for (const p of [gm, pa, pb]) await until(p, () => !game.modules.get("stagecraft").api.rooms.showing(), null, 20000);
+  const kept = await gm.evaluate((place) => game.settings.get("blank-inheritance", "roomsPlaces")?.places?.[place]?.found ?? [], R.place);
+  check("back to the stage: what they found here is kept for their next visit", kept.includes(R.into.split("@")[0]), kept.join(", "));
+  await gm.evaluate(() => game.settings.set("blank-inheritance", "roomsLive", { v: 1, live: null }));
+  await sleep(800);
+  await press(gm, '#bi-rooms-desk [data-action="show"]', "Show the rooms (a new visit)");
+  for (const p of [gm, pa, pb]) await until(p, () => game.modules.get("stagecraft").api.rooms.showing(), null, 20000);
+  await sleep(1500);
+  b = await plan(pb);
+  b.named = await named(pb);
+  check(`a new visit starts from the memory: "${R.intoLabel}" is named on B's plan at once`, shows(b), shows(b) ? "named" : "not named");
+  await shot(pb, "4-player-b-new-visit");
+  await press(gm, '#bi-rooms-desk [data-action="back"]', "Back to the stage");
+  check("no error on any of the three screens", errors.length === 0, [...new Set(errors)].slice(0, 4).join(" | ") || "none");
+}
+
 const ok = results.length > 0 && results.every(Boolean);
 console.log(ok ? `ALL PASS (${results.length})` : "SOME FAILED");
 process.exit(ok ? 0 : 1);

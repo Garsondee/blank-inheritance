@@ -308,3 +308,50 @@ test("the estimate of a word's width grows with its letters and its spacing", ()
   assert.ok(estimateWidth("FRONT OFFICE", 14) > estimateWidth("KIOSK", 14));
   assert.ok(estimateWidth("KIOSK", 14, 1.5) > estimateWidth("KIOSK", 14, 0));
 });
+
+test("a token with no picture shows its person's first letter past a title: Mr. Seki is S, Doctor Mordant M", async () => {
+  const { tokenInitial } = await import("../scripts/core/rooms-draw.mjs");
+  assert.deepEqual(["Mr. Seki", "Doctor Mordant", "Thunderclap Mitsu", "the porter", "Dr Ito", "Mrs. Hara", "ren", "", null, "Mr."].map(tokenInitial), ["S", "M", "T", "P", "I", "H", "R", "?", "?", "M"]);
+});
+
+test("the plan keeps clear of Foundry's chat box in the lower right, at the larger of the two scales that clear it (regression: it lay over the top floor)", async () => {
+  const { boxesClearOf } = await import("../scripts/core/rooms-draw.mjs");
+  const box = SCREENS["a player at 1920 x 1080"];
+  const chat = { x: 1290, y: 880, w: 290, h: 60 };   // in the lower right of the box, as the rig showed it with the sidebar folded
+  const boxes = boxesClearOf(box, [chat], 20);
+  assert.equal(boxes.length, 2, "a box narrowed to its left, and a box raised above it");
+  const drawn = boxes.map((b) => drawPlan({ plan: PLAN, state: midSearch(), box: b, tokens: TOKENS }));
+  const best = drawn.reduce((a, d) => (d.report.k > a.report.k ? d : a));
+  for (const d of drawn) for (const s of d.report.sheetBoxes) assert.ok(!overlaps(s, chat), `the ${s.floor} sheet lies under the chat box`);
+  assert.ok(best.report.k >= Math.max(...drawn.map((d) => d.report.k)));
+  assert.deepEqual(boxesClearOf(box, [], 20), [box], "nothing in the way: the box itself");
+  assert.deepEqual(boxesClearOf(box, [{ x: 0, y: 0, w: 10, h: 10 }], 20), [box], "something outside the box changes nothing");
+});
+
+test("the plan keeps clear of the windows over its upper left as well as the chat box, on a laptop and on the GM's screen (regression: the round's prompt hid the cellar a player had to press)", async () => {
+  const { boxesClearOf } = await import("../scripts/core/rooms-draw.mjs");
+  const cases = [
+    // a player's laptop: the round's prompt in the upper left, the chat box in the lower right (the rig, 2026-11-28)
+    // (the chat input floats only beside a folded sidebar, so the box runs to its tabs)
+    { box: { x: 80, y: 20, w: 1280 - 60 - 50 - 40, h: 720 - 70 - 40 }, things: [{ x: 72, y: 8, w: 320, h: 190 }, { x: 660, y: 570, w: 290, h: 60 }] },
+    // the GM's screen: her rooms desk below the session rail, and the chat box
+    { box: { x: 80, y: 20, w: 1920 - 60 - 50 - 40, h: 1080 - 70 - 40 }, things: [{ x: 80, y: 80, w: 380, h: 250 }, { x: 1300, y: 930, w: 290, h: 60 }] }
+  ];
+  for (const { box, things } of cases) {
+    const boxes = boxesClearOf(box, things, 20);
+    assert.ok(boxes.length >= 1);
+    for (const b of boxes) {
+      for (const o of things) assert.ok(!overlaps(b, o), `a box lies under ${JSON.stringify(o)}`);
+      assert.ok(b.x >= box.x && b.y >= box.y && b.x + b.w <= box.x + box.w && b.y + b.h <= box.y + box.h, "every box is inside the plan's own");
+    }
+    const drawn = boxes.map((b) => drawPlan({ plan: PLAN, state: midSearch(), box: b, tokens: TOKENS }));
+    const best = drawn.reduce((a, d) => (d.report.k > a.report.k ? d : a));
+    for (const s of best.report.sheetBoxes) for (const o of things) assert.ok(!overlaps(s, o), `the ${s.floor} sheet lies under ${JSON.stringify(o)}`);
+    const open = drawPlan({ plan: PLAN, state: midSearch(), box, tokens: TOKENS });
+    assert.equal(best.report.sheetBoxes.length, open.report.sheetBoxes.length, "every sheet is still drawn");
+    assert.ok(best.report.k >= open.report.k * 0.5, `the plan keeps at least half its scale (${best.report.k.toFixed(1)} of ${open.report.k.toFixed(1)})`);
+  }
+  // a window over the whole box clears nothing: the plan is drawn as before rather than lost
+  const box = SCREENS["a player at 1920 x 1080"];
+  assert.deepEqual(boxesClearOf(box, [{ ...box }], 20), [box]);
+});

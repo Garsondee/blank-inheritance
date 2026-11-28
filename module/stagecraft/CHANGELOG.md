@@ -4,6 +4,15 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.25.0 — 2026-11-28
+
+**The plan keeps clear of what stands over it.** Foundry's chat input, floated in the lower right beside a folded
+sidebar, lay over a plan's top floor; and the adventure's round prompt, in the upper left, hid the cellar a player had to
+press. `api.rooms.setObstacles(provider)` lets a calling module say what it keeps over the open middle while a plan is
+up; with Foundry's chat box, the plan is laid out in the boxes beside each of them (`core/rooms-draw.mjs#boxesClearOf`,
+all four sides, several at once), at the larger scale, and again when they move. Bench (`rooms-check.mjs`) and rig
+(`rooms-rig-check.mjs`) both check that no sheet lies under them.
+
 ## 0.24.0 — 2026-11-28
 
 **Rooms mode, allowed by its caller.** `api.rooms.allow(on)` lets a calling module turn rooms mode on for its screen, as a

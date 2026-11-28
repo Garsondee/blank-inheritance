@@ -143,3 +143,52 @@ test("a revealed find reaches every screen: the hatch hidden from the cellar is 
   const after = viewFor(PLAN, reveal(s, { ways: ["w-coal"] }), "player").ways.map((w) => w.id);
   assert.ok(!before.includes(wayNo("w-coal")) && after.includes(wayNo("w-coal")));
 });
+
+test("rooms mode's windows are kept off the plan: the seat's corner while its window is shut, the window itself when open, and any other open one (regression: the round's prompt hid the cellar)", async () => {
+  const { roomsObstacles, ROOMS_CORNERS } = await import("../module/blank-inheritance/scripts/core/rooms/live.mjs");
+  assert.deepEqual(roomsObstacles({ seat: "player" }), [{ ...ROOMS_CORNERS.player }], "a player between rounds: the prompt's corner stays reserved");
+  assert.deepEqual(roomsObstacles({ seat: "gm" }), [{ ...ROOMS_CORNERS.gm }], "the GM: the desk's corner");
+  assert.deepEqual(roomsObstacles({ seat: "player", last: { x: 0, y: 0, w: 320, h: 214 } }), [{ ...ROOMS_CORNERS.player, h: 214 }], "at the size the prompt last had");
+  const dragged = { x: 900, y: 300, w: 320, h: 214 };
+  assert.deepEqual(roomsObstacles({ seat: "player", own: dragged }), [dragged], "an open prompt stands for its corner, wherever it was dragged");
+  const menu = { x: 72, y: 8, w: 320, h: 300 };
+  assert.deepEqual(roomsObstacles({ seat: "player", open: [menu, null, { x: 1, y: 1, w: 0, h: 9 }] }), [{ ...ROOMS_CORNERS.player }, menu], "the activity menu as well, and nothing that is not a box");
+});
+
+test("the entry keeps the page's place and labels and the stage's wash; the players are given only the found rooms' labels and the people they can see (rooms.md §8.5)", async () => {
+  const { roomsEntry, publicWords, labelledPlan } = await import("../module/blank-inheritance/scripts/core/rooms/live.mjs");
+  const e = roomsEntry({
+    plan: "at-x", placeId: "at-x", wash: 0.5, arrive: "hall@ground",
+    rooms: { hall: { label: "The hall" }, back: { label: "Behind the screen" }, bare: {} },
+    people: [{ id: "doc", at: "back@ground", name: "The doctor" }, { id: "clerk", at: "hall@ground", name: "The clerk" }, { id: "spy", at: "hall@ground", name: "A spy", hidden: true }]
+  });
+  assert.equal(e.placeId, "at-x");
+  assert.deepEqual(e.labels, { hall: "The hall", back: "Behind the screen" }, "a room with no label adds none");
+  assert.equal(e.wash, 0.5);
+  assert.equal(roomsEntry({ plan: "p", wash: 3 }).wash, 0.85, "never so dark the picture is lost");
+  assert.equal(roomsEntry({ plan: "p" }).wash, null, "none given: the skin's own");
+  assert.equal(roomsEntry({ plan: "p" }).placeId, null);
+
+  const state = { rooms: ["hall"], tokens: { doc: { at: "back@ground", kind: "npc", hidden: false }, clerk: { at: "hall@ground", kind: "npc", hidden: false }, spy: { at: "hall@ground", kind: "npc", hidden: true } } };
+  const words = publicWords(e, state);
+  assert.deepEqual(words.labels, { hall: "The hall" }, "behind the screen is not found yet: its label stays off the players' screens");
+  assert.deepEqual(words.people.map((p) => p.id), ["clerk"], "the hidden one is left out, and so is the doctor, in a room not found yet");
+  assert.ok(!["Behind the screen", "A spy", "The doctor"].some((w) => JSON.stringify(words).includes(w)));
+  assert.deepEqual(publicWords(e, { ...state, rooms: ["hall", "back"] }).people.map((p) => p.id), ["doc", "clerk"], "found, the room names its doctor");
+
+  const plan = { id: "at-x", rooms: [{ id: "hall" }, { id: "back" }, { id: "island", label: "The island" }] };
+  assert.deepEqual(labelledPlan(plan, words.labels).rooms.map((r) => r.label ?? null), ["The hall", null, "The island"], "an outside place keeps the plan's own name");
+  assert.equal(plan.rooms[0].label, undefined, "the loaded plan itself is not changed");
+});
+
+test("each floor's sheet is titled as the page says, and the players are given a title once the table has reached that floor; the places an (out) way leads to are named by the page", async () => {
+  const { roomsEntry, publicWords, labelledPlan } = await import("../module/blank-inheritance/scripts/core/rooms/live.mjs");
+  const e = roomsEntry({ plan: "at-flood-tunnel", sheets: { cellar: "The drain", outside: "The street", top: "" }, outside: { sea: "The sea" }, rooms: { panel: { label: "The panel" } } });
+  assert.deepEqual(e.sheets, { cellar: "The drain", outside: "The street" });
+  assert.deepEqual(e.labels, { sea: "The sea", panel: "The panel" });
+  const words = publicWords(e, { rooms: ["panel", "sea"], floors: ["outside"], tokens: {} });
+  assert.deepEqual(words.sheets, { outside: "The street" }, "the drain is not reached yet: untitled for the players");
+  const plan = { id: "at-flood-tunnel", floors: [{ id: "cellar" }, { id: "outside" }], rooms: [] };
+  assert.deepEqual(labelledPlan(plan, {}, e.sheets).floors.map((f) => f.label), ["The drain", "The street"]);
+  assert.deepEqual(labelledPlan(plan, {}, words.sheets).floors.map((f) => f.label ?? null), [null, "The street"]);
+});

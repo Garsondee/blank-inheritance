@@ -48,7 +48,7 @@ for (let i = 0; i < 50 && !(await up()); i++) await sleep(200);
 async function furnish(p) {
   await p.evaluate(async () => {
     const { registerMargins } = await import("/module/stagecraft/scripts/foundry/margins.mjs");
-    registerMargins(() => ({ left: 60, right: 310, bottom: 70, top: 0 }));
+    registerMargins(() => ({ left: 60, right: 50, bottom: 70, top: 0 }));
     const panel = (css, text) => {
       const el = document.createElement("div");
       Object.assign(el.style, { position: "fixed", zIndex: 100, pointerEvents: "none", background: "rgba(16,17,13,0.92)", color: "#6f6b5c", font: "13px system-ui", display: "grid", placeItems: "center", ...css });
@@ -56,8 +56,18 @@ async function furnish(p) {
       document.body.append(el);
     };
     panel({ left: 0, top: 0, bottom: 0, width: "60px" }, "");
-    panel({ right: 0, top: 0, bottom: 0, width: "310px" }, "Foundry's sidebar (stand-in)");
-    panel({ left: "60px", right: "310px", bottom: 0, height: "70px" }, "Foundry's lower interface (stand-in)");
+    panel({ right: 0, top: 0, bottom: 0, width: "50px" }, "Foundry's sidebar, folded (stand-in)");
+    panel({ left: "60px", right: "50px", bottom: 0, height: "70px" }, "Foundry's lower interface (stand-in)");
+    // Foundry's chat input, floated in the lower right beside the folded sidebar, as on the rig's real screens (it floats only
+    // when the sidebar is folded; margins.mjs#foundryObstacles reads it)
+    const chat = document.createElement("div");
+    chat.id = "chat-notifications";
+    const input = document.createElement("div");
+    input.className = "chat-input";
+    Object.assign(input.style, { position: "fixed", right: "70px", bottom: "90px", width: "290px", height: "60px", zIndex: 100, background: "rgba(16,17,13,0.92)", color: "#6f6b5c", font: "13px system-ui", display: "grid", placeItems: "center" });
+    input.textContent = "Foundry's chat input (stand-in)";
+    chat.append(input);
+    document.body.append(chat);
     const skin = document.createElement("style");
     // a stand-in for the adventure's skin (the CSS / Style Agent's, to come): the restyle's olive and tan
     skin.textContent = `#stagecraft-stage .stagecraft-rooms { --rooms-font: "Chakra Petch", "Segoe UI", sans-serif; --rooms-wash: rgba(15,16,12,0.32);
@@ -88,6 +98,18 @@ async function prepare(p) {
     s2 = R.setWayState(s2, "stair:first-top", "blocked");
     s2 = R.setFocus(s2, "store@cellar");
     window.roomsBench = { PLAN, R, tokens, s0, picks, s1: go.state, found: go.found, s2 };
+    // a stand-in for the adventure's round prompt in the player's corner (core/rooms/live.mjs#ROOMS_CORNERS), given to
+    // the plan through the obstacles registry, as the adventure's bridge gives it (api.rooms.setObstacles)
+    const { registerObstacles } = await import("/module/stagecraft/scripts/foundry/margins.mjs");
+    const prompt = document.createElement("div");
+    prompt.id = "bench-rooms-prompt";
+    Object.assign(prompt.style, { position: "fixed", left: "72px", top: "8px", width: "320px", height: "190px", zIndex: 100, background: "rgba(16,17,13,0.92)", color: "#6f6b5c", font: "13px system-ui", display: "grid", placeItems: "center" });
+    prompt.textContent = "The round's prompt (stand-in)";
+    // it only takes room: a press goes through it (on the bench GM's screen it would lie on the floating Stage key, which in
+    // Foundry stands in the Book's drawer instead)
+    prompt.style.pointerEvents = "none";
+    document.body.append(prompt);
+    registerObstacles(() => { const r = prompt.getBoundingClientRect(); return [{ x: r.left, y: r.top, w: r.width, h: r.height }]; });
   });
 }
 
@@ -130,10 +152,16 @@ const measure = (p) => p.evaluate(() => {
   const stageKey = document.querySelector(".stagecraft-stagekey");
   const keyRect = stageKey && !stageKey.hidden ? stageKey.getBoundingClientRect() : null;
   const keyClash = keyRect && keyRect.width ? [...paperOf.values()].filter((p) => hit(keyRect, p)).length : 0;
+  // Foundry's chat box, floated in the lower right, lies on no sheet
+  const chatRect = document.querySelector("#chat-notifications .chat-input")?.getBoundingClientRect();
+  const chatClash = chatRect ? [...paperOf.values()].filter((p) => hit(chatRect, p)).length : 0;
+  // and the adventure's round prompt, in the upper left, given as an obstacle
+  const promptRect = document.querySelector("#bench-rooms-prompt")?.getBoundingClientRect();
+  const promptClash = promptRect ? [...paperOf.values()].filter((p) => hit(promptRect, p)).length : 0;
   const views = window.host.backend?.views ? [...window.host.backend.views.values()].filter((v) => v.shown !== false).length : null;
   return {
     shown: !!layer?.shown, labels: root.querySelectorAll("text.rooms-label").length, keys: root.querySelectorAll(".rooms-floor .rooms-key").length,
-    labelsOut, onLabel, offSheet, chipOn, keyClash, tokens: tokens.length, picks: root.querySelectorAll(".rooms-pick").length,
+    labelsOut, onLabel, offSheet, chipOn, keyClash, chatClash, promptClash, tokens: tokens.length, picks: root.querySelectorAll(".rooms-pick").length,
     unfolding: [...root.querySelectorAll(".rooms-floor.is-unfolding")].map((g) => g.dataset.floor),
     hatchBarred: !!root.querySelector(".rooms-hatch.is-barred"), html: root.innerHTML, cardsShown: views,
     deckHidden: getComputedStyle(document.querySelector(".stagecraft-party-deck") ?? document.body).display === "none" || !document.querySelector(".stagecraft-party-deck"),
@@ -187,6 +215,8 @@ try {
     check(`${tag}: the six and the porter stand at the kiosk and in the front office, none hidden`, m.tokens === 7, `${m.tokens} tokens`);
     check(`${tag}: every label lies inside its room, and no token stands on one`, m.labelsOut.length === 0 && m.onLabel === 0, `${m.labels} labels, ${m.keys} keys${m.labelsOut.length ? `; outside: ${m.labelsOut.join(",")}` : ""}${m.onLabel ? `; ${m.onLabel} tokens on labels` : ""}`);
     check(`${tag}: the six beside the kiosk stand on its sheet, and no chip lies on a label or a key`, m.offSheet.length === 0 && m.chipOn === 0, m.offSheet.join(",") || `${m.chipOn} chips on words`);
+    check(`${tag}: Foundry's chat box in the lower right lies on no sheet`, m.chatClash === 0, `${m.chatClash} sheets under it`);
+    check(`${tag}: the round's prompt in the upper left lies on no sheet`, m.promptClash === 0, `${m.promptClash} sheets under it`);
     await shot(player, "1-rooms-in");
 
     // 2. the round's picks, as they come
@@ -219,7 +249,10 @@ try {
     check(`${tag}: with smoke and a blocked flight, every label inside its room and no token on one`, m.labelsOut.length === 0 && m.onLabel === 0, `${m.labels} labels, ${m.keys} keys; ${(m.report?.k ?? 0).toFixed(1)} px a metre`);
     check(`${tag}: nothing leaves its own sheet on a player's screen, and no chip lies on a label or a key`, m.offSheet.length === 0 && m.chipOn === 0, m.offSheet.join(",") || `${m.chipOn} chips on words`);
     await shot(player, "5-smoke-blocked-focus");
+    // a page behind the other has its tokens' glides paused: in front, they finish before it is measured (regression: Ann and
+    // Cy were measured mid-glide, off their sheets, and the shot showed them home)
     await gm.bringToFront();
+    await sleep(1500);
     const g2 = await measure(gm);
     check(`${tag}: on the GM's screen too, where the whole building is drawn`, g2.offSheet.length === 0 && g2.chipOn === 0 && g2.labelsOut.length === 0 && g2.onLabel === 0, g2.offSheet.join(",") || `${g2.labels} labels, ${g2.keys} keys, ${g2.chipOn} chips on words`);
     check(`${tag}: the GM's Stage key, on the stage, lies on no sheet`, g2.keyClash === 0, `${g2.keyClash} sheets under it`);

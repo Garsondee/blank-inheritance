@@ -26,6 +26,7 @@
  */
 
 import { applyPromptPick, emptyPromptState, openPrompt, promptTally } from "../core/choice-prompt.mjs";
+import { ROOMS_CORNERS } from "../core/rooms/live.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -199,8 +200,10 @@ export function syncChoicePromptWindow() {
     windowApp.closeFromSync();
   }
   if (dismissedId === prompt.id) return;
-  // a rooms round is picked on the plan: its window is one line and a button, in the corner, off the plan (rooms.md §4.3)
-  const app = new ChoicePromptWindow(prompt.id, prompt.kind === "rooms" ? { position: { left: 72, top: 8, width: 380 } } : {});
+  // a rooms round is picked on the plan: its window is small, in the player's corner, which the plan keeps clear of
+  // (rooms.md §4.3; core/rooms/live.mjs#roomsObstacles)
+  const corner = ROOMS_CORNERS.player;
+  const app = new ChoicePromptWindow(prompt.id, prompt.kind === "rooms" ? { position: { left: corner.x, top: corner.y, width: corner.w }, classes: ["bi-choice-window", "bi-choice-window--rooms"] } : {});
   windowApp = app;
   app.render({ force: true }).catch((err) => {
     console.error("Blank Inheritance | Could not open the choice window:", err);
@@ -251,7 +254,7 @@ class ChoicePromptWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       const picked = prompt.options.find((o) => o.id === mine && !o.isElse)?.label ?? null;
       return {
         question: prompt.question,
-        intro: game.i18n.localize("BLANKINHERITANCE.Rooms.PickOnPlan"),
+        intro: null,
         myPick: picked ? game.i18n.format("BLANKINHERITANCE.Rooms.YourPick", { pick: picked }) : null,
         // Something else, without its explanation: the window stays small, over as little of the plan as it can
         options: prompt.options.filter((o) => o.isElse).map((option) => {

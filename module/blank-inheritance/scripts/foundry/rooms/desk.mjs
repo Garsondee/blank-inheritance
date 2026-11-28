@@ -6,6 +6,7 @@
  * what this round's secret checks found, each find with its Reveal (C147), what to tell, and what was missed. GM only.
  */
 
+import { ROOMS_CORNERS } from "../../core/rooms/live.mjs";
 import { onRoomsChanged, deskNow, showRooms, backToStage, openRound, go, weAreHere, playRoom, backToPlan, lookAgain, foundNow, revealFind } from "./table.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -70,7 +71,7 @@ class RoomsDesk extends HandlebarsApplicationMixin(ApplicationV2) {
     tag: "section",
     classes: ["bi-rooms-desk"],
     window: { title: "BLANKINHERITANCE.Rooms.DeskTitle", icon: "fa-solid fa-building", resizable: true, minimizable: true },
-    position: { width: 380, height: "auto", left: 80, top: 80 },
+    position: { width: ROOMS_CORNERS.gm.w, height: "auto", left: ROOMS_CORNERS.gm.x, top: ROOMS_CORNERS.gm.y },
     actions: {
       show: () => showRooms(),
       back: () => backToStage(),

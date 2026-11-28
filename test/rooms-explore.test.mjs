@@ -239,3 +239,18 @@ test("every check is secret, and says so to sf2e", () => {
     assert.ok(c.traits.includes("secret"), `${c.kind} does not carry the secret trait`);
   }
 });
+
+test("an Investigate with a DC for each skill rolls the skill with the most to spare over its own DC, against that DC (the screen: Medicine 15, or Hospital Lore 13)", () => {
+  const screen = { id: "screen", name: "the screen", skills: ["medicine", "hospital-lore"], dc: 15, dcBySkill: { medicine: 15, "hospital-lore": 13 }, degrees: { criticalSuccess: "a", success: "b", failure: "c", criticalFailure: "d" } };
+  const rooms = { ...ROOMS, store: { ...ROOMS.store, hidden: [], investigate: screen } };
+  const go = (skills, over = {}) => roundTriggers({ rooms, found: [], round: explore(), positions: { ann: "store@cellar" }, moves: [moveIn("ann", "store@cellar")], pcs: { ann: recruit({ activities: ["investigate"], skills, ...over }) }, history: null }).checks[0];
+  const lore = go({ medicine: 5, "hospital-lore": 4 });
+  assert.deepEqual([lore.statistic, lore.dcs[0].dc], ["hospital-lore", 13], "+4 against 13 spares more than +5 against 15");
+  const med = go({ medicine: 8, "hospital-lore": 4 });
+  assert.deepEqual([med.statistic, med.dcs[0].dc], ["medicine", 15]);
+  const chosen = go({ medicine: 8, "hospital-lore": 4 }, { investigateSkill: "hospital-lore" });
+  assert.deepEqual([chosen.statistic, chosen.dcs[0].dc], ["hospital-lore", 13], "the player's own choice, at its own DC");
+  const one = go({ medicine: 8 }, {});
+  assert.equal(roundTriggers({ rooms: { ...rooms, store: { ...rooms.store, investigate: { ...screen, dcBySkill: undefined } } }, found: [], round: explore(), positions: { ann: "store@cellar" }, moves: [moveIn("ann", "store@cellar")], pcs: { ann: recruit({ activities: ["investigate"], skills: { medicine: 8 } }) }, history: null }).checks[0].dcs[0].dc, 15, "with no DC for each skill, the one DC");
+  assert.equal(one.dcs[0].dc, 15);
+});

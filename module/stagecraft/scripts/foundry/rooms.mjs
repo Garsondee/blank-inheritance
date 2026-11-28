@@ -12,9 +12,9 @@
  * (foundry/rail.mjs#roomsKey), never on the picture.
  */
 
-import { drawPlan, newlyUnfolded, DRAW } from "../core/rooms-draw.mjs";
+import { drawPlan, newlyUnfolded, boxesClearOf, tokenInitial, DRAW } from "../core/rooms-draw.mjs";
 import { indexPlan } from "../core/rooms.mjs";
-import { marginsNow } from "./margins.mjs";
+import { marginsNow, obstaclesNow } from "./margins.mjs";
 import { isCalm } from "./settings.mjs";
 
 /** The module's own switch for rooms mode: off. */
@@ -178,11 +178,19 @@ export class RoomsLayer {
 
   render({ relayout = false } = {}) {
     const { plan, state, tokens = {}, picks = [], targets = [], words = {} } = this.payload;
+    // how dark the picture goes under the plan, as the stage says (0 to 0.85), else the skin's own --rooms-wash
+    const wash = Number(this.payload.wash);
+    if (this.payload.wash != null && Number.isFinite(wash)) this.el.style.setProperty("--rooms-wash", `rgba(12, 13, 10, ${Math.min(0.85, Math.max(0, wash))})`);
+    else this.el.style.removeProperty("--rooms-wash");
     if (relayout) this.measurer = null;
-    const drawn = drawPlan({
-      plan, state, seat: this.#seat(), box: this.box(), measure: this.#measure(), tokens, picks, targets,
+    // clear of what stands over the middle (Foundry's chat input beside a folded sidebar; the adventure's round prompt and
+    // desk): the plan is drawn in each box that keeps clear of them, and the one at the larger scale is kept (regressions:
+    // the chat box lay over the top floor; the round's prompt hid the cellar a player had to press)
+    const draw = (box) => drawPlan({
+      plan, state, seat: this.#seat(), box, measure: this.#measure(), tokens, picks, targets,
       words: { notYet: t("NotYet"), up: t("Up"), down: t("Down"), key: t("Key"), ...words }
     });
+    const drawn = boxesClearOf(this.box(), obstaclesNow(), BREATH).map(draw).reduce((best, d) => (!best || d.report.k > best.report.k + 1e-6 ? d : best), null);
     this.last = drawn;
     if (drawn.svg !== this.drawnSvg) {
       const before = this.drawnState;
@@ -237,7 +245,7 @@ export class RoomsLayer {
     el.classList.toggle("is-person", x.kind !== "pc");
     if (x.colour) el.style.setProperty("--token-colour", x.colour);
     el.style.backgroundImage = x.img ? `url("${route(x.img)}")` : "";
-    const initial = x.img ? "" : String(x.name ?? "?").slice(0, 1);
+    const initial = x.img ? "" : tokenInitial(x.name);
     el.replaceChildren(...(initial ? [document.createTextNode(initial)] : []));
     // the badge the caller gives (what the person is doing, such as an exploration activity): a Font Awesome icon by its
     // class, or a short word, in a small disc at the token's lower right

@@ -1,0 +1,189 @@
+{
+  "id": "at-medical",
+  "floors": [
+    {
+      "id": "ground",
+      "label": "Medical",
+      "shell": [
+        [
+          0,
+          0
+        ],
+        [
+          27,
+          0
+        ],
+        [
+          27,
+          10
+        ],
+        [
+          0,
+          10
+        ]
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "intake-hall",
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            0,
+            0
+          ],
+          [
+            16,
+            0
+          ],
+          [
+            16,
+            10
+          ],
+          [
+            0,
+            10
+          ]
+        ]
+      },
+      "starts": "discovered"
+    },
+    {
+      "id": "behind-the-screen",
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            16,
+            2
+          ],
+          [
+            22,
+            2
+          ],
+          [
+            22,
+            8
+          ],
+          [
+            16,
+            8
+          ]
+        ]
+      },
+      "starts": "unfound"
+    },
+    {
+      "id": "doctors-desk",
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            22,
+            2
+          ],
+          [
+            27,
+            2
+          ],
+          [
+            27,
+            8
+          ],
+          [
+            22,
+            8
+          ]
+        ]
+      },
+      "starts": "unfound"
+    },
+    {
+      "id": "island",
+      "label": "The island",
+      "outside": true,
+      "floors": [
+        "ground"
+      ],
+      "shapes": {
+        "ground": [
+          [
+            3,
+            11
+          ],
+          [
+            13,
+            11
+          ],
+          [
+            13,
+            14
+          ],
+          [
+            3,
+            14
+          ]
+        ]
+      },
+      "starts": "discovered"
+    }
+  ],
+  "ways": [
+    {
+      "id": "door",
+      "kind": "exit",
+      "a": "intake-hall@ground",
+      "b": "island@ground",
+      "at": [
+        [
+          6,
+          10
+        ],
+        [
+          9,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "behind-the-screen--intake-hall",
+      "kind": "door",
+      "a": "intake-hall@ground",
+      "b": "behind-the-screen@ground",
+      "at": [
+        [
+          16,
+          4
+        ],
+        [
+          16,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "behind-the-screen--doctors-desk",
+      "kind": "door",
+      "a": "behind-the-screen@ground",
+      "b": "doctors-desk@ground",
+      "at": [
+        [
+          22,
+          4
+        ],
+        [
+          22,
+          6
+        ]
+      ]
+    }
+  ]
+}

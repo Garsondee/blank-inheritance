@@ -363,6 +363,7 @@
       "onTrigger": {"letter-on-the-mat": {"moment": "letter-on-the-mat"}}
     },
     "b1c1e1s3-intake-medicals": {
+      "rooms": {"wash": 0.45},
       "description": {
         "painting": {"src": "modules/blank-inheritance/assets/scenes/place-intake-medicals.webp", "size": [1920, 960]},
         "rig": {"horizon": 0.53, "floorFront": 0.99, "depth": 1.118, "vanish": 0.5, "lift": 250},

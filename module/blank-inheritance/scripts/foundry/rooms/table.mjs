@@ -21,7 +21,8 @@ import { roomsAvailable, roomsCore, allowRoomsMode, drawRooms, hideRooms, onRoom
 import { currentChoicePrompt, requestChoicePick, pickRefusal, registerPromptKind, openPreparedPrompt, closeChoicePrompt, choiceRoster } from "../choice-prompt.mjs";
 import { ROOMS_PROMPT, openRoomsRound, applyRoomPick, closeRoomsRound, roundOptions, resolveOrder } from "../../core/rooms/round.mjs";
 import { roundTriggers, outcomes, pressedCheck, foundInTime, DEGREE_NAMES } from "../../core/rooms/explore.mjs";
-import { openLive, partyOf, tokensForDrawing, picksForDrawing, clickTarget, roundLine, lookLine, revealLine, deskModel } from "../../core/rooms/live.mjs";
+import { openLive, partyOf, tokensForDrawing, picksForDrawing, clickTarget, roundLine, lookLine, revealLine, deskModel, publicWords, labelledPlan } from "../../core/rooms/live.mjs";
+import { knownOfPlace, keepPlace } from "./places.mjs";
 import { recordEvent } from "../../core/book/state.mjs";
 
 const MODULE_ID = "blank-inheritance";
@@ -54,8 +55,20 @@ function roundPrompt(live) {
   return prompt?.kind === ROOMS_PROMPT && prompt.liveId === live?.id ? prompt : null;
 }
 
-const roomLabels = (plan) => Object.fromEntries((plan?.rooms ?? []).map((r) => [r.id, r.label ?? r.id]));
-const roomLabel = (plan, landing) => roomLabels(plan)[String(landing ?? "").split("@")[0]] ?? landing;
+// a room's label: the page's (the entry's), else the plan's own (an outside place a way leads out to), else its id
+const roomLabels = (plan, entry = null) => ({ ...Object.fromEntries((plan?.rooms ?? []).map((r) => [r.id, r.label ?? r.id])), ...(entry?.labels ?? {}) });
+const roomLabel = (plan, landing, entry = null) => roomLabels(plan, entry)[String(landing ?? "").split("@")[0]] ?? landing;
+
+/**
+ * Write the live record (the GM's screen alone), with the words the players may see now beside its ids: the found rooms'
+ * labels, the people in sight, and how dark the picture goes (core/rooms/live.mjs#publicWords). A player's screen draws
+ * from these, never from the page.
+ */
+async function saveLive(live, entry = null) {
+  const e = entry ?? (await roomsEntryFor(game.scenes.get(live.sceneId)));
+  const words = e ? { ...publicWords(e, live.state), wash: e.wash ?? null } : live.words ?? null;
+  await writeLive({ ...live, words });
+}
 
 /* ---------------------------------------------------------------- drawing, on every screen */
 
@@ -86,18 +99,21 @@ async function drawNow() {
       hideRooms();
       return;
     }
-    const entry = await roomsEntryFor(game.scenes.get(live.sceneId));
+    const isGM = !!game.user?.isGM;
+    // the GM's screen draws from the page; a player's from the words her screen published in the live record
+    const entry = isGM ? await roomsEntryFor(game.scenes.get(live.sceneId)) : null;
+    const words = isGM ? { labels: entry?.labels ?? {}, sheets: entry?.sheets ?? {}, people: entry?.people ?? [], wash: entry?.wash ?? null } : { labels: {}, sheets: {}, people: [], wash: null, ...(live.words ?? {}) };
     const roster = partyRoster();
     const { tokenOf } = partyOf(roster);
     const prompt = roundPrompt(live);
-    const isGM = !!game.user?.isGM;
     const mine = isGM ? null : tokenOf[game.user.id] ?? null;
     const targets = prompt && mine && live.state?.tokens?.[mine] ? roomsCore().targetsFor(plan, live.state, mine, { round: live.round.kind }) : [];
     const up = drawRooms({
-      plan,
+      plan: labelledPlan(plan, words.labels, words.sheets),
       state: live.state,
       seat: isGM ? "gm" : "player",
-      tokens: tokensForDrawing({ party: roster, people: entry?.people ?? [] }),
+      wash: words.wash,
+      tokens: tokensForDrawing({ party: roster, people: words.people ?? [] }),
       picks: prompt ? picksForDrawing(prompt, tokenOf) : [],
       targets,
       mine
@@ -182,7 +198,8 @@ async function gmContext() {
   const entry = await roomsEntryFor(scene);
   if (!plan || !core || !entry) return null;
   if (desk.liveId !== live.id) desk = { liveId: live.id, ...deskRecord(live.id) };
-  return { live, plan, core, scene, entry };
+  // the plan with the page's labels on its rooms, so every line the GM's screen writes names a room as the page does
+  return { live, plan: labelledPlan(plan, entry.labels, entry.sheets), core, scene, entry };
 }
 
 /** Show the rooms: the plan of this scene's building over its picture, on every screen; the same building as it was left, if it was up before. */
@@ -201,12 +218,15 @@ export async function showRooms(scene = canvas?.scene) {
   } else {
     const { tokens } = partyOf(partyRoster());
     for (const p of entry.people) tokens[p.id] = { at: p.at, kind: "npc", hidden: p.hidden };
-    const state = core.startState(plan, { arrive: entry.arrive, tokens });
+    // the same building as the six left it, if they have been here before (the place's memory, kept between visits)
+    const known = entry.placeId ? knownOfPlace(entry.placeId) : null;
+    let state = core.startState(plan, { arrive: entry.arrive, tokens, found: known?.found ?? [], revealed: known?.revealed ?? [], unfolded: known?.unfolded ?? [] });
+    if (known && Object.keys(known.wayStates ?? {}).length) state = { ...state, wayStates: { ...state.wayStates, ...known.wayStates } };
     live = openLive({ id: randomId(), sceneId: scene.id, stage: scene.getFlag(MODULE_ID, "sourceId") ?? null, entry, state, at: Date.now() });
     desk = { liveId: live.id, results: [], found: [] };
     await writeDeskRecord(live.id, desk);
   }
-  await writeLive(live);
+  await saveLive(live, entry);
   await record(live, t("BLANKINHERITANCE.Rooms.RecordShown", { scene: scene.name }));
   return live;
 }
@@ -216,7 +236,10 @@ export async function backToStage() {
   const live = currentLive();
   if (!game.user?.isGM || !live) return null;
   if (roundPrompt(live)) await closeChoicePrompt();
-  await writeLive({ ...live, shown: false, playing: null, round: { ...live.round, open: false } });
+  await saveLive({ ...live, shown: false, playing: null, round: { ...live.round, open: false } });
+  // what they found here is kept for their next visit
+  const entry = await roomsEntryFor(game.scenes.get(live.sceneId));
+  if (entry?.placeId) await keepPlace(entry.placeId, live.state);
   await record(live, t("BLANKINHERITANCE.Rooms.RecordBack"));
   return true;
 }
@@ -225,12 +248,12 @@ export async function backToStage() {
 export async function openRound() {
   const c = await gmContext();
   if (!c) return null;
-  const { live, plan, core } = c;
+  const { live, plan, core, entry } = c;
   const { members } = partyOf(partyRoster());
   const targetsByToken = Object.fromEntries(members.filter((m) => live.state.tokens?.[m.actorId]).map((m) => [m.actorId, core.targetsFor(plan, live.state, m.actorId, { round: live.round.kind })]));
   const floors = Object.fromEntries(core.viewFor(plan, live.state, "player").floors.map((f) => [f.id, f.label]));
   const spans = (plan.rooms ?? []).filter((r) => (r.floors ?? []).length > 1).map((r) => r.id);
-  const options = roundOptions(targetsByToken, roomLabels(plan), { floors, spans });
+  const options = roundOptions(targetsByToken, roomLabels(plan, entry), { floors, spans });
   const opened = openRoomsRound({ id: randomId(), sceneId: live.sceneId, round: live.round.n + 1, kind: live.round.kind, options, openedAt: Date.now() });
   const prompt = {
     ...opened,
@@ -239,7 +262,7 @@ export async function openRound() {
     options: opened.options.map((o) => (o.isElse ? { ...o, label: game.i18n.localize("BLANKINHERITANCE.ChoicePrompt.ElseLabel"), blurb: game.i18n.localize("BLANKINHERITANCE.ChoicePrompt.ElseBlurb") } : o))
   };
   await openPreparedPrompt(prompt);
-  await writeLive({ ...live, round: { ...live.round, open: true } });
+  await saveLive({ ...live, round: { ...live.round, open: true } });
   return prompt;
 }
 
@@ -260,7 +283,7 @@ export async function go() {
   const triggers = roundTriggers({ round: { kind, n }, positions, moves: moved.moves, rooms: entry.rooms, pcs: pcsOf(roster), found: desk.found, history: live.history, place: entry.place });
   await closeChoicePrompt();
   const next = { ...live, state: moved.state, history: triggers.history, round: { n, kind, open: false } };
-  await writeLive(next);
+  await saveLive(next);
   const nameOf = (id) => roster.find((m) => m.actorId === id || m.userId === id)?.name ?? game.users.get(id)?.name ?? id;
   const labelOf = (target) => prompt.options.find((o) => o.id === target)?.label ?? target;
   await record(next, roundLine({ n, kind, moves: closed.moves, elsewhere: closed.elsewhere, undecided: closed.undecided, nameOf, labelOf }));
@@ -340,7 +363,7 @@ export async function revealFind(resultId, thingId) {
   else if (thing.reveals && rooms.has(thing.reveals)) state = core.reveal(state, { rooms: [thing.reveals] });
   desk = { ...desk, results: desk.results.map((x) => (x.id === r.id ? { ...x, revealed: [...new Set([...(x.revealed ?? []), thingId])] } : x)) };
   await writeDeskRecord(live.id, desk);
-  if (state !== live.state) await writeLive({ ...live, state });
+  if (state !== live.state) await saveLive({ ...live, state });
   await record(live, revealLine({ what: thing.name, by: [r.name] }));
   changed();
   return state;
@@ -352,7 +375,7 @@ export async function weAreHere(landing) {
   if (!c) return null;
   const { live, plan, core } = c;
   const state = core.setFocus(live.state, live.state.focus === landing ? null : landing);
-  await writeLive({ ...live, state });
+  await saveLive({ ...live, state });
   if (state.focus) await record(live, t("BLANKINHERITANCE.Rooms.RecordHere", { room: roomLabel(plan, landing) }));
   return state;
 }
@@ -392,7 +415,7 @@ export async function playRoom(landing) {
   const c = await gmContext();
   if (!c) return null;
   const { live, plan, core } = c;
-  await writeLive({ ...live, playing: landing, state: core.setFocus(live.state, landing) });
+  await saveLive({ ...live, playing: landing, state: core.setFocus(live.state, landing) });
   await record(live, t("BLANKINHERITANCE.Rooms.RecordPlay", { room: roomLabel(plan, landing) }));
   return true;
 }
@@ -400,7 +423,7 @@ export async function playRoom(landing) {
 export async function backToPlan() {
   const live = currentLive();
   if (!game.user?.isGM || !live) return null;
-  await writeLive({ ...live, playing: null, shown: true });
+  await saveLive({ ...live, playing: null, shown: true });
   return true;
 }
 
@@ -409,6 +432,7 @@ export async function deskNow() {
   const live = currentLive();
   if (!game.user?.isGM || !live) return { up: false, mode: roomsModeOn() };
   const plan = await loadPlan(live.planId);
+  const entry = await roomsEntryFor(game.scenes.get(live.sceneId));
   if (desk.liveId !== live.id) desk = { liveId: live.id, ...deskRecord(live.id) };
   const roster = partyRoster();
   const prompt = roundPrompt(live);
@@ -416,7 +440,7 @@ export async function deskNow() {
   for (const [id, tok] of Object.entries(live.state?.tokens ?? {})) if (roster.some((m) => m.actorId === id)) (occupied[tok.at] ??= []).push(id);
   const lastRound = desk.results.filter((r) => r.round === live.round.n);
   const order = resolveOrder({ occupied, triggered: lastRound.map((r) => r.landing), relevant: [], floorOf: (landing) => plan?.floors?.findIndex((f) => f.id === String(landing).split("@")[1]) ?? 0 });
-  return { ...deskModel({ live, prompt, roster: choiceRoster(), party: roster, labelOf: (landing) => roomLabel(plan, landing), order, results: desk.results }), mode: roomsModeOn() };
+  return { ...deskModel({ live, prompt, roster: choiceRoster(), party: roster, labelOf: (landing) => roomLabel(plan, landing, entry), order, results: desk.results }), mode: roomsModeOn() };
 }
 
 /* ---------------------------------------------------------------- start */
