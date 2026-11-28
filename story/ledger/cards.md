@@ -16,13 +16,13 @@ what `DEPTH.md` says. Nothing here was taken from the old plot.
 kind: person
 names: Hyuck | Hyuck Bonebox | the Test Pilot | the Harbour Gnoll
 is: A founder: a gnoll, who talks to his ancestors. On the island he is the Test Pilot.
-told: P1.7, P1.12/what-the-night-left-behind, P1.13/the-test-pilot, B1.C3/the-test-pilots-school, P1/hyuck-the-test-pilot
+told: P1.7, P1.12/what-the-night-left-behind, P1.13/the-test-pilot, B1.C3.E5.S2, P1/hyuck-the-test-pilot
 
 ## rupiah · Rupiah
 kind: person
 names: Rupiah | the Star Singer | the administrator | the elf at the end of the platform
 is: A founder: a whisper elf and an oracle. On the island he is the administrator, the elf at the end of the platform.
-told: P1.7, P1.9, B1/the-people-of-book-one, B1.C3/the-people-who-pay, P1/rupiah-the-administrator
+told: P1.7, P1.9, B1/the-people-of-book-one, B1.C3.E5.S6, P1/rupiah-the-administrator
 
 ## shucks · Shucks
 kind: person
@@ -150,7 +150,7 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4
 kind: person
 names: Vetch
 is: The six's section officer.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4, B1.C3.E5.S5
 
 ## brack · Hulda Brack
 kind: person
@@ -194,7 +194,7 @@ told: B1/the-people-of-book-one, B1.C4
 kind: person
 names: Section Officer Kanbara | Kanbara
 is: A young strix: the officer of Section Four.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4, B1.C3.E5.S5
 
 ## reika · Reika Asano
 kind: person
@@ -230,7 +230,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S6
 kind: person
 names: Advocate Kagami | Kagami
 is: An old nagaji lawyer, who teaches civics and defends people held under the Calm Statute.
-told: B1/the-people-of-book-one, B1.C2.E4.S4
+told: B1/the-people-of-book-one, B1.C2.E4.S4, B1.C3.E5.S4
 
 ## hesk · Major Hesk
 kind: person
@@ -242,19 +242,19 @@ told: B1/the-people-of-book-one, B1.C4/bell-street
 kind: person
 names: Chief Marrow
 is: A dwarf crew chief in Brack's shop.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C3/the-wall-trap
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C3.E5.S3
 
 ## oshiro · Captain Oshiro
 kind: person
 names: Captain Oshiro | Oshiro | Lance One
 is: The captain of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C4/the-ready-room
+told: B1/the-people-of-book-one, B1.C4/the-ready-room, B1.C3.E5.S5
 
 ## kessel · Bonfire Kessel
 kind: person
 names: Bonfire Kessel | Kessel | Lance Three
 is: The loud one of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
 
 ## gribble · Gribble
 kind: person
@@ -314,25 +314,25 @@ told: B1/faces-in-the-crowd, B1/the-hall-of-names
 kind: person
 names: Silver Heron | Lance Two
 is: An elf: Lance Two of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
 
 ## iron-plum · Iron Plum
 kind: person
 names: Iron Plum | Lance Four
 is: An orc: Lance Four of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
 
 ## gale · Gale
 kind: person
 names: Gale | Lance Five
 is: A tengu: Lance Five of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
 
 ## thimble · Thimble
 kind: person
 names: Thimble | Lance Seven
 is: A halfling: Lance Seven of the Duty Lance.
-told: B1/the-people-of-book-one, B1.C2.E3.S3
+told: B1/the-people-of-book-one, B1.C2.E3.S3, B1.C3.E5.S5
 
 ## mitsu · Thunderclap Mitsu
 kind: person
@@ -344,7 +344,7 @@ told: B1/the-people-of-book-one, B1/the-gallery, B1.C1.E1.S4
 kind: person
 names: Ren
 is: Elf-blooded, of Section Eight, the six's own year.
-told: B1/the-people-of-book-one, B1/the-gallery, B1.C3/sports-day
+told: B1/the-people-of-book-one, B1/the-gallery, B1.C3.E6.S5
 
 ## lark · Lark Ibuse
 kind: person
@@ -358,25 +358,25 @@ told: B1/the-people-of-book-one, B1.C1.E1.S10
 kind: person
 names: Kiri | Miss Kiri | the Magician
 is: A stage magician: one of Manako's four lieutenants.
-told: B1/the-people-of-book-one, B1.C3/kiris-card-and-her-show, P1/kiri
+told: B1/the-people-of-book-one, B1.C3.E6.S1, P1/kiri
 
 ## soldier · The Soldier
 kind: person
 names: the Soldier | Kuze
 is: One of Manako's four lieutenants: once a Directorate instructor.
-told: B1/the-people-of-book-one, B1.C3/the-ambush, P1/the-soldier
+told: B1/the-people-of-book-one, B1.C3.E6.S3, P1/the-soldier
 
 ## fixer · The Bookkeeper
 kind: person
 names: Manako's bookkeeper | the bookkeeper | Mr. Nezu | Nezu
 is: A ratfolk, once a bank clerk: one of Manako's four lieutenants, who keeps Cicada's money.
-told: B1/the-people-of-book-one, B1.C3/the-counting-house, P1/mr-nezu-the-bookkeeper
+told: B1/the-people-of-book-one, B1.C3.E6.S2, P1/mr-nezu-the-bookkeeper
 
 ## young-one · The Young One
 kind: person
 names: the Young One | Lance Six | Sora
 is: The youngest pilot of the Duty Lance: Lance Six.
-told: B1/the-people-of-book-one, B1.C2.E3.S3, P1/the-young-one
+told: B1/the-people-of-book-one, B1.C2.E3.S3, P1/the-young-one, B1.C3.E5.S5
 
 ## anchor · The Anchor
 kind: person
@@ -390,7 +390,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S5, P1/the-anchor
 kind: person
 names: Pip
 is: A young mitflit of the hill people.
-told: B1/the-people-of-book-one, B1.C3/the-wall-trap
+told: B1/the-people-of-book-one, B1.C3.E5.S3
 
 ## bobbin · Bobbin
 kind: person
@@ -402,7 +402,7 @@ told: B2.C8/the-grey-building, B3.C10/the-strike
 kind: place
 names: the Croglang Home
 is: Croglang Works' charity for mitflits, in the hills.
-told: B1.C3/the-plot-rooms-call-the-works-yard, B2.C6/the-gathering
+told: B1.C3.E6.S6, B2.C6/the-gathering
 
 ## the-nun · The nun who got away
 kind: person
@@ -456,7 +456,7 @@ told: P1.14, B1/the-people-of-book-one, B1.C2.E4.S2, B1.C4/bell-street, P1/hori
 kind: person
 names: Sumida | Inspector Sumida
 is: A police inspector.
-told: B1/the-people-of-book-one, B1.C3/the-interview
+told: B1/the-people-of-book-one, B1.C3.E5.S4
 
 ## marit · Sister Marit
 kind: person
@@ -492,7 +492,7 @@ told: E0, B1/the-people-of-book-one, B1/the-night-tram, P1/nozomi
 kind: person
 names: Doctor Hirata | Hirata
 is: A retired physician of Cicada, who leads its dawn circle.
-told: B1/the-people-of-book-one, B1.C3/the-interview
+told: B1/the-people-of-book-one, B1.C3.E5.S4
 
 ## mayor · The mayor
 kind: person
@@ -582,7 +582,7 @@ told: B1/the-people-of-book-one, B1.C1.E2.S4
 kind: person
 names: Madam Suzume | Suzume
 is: A tengu torch singer, who owns the Blue Pigeon and runs the Pigeons.
-told: B1/the-people-of-book-one, B1.C3/the-blue-pigeon
+told: B1/the-people-of-book-one, B1.C3.E5.S7
 
 ## abacus · Abacus
 kind: person
@@ -642,7 +642,7 @@ told: B1/faces-in-the-crowd, B1.C1.E1.S8
 kind: person
 names: Nurse Pomme
 is: A halfling nurse.
-told: B1/faces-in-the-crowd, B1.C3/kiris-card-and-her-show
+told: B1/faces-in-the-crowd, B1.C3.E6.S1
 
 ## bragga · Old Bragga
 kind: person
@@ -776,7 +776,7 @@ told: P1.14, B1/the-people-of-book-one, B1/the-landlords-broom
 kind: group
 names: the Duty Lance
 is: The Directorate's team of combat Frames.
-told: P1.11/the-machines, B1/the-people-of-book-one, B1/faces-in-the-crowd
+told: P1.11/the-machines, B1/the-people-of-book-one, B1/faces-in-the-crowd, B1.C3.E5.S5
 
 ## freelances · The freelances
 kind: group
@@ -824,7 +824,7 @@ told: P1.3, B4.C15/the-rug
 kind: group
 names: the door-keepers | the hill people
 is: The six hundred left outside the Shaft, and their small descendants in the hills round Kurose.
-told: P1.4, B1.C3/the-wall-trap
+told: P1.4, B1.C3.E5.S3
 
 ## unrung · The Unrung
 kind: thing
@@ -848,13 +848,13 @@ told: B1/the-people-of-book-one, B1.C2.E3.S7
 kind: group
 names: the Pigeons
 is: Madam Suzume's people: the ushers, doormen and cloakroom girls of the city's night rooms.
-told: B1/the-people-of-book-one, B1.C3/the-blue-pigeon
+told: B1/the-people-of-book-one, B1.C3.E5.S7
 
 ## tally-men · The Tally Men
 kind: group
 names: the Tally Men
 is: Abacus's bookmakers and forgers.
-told: B1/the-people-of-book-one, B1.C3/the-counting-house
+told: B1/the-people-of-book-one, B1.C3.E6.S2
 
 ## scrap-sisters · The Scrap Sisters
 kind: group
@@ -872,7 +872,7 @@ told: B1/the-people-of-book-one, B1.C2.E4.S1
 kind: group
 names: the benefactors
 is: The people who pay for the island, on the Council's behalf.
-told: B1.C3/the-people-who-pay
+told: B1.C3.E5.S6
 
 ## dawn-circle · The dawn circle
 kind: group
@@ -899,7 +899,7 @@ not: black marble
 kind: place
 names: the Shaft
 is: The way down through the Rock.
-told: P1.4, P1.11, B1.C3/pump-watch
+told: P1.4, P1.11, B1.C3.E6.S4
 
 ## hill · The temple hill
 kind: place
@@ -935,7 +935,7 @@ told: B1.C1.E1.S8
 kind: place
 names: Croglang Works
 is: The steelworks that supplies the island. It is Baldwin's.
-told: B1/the-people-of-book-one, B1.C3/the-plot-rooms-call-the-works-yard
+told: B1/the-people-of-book-one, B1.C3.E6.S6
 
 ## croglang-hold · Croglang
 kind: place
@@ -996,13 +996,13 @@ told: P1.6
 kind: place
 names: the Blue Pigeon
 is: A jazz club on the Slope.
-told: B1.C3/the-blue-pigeon
+told: B1.C3.E5.S7
 
 ## counting-house · The Counting House
 kind: place
 names: the Counting House
 is: The Tally Men's shop on the old waterfront.
-told: B1.C3/the-counting-house
+told: B1.C3.E6.S2
 
 ## harbour-mile · The harbour mile
 kind: place
@@ -1161,7 +1161,7 @@ told: P1.12/what-the-night-left-behind, B1.C1.E2.S2
 kind: thing
 names: the Laughing Stock
 is: The worst prototype on the island, which only the Test Pilot will sit in.
-told: B1.C3/the-test-pilots-school
+told: B1.C3.E5.S2
 
 ## count-book · The count book
 kind: thing

@@ -141,3 +141,5 @@
 - 2026-11-26 · C137: the three Paizo studies move to story/references/, so the decisions that point at them follow (D129, D133, D134, D143, D147) · added none · changed none · removed none
 
 - 2026-11-26 · C138: a mitflit recruit counts as one of Golarion's own peoples, the one exception to her rule of 26 September (D191) · added D191 · changed none · removed none
+
+- 2026-11-26 · C144: D192, Playing the enemy, ruled to stand by the Boss · added D192 · changed none · removed none

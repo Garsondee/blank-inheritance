@@ -5,9 +5,11 @@ November 2026, from `DEPTH.md` at 92c3cecc, the Boss's read (`../reviews/book-on
 answers (C144, in the rants archive word for word).*
 
 **Where I am.** Approved by the Boss (9a8ca80a), who ruled that step 5 and both new fights stand. Step 2 (R4) is
-done (e61b3291). Step 1 is done, on the ground the Map Agent checked (c79255ef), by
-`tools/edition/c144-step1.mjs`, and waits for the Boss's commit. Steps 3 and 4 are next; each keyed scene's rooms
-follow in a round of their own once the rooms' form (C145) is agreed.
+done (e61b3291), and step 1 (7e0fdd8d). **Step 3 is done** by `tools/edition/c144-step3.mjs` and waits for the
+Boss's commit: the whole of Chapter 3 is cut (both episode headings, one rename), Episode Five is deepened, and
+Playing the enemy is written (D192, locked). Step 4, deepening Episode Six, is next, once the Map Agent has said
+what "the canal" behind Croglang Works is. Each keyed scene's rooms follow in a round of their own once the rooms'
+form (C145) is agreed.
 If the weekly limit stops me in the middle of a step, this line says which step and how far.
 
 ---
@@ -182,6 +184,18 @@ is needed.
 be extreme. Two hundred workers have to be got out, three things to be led somewhere, Section Four's two downed
 machines to be got clear, and there is a locked shed with a man who has every right to keep it locked. The six
 will split, because there are three jobs. **No dialogue here needs its own stage.**
+
+**The ground, for step 4** (the Map Agent, 28 November, 8ed0bdd3). `DEPTH.md`'s "canal behind the harbour" is real,
+and its old lines stay.
+- **The canal:** a straight, quayed cut off the harbour basin, about 400 m long and 25 to 60 m wide, running
+  south-west along the works' north-west side. It is a dead end, and does not lead inland.
+- **The canal wharf:** the works' long north-west sheds stand on its bank, and slag can lie there in heaps.
+- **The far bank:** a lane runs down the city side.
+- **The canal fence:** the canal's head stops about 80 m short of the works' gate road. A fence across that gap is
+  the natural way in on foot, and the fence the Laughing Stock comes through. The other way in is over the water
+  from the far bank.
+- **The edge of the mile:** unchanged, the shore road just beyond the canal's head, where step 1 put Lieutenant
+  Arima.
 
 | Room | What is there | Who is there | What happens | Connects to | What can be searched | Starts |
 | --- | --- | --- | --- | --- | --- | --- |

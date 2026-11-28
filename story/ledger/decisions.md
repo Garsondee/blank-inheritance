@@ -490,7 +490,7 @@ status: fixed
 says: Something about the makers' technology makes it invisible to the gods. So the silence of the bells proves nothing about safety, and the Directorate is not entirely wrong to be afraid.
 topic: kurose
 from: N024
-in: B1.C3/kiris-card-and-her-show, S-bells-blind
+in: B1.C3.E6.S1, S-bells-blind
 status: fixed
 
 ## D70 · Machines are piloted and walked, not flown
@@ -876,7 +876,7 @@ status: fixed
 says: Baldwin would not cage mitflits. He makes them think that they are choosing to work for him, by treating them better than random humans might and by promising reliable protection to the elders who make the decisions. But that outward kindness is a cost of doing business: he cares only for his own ends. He takes mitflits in what might nowadays be seen as coercion, and in this setting and era they think they are being helped, even when they are helped without being asked and without being given options. Mitflits have no government protection, are badly treated by every legal system in Minkai, and are vastly misunderstood by the population. Baldwin understands their value and never underestimates them. He might pay to defend a mitflit in court, because to him that is protecting company property. He is charming and outwardly sociable, and goes to great lengths to show his little mitflit enclaves off as proof of his charitable nature, in the condescending manner of an empire that says it is good for the natives. That is the core of him: charming and intelligent, and under the surface probably the least redeemable person in the story, because he has chosen to put his power and profit above every other consideration, and always will.
 topic: baldwin
 from: C16, C17
-in: baldwin, P1.6, P1.13/the-exile, B1.C1.E2.S2, B1.C3/the-plot-rooms-call-the-works-yard, F2, B2.C6/the-gathering, B2.C8/the-grey-building, B4.C15/the-benefactor
+in: baldwin, P1.6, P1.13/the-exile, B1.C1.E2.S2, B1.C3.E6.S6, F2, B2.C6/the-gathering, B2.C8/the-grey-building, B4.C15/the-benefactor
 status: fixed
 
 ## D103 · Evangeline manages her own people
@@ -1011,7 +1011,7 @@ status: fixed
 says: Manako needs to show people the Watcher, and the city and Minkai have a thing for the slightly frowned-upon illusion magic shows. So at some point the players are offered one of those shows, and instead of a mechanical benefit the next day they see one of Cicada's people, and see the Watcher, through it.
 topic: manako
 from: C23
-in: B1/a-back-street-show, B1.C3/kiris-card-and-her-show
+in: B1/a-back-street-show, B1.C3.E6.S1
 status: fixed
 
 ## D122 · Cards keep real scale, a little big, and are placed to tell the story
@@ -1074,7 +1074,7 @@ status: fixed
 says: Both Okabe and Ibuki are wonderful, and canon, as proposed on 22 November. Mayor Okabe is a tanuki, the fish auctioneer who opened the market on the morning after the nineteen bells, and so became mayor; he pats his belly when he bluffs. Mr. Ibuki is his kitsune secretary, who cannot lie (foxfire shows at his ears when he says anything untrue), keeps the mayor's book of promises, and lunches every week with Mr. Pell. They are a recurring double act. In secret the mayor is building a way to empty the city on the day, against the Bargain and the Calm Statute: City Hall pays the Salt Dogs to honour their brass tallies, and buys them for families who cannot afford one, and in return looks away from the gang's smuggling; he knows who lives under glamours, and has put them in the plan; he tells nobody, least of all Mr. Ibuki. Pell's tip sends the six to raid the Salt Dogs' yard; the mayor cannot stop it, and adds a line to the folder in his own hand. At Founding Day the penny drops for Mr. Ibuki in public, and the two fall out over confessing. At the audit his book of promises proves the broom. And in Book Four the city empties by the mayor's plan, or without it.
 topic: kurose
 from: C46
-in: B1/the-mayors-lifeboat, B1.C2.E3.S7, B1.C2.E4.S7, B1.C3/the-plot-rooms-call-the-works-yard, B1.C4/the-reopening-rally, B1/the-record-of-book-one, B2.C7/founding-day, B2, B3.C9/the-audit, B4.C15/the-city-empties
+in: B1/the-mayors-lifeboat, B1.C2.E3.S7, B1.C2.E4.S7, B1.C3.E6.S6, B1.C4/the-reopening-rally, B1/the-record-of-book-one, B2.C7/founding-day, B2, B3.C9/the-audit, B4.C15/the-city-empties
 status: fixed
 
 ## D131 · The Dawnflower rings when someone can still be saved, and never says who
@@ -1456,7 +1456,7 @@ status: fixed
 says: Mitflits are not hurt by cold iron the way other fey are, but they are shown reacting badly to it at first. They were brought up among fey whom it did burn, so they show the same fear and distress, and it is all in their heads; even the mitflits who know this still treat cold iron with something near fear, or at least respect. Evangeline speaks of it, and of the cold iron some mitflits carry in their own heads, which holds them back and keeps them civil when they should be furious. At the table it is the Rules Agent's ruling: no mitflit takes cold iron weakness, and the fear is played, with no rule (Rule · Cold iron). ◇ They are not fey but a people from the stars; the small ones took the fear from the gremlins and little fey they lived among, and the world, seeing them flinch, called them gremlins. It is cold iron only, never the iron and steel they mend every night. The table first sees it at the stores audit, where the fitter counts the crate she sits on, cold-forged pins, with tongs, and says plainly that it cannot hurt her; at the Spoil Heap, where Chief Marrow's horseshoe keeps the little ones from his trap; and at the wall trap, where Pip will not pass Marrow's horseshoe over the hangar door, the fitter takes it down, and finishes her answer: Pip has none of it in the head, only in the hands. She has it only in her hands, because her patron put getting even where it was in her head. In Book Four the woken tall ones, who were never small, take Marrow's horseshoe down bare-handed.
 topic: mitflits
 from: C116
-in: P1.4, B1/the-gallery, B1.C2.E3.S4, B1.C3/the-wall-trap, B1/the-spoil-heap, B4.C14/the-waking
+in: P1.4, B1/the-gallery, B1.C2.E3.S4, B1.C3.E5.S3, B1/the-spoil-heap, B4.C14/the-waking
 status: fixed
 
 ## D185 · The Baldwins kept their mitflits with cold iron, and told them it kept the fey out
@@ -1506,4 +1506,11 @@ says: A people with no Pathfinder ancestry is an alien one, and a recruit of an 
 topic: method
 from: C138
 in: E0
+status: fixed
+
+## D192 · Playing the enemy: Section Nine plays the hostiles against the Duty Lance
+says: In Episode Five, at Captain Oshiro's request, the Duty Lance holds an exercise on the range at low water with practice rounds, and Section Nine plays the hostiles: as soldiers, as monsters, or as the things really are. What the Captain writes down is how the Lance behaves when it walks at Bell Street. It is also where the thing in the sky watches the six fight with their refits, which the Works Yard's things then go for. A new fight at level 4, plot-critical, under her C144 ("Add a few, each plot-critical"); the Boss ruled that it stands, and she may strike it.
+topic: kurose
+from: C144
+in: B1.C3.E5.S5, B1.C3/the-world-answers, B1.C4/bell-street
 status: fixed

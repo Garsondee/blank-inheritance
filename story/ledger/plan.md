@@ -266,44 +266,55 @@ kind: note
 key: yes
 beat: What every power in the city saw of the fortnight, what each makes of it, and what each does next, in its own voice. The refit week is built from the answers, and one scene in it is new: the Lance's exercise.
 
-## B1.C3/the-refit · The refit
+## B1.C3.E5 · Episode Five · Fit for Service
+kind: episode
+
+## B1.C3.E5.S1 · Scene 1 · The refit
 kind: scene
 
-## B1.C3/the-test-pilots-school · The test pilot's school
+## B1.C3.E5.S2 · Scene 2 · The test pilot's school
 kind: scene
 key: yes
 beat: A gnoll in the worst machine on the island teaches the six what is in no manual, at dawn, against orders. It is dangerous, and it works.
 
-## B1.C3/the-people-who-pay · The people who pay
-kind: scene
-
-## B1.C3/the-blue-pigeon · The Blue Pigeon
-kind: scene
-
-## B1.C3/kiris-card-and-her-show · Kiri's card, and her show
-kind: scene
-
-## B1.C3/the-counting-house · The Counting House
-kind: scene
-
-## B1.C3/the-interview · The interview
-kind: scene
-
-## B1.C3/the-wall-trap · The wall trap
+## B1.C3.E5.S3 · Scene 3 · The wall trap
 kind: scene
 key: yes
 beat: Pip: a furious young mitflit in an eel trap, who knows what was left on a ledge on the first night.
 
-## B1.C3/the-ambush · The ambush
+## B1.C3.E5.S4 · Scene 4 · The interview
 kind: scene
 
-## B1.C3/pump-watch · Pump watch
+## B1.C3.E5.S5 · Scene 5 · Playing the enemy
+kind: scene
+key: yes
+beat: Section Nine plays the hostiles against the Duty Lance on the range, with practice rounds, and the thing in the sky watches. What the Captain writes down is what the Lance does at Bell Street (D192).
+
+## B1.C3.E5.S6 · Scene 6 · The people who pay
 kind: scene
 
-## B1.C3/sports-day · Sports Day
+## B1.C3.E5.S7 · Scene 7 · The Blue Pigeon
 kind: scene
 
-## B1.C3/the-plot-rooms-call-the-works-yard · The Plot Room's call · the Works Yard
+## B1.C3.E6 · Episode Six · Engage on Sight
+kind: episode
+
+## B1.C3.E6.S1 · Scene 1 · Kiri's card, and her show
+kind: scene
+
+## B1.C3.E6.S2 · Scene 2 · The Counting House
+kind: scene
+
+## B1.C3.E6.S3 · Scene 3 · The ambush
+kind: scene
+
+## B1.C3.E6.S4 · Scene 4 · Pump watch
+kind: scene
+
+## B1.C3.E6.S5 · Scene 5 · Sports Day
+kind: scene
+
+## B1.C3.E6.S6 · Scene 6 · The Plot Room's call · the Works Yard
 kind: scene
 level-after: 5
 key: yes

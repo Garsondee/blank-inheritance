@@ -37,7 +37,7 @@ covers: B1.C1.E1, B1.C1.E2, B1.C2.E3, B1.C2.E4
 assumes: As R1. Nothing new has happened. Every answer of R1 was asked three more things, about the players (D101): can the six see it, can they change it, and does anything they chose or said sway it.
 found: Most answers already had a window, because the scenes were built out of them. Eleven did not, and each was given one. Two watchers on the range can now be noticed in the fight itself, and one of them can be hailed. The landing that recorded who noticed the pilot at the butts was never read again, and now is. The fitter's report to her patron can be glimpsed as a second book. The quartermaster can be made to promise. Whoever waits up meets the gnoll early. The little ones' absence can be noticed. The Anchor's eyes, the dawn circle's prayer, the Soldier's ban, the people who pay and the administrator can each be seen once.
 objections: The Young One would not fire if hailed, and would not refuse to stand where he was told: so he stands, with his guns housed. The gnoll would have come, so his machine has fallen over, and he shouts. Nobu would not go to the doctor before the audit reached him, but he would promise to go.
-wrote: B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C2/the-world-answers, B1.C2.E3.S1, B1.C2.E3.S3, B1.C2.E3.S4, B1.C2.E3.S7, B1.C2.E4, B1.C2.E4.S7, B1.C2.E4.S8, B1.C3/the-test-pilots-school, B1.C4/the-discredited-papers
+wrote: B1.C1.E2.S6, B1.C1.E2.S7, B1.C1.E2.S8, B1.C2/the-world-answers, B1.C2.E3.S1, B1.C2.E3.S3, B1.C2.E3.S4, B1.C2.E3.S7, B1.C2.E4, B1.C2.E4.S7, B1.C2.E4.S8, B1.C3.E5.S2, B1.C4/the-discredited-papers
 
 ## R3 · After the rewrite: both roads out of First Contact
 when: 25 Nov 2026
@@ -67,7 +67,7 @@ next: Hands the wire and the delegation to the administrator, and lets Section N
 see: The wire, face up on his desk when the report was handed in. The delegation, which he sends them to.
 change: No: the official line stands this week.
 sway: What they say to the delegation is what he answers the wire with.
-at: B1.C3/the-world-answers, B1.C3/the-people-who-pay
+at: B1.C3/the-world-answers, B1.C3.E5.S6
 as-of: R4
 
 ## V-hesk · The Plot Room
@@ -80,7 +80,7 @@ next: Asks the Commander for a standing order for hostiles in a crowd: signed in
 see: On the net at every call. His written request quotes the six's words on the net.
 change: No: the order he gets is the Commander's.
 sway: What they said on the net at the market goes into his request, word for word.
-at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+at: B1.C3/the-world-answers, B1.C3.E6.S6
 as-of: R4
 
 ## V-lance · The Duty Lance
@@ -93,7 +93,7 @@ next: Captain Oshiro asks for an exercise on the range: Section Nine plays the h
 see: The order for the exercise, through Vetch; the exercise itself; the open hatch at every call.
 change: They can play it by the book, as soldiers, or play the things as they really are.
 sway: What Oshiro takes away from the exercise is what the Lance does when it walks, at Bell Street.
-at: B1.C3/the-world-answers, B1.C3, B1.C4/bell-street
+at: B1.C3/the-world-answers, B1.C3.E5.S5, B1.C4/bell-street
 as-of: R4
 
 ## V-vetch · Section Officer Vetch
@@ -106,7 +106,7 @@ next: Pump watch, on the first night his book gives him a reason. Signs the Lanc
 see: The roster read at muster, and his book in his hand.
 change: A week with nothing new in his book is a week without pump watch.
 sway: Whatever goes into his book: a defiance at the school, a refusal, insolence before the delegation.
-at: B1.C3/the-world-answers, B1.C3/pump-watch, B1.C3/the-test-pilots-school
+at: B1.C3/the-world-answers, B1.C3.E6.S4, B1.C3.E5.S2
 as-of: R4
 
 ## V-four · Section Four
@@ -119,7 +119,7 @@ next: Stays the Duty Section, at five minutes, and is first through the gate at 
 see: Taka's account; Section Four in front of them at the next call.
 change: No: they are the Duty Section until Chapter Four.
 sway: How Reika meets them at the Works Yard is what they said to her on the quay, and whether a letter was carried for her.
-at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard, B1.C3/sports-day
+at: B1.C3/the-world-answers, B1.C3.E6.S6, B1.C3.E6.S5
 as-of: R4
 
 ## V-wren · Wren
@@ -132,7 +132,7 @@ next: Asks Major Hesk to call Section Nine to every call. Lays the logs side by 
 see: The logs, which she gives them if they ask.
 change: No: she reports, and never chooses for them.
 sway: The newest line of each log is in their words.
-at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+at: B1.C3/the-world-answers, B1.C3.E6.S6
 as-of: R4
 
 ## V-brack · The machine shop
@@ -145,7 +145,7 @@ next: The refit week, with nothing walking without the plate. For the Lance's ex
 see: Her shop, open all week.
 change: What each refit is, is theirs to choose.
 sway: Machines brought home whole, and credit shared.
-at: B1.C3/the-world-answers, B1.C3/the-refit
+at: B1.C3/the-world-answers, B1.C3.E5.S1
 as-of: R4
 
 ## V-mordant · Medical
@@ -184,7 +184,7 @@ next: Signs, or does not; signs at night for somebody she rates. Every refit she
 see: Her bench and her signature. Whoever watches her write sees two books.
 change: No: who reads the second book stays hidden.
 sway: A refit shown working, argued or wagered on goes through, and whoever she rates is signed at night.
-at: B1.C3/the-world-answers, B1.C3/the-refit, B1.C3/the-wall-trap
+at: B1.C3/the-world-answers, B1.C3.E5.S1, B1.C3.E5.S3
 as-of: R4
 
 ## V-nobu · The quartermaster
@@ -210,7 +210,7 @@ next: Waits at the end of the range at dawn, before the range officer is up, wit
 see: The Laughing Stock at the end of the range.
 change: Turning up is theirs, and it goes into Vetch's book.
 sway: Whether they bring Section Four.
-at: B1.C3/the-world-answers, B1.C3/the-test-pilots-school
+at: B1.C3/the-world-answers, B1.C3.E5.S2
 as-of: R4
 
 ## V-taka · Taka
@@ -222,7 +222,7 @@ next: Runs the book on Sports Day. Tells them what Duty Section means, in Chapte
 see: Supper.
 change: No: he tells, and does not decide.
 sway: Whether anybody asks him to their own table.
-at: B1.C3/the-world-answers, B1.C3/sports-day, B1.C4/the-ready-room
+at: B1.C3/the-world-answers, B1.C3.E6.S5, B1.C4/the-ready-room
 as-of: R4
 
 ## V-elf · The administrator
@@ -235,7 +235,7 @@ next: Takes charge of the delegation on Wednesday, and sends for Section Nine. P
 see: The pencil line on their carbon; the summons; a tall flute player in a hat at the Blue Pigeon.
 change: No: the delegation is his to manage.
 sway: The clean account, the true one, or his: each earns something different from him.
-at: B1.C3/the-world-answers, B1.C3/the-people-who-pay, B1.C3/the-blue-pigeon
+at: B1.C3/the-world-answers, B1.C3.E5.S6, B1.C3.E5.S7
 as-of: R4
 
 ## V-school · The school
@@ -247,7 +247,7 @@ next: *If most told the truth, or both:* Dreng's drill on Thursday. The relay on
 see: The drill, the relay, and a nod in the corridor.
 change: The drill can be theirs to run, if they ask.
 sway: What they said at the Board.
-at: B1.C3/the-world-answers, B1.C3/sports-day
+at: B1.C3/the-world-answers, B1.C3.E6.S5
 as-of: R4
 
 # The city
@@ -262,7 +262,7 @@ next: Asks the six to sit in on Doctor Hirata's interview. Sets a dawn raid on t
 see: His summons; his file, for the plain.
 change: Released on the six's word, Hirata goes home.
 sway: Whether they answer Hirata's question in front of him.
-at: B1.C3/the-world-answers, B1.C3/the-interview, B1.C3/the-counting-house
+at: B1.C3/the-world-answers, B1.C3.E5.S4, B1.C3.E6.S2
 as-of: R4
 
 ## V-banba · Sergeant Banba
@@ -274,7 +274,7 @@ next: A warrant for the woman who leads the dozen. *If the dozen were taken:* sh
 see: His counterfoil at the causeway gate.
 change: No: his warrant is his.
 sway: He trades a look at his file for a look at a stores slip.
-at: B1.C3/the-world-answers, B1.C3/the-interview
+at: B1.C3/the-world-answers, B1.C3.E5.S4
 as-of: R4
 
 ## V-arima · The garrison
@@ -287,7 +287,7 @@ next: Renews the mile again, in person, with his chop. Stands at the edge of the
 see: He is at the edge of the mile, with his notebook, whenever their machines come near it.
 change: What they do there is what he writes.
 sway: Asking leave.
-at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+at: B1.C3/the-world-answers, B1.C3.E6.S6
 as-of: R4
 
 ## V-mayor · City hall
@@ -300,7 +300,7 @@ next: Sets a date to reopen the market: soon if it held, a month off if it ran. 
 see: Mr. Ibuki and a folder; the radio, and the date.
 change: No: the date is his.
 sway: Asked well about the tugs, he says only that he needed them.
-at: B1.C3/the-world-answers, B1.C3/the-blue-pigeon
+at: B1.C3/the-world-answers, B1.C3.E5.S7
 as-of: R4
 
 ## V-papers · The papers
@@ -312,7 +312,7 @@ next: Reporters at the gate again. All three want the six for Sports Day.
 see: Reporters at the gate.
 change: Whether the six speak, against the order.
 sway: Whatever they say is the city's sentence for them.
-at: B1.C3/the-world-answers, B1.C3/sports-day
+at: B1.C3/the-world-answers, B1.C3.E6.S5
 as-of: R4
 
 ## V-bell-street · The insurers and the bookmakers
@@ -324,7 +324,7 @@ next: A longer queue. The bookmaker's nightly wager on tomorrow's count is the b
 see: The queue; the evening's wager at the count book.
 change: No: the count is the hill's.
 sway: What the six told the queue.
-at: B1.C3/the-world-answers, B1/the-count-book, B1.C3/the-counting-house
+at: B1.C3/the-world-answers, B1/the-count-book, B1.C3.E6.S2
 as-of: R4
 
 ## V-bell-office · The Bell Office
@@ -348,7 +348,7 @@ next: The Unrung still pay triple. The freelances enter a team for Sports Day, o
 see: The hall, the knight and Auntie Chalk's board.
 change: One shout still stops a company, if the Board is theirs.
 sway: Treating them as people who came to help.
-at: B1.C3/the-world-answers, B1.C3/sports-day, B1/the-day-board-after-hours
+at: B1.C3/the-world-answers, B1.C3.E6.S5, B1/the-day-board-after-hours
 as-of: R4
 
 # The hill
@@ -401,7 +401,7 @@ next: *If they did:* runs the refreshments at Sports Day with six hands. *If not
 see: Her quay.
 change: One word at the counter, if it was not said.
 sway: A straight question opens the laundress's book in Chapter Four.
-at: B1.C3/the-world-answers, B1.C3/sports-day, B1.C4/the-reopening-rally
+at: B1.C3/the-world-answers, B1.C3.E6.S5, B1.C4/the-reopening-rally
 as-of: R4
 
 ## V-curtain · The people behind the curtain
@@ -438,7 +438,7 @@ next: *If she did:* thanks the six on the radio, and she is in Kiri's back room 
 see: The radio; the causeway gate.
 change: A hearing still, if nobody went.
 sway: Whatever they said in court.
-at: B1.C3/the-world-answers, B1.C3/kiris-card-and-her-show
+at: B1.C3/the-world-answers, B1.C3.E6.S1
 as-of: R4
 
 ## V-little-ones · The little ones
@@ -450,7 +450,7 @@ next: Stay below, and the saucers stay full. One goes into a drain alone after a
 see: The full saucers; the trap; the drain backing up.
 change: Freeing the one in the trap, with nothing asked.
 sway: A gift, with nothing asked; a thrown spanner, stopped or not.
-at: B1.C3/the-world-answers, B1.C3/the-wall-trap
+at: B1.C3/the-world-answers, B1.C3.E5.S3
 as-of: R4
 
 # The other side
@@ -477,7 +477,7 @@ next: Sends a card to one of the six, inviting them to a show: to whoever spoke 
 see: The card; the walls; the show.
 change: Reporting her show gets forty people arrested.
 sway: Who says yes, argues, or reports.
-at: B1.C3/the-world-answers, B1.C3/kiris-card-and-her-show
+at: B1.C3/the-world-answers, B1.C3.E6.S1
 as-of: R4
 
 ## V-soldier · The Soldier
@@ -490,7 +490,7 @@ next: Takes back whatever the six carry out of the week with Cicada's people's n
 see: *We were told not to*, heard at the market; a man in the cold pool at the Tortoise Bath; the ambush.
 change: Forethought keeps the evidence.
 sway: A life put in his way ends any fight with him.
-at: B1.C3/the-world-answers, B1.C3/the-ambush, B1/the-tortoise-bath
+at: B1.C3/the-world-answers, B1.C3.E6.S3, B1/the-tortoise-bath
 as-of: R4
 
 ## V-anchor · The Anchor
@@ -514,7 +514,7 @@ next: Fetches them out on the night it burns: on the stair, coughing, with a dee
 see: The clerk who pays for grey at the Day Board after hours; the stair.
 change: Searching his box takes Cicada's accounts.
 sway: Helped out, and not searched, he remembers it in Book Three.
-at: B1.C3/the-world-answers, B1.C3/the-counting-house
+at: B1.C3/the-world-answers, B1.C3.E6.S2
 as-of: R4
 
 ## V-dawn-circle · The dawn circle
@@ -526,7 +526,7 @@ next: *If they went home:* Doctor Hirata walks into the Harbour Court herself, b
 see: Doctor Hirata on the steps of the Harbour Court; the interview.
 change: Released on the six's word, she goes home.
 sway: Whether the six spoke for the dozen.
-at: B1.C3/the-world-answers, B1.C3/the-interview, B1.C4/the-cells
+at: B1.C3/the-world-answers, B1.C3.E5.S4, B1.C4/the-cells
 as-of: R4
 
 ## V-young-one · The Young One
@@ -538,7 +538,7 @@ next: Volunteers for the Lance's exercise, and never fires in it. *If Nozomi was
 see: The open hatch; the one pilot at the exercise who never fires; the last corner at Sports Day.
 change: Nobody can stop him telling the old man.
 sway: What they say to him is what the old man hears.
-at: B1.C3/the-world-answers, B1.C3/sports-day, B1.C4/the-cells
+at: B1.C3/the-world-answers, B1.C3.E6.S5, B1.C4/the-cells, B1.C3.E5.S5
 as-of: R4
 
 ## V-landlord · The landlord
@@ -550,7 +550,7 @@ next: Mentions the Blue Pigeon over lunch with Mr. Ibuki. Burns the Counting Hou
 see: A gentleman in grey gloves at a newspaper stall; brass plates; a hamper.
 change: No: nothing ties him to the fire but a seller's word and a pair of gloves.
 sway: Whether they ask the seller, and wait at the stall.
-at: B1.C3/the-world-answers, B1.C3/the-counting-house, B1.C3/the-people-who-pay
+at: B1.C3/the-world-answers, B1.C3.E6.S2, B1.C3.E5.S6
 as-of: R4
 
 # The sky, and far away
@@ -563,7 +563,7 @@ next: Watches what the six do with their machines: the refits, the exercise and 
 see: The gulls leave the range on the morning of the exercise, and on Sports Day, and a set in the hangar hisses.
 change: No: it learns from whatever they do.
 sway: What they do in front of it is what the Works Yard's things have learned.
-at: B1.C3/the-world-answers, B1.C3/the-plot-rooms-call-the-works-yard
+at: B1.C3/the-world-answers, B1.C3.E6.S6, B1.C3.E5.S5
 as-of: R4
 
 ## V-bells · The bells
@@ -574,7 +574,7 @@ next: Old Salt rings once on Sports Day, and it rains.
 see: The count on the radio, with the weather.
 change: No: the bells ring for what the gods can see.
 sway: No: nothing the six do rings a bell.
-at: B1.C3/the-world-answers, B1.C3/sports-day
+at: B1.C3/the-world-answers, B1.C3.E6.S5
 as-of: R4
 
 ## V-benefactors · The people who pay
@@ -586,7 +586,7 @@ next: A delegation on Wednesday: seven people in good coats, one of whom asks ex
 see: The delegation, in the officers' mess.
 change: The true account cuts the budget, and the clean one keeps it.
 sway: What the six tell the delegation.
-at: B1.C3/the-world-answers, B1.C3/the-people-who-pay
+at: B1.C3/the-world-answers, B1.C3.E5.S6
 as-of: R4
 
 ## V-ondine · Ondine Ninebells
