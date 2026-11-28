@@ -65,12 +65,18 @@ understood the moment it ends.
    says what a player character does, feels or decides; the Alexandrian calls that "remote-control" text. The one
    exception is a beat the player has already agreed to play (Steve's five lines), and even there, leave the last
    gesture to the player.
-7. **Don't freeze the table.** Read-aloud ends where a player could act. A block that runs on through things the
-   players would have answered, the Alexandrian's "freeze-frame", takes their turn away. Cut it into pieces at the
-   moments they could react, or cut it down.
-8. **Short, then shorter.** Read-aloud is micro-fiction with a small budget. Sly Flourish's rule is to decide the
-   one thing the table must take away, write it, and then cut about a quarter. As a guide, a block runs to four or
-   five sentences.
+7. **Don't freeze the table.** Where the players could act, the block ends there. A block that runs on through
+   things the players would have answered, the Alexandrian's "freeze-frame", takes their turn away: cut it into
+   pieces at the moments they could react. Where the table is meant to listen (a cold open, a glimpse of the city,
+   an arrival, a long exposition with its breaks), the passage runs its full length, in blocks that end where a
+   listener would breathe.
+8. **Full length, at the scale of the thing.** Ingram, 28 November 2026 (C159): our prose ran at "roughly 35% of the
+   length that it needs to be", and long exposition was "EXTREMELY short and almost devoid of actual serious Prose
+   content". Write the whole of a passage: an opening, a city, a disaster or an arrival gets as many sentences as it
+   needs to be seen, heard and felt. Cut what is weak, never what is alive. The size of the telling follows the size
+   of the thing: a rift that damaged a cathedral and wiped out whole villages is never told as hedges torn up.
+   (Was "Short, then shorter": cut a quarter, four or five sentences a block. That advice is for a dungeon room read
+   in the middle of play, and it cut our prose to the third she saw.)
 9. **No exposition in costume.** No *as you know*, the Lexicon's "As you know, Bob": no character telling another
    what both already know for the table's benefit. No history lecture inside a description. A fact the table needs
    comes from somebody who has a reason to say it (the wireless, the deckhand), or it waits.
@@ -97,10 +103,11 @@ problem, and their rules agree.
    market district a tanuki with a belly like a temple drum stands on a fish crate at the top of the market steps,
    in a good suit*. Keep the subject next to its verb. Avoid dependent clauses before the main one; NPR's training
    calls them "toxic" to radio writing.
-4. **Length that breathes.** Most sentences she reads fit in one breath: about twenty words or fewer. A long
-   sentence is earned by a list or a build, never by a stack of clauses. Vary the length: a run of long sentences
-   numbs the ear, and so does a run of short ones. Stylometric studies find a model's sentences narrower in length
-   than a person's, so vary on purpose.
+4. **Length that breathes.** A spoken sentence needs places to breathe, not a word count. Long sentences are welcome
+   when they roll (a journey across a landscape, a build, a list that grows), with their breaths at the commas; what
+   fails is a stack of clauses the listener must hold before the verb. Vary the length: a run of long sentences numbs
+   the ear, and so does a run of short ones. Stylometric studies find a model's sentences narrower in length than a
+   person's, so vary on purpose. (Was "about twenty words or fewer", which helped clip the prose, C159.)
 5. **The strong word last.** The end of a sentence is its loudest place (end-focus; Garner, Roy Peter Clark). Put
    the word that matters there: *KUROSE IS OPEN FOR BUSINESS!*; *It finds you*; *READY*. Garner's test is to read
    the sentence with extra stress on its last word: if the ending sounds foolish or trails off, reorder it.
@@ -113,8 +120,10 @@ problem, and their rules agree.
 8. **No echo at the seam.** Pages are read one after another. If one page's last line and the next page's first
    line say the same thing, she says it twice (*Then it is morning.* / *It is morning.*). The pass reads across
    pages, in play order.
-9. **Big things in small words.** Peggy Noonan's line: "Big things are best said ... in small words." The solemn
-   moments of this story (the crater, the bells, the letter) are told in the plainest words in the Book.
+9. **Big things at their full size.** Plain words, never a small picture. The great moments of this story (the
+   rift, the crater, the bells, the letter) are told in clear words and at their true scale, with the sight, the
+   sound and the cost that let the table feel how big they were. (Was "Big things in small words", Peggy Noonan's line
+   for speeches, which shrank the rift to hedges torn up, C159.)
 10. **Speakable.** No run of hissing sounds or stacked consonants the tongue trips on; no string of numbers or
     proper nouns in one breath. Write a name she must say as she would say it (*O-ka-be!*).
 11. **Questions she can ask as herself.** A question to the table sounds like a person asking: short, direct, one
@@ -178,6 +187,18 @@ and every larger one is either settled with her or listed as open in the pass lo
 ## The pass log
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
+
+### 28 November 2026 · the rules that cut the prose short are changed (C159, the Boss Agent)
+
+Ingram, after her second live test: "It tore hedges out by the root and it changed it's road without warning'... wow...
+Just really bad writing here again", and the prose runs at "roughly 35% of the length that it needs to be". Four of
+this file's rules told every writer to cut: P8 "Short, then shorter" (cut a quarter, four or five sentences a block),
+P7's "or cut it down", E4's "about twenty words or fewer" and E9's "Big things in small words", which named the crater
+itself. They came from advice for dungeon rooms read in the middle of play, and none of them came from her. They now
+ask for full length and true scale (P7, P8, E4, E9 above). The other rules stand: one meaning on one hearing, one owner
+for each pronoun, no brackets, no steering the six, and the model's faults. The pass mends faults, and it never cuts a
+passage below its length. New prose is drafted by the prose writer (`story/WRITER.md`, `story/tools/writer.mjs`), then
+read against both lodestones here.
 
 ### 25 November 2026 · "Cannot happen" becomes "Kept back" (D183, change 4)
 
