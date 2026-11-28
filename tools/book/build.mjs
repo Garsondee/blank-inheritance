@@ -26,6 +26,8 @@ import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseCast, parseEpisode, parsePage, BookParseError } from "../../module/blank-inheritance/scripts/core/book/parse.mjs";
+import { namedNotices } from "../../module/blank-inheritance/scripts/core/book/rooms.mjs";
+import { r2Book } from "./rooms-r2.mjs";
 import { validateBook, readBeforeSet } from "../../module/blank-inheritance/scripts/core/book/validate.mjs";
 import { BOOK_HOME, hashSource, normalizeSource } from "../../module/blank-inheritance/scripts/core/book/edits.mjs";
 import { SIGNOFF_PASSES } from "../../module/blank-inheritance/scripts/core/promote.mjs";
@@ -303,7 +305,9 @@ export function compile(book) {
     $comment: "Built by tools/book/build.mjs from gm-book; never edit by hand.",
     version: 1,
     episode: book.episode,
-    scenes: book.scenes.map((s) => {
+    scenes: book.scenes.map((sc) => {
+      // a notice under a room names its person by the cast's name when the page does not give one (core/book/rooms.mjs)
+      const s = sc.rooms ? { ...sc, rooms: namedNotices(sc.rooms, book.cast) } : sc;
       const source = book.files?.sources?.[s.id];
       return source === undefined ? s : { ...s, file: book.files.scenes[s.id], source, sourceHash: hashSource(source) };
     }),
@@ -328,6 +332,11 @@ function judge(set, known, { draft, dir }) {
   const found = validateBook(set, known).map((f) => (draft && DRAFT_SOFT.test(f.message) ? { ...f, level: "warn" } : f));
   found.push(...unsealedLivePages(set, { dir }));
   for (const r of readBeforeSet(set)) found.push({ level: "error", file: set.flatMap((b) => Object.entries(b.files.scenes)).find(([id]) => id === r.scene)?.[1] ?? r.scene, line: 0, message: `"${r.flag}" is read here before any scene could have set it` });
+  // R2: each page's ## Rooms held to its scene in DEPTH.md (design/stagecraft/rooms.md §8.6), warn-only as R1 is (C149)
+  if (set.some((b) => b.scenes.some((s) => s.rooms))) {
+    const depth = path.join(REPO, "story", "DEPTH.md");
+    found.push(...r2Book(set, existsSync(depth) ? readFileSync(depth, "utf8") : ""));
+  }
   return found;
 }
 

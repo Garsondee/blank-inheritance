@@ -696,6 +696,83 @@
         {{/if}}
         {{/if}}
 
+        {{#if view.rooms}}
+        {{!-- The page's ## Rooms (design/stagecraft/rooms.md §8.3): its keys, each the rooms desk's own (foundry/rooms/table.mjs). --}}
+        <section class="bi-rooms" aria-label="Rooms">
+          <h2 class="bi-book__heading"><i class="fa-solid fa-building" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.PageTitle"}}</h2>
+          <p class="bi-book__gmnote">A round is {{#if view.rooms.roundSays}}{{view.rooms.roundSays}}{{else}}{{view.rooms.round}}{{/if}}{{#if view.rooms.isDanger}} (danger){{/if}}. Finds reach the plan {{view.rooms.finds}}.</p>
+          {{#unless view.rooms.mode}}
+          <p class="bi-book__gmnote">{{localize "BLANKINHERITANCE.Rooms.Off"}}</p>
+          {{else}}
+          <div class="bi-rooms__keys">
+            {{#if view.rooms.otherUp}}<p class="bi-book__gmnote">{{localize "BLANKINHERITANCE.Rooms.OtherUp"}}</p>{{/if}}
+            {{#if view.rooms.shown}}
+            <button type="button" class="bi-book__button" data-action="rooms" data-key="back"><i class="fa-solid fa-masks-theater" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Back"}}</button>
+            {{#if view.rooms.roundOpen}}
+            <button type="button" class="bi-book__button bi-book__button--primary" data-action="rooms" data-key="go"><i class="fa-solid fa-person-walking-arrow-right" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Go"}}</button>
+            {{else}}
+            <button type="button" class="bi-book__button bi-book__button--primary" data-action="rooms" data-key="round"><i class="fa-solid fa-signs-post" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Ask"}}</button>
+            {{/if}}
+            {{else}}
+            {{#if view.rooms.playing}}
+            <button type="button" class="bi-book__button bi-book__button--primary" data-action="rooms" data-key="plan"><i class="fa-solid fa-building" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.BackToPlan"}}</button>
+            {{else}}
+            <button type="button" class="bi-book__button bi-book__button--primary" data-action="rooms" data-key="show"><i class="fa-solid fa-building" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.Rooms.Show"}}</button>
+            {{/if}}
+            {{/if}}
+            <button type="button" class="bi-book__button" data-action="rooms" data-key="forget" data-place="{{view.rooms.place}}" title="What the six found here is kept between visits; this starts the place again from the page">{{localize "BLANKINHERITANCE.Rooms.Forget"}}</button>
+          </div>
+          {{#if view.rooms.roundOpen}}
+          <ul class="bi-rooms__picks">
+            {{#each view.rooms.picking}}<li><strong>{{who}}</strong> · {{#if pick}}{{pick}}{{else}}{{localize "BLANKINHERITANCE.Rooms.StillPicking"}}{{/if}}</li>{{/each}}
+          </ul>
+          {{/if}}
+          {{#if view.rooms.playing}}<p class="bi-book__gmnote">{{localize "BLANKINHERITANCE.Rooms.Playing"}} {{view.rooms.playing}}</p>{{/if}}
+          {{/unless}}
+          {{#each view.rooms.rooms}}
+          <details class="bi-rooms__room {{#if occupied}}is-occupied{{/if}}" {{#if occupied}}open{{/if}}>
+            <summary><strong>{{label}}</strong> <span class="bi-rooms__where">· {{floors}} · {{starts}}{{#if startsHow}}: {{startsHow}}{{/if}}</span>{{#each landings}} <span class="bi-tag">{{#each who}}{{{biProse this}}}{{#unless @last}}, {{/unless}}{{/each}}</span>{{/each}}</summary>
+            {{#if here}}<p>{{{biProse here}}}</p>{{/if}}
+            {{#if notes}}<p class="bi-book__gmnote">{{{biProse notes}}}</p>{{/if}}
+            <dl class="bi-rooms__parts">
+              {{#each hidden}}<div><dt>Hidden · {{name}}</dt><dd>{{how}}{{#if tell}}<br><em>Tell:</em> {{{biProse tell}}}{{/if}}</dd></div>{{/each}}
+              {{#if investigate}}<div><dt>Investigate</dt><dd>{{investigate}}</dd></div>{{/if}}
+              {{#if magic}}<div><dt>Magic</dt><dd>{{magic}}</dd></div>{{/if}}
+              {{#if environment}}<div><dt>Environment</dt><dd>{{environment}}</dd></div>{{/if}}
+              {{#if notice}}<div><dt>Notice</dt><dd>{{notice}}</dd></div>{{/if}}
+              {{#if people.length}}<div><dt>Here at the start</dt><dd>{{#each people}}{{name}}{{#unless @last}}, {{/unless}}{{/each}}</dd></div>{{/if}}
+              {{#if levers.length}}<div><dt>Cards here</dt><dd>{{#each levers}}<button type="button" class="bi-book__button" data-action="focusLever" data-lever-id="{{id}}">{{title}}</button>{{#unless @last}}, {{/unless}}{{/each}}</dd></div>{{/if}}
+            </dl>
+            {{#each cues}}<button type="button" class="bi-book__button" data-action="stageCue" data-index="{{index}}"><i class="fa-solid fa-play" aria-hidden="true"></i> {{label}}</button>{{/each}}
+            {{#each landings}}
+            <div class="bi-rooms__landing">
+              {{#if ../../view.rooms.up}}
+              <div class="bi-rooms__keys">
+                <button type="button" class="bi-book__button" data-action="rooms" data-key="here" data-landing="{{landing}}" aria-pressed="{{#if focus}}true{{else}}false{{/if}}">{{localize "BLANKINHERITANCE.Rooms.Here"}}{{#if floor}} · {{floor}}{{/if}}</button>
+                <button type="button" class="bi-book__button" data-action="rooms" data-key="play" data-landing="{{landing}}">{{localize "BLANKINHERITANCE.Rooms.Play"}}</button>
+                <button type="button" class="bi-book__button" data-action="rooms" data-key="intime" data-landing="{{landing}}">{{localize "BLANKINHERITANCE.Rooms.InTime"}}</button>
+                {{#each people}}<button type="button" class="bi-book__button" data-action="rooms" data-key="again" data-token="{{id}}">{{localize "BLANKINHERITANCE.Rooms.Again"}}: {{name}}</button>{{/each}}
+              </div>
+              {{/if}}
+              {{#each results}}
+              <div class="bi-rooms__result">
+                <p><strong>{{who}}</strong> {{what}}{{#if roll}} · {{roll}}{{/if}}</p>
+                {{#if line}}<p class="bi-book__gmnote">{{{biProse line}}}</p>{{/if}}
+                {{#each finds}}
+                <p class="bi-rooms__find"><strong>{{name}}</strong> <span class="bi-tag">{{degree}}</span>{{#if tell}} · {{{biProse tell}}}{{/if}}
+                  {{#if revealed}}<em>{{localize "BLANKINHERITANCE.Rooms.Revealed"}}</em>{{else}}<button type="button" class="bi-book__button bi-book__button--primary" data-action="rooms" data-key="reveal" data-result="{{../id}}" data-thing="{{id}}">{{localize "BLANKINHERITANCE.Rooms.Reveal"}}</button>{{/if}}
+                </p>
+                {{/each}}
+                {{#if missed}}<p class="bi-book__gmnote">{{localize "BLANKINHERITANCE.Rooms.Missed"}} {{missed}}</p>{{/if}}
+              </div>
+              {{/each}}
+            </div>
+            {{/each}}
+          </details>
+          {{/each}}
+        </section>
+        {{/if}}
+
         {{#if view.ifThey.length}}
         <h2 class="bi-book__heading">If they…</h2>
         <dl class="bi-book__ifthey">

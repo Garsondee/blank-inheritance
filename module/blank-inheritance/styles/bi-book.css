@@ -1520,3 +1520,18 @@ body.bi-theme:has(#bi-command-bar.bi-deck):has(#bi-book.bi-book--open) .bi-conso
 #bi-book .bi-notes__ended { margin: 0; padding: 12px 16px; font-size: 18px; line-height: 1.5; border-radius: 10px; border: 2px solid var(--book-green); background: var(--book-green-bg); }
 #bi-book .bi-notes__end { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 #bi-book .bi-notes__end .bi-book__oneway { font-size: 19px; min-height: 56px; padding: 8px 18px; }
+
+/* The page's rooms (design/stagecraft/rooms.md §8.3): one card per room, the occupied ones open. */
+#bi-book .bi-rooms { margin: 18px 0; }
+#bi-book .bi-rooms__keys { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+#bi-book .bi-rooms__picks { margin: 6px 0 10px; padding-left: 20px; font-size: 17px; }
+#bi-book .bi-rooms__room { border: 1px solid var(--book-rule, rgba(0, 0, 0, 0.2)); border-radius: 6px; padding: 8px 12px; margin: 8px 0; }
+#bi-book .bi-rooms__room.is-occupied { border-width: 2px; }
+#bi-book .bi-rooms__room > summary { cursor: pointer; font-size: 18px; }
+#bi-book .bi-rooms__where { color: var(--book-ink-2); font-size: 16px; }
+#bi-book .bi-rooms__parts { display: grid; gap: 4px; margin: 8px 0; font-size: 17px; }
+#bi-book .bi-rooms__parts dt { font-weight: 600; }
+#bi-book .bi-rooms__parts dd { margin: 0 0 4px 12px; }
+#bi-book .bi-rooms__landing { margin-top: 8px; }
+#bi-book .bi-rooms__result { border-left: 3px solid var(--book-ink-2); padding-left: 10px; margin: 6px 0; font-size: 17px; }
+#bi-book .bi-rooms__find { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0; }

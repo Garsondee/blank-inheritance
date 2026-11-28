@@ -8,6 +8,7 @@
  */
 
 import { QUARTER_IDS } from "../day-ring.mjs";
+import { parseRooms, placeRooms, RoomsParseError } from "./rooms.mjs";
 
 export const LEVER_KINDS = Object.freeze(["talk", "look", "do", "choice", "fight", "give"]);
 export const ATTITUDES = Object.freeze(["hostile", "unfriendly", "indifferent", "friendly", "helpful"]);
@@ -15,17 +16,17 @@ export const DEGREES = Object.freeze(["crit", "success", "fail", "critfail"]);
 /** `mark:` is an outcome with no roll: something that may happen, which the GM presses when it does. */
 export const OUTCOME_KEYS = Object.freeze(["any", "mark", ...DEGREES]);
 
-const SCENE_SECTIONS = new Set(["because", "open", "levers", "people", "secrets", "if they", "landings", "threads", "objectives", "stage", "notes"]);
+const SCENE_SECTIONS = new Set(["because", "open", "levers", "people", "secrets", "if they", "landings", "threads", "objectives", "stage", "rooms", "notes"]);
 /** What a page can do to an objective (design/objectives.md): give it, tick, reveal or strike out one of its parts, close it. */
 export const OBJECTIVE_ACTS = Object.freeze(["give", "tick", "reveal", "strike", "close"]);
 const OBJECTIVE_LINE = /^(Give|Tick|Reveal|Strike|Close)\s+([a-z0-9][a-z0-9-]*)(?:\/([a-z0-9][a-z0-9-]*))?(?:\s+@([a-z0-9][a-z0-9-]*))?:\s+(.+)$/;
 const EPISODE_SECTIONS = new Set(["threads", "flags", "not threads", "notes"]);
 
-const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "clock", "handout", "departure", "tool", "stakes", "after", "note"]);
-const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next", "arrival", "true name", "known when", "comes on", "goes off"]);
+const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "clock", "handout", "departure", "tool", "stakes", "after", "note", "room"]);
+const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next", "arrival", "true name", "known when", "comes on", "goes off", "room"]);
 /** How someone comes on the stage the first time they are brought on (foundry/stage.mjs's stings); after that, quietly. */
 export const ARRIVALS = Object.freeze(["quiet", "announced", "splash"]);
-const LANDING_KEYS = new Set(["looks like", "becomes", "told", "next"]);
+const LANDING_KEYS = new Set(["looks like", "becomes", "told", "next", "room"]);
 const THREAD_KEYS = new Set(["ask", "answers", "not", "status"]);
 const FRONT_LIST_KEYS = new Set(["shape", "cast"]);
 
@@ -307,6 +308,8 @@ function parseLever(block, file) {
   if (f.values.stakes) lever.stakes = f.values.stakes;
   if (f.values.departure) lever.departure = f.values.departure;
   if (f.values.tool) lever.tool = f.values.tool;
+  // the room it belongs to, on a page with ## Rooms (design/stagecraft/rooms.md §8.3)
+  if (f.values.room) lever.room = f.values.room;
   if (f.values.handout) {
     // `<handout id>`: one of the Book's own (gm-book/<episode>/handouts/, bi-a67.19); `<brief>/<handout id>`: an old brief's.
     const parts = f.values.handout.split("/").map((s) => s.trim());
@@ -358,7 +361,7 @@ function parseLanding(block, file) {
   const f = fields(block.lines, LANDING_KEYS, file, `a landing (${title})`);
   // Nothing written under a landing may vanish: it is one of its fields, or it is a mistake.
   const stray = f.items[0] ?? f.free[0];
-  if (stray) throw new BookParseError(file, stray.line, `a landing is "looks like:", "becomes:", "told:" and "next:" lines; this belongs in one of them`);
+  if (stray) throw new BookParseError(file, stray.line, `a landing is "looks like:", "becomes:", "told:", "next:" and "room:" lines; this belongs in one of them`);
   const becomes = f.values.becomes != null ? splitEffects(f.values.becomes, { file, line: f.lines.becomes }) : { text: "", effects: [] };
   return {
     id,
@@ -368,7 +371,8 @@ function parseLanding(block, file) {
     becomes: becomes.text || null,
     effects: becomes.effects,
     told: f.values.told ?? null,
-    next: f.values.next ?? null
+    next: f.values.next ?? null,
+    ...(f.values.room ? { room: f.values.room } : {})
   };
 }
 
@@ -468,6 +472,7 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     threads: [],
     objectives: [],
     stage: [],
+    rooms: null,
     notes: null
   };
   for (const key of Object.keys(front)) {
@@ -482,6 +487,7 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     else throw new BookParseError(file, p.line, 'before the first ## section a scene has only its "The point: ..." line');
   }
   const seen = new Set();
+  let roomsSection = null;
   for (const section of parts) {
     const name = section.name.toLowerCase();
     if (!SCENE_SECTIONS.has(name)) throw new BookParseError(file, section.line, `"## ${section.name}" is not a part of a scene (${[...SCENE_SECTIONS].join(", ")})`);
@@ -527,12 +533,26 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     } else if (name === "stage") {
       // "- nest-wakes @the-nest: The nest wakes." A cue for the Stagecraft stage (module/blank-inheritance/stagecraft/
       // stages.json, onTrigger): who it calls on and what blocking it plays. A cue on a fight card fires with the fight.
+      // "- cellar-found @room:cellar: ..." fires when that room is first found, on a page with ## Rooms.
       scene.stage = bullets(section.lines, file).map((b) => {
-        const m = b.text.match(/^([a-z0-9][a-z0-9-]*)(?:\s+@([a-z0-9][a-z0-9-]*))?:\s+(.+)$/);
-        if (!m) throw new BookParseError(file, b.line, `a stage cue is "- <cue id> [@lever]: what happens" (got "${b.text}")`);
-        return { id: m[1], lever: m[2] ?? null, label: m[3].trim(), line: b.line };
+        const m = b.text.match(/^([a-z0-9][a-z0-9-]*)(?:\s+@(room:)?([a-z0-9][a-z0-9-]*))?:\s+(.+)$/);
+        if (!m) throw new BookParseError(file, b.line, `a stage cue is "- <cue id> [@lever | @room:<room id>]: what happens" (got "${b.text}")`);
+        return { id: m[1], lever: m[2] ? null : m[3] ?? null, ...(m[2] ? { room: m[3] } : {}), label: m[4].trim(), line: b.line };
       });
-    } else if (name === "notes") scene.notes = paragraphs(section.lines).map((p) => p.text).join("\n\n") || null;
+    } else if (name === "rooms") roomsSection = section;
+    else if (name === "notes") scene.notes = paragraphs(section.lines).map((p) => p.text).join("\n\n") || null;
+  }
+  // ## Rooms last, once the people, levers, landings and cues it joins are read
+  if (roomsSection) {
+    try {
+      scene.rooms = placeRooms(parseRooms(roomsSection, file), scene, { file });
+    } catch (err) {
+      if (err instanceof RoomsParseError) throw new BookParseError(err.file, err.line, err.message.replace(/^.*?:\d+: /, ""));
+      throw err;
+    }
+  } else {
+    const stray = [...scene.levers, ...scene.people, ...scene.landings, ...scene.stage].find((x) => x.room);
+    if (stray) throw new BookParseError(file, stray.line ?? 1, `"room:" belongs on a page with ## Rooms (got it on "${stray.id}")`);
   }
   const ids = new Set();
   for (const lever of scene.levers) {

@@ -22,6 +22,7 @@
  */
 
 import { bookView, indexBook, TABS } from "../core/book/view.mjs";
+import { roomsPageView } from "../core/book/rooms-view.mjs";
 import { renderProse } from "../core/emphasis.mjs";
 import { BOOK_WIDTH, bookWidthCss, clampBookWidth, stepTextSize, textSizeOf, textSizeView } from "../core/book/layout.mjs";
 import {
@@ -404,6 +405,18 @@ async function followDayRing(scene) {
   if (next) await setMoment(next);
 }
 
+/** Every Book scene across every episode, as `[{ scene, episodeId }]`: for the rooms bridge to find a scene's page (core/rooms/page.mjs#pageForBackdrop). */
+export const bookScenes = () => allScenes();
+
+/**
+ * A Foundry scene's compiled page with `## Rooms`, by the scene's sourceId (a page's own id, or its backdrop) and its
+ * briefRef, the live page first when several share a backdrop: core/rooms/page.mjs#pageForBackdrop. Null when none.
+ */
+export async function bookPageFor(sourceId, { briefRef = null } = {}) {
+  const { pageForBackdrop } = await import("../core/rooms/page.mjs");
+  return pageForBackdrop(await allScenes(), { sourceId, briefRef, live: bookState()?.live ?? null });
+}
+
 /** Which Book a scene id belongs to: its episode id, or null. */
 async function episodeOf(sceneId) {
   return (await allScenes()).find((x) => x.scene.id === sceneId)?.episodeId ?? null;
@@ -723,6 +736,8 @@ Hooks.on("updateSetting", async (setting) => {
     refreshBook();
   }
   if (key.endsWith(".choicePrompt")) refreshBook();
+  // a page with ## Rooms shows the building as it stands (design/stagecraft/rooms.md §8.3)
+  if (key.endsWith(".roomsLive") || key.endsWith(".roomsMode")) refreshBook();
 });
 
 /* ------------------------------------------------------------------ the window */
@@ -797,6 +812,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       clockNudge: GMBook.#onClockNudge,
       clockAuto: GMBook.#onClockAuto,
       stageCue: GMBook.#onStageCue,
+      rooms: GMBook.#onRooms,
       locations: GMBook.#onLocations,
       improvise: GMBook.#onImprovise,
       improvSave: GMBook.#onImprovSave,
@@ -945,6 +961,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const page = view.empty ? null : book.scenes.find((s) => s.id === view.scene.id) ?? null;
     if (this.#editing && this.#editing.sceneId !== page?.id) this.#editing = null;
     const edit = page?.edit ?? null;
+    if (!view.empty && page?.rooms) view.rooms = await roomsContext(page);
     const party = await this.#partyContext(book, view, state);
     return {
       ...party,
@@ -1598,6 +1615,33 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /** A stage cue, pressed: the Stagecraft stage calls on whoever it names and plays its blocking (stagecraft-bridge.mjs). */
+  /**
+   * The page's rooms keys (design/stagecraft/rooms.md §8.3), each the rooms desk's own function (foundry/rooms/table.mjs):
+   * Show the rooms, Back to the stage, Where do you go?, Go, We're here, Play this room, Back to the plan, Search again,
+   * Found in time, Reveal, and Forget this place (what the six found here, kept between visits).
+   */
+  static async #onRooms(event, target) {
+    const key = target.dataset.key;
+    const table = await import("./rooms/table.mjs");
+    const { landing, token, result, thing, place } = target.dataset;
+    if (key === "show") await table.showRooms();
+    else if (key === "back") await table.backToStage();
+    else if (key === "round") await table.openRound();
+    else if (key === "go") await table.go();
+    else if (key === "here") await table.weAreHere(landing);
+    else if (key === "play") await table.playRoom(landing);
+    else if (key === "plan") await table.backToPlan();
+    else if (key === "again") await table.lookAgain(token);
+    else if (key === "intime") await table.foundNow(landing);
+    else if (key === "reveal") await table.revealFind(result, thing);
+    else if (key === "forget") {
+      const { forgetKnownPlace } = await import("./rooms/places.mjs");
+      await forgetKnownPlace(place);
+      ui.notifications.info(game.i18n.format("BLANKINHERITANCE.Rooms.Forgotten", { place }));
+    }
+    refreshBook();
+  }
+
   static async #onStageCue(event, target) {
     const { scene } = await this.#current();
     const cue = scene?.stage?.[Number(target.dataset.index)];
@@ -2289,6 +2333,26 @@ export function mountBook() {
   active.render({ force: true });
   return active;
 }
+
+/**
+ * A page's rooms for the Play tab: the page's own (core/book/rooms-view.mjs), with the rooms desk's live half while
+ * this page's building is up, each result in the GM's words (foundry/rooms/results.mjs).
+ */
+async function roomsContext(page) {
+  const [{ deskNow, onRoomsChanged }, { currentLive }, { resultView, showsNow }] = await Promise.all([import("./rooms/table.mjs"), import("./rooms/live.mjs"), import("./rooms/results.mjs")]);
+  if (!roomsListening) {
+    roomsListening = true;
+    onRoomsChanged(() => refreshBook());
+  }
+  const desk = await deskNow().catch(() => ({ up: false, mode: false }));
+  const live = currentLive();
+  const view = roomsPageView(page, desk, { placeUp: !!live && live.planId === page.rooms.place });
+  for (const room of view.rooms) for (const l of room.landings) l.results = (l.results ?? []).filter((r) => showsNow(r, view.roundNo)).map(resultView);
+  view.cues = (page.stage ?? []).map((c, index) => ({ ...c, index })).filter((c) => c.room);
+  for (const room of view.rooms) room.cues = view.cues.filter((c) => c.room === room.id);
+  return view;
+}
+let roomsListening = false;
 
 export function refreshBook() {
   if (active?.rendered) active.render();

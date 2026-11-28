@@ -82,6 +82,7 @@ export const KEPT_SETTINGS = Object.freeze({
   inductionAgreementEnabled: "a switch Ingram sets once the agreement text is graded",
   dynamicMusic: "a switch Ingram turns on once she is ready to use the dynamic-music engine",
   roomsMode: "a switch Ingram turns on once rooms mode is ready to play (design/stagecraft/rooms.md): off, no screen shows a plan",
+  roomsPlaces: "what the six have found at each place, kept between visits (design/stagecraft/rooms.md §8.5): the same building when they come back to it",
   openingVideoFolder: "where the opening videos are served from",
   adminSnapshot: "the admin panel's own record of the last reset, which undo reads",
   adminTestParty: "which characters the admin panel lent to which player accounts",

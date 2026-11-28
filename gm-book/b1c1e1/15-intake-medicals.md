@@ -28,12 +28,14 @@ Every road has ended at the causeway gate, and the six come in together. Until t
 ## Levers
 ### Do · The form {#the-form}
 each: yes
+room: the intake hall
 gets: Whether each recruit writes anything on their Intake form that is not true, and what: the player's answer, never a roll.
 Ask each player, as their recruit fills in the form, whether they write anything on it that is not true. Write down what each says, and keep it: a lie on an Intake form is something the island can find out later, and something you can pay off.
 mark: A recruit wrote something untrue on the form. [+lied-on-the-form]
 
 ### Do · Behind the screen, one at a time {#the-blood}
 each: yes
+room: behind the screen
 gets: Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it.
 > He holds the tube up to the light. *It came back irregular,* he says. *Nothing to worry about.*
 
@@ -45,6 +47,7 @@ A recruit may refuse the needle, or the screen. Nobody is made to give blood, an
 mark: A recruit refused. [+refused-the-needle]
 
 ### Talk · To a hidden recruit, once {#told-privately}
+room: behind the screen
 gets: Only if one of the six is of a people that is hiding: the doctor's private word, said once, behind the screen with the needle in, or as they refuse it. He sees it with no roll (D161).
 > He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*
 
@@ -52,6 +55,7 @@ Say it to that player alone, and then go on as if nothing was said. He says noth
 mark: A hidden recruit was told. [+kept-their-secret]
 
 ### Talk · Ask the doctor {#ask-mordant}
+room: behind the screen
 ask: What do you ask the doctor?
 gets: A true answer, or a plain "I may not say". Nothing is rolled to make him talk: no Diplomacy, Intimidation or Deception moves him.
 The cuff: *It went its own way a long time ago. I do not know where it is.* That is true.
@@ -62,27 +66,32 @@ Write down every question they ask him.
 mark: A recruit asked about his hand. [+asked-about-the-hand]
 
 ### Give · The note: six of six {#note-six}
+room: the doctor's desk
 handout: the-note-six-of-six
 gets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born. He writes it after the sixth needle, while the six roll their sleeves down together, so that is the moment it can be read.
 The note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.
 mark: A recruit read the note. [+read-the-note]
 
 ### Give · The note: five of six, the sixth made {#note-five-made}
+room: the doctor's desk
 handout: the-note-five-of-six
 gets: Nobody refused, and one of the six was made.
 mark: A recruit read the note. [+read-the-note]
 
 ### Give · The note: five of five, one declined {#note-five-declined}
+room: the doctor's desk
 handout: the-note-five-of-five
 gets: One born recruit refused, and the rest were born.
 mark: A recruit read the note. [+read-the-note]
 
 ### Give · The note: five of five, the sixth made {#note-five-five-made}
+room: the doctor's desk
 handout: the-note-five-of-five-made
 gets: The made recruit refused, and the rest were born.
 mark: A recruit read the note. [+read-the-note]
 
 ### Give · The note: four of five, the fifth made, one declined {#note-four-declined}
+room: the doctor's desk
 handout: the-note-four-of-five
 gets: One born recruit refused, and one of the five he tested was made.
 mark: A recruit read the note. [+read-the-note]
@@ -93,6 +102,7 @@ gets: Each born recruit he tested heard irregular. If one was made, one of them 
 mark: The six compared their words, and one heard clean. [+compared-words]
 
 ### Look · What the island knows of him {#known-by}
+room: the intake hall
 check: Medicine or Society DC 13
 gets: What the island's staff know of him, and no more.
 Rolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13).
@@ -103,11 +113,13 @@ critfail: As a failure. Nothing false is learned about him: a wrong fact about h
 A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round: they know the drill of a medical queue from the inside, find the doctor's desk without being shown, and are the one he talks to as one of the trade. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.
 
 ### Do · A recruit pockets the note {#pocket-the-note}
+room: the doctor's desk
 gets: Only if a recruit takes the note from his desk: he notices, as he notices everything, and asks for it back. It is his, and he cannot talk about it.
 If they keep it anyway, he writes it again when they have gone, and that is the one his hand reads tonight. Write down who has the first one.
 mark: A recruit took the note. [+took-the-note]
 
 ### Do · The screen folds away {#screen-away}
+room: behind the screen
 gets: The end of the six's medicals. Until the hall's own sounds arrive, say the screen folding yourself.
 > When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes.
 
@@ -116,6 +128,7 @@ On the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: t
 ## People
 ### Doctor Mordant {#mordant}
 here: Behind his screen at the end of the hall, and at his desk of sample tubes.
+room: behind the screen
 wants: Each recruit's blood, and to say no more than he is allowed.
 opens: Sleeve up, please. One of you at a time.
 portrait: portrait-7ca84f1d
@@ -123,6 +136,7 @@ goes off: screen-folds
 
 ### Mr. Seki {#seki}
 here: At the grilled counter, stamping the forms and humming.
+room: the intake hall
 wants: Every form stamped, with the right stamp for the mood.
 opens: Both boxes, please. Yes, both.
 portrait: portrait-1c5cdb4a
@@ -130,6 +144,7 @@ goes off: screen-folds
 
 ### Thunderclap Mitsu {#mitsu}
 here: On the benches with Section Eight, talking loudly; on the stage when the screen folds.
+room: the intake hall
 wants: To beat Section Nine at everything, starting this morning.
 opens: So you're Section Nine. We'll see.
 portrait: portrait-cf46c478
@@ -137,6 +152,7 @@ comes on: screen-folds
 
 ### Ren {#ren}
 here: On the benches with Section Eight, writing on something; on the stage when the screen folds.
+room: the intake hall
 wants: To be left alone with Mitsu.
 opens: It isn't finished. Please don't read it.
 portrait: portrait-59af7d67
@@ -144,6 +160,7 @@ comes on: screen-folds
 
 ### Lark Ibuse {#lark}
 here: On the benches with Section Eight, waiting her turn; on the stage when the screen folds.
+room: the intake hall
 wants: An autograph from a pilot of the Duty Lance.
 opens: Have you seen any of the Lance yet? Up close?
 portrait: portrait-9ea49a6a
@@ -179,6 +196,38 @@ told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly
 looks like: One of the six was made, and heard clean, or refused.
 becomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.
 told: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.
+
+## Rooms
+place: at-medical
+arrive: the intake hall
+round: explore, one turn of the queue, a few minutes, with one recruit called behind the screen each round
+finds: on her press
+sheets: ground, Medical
+magic: none, Medical stands on the Rock, which drinks magic
+
+### The intake hall {#intake-hall}
+floor: ground
+starts: discovered
+leads: behind the screen; the island, by the door (out)
+here: A grilled counter of forms and stamps, school benches, and the form, which asks for mother's maiden name twice.
+The form and the whisper about the pilot who walked out are everybody's, with no roll.
+
+### Behind the screen {#behind-the-screen}
+floor: ground
+starts: found by going in
+leads: the intake hall; the doctor's desk
+here: The doctor's screen, a chair, and the needle. One recruit at a time.
+investigate: the screen | medicine, hospital lore | 15 | As a success, and it has never been used before: these are its first needles. | The screen is new, and no part of a recruit's medical: whatever it looks for, it is not on the ordinary panel. | A needle and a screen, as at any intake. | A false lead: it is the ordinary blood test that every intake has.
+notice: mordant 35
+
+The Check is Medicine 15, or Hospital Lore 13: a recruit who Investigates with Hospital Lore succeeds at 13, which the automatic roll does not yet know, so read their total against 13 yourself. The doctor sees whoever passes to his desk, and a pocketed note, with no roll: that is the scene's rule, and his notice line is only for the automatic check.
+
+### The doctor's desk {#doctors-desk}
+floor: ground
+starts: found by going in
+leads: behind the screen
+here: His desk, beyond the screen, and on it, after the sixth needle, the note, face up.
+The note is read by whoever looks, with no roll, from the round after the sixth needle.
 
 ## Notes
 Kept back: each recruit's word, and who is hiding. Nobody hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their player chooses (D161).

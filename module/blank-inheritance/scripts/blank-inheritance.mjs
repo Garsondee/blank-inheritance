@@ -109,6 +109,7 @@ import { createLocationEditorMacroIfMissing, openLocationEditor, registerLocatio
 import { registerLocationDrawKeybindings, registerLocationDrawLayer } from "./foundry/location-draw-layer.mjs";
 import { reloadStages, startMusicPresenceSync, startStagecraftBridge } from "./foundry/stagecraft-bridge.mjs";
 import { registerRoomsSettings } from "./foundry/rooms/live.mjs";
+import { registerRoomsPlaces } from "./foundry/rooms/places.mjs";
 import { redrawRooms, startRooms, showRooms, backToStage, openRound as openRoomsRound, go as roomsGo, deskNow } from "./foundry/rooms/table.mjs";
 import { openRoomsDesk } from "./foundry/rooms/desk.mjs";
 
@@ -330,6 +331,7 @@ Hooks.once("init", () => {
   // the screen, both GM-written; every screen redraws its own view when either changes (and when a rooms round's picks
   // arrive in the choice prompt's setting: foundry/rooms/table.mjs listens for that itself).
   registerRoomsSettings({ onMode: () => redrawRooms(), onLive: () => redrawRooms() });
+  registerRoomsPlaces();
 
   // The check console (2026-10-05): the check put to the table, the ways it can
   // be met, the DC and each player's result. A player's window follows it; the

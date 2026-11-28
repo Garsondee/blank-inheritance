@@ -362,7 +362,7 @@ export function bookView(book, state, { now = Date.now(), partyNames = {}, liveT
     // The chips no card names: shown together at the top of Play.
     objectives: chips.filter((c) => !c.lever || !levers.some((l) => l.id === c.lever)),
     // The stage cues no card names: buttons in the Open, pressed as the moment comes.
-    stageCues: cues.filter((c) => !c.lever),
+    stageCues: cues.filter((c) => !c.lever && !c.room),
     people,
     secrets: scene.secrets ?? [],
     ifThey: scene.ifThey ?? [],

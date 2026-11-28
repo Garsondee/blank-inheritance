@@ -21,6 +21,7 @@
 
 import { normalizeRumourSets, rumourSetProblems } from "../rumours.mjs";
 import { renderHandoutBody } from "../handouts.mjs";
+import { roomsProblems } from "./rooms.mjs";
 
 /** The GM tools a lever may open (foundry/book.mjs#TOOLS). */
 export const TOOLS = Object.freeze(["equipment-locker", "record-of-the-six"]);
@@ -108,6 +109,8 @@ export function validateBook(books, known = {}) {
       if (scene.sound && known.soundscapes && !known.soundscapes.has(scene.sound)) finding(out, "error", at(), `sound "${scene.sound}" is not a soundscape`);
       if (scene.next && !sceneIds.has(scene.next)) finding(out, "error", at(), `next "${scene.next}" is not a scene`);
       for (const id of scene.cast ?? []) if (!cast.has(id)) finding(out, "error", at(), `cast "${id}" is not in cast.md`);
+      // the page's rooms, by themselves (core/book/rooms.mjs); against DEPTH.md is R2 (tools/book/rooms-r2.mjs)
+      for (const p of roomsProblems(scene.rooms, { cast: [...cast.values()], people: scene.people })) finding(out, p.level === "warning" ? "warn" : "error", at(p.line), p.message);
       for (const p of scene.people ?? []) if (!cast.has(p.id)) finding(out, "error", at(p.line), `"${p.name}" {#${p.id}} is not in cast.md: every person is written once there`);
       // What a person looks like on this page's stage (H11): `portrait: <stage art id>` in the page's ## People; with none, a
       // held-back person's card is faceless (core/stage-names.mjs#stagePortraitKey). An art id is a path every player's

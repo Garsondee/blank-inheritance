@@ -2055,6 +2055,10 @@
       "RecordHere": "We're here: {room}.",
       "RecordInTime": "Found, in time: {room}, searched thoroughly.",
       "RecordPlay": "Played on the stage: {room}.",
+      "Forget": "Forget this place",
+      "Forgotten": "{place}: what the six found there is forgotten. Its next visit starts from the page.",
+      "PageTitle": "Rooms",
+      "OtherUp": "Another building is up on the screen. Take it down (Back to the stage) before showing this page's.",
       "Degree": {
         "criticalFailure": "critical failure",
         "failure": "failure",
