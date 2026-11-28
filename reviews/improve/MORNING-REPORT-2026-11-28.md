@@ -45,6 +45,9 @@ the second round found little; your answers start round 3.
 - **Visiting Day no longer gives all six families the same hidden grandmother.** What comes back from home is each
   player's to say.
 - **The rest is clarity:** about 45 small lines that said something other than what was meant.
+- **What the rounds taught about bad writing is in `story/HOUSE-STYLE.md`**, rules 17, 18 and 21 to 27, so that new
+  scenes avoid it. Examples: an absolute where a condition is meant, one word with two meanings, a way out that is the
+  same move as the penalty, and a fix that quietly answers one of your open questions.
 
 Every note, ranking and answer is in `reviews/improve/`: `round-1/`, `round-2/` and `round-1/SYNTHESIS.md`.
 

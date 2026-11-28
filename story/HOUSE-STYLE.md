@@ -233,8 +233,16 @@ Correct this file as freely as any other. A note beginning **IB:** works here to
 14. **A villain made nicer than you meant.** In the appendix, at the end.
 15. **A bare question.** A ruling asked for with no brief: where it sits, what is fixed, what each choice does, and what I recommend. You told me once (C9), and had to tell me again (C18).
 16. **A truce with no conflict in it.** In the appendix, at the end.
-17. **An absolute where you meant a judgment.** "He never lies" was, in your words, "a very pithy and confusing way" to say that Manako is right about what he sees and spreads no disinformation. Taken to its extreme it made him somebody else: he "lies if he needs to" (N050). So I say the thing meant, in plain words, and read every scene that leaned on the absolute. And it went wrong three more times in four days, each time a "never lies" read as if the person were a robot (Mordant, Takamine, Evangeline). Her default since 25 November: "Can we not just assume that characters have internal motivations, things they don't want to speak about or things that they are covering up?" (C103.) That is a default, not a quota. Nobody is denied an inner life, and anybody can lie, keep quiet or want something. But nobody is handed a secret or a tell to fill a box. When I made "every speaker wants something, hides something and has a tell" a rule, she said I had turned "one error into a ripple that implements the opposite error across the scene". So I write each person from their own story, with depth that matches their importance: most are ordinary, many are honest, a few hide things. I never write "never lies" as a trait. Where she means "very honest" (C102: "Saying someone never lies should just mean they are very honest"), I say very honest. Where one truth matters, I name it: Evangeline tells the players that the few mitflits in the city are treated like vermin. A statblock never loses Deception or the Lie action for a line like this. No check looks for the phrase now: it is read for, against the person's story (C155). Mr. Ibuki's curse is the one literal case (C83).
-18. **An idiom that reads two ways.** In the appendix, at the end.
+17. **An absolute where you meant a judgment.** "He never lies" was, in your words, "a very pithy and confusing way" to say that Manako is right about what he sees and spreads no disinformation. Taken to its extreme it made him somebody else: he "lies if he needs to" (N050). So I say the thing meant, in plain words, and read every scene that leaned on the absolute. And it went wrong three more times in four days, each time a "never lies" read as if the person were a robot (Mordant, Takamine, Evangeline). Her default since 25 November: "Can we not just assume that characters have internal motivations, things they don't want to speak about or things that they are covering up?" (C103.) That is a default, not a quota. Nobody is denied an inner life, and anybody can lie, keep quiet or want something. But nobody is handed a secret or a tell to fill a box. When I made "every speaker wants something, hides something and has a tell" a rule, she said I had turned "one error into a ripple that implements the opposite error across the scene". So I write each person from their own story, with depth that matches their importance: most are ordinary, many are honest, a few hide things. I never write "never lies" as a trait. Where she means "very honest" (C102: "Saying someone never lies should just mean they are very honest"), I say very honest. Where one truth matters, I name it: Evangeline tells the players that the few mitflits in the city are treated like vermin. A statblock never loses Deception or the Lie action for a line like this. No check looks for the phrase now: it is read for, against the person's story (C155). Mr. Ibuki's curse is the one literal case (C83). The same fault comes without the word never: an absolute where a condition is meant. Round 1 of the critique (28 November) found *the one man in Kurose who can still be saved*, when the bell says only that someone can; *never sooner* on the front page, of Books that are planned as far ahead as is useful; and *for you alone*, of a secret that the six can learn at the tug yard. I say the condition.
+18. **An idiom, or a word, that reads two ways.** The first case, *hold your hand*, is in the appendix. Round 1
+    found the same fault in single words a paragraph apart. *Slick* meant both the Sap on the water and what a
+    beaten Child leaves, so the Sap became *a sheen*. A brass plate was the landlord's mark and also the Tally
+    Men's door, so theirs became painted boards. *The children* were Brack's recruits and the GM's Children of the
+    Watcher. And *in the head*, of Pip and cold iron, where your lore has two pieces: the fear of cold iron, which
+    is "all in their heads", and the cold iron "in their own heads, holding them back and making them civil when
+    they should be furious" (25 November). My first rewording mixed the two, and your own words said which was
+    which. So one word keeps one meaning across a scene, and where your lore has two, I read your words before I
+    choose.
 19. **Subtext told as text.** I wrote that the Dawnflower rings when frightened people are about to strike: "you are
     announcing it like text". What the world knows is said simply and openly, "Someone could be saved"; the why stays
     in the brackets and the secrets (C48).
@@ -243,6 +251,33 @@ Correct this file as freely as any other. A note beginning **IB:** works here to
     wrote what isn't really helpful. If I read plot I don't like I'll mark it regardless of who wrote it" (N054). So
     `DEPTH.md` tells the reason plainly and cites a decision's id where it has one, and who wrote what stays in the
     ledger.
+
+21. **A tense or a pronoun that changes the fact.** *He says that she liked them*, of a child who is alive and
+    comes to Visiting Day in two shoes. *If you are impressed, she is*, two paragraphs after anybody who could be
+    she. Read cold, each says something false. I read every past tense and every pronoun as somebody who does not
+    know the story would.
+22. **A promise to a later Book that no later Book keeps.** The doctor writes down the six's questions and is
+    promised to answer them all in Book Two, in order, and Book Two had no such scene. A budget cut fell on Hulda
+    Brack's crews, and Book Two never heard of it. A landing that points forward is listed in that Book's Carried
+    in, the same day.
+23. **A condition dropped between a voice and its scene.** Dreng asked *five times* in her voice and *four times*
+    in her bracket. Kiri's walls were *all over the city* in one place and *on the Slope's walls only* in another,
+    on the road where the old man held her back. Captain Momo ran the refreshments at Sports Day on a road where
+    she was still chained to the quay. Each passage says its condition where it stands, *if* and all.
+24. **A rule in a bracket that the scene's own opening breaks.** The fish market's bracket said the things form
+    *never while they are there*, over a scene that opens with the Faithful kneeling as the things rise. A rule is
+    read against the scene it sits in, at the moment the table tests it.
+25. **A way out that is the same move as the penalty.** At the Works Yard, standing aside was the fight's way out,
+    and letting the things into the shed doubled it. They were the same move. A severe fight's way out is a
+    different move from its worst turn, and says what it costs.
+26. **A scene that needs a road the table may not have taken.** The Counting House's trail ran only on roads that
+    took the Blue Pigeon's drawer, and the warehouse on the night of Bell Street had no road at all. Every scene
+    has a second road in, and a default way for the six to be there, so that no scene assumes one route (C110).
+27. **A fix that answers one of your open questions.** Mending a hole next to a question that waits for you, I
+    twice wrote the answer in. A line at the tarp made it the player's to say whether a recruit who refused the
+    needle carries the marker, which was your question, and which broke sealed Intake Medicals. And the Charter's
+    clause on the front page said what the clause gives, which was your question too. Both were caught in round 2,
+    and taken out. A fix stops at the edge of your question, and leaves it as you will be asked it.
 
 ## 7. My guesses, for you to confirm or strike
 
