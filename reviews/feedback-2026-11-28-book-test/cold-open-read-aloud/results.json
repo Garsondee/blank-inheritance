@@ -1,0 +1,15 @@
+{
+  "title": "1Cold open · First light",
+  "runtime": "10 min",
+  "meta": "The rim of a glass crater under the walls of a great city, at first light, two hundred years ago and a long way west. Off the map: nobody travels here.",
+  "reads": 21,
+  "first": "It is first light, on the longest day of the year.",
+  "last": "Then the one in the horsehide coat leaves the others on the rim, and goes down into the crater alone",
+  "descent": true,
+  "scroll": {
+    "top": 0,
+    "height": 5117,
+    "view": 1412
+  },
+  "shots": 4
+}
