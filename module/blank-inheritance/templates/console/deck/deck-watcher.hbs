@@ -38,6 +38,18 @@
             {{else}}
             <p class="bi-deck-watcher__line bi-deck-watcher__line--quiet">{{localize "BLANKINHERITANCE.Deck.WatcherQuiet"}}</p>
             {{/each}}
+            {{!-- The plan log (Ingram, 2026-11-28): each creature's latest plan, newest first, GM-only like the lines. --}}
+            {{#if watcher.plans.length}}
+            <ul class="bi-deck-watcher__plans">
+                {{#each watcher.plans}}
+                <li class="bi-deck-watcher__plan">
+                    <span class="bi-deck-watcher__plan-who">{{creature}}</span>{{#if when}} <span class="bi-deck-watcher__plan-when">{{when}}</span>{{/if}}
+                    <span class="bi-deck-watcher__plan-now">{{now}}</span>
+                    {{#if next}}<span class="bi-deck-watcher__plan-next">Next: {{next}}</span>{{/if}}
+                </li>
+                {{/each}}
+            </ul>
+            {{/if}}
         </div>
     </div>
     {{/if}}

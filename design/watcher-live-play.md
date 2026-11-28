@@ -77,7 +77,7 @@ positioned to see the action". Built:
   one who moved, by tremorsense, and still not the one who kept still; after a helper reload, a PC moved out of sight
   showed its last known square.
 
-## 5. Three chat channels (built, A3, 28 November; the plan log decided, to build in B)
+## 5. Three chat channels (built, A3; the plan log built in B, 28 November)
 
 Her ask, in her words: a "private out of character chatlog for me to understand what that token is doing and what your
 plan is for that creature, even across multiple turns"; the "In-Character noises or actions of the creature" visible
@@ -119,7 +119,9 @@ and whom it healed. When I wake for an enemy turn I read them, and write the rou
 fight notes' "During the fight", so each creature answers what the PCs did (the one who shot it, the one guarding the
 wounded). Pure parts: `tools/live-play/pc-reading.mjs`.
 
-## 7. Reactions, both ways, with a pause (enemy side built, A6; the flash and the PC window are B)
+## 7. Reactions, both ways, with a pause (built: A6 in the helper, B in the module, 28 November)
+
+Her word, 28 November: the pause is for "when an enemy gets a reaction" OR "when a player could get a reaction".
 
 - **Enemy reactions to a PC's action (built, A6).** On each PC move and card during a PC's turn, my page asks
   `tools/live-play/reactions.mjs` which enemy reactions it triggers. Each reaction is read from its own text: the
@@ -133,12 +135,38 @@ wounded). Pure parts: `tools/live-play/pc-reading.mjs`.
   attack on the Gunner (Warpwave), and the Step question; each paused the game, and the first woke me by the bell.
 - **The flash.** Her ask: "something flash on screen to show that you ARE taking a reaction". A short banner on
   every screen: "REACTION · Nodocite Gunner: Warpwave". Module work (a socket broadcast to all clients).
-- **PC reactions to an enemy's action.** Before each enemy action, the helper lists the PCs whose reactions its trigger
-  could meet (reach, being targeted, an ally hit; read from their own reaction items). If any, the game pauses and a
-  dialog goes to that PC's player and the GMs: "Chk Chk may react: Reactive Strike (the Khefak is leaving a square in
-  your reach). React / Pass." I wait for the answer (it rings the doorbell), then continue. Module work.
+- **PC reactions to an enemy's action (built in the helper, A6).** The PCs' reaction feats are read the same way
+  (Nimbus Surge is Reactive Strike's shape). Before each enemy action my page checks them: a Stride stops on the last
+  square before it would leave a square in a PC's reach (entering reach provokes nothing); a ranged Strike from inside
+  a PC's reach, and a manipulate action there (opening a door), wait before they happen. The game pauses, the player gets
+  "ACTION NEEDED · Dae: Tough is about to move out of your reach. You may react: Nimbus Surge. React or pass, then
+  unpause the game.", and the enemy goes on only once she unpauses. A card from that PC during the pause marks its
+  reaction used for the round. `W.step` moves one square and provokes nothing (Player Core pg. 410). Proved locally with
+  the iconic Dae (a temporary import): the Tough paused on c7r4 still beside her, she struck (a hit), and after the
+  unpause it went on to c10r4; walking into reach and a Step paused nothing; a manipulate action beside her would be
+  offered. The B dialog will replace the chat prompt with React and Pass buttons for that player and the GMs.
 - **Pausing.** `game.togglePause(true, {broadcast: true})` from my page; the reason in the Action-needed channel;
   unpause when resolved.
+
+## B, the module part (built 28 November; module files: core and foundry `watcher-lamp.mjs`, core and foundry
+`reaction-window.mjs`, `deck-watcher.hbs`, `bi-components.css`, one registration in `blank-inheritance.mjs`)
+
+- **The plan log** (`api.watcherPlan({creature, round, now, next, since})`): by the module socket to the connected GMs
+  only; each GM's deck keeps the latest plan per creature (three at most, newest first) and shows it under the lamp's
+  lines on the Watcher face; a GM who joins late is sent them. `W.plan` uses it; the whisper is only the fallback.
+- **The reaction flash** (`api.watcherFlash({kind, text})`): every connected screen raises the house banner
+  (`sting.mjs#showNotice`, the one banner system): "Reaction · Tough: Reactive Strike". `W.useReaction` raises it
+  when an enemy takes its reaction; a PC's React raises it too.
+- **The React or Pass window** (`api.watcherOffer({tokenId, reaction, enemyName, what})`): Foundry's dialog, only for
+  that PC's connected owners and the GMs (a GM can answer for a player). The first answer goes back to the agent;
+  everyone else's dialog closes. On Pass the enemy goes on at once; on React the page waits for that PC's roll, then
+  unpauses by itself. Nobody connected to ask: the chat prompt and the GM's unpause, as before.
+- No world document is written by any of it, so no acting-GM guard is needed. An Assistant GM may pause (Foundry's
+  server allows any `isGM` user, `hasRole(ASSISTANT)`).
+- **Proved** in the local world with a temporary Assistant GM as the agent, and headless seats for the GM, Dae's owner
+  and another player: the GM's deck showed the lamp, its line and the plan; both flashes reached all three; the dialog
+  reached the GM and Dae's owner only; the owner pressed React and rolled; the agent's page unpaused by itself and the
+  Tough went on (8 s); the other player's browser never received a plan, a line or an offer.
 
 ## 8. Reset turn (built, A4, 28 November)
 

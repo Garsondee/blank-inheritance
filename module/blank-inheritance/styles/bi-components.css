@@ -11473,3 +11473,16 @@
 /* the day ring while the live page stands outside the story's clock (C159): dimmed, and its words are the page's own */
 .bi-orb-deck[data-aside="1"] .bi-orb__arc, .bi-orb-deck[data-aside="1"] .bi-orb__glyphs { opacity: 0.35; animation: none; }
 .bi-orb-deck[data-aside="1"] .bi-orb__caption { font-style: italic; }
+
+/* The Watcher's plan log on the deck's Watcher face (foundry/watcher-lamp.mjs; Ingram, 2026-11-28): each creature's
+   latest plan, GM-only, in the face's own type and tans. */
+.bi-deck-watcher__plans { list-style: none; margin: 2px 0 0; padding: 6px 0 0; border-top: 1px solid rgb(227 200 162 / 18%); display: flex; flex-direction: column; gap: 5px; overflow: hidden; }
+.bi-deck-watcher__plan { margin: 0; font-family: var(--bi-font-plate); font-size: 11.5px; line-height: 1.3; color: #f0d9b8; }
+.bi-deck-watcher__plan-who { font-family: var(--bi-font-condensed); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #e3c8a2; }
+.bi-deck-watcher__plan-when { color: rgb(240 217 184 / 60%); }
+.bi-deck-watcher__plan-now { display: block; }
+.bi-deck-watcher__plan-next { display: block; color: rgb(240 217 184 / 72%); font-style: italic; }
+
+/* The React or Pass window (foundry/reaction-window.mjs; Ingram, 2026-11-28): Foundry's own dialog, its words plain. */
+.bi-reaction-window__text { margin: 0 0 6px; font-size: 15px; line-height: 1.35; }
+.bi-reaction-window__hint { margin: 0; font-size: 12.5px; opacity: 0.75; }

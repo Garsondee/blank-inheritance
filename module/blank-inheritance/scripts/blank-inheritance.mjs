@@ -31,7 +31,8 @@ import { PlayerBar } from "./foundry/player-bar.mjs";
 import { DirectorBar } from "./foundry/director-bar.mjs";
 import { installDeckFitting, noteRoll, resetActionPips, spendActionsFor } from "./foundry/deck.mjs";
 import { registerRollEcho } from "./foundry/roll-echo.mjs";
-import { registerWatcherLamp, watcherSay } from "./foundry/watcher-lamp.mjs";
+import { registerWatcherLamp, watcherPlan, watcherSay } from "./foundry/watcher-lamp.mjs";
+import { registerReactionWindow, watcherFlash, watcherOffer } from "./foundry/reaction-window.mjs";
 import { loadSessionLog } from "./foundry/session-log.mjs";
 import { checkStorageRoot } from "./foundry/storage-check.mjs";
 import { ensureIntelVault, writeAuthoredProfile } from "./foundry/social-store.mjs";
@@ -136,6 +137,11 @@ Hooks.once("init", () => {
     mod.api = {
       // The live-play agent publishes its lamp through this (foundry/watcher-lamp.mjs): lines to the GMs only.
       watcherSay,
+      // ... its plan log (GMs only), the reaction flash (everyone) and the React or Pass window (the PC's owners and the
+      // GMs): foundry/watcher-lamp.mjs and foundry/reaction-window.mjs, Ingram 2026-11-28.
+      watcherPlan,
+      watcherFlash,
+      watcherOffer,
       runDiagnosticTestSync,
       runRealContentSync,
       deriveFoundryId,
@@ -295,6 +301,7 @@ Hooks.once("init", () => {
   // The live-play agent's lamp and its line or two of thought, on GM screens only (foundry/watcher-lamp.mjs;
   // Ingram, 2026-11-28).
   registerWatcherLamp();
+  registerReactionWindow();
 
   // A scene switch a slow screen dropped while still drawing the last scene gets one retry when it is ready
   // (foundry/scene-retry.mjs; QA Q1, 2026-11-24).

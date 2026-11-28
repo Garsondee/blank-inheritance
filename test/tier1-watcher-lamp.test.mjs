@@ -68,7 +68,7 @@ test("the agent's user is the one carrying the flag, whatever its name", () => {
 
 test("wired for GMs only: drawn only for a GM, lines kept only by a GM, sent only with recipients", () => {
   const entry = readFileSync(path.join(root, "scripts/blank-inheritance.mjs"), "utf8");
-  assert.match(entry, /import \{ registerWatcherLamp, watcherSay \} from "\.\/foundry\/watcher-lamp\.mjs";/);
+  assert.match(entry, /import \{ registerWatcherLamp, (?:watcherPlan, )?watcherSay \} from "\.\/foundry\/watcher-lamp\.mjs";/);
   assert.match(entry, /\n  registerWatcherLamp\(\);/);
   assert.match(entry, /mod\.api = \{[\s\S]*?watcherSay,/, "the agent publishes through the module's API");
   const layer = readFileSync(path.join(root, "scripts/foundry/watcher-lamp.mjs"), "utf8");

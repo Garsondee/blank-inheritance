@@ -330,18 +330,33 @@
     return null;
   }
   /** One Stride along squares (from path()), at most `feet`, with the hand on the token first and a beat after. */
-  async function move(ref, squares, feet) {
+  async function move(ref, squares, feet, { isStep = false } = {}) {
     return act(async () => {
       const t = tok(ref), gr = g(), step = gr.distance;
-      let cost = 0, par = 0; const out = [];
+      let cost = 0, par = 0; const out = [], walked = [squares[0]];
       for (let k = 1; k < squares.length; k++) {
         const a = squares[k - 1], b = squares[k], diag = a.i !== b.i && a.j !== b.j;
         const sc = diag ? (par ? 2 * step : step) : step;
         if (cost + sc > feet) break;
         cost += sc; if (diag) par = 1 - par;
-        const p = gr.getTopLeftPoint(b); out.push({ x: p.x, y: p.y });
+        const p = gr.getTopLeftPoint(b); out.push({ x: p.x, y: p.y }); walked.push(b);
       }
       if (!out.length) return { moved: 0, completed: true };
+      // A player may react to this Stride (Ingram: the pause is also "when a player could get a reaction"): stop on the
+      // last square before it leaves one in a PC's reach, offer the reaction, go on once she unpauses. A Step provokes
+      // nothing (Player Core pg. 410).
+      if (!isStep) {
+        const leave = firstLeave(t, walked);
+        if (leave) {
+          const before = out.slice(0, leave.k - 1);
+          if (before.length) await t.document.move(before, { showRuler: true });
+          const lastB = before.at(-1);
+          for (let k = 0; lastB && k < 50 && (t.document.x !== lastB.x || t.document.y !== lastB.y); k++) await sleep(100);
+          if (lastB) await t.movementAnimationPromise;
+          await offer(leave.list, t, "is about to move out of your reach");
+          out.splice(0, leave.k - 1);
+        }
+      }
       // A long move (over three squares): frame where it starts and ends before it goes.
       const endP = out[out.length - 1];
       if (cost > 3 * step) await pull(Cam ? Cam.framePoint(t.center, { x: endP.x + t.w / 2, y: endP.y + t.h / 2 }) : null, "move");
@@ -373,6 +388,10 @@
         if (t.distanceTo(tgt, { reach }) > reach) return { error: `${tgt.name} is ${t.distanceTo(tgt)} ft away, beyond ${reach} ft reach` };
       }
       await pull(Cam ? Cam.framePoint(t.center, tgt.center) : null, "attack");
+      if (s.item?.isRanged && !reaction) {
+        const list = pcReactionsTo(t, { kind: "action", traits: [], attack: true, ranged: true });
+        if (list.length) await offer(list, t, `is about to fire ${s.label} from inside your reach`);
+      }
       await target(tgt); await sleep(700);
       const roll = await s.variants[variant].roll({ event: ev("check"), target: tgt });
       if (!roll) return { error: "no roll (out of range, or cancelled)" };
@@ -401,12 +420,17 @@
   }
   // ---- Doors and a turn's movement (tools/live-play/doors.mjs; Interact opens a door, Player Core pg. 408) ----------
   /** Open doors as an Interact: the hand goes to the door, the door opens, a beat. Narrated by the caller. */
-  async function open(doorIds) {
+  async function open(doorIds, openerId = null) {
     return act(async () => {
       for (const id of doorIds) {
         const w = canvas.walls.get(id);
         if (!w) continue;
         const [x1, y1, x2, y2] = w.document.c;
+        const opener = canvas.tokens.placeables.find((x) => x.id === openerId);
+        if (opener) {
+          const list = pcReactionsTo(opener, { kind: "action", traits: ["manipulate"] });
+          if (list.length) await offer(list, opener, "is about to open a door (Interact, manipulate) inside your reach");
+        }
         await glide({ x: (x1 + x2) / 2, y: (y1 + y2) / 2 });
         await sleep(300 + Math.random() * 250);
         if (w.document.ds === CONST.WALL_DOOR_STATES.CLOSED) await w.document.update({ ds: CONST.WALL_DOOR_STATES.OPEN });
@@ -426,7 +450,7 @@
     const plan = Doors.planTurn(p.squares.slice(1), { speed: speed(t), actions, from: p.squares[0] });
     const done = [];
     for (const a of plan.actions) {
-      if (a.type === "interact") { await open(a.doorIds); done.push(`opened ${a.doorIds.length} door(s)`); continue; }
+      if (a.type === "interact") { await open(a.doorIds, t.id); done.push(`opened ${a.doorIds.length} door(s)`); continue; }
       const from = sq(t);
       const r = await move(t, [{ i: from.i, j: from.j }, ...a.squares], a.feet);
       done.push(`stride ${r.moved} ft to ${r.now}`);
@@ -478,9 +502,9 @@
   let pending = [];
   const strip = (h) => String(h ?? "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
   async function prepareReactions() {
-    for (const t of canvas.tokens.placeables.filter((x) => x.actor && side(x) !== "PC")) {
+    for (const t of canvas.tokens.placeables.filter((x) => x.actor)) {
       const list = [];
-      for (const i of t.actor.itemTypes.action.filter((i) => i.system.actionType?.value === "reaction")) {
+      for (const i of t.actor.items.filter((i) => i.system?.actionType?.value === "reaction")) {
         const text = strip(await foundry.applications.ux.TextEditor.implementation.enrichHTML(i.system.description?.value ?? "", { rollData: t.actor.getRollData() }));
         list.push({ name: i.name, kind: React ? React.classifyReaction(text) : "manual" });
       }
@@ -558,8 +582,89 @@
     const inReach = Object.fromEntries(enemies.map((e) => [e.id, e.token.distanceTo(pc) <= e.reach]));
     await triggered(React.reactionTriggers({ kind: "action", pcId: pc.id, traits: [...traits], attack, ranged, targetIds: targetId ? [targetId] : [], inReach }, enemies), pc.name, attack ? "attacked" : "acted");
   }
+  // The PC side (Ingram: "OR when a player could get a reaction"): before an enemy's move, shot or manipulate action,
+  // the PCs whose reactions it would trigger are offered the chance; the game pauses until she unpauses.
+  function pcsFor() {
+    return canvas.tokens.placeables.filter((x) => x.actor && side(x) === "PC" && !x.document.hidden).map((p) => ({
+      id: p.id, name: p.name, token: p, reach: p.actor.getReach?.({ action: "attack" }) ?? 5,
+      reactions: reactionTable.get(p.id) ?? [], used: reactionUsedRound.get(p.id) === round(),
+      canAct: !(p.actor.system.attributes.hp?.value <= 0) && !["unconscious", "paralyzed", "stunned", "dying"].some((c) => p.actor.itemTypes.condition.some((x) => x.slug === c))
+    }));
+  }
+  const rectOf = (t, square) => { const p = g().getTopLeftPoint(square); return { x: p.x, y: p.y, width: t.document.width * g().size, height: t.document.height * g().size }; };
+  /** PC reactions an enemy action (at the enemy's current square) would trigger. */
+  function pcReactionsTo(enemy, event) {
+    if (!React) return [];
+    const pcs = pcsFor();
+    const inReach = Object.fromEntries(pcs.map((p) => [p.id, feetTo(p.token, rectOf(enemy, sq(enemy))) <= p.reach]));
+    return React.reactionTriggers({ ...event, inReach, targetIds: event.targetIds ?? [] }, pcs);
+  }
+  /** Where a Stride along `walked` (start first) first leaves a square in a PC's reach, and whose: {k, list} or null. */
+  function firstLeave(enemy, walked) {
+    if (!React) return null;
+    let best = null;
+    for (const p of pcsFor()) {
+      if (p.used || p.canAct === false) continue;
+      const r = (p.reactions ?? []).find((x) => x.kind === "reactive-strike");
+      if (!r) continue;
+      const k = React.firstSquareLeftInReach(walked, (sq0) => feetTo(p.token, rectOf(enemy, sq0)) <= p.reach);
+      if (k > 0 && (!best || k < best.k)) best = { k, list: [{ enemyId: p.id, name: p.name, reaction: r.name, why: "it is leaving a square in your reach" }] };
+      else if (k > 0 && best && k === best.k) best.list.push({ enemyId: p.id, name: p.name, reaction: r.name, why: "it is leaving a square in your reach" });
+    }
+    return best;
+  }
+  /** Pause, tell each PC what it may react to, and wait until she unpauses; a card from that PC meanwhile uses it. */
+  async function offer(list, enemy, what) {
+    const since = Date.now();
+    if (!game.paused) game.togglePause(true, { broadcast: true });
+    const api = game.modules.get("blank-inheritance")?.api;
+    if (api?.watcherOffer) {
+      // The React or Pass window (foundry/reaction-window.mjs) for each PC's owner and the GMs, all at once.
+      await status([`Waiting: ${list.map((x) => x.name).join(", ")} may react.`, `${enemy.name} ${what}.`]).catch(() => {});
+      const answers = await Promise.all(list.map((x) => api.watcherOffer({ tokenId: x.enemyId, reaction: x.reaction, enemyName: enemy.name, what })));
+      if (answers.every((a) => a !== null)) {
+        const reacting = list.filter((x, k) => answers[k]?.answer === "react");
+        // A React: wait for that PC's card (her reaction roll), or for a GM to unpause by hand.
+        for (const x of reacting) {
+          const p = canvas.tokens.get(x.enemyId);
+          while (game.paused && !game.messages.contents.some((m) => m.timestamp >= since && m.speaker?.actor === p?.actor?.id)) await sleep(500);
+          reactionUsedRound.set(x.enemyId, round());
+        }
+        await sleep(reacting.length ? 1200 : 300);
+        if (game.paused) game.togglePause(false, { broadcast: true });
+        return list.map((x, k) => `${x.name}: ${answers[k].answer}${answers[k].by ? ` (by ${answers[k].by})` : ""}`);
+      }
+      // Nobody connected could be asked: fall through to the chat prompt and the GM's unpause.
+    }
+    for (const x of list) {
+      if (Chat) await send(Chat.actionMessage({ who: x.name, what: `${enemy.name} ${what}. You may react: ${x.reaction}. React or pass, then unpause the game.`, why: "game paused" }), enemy);
+    }
+    await status([`Waiting: ${list.map((x) => x.name).join(", ")} may react (${list.map((x) => x.reaction).join(", ")}).`, `${enemy.name} ${what}.`]).catch(() => {});
+    while (game.paused) await sleep(500);
+    for (const x of list) {
+      const p = canvas.tokens.get(x.enemyId);
+      const acted = game.messages.contents.some((m) => m.timestamp >= since && m.speaker?.actor === p?.actor?.id);
+      if (acted) reactionUsedRound.set(x.enemyId, round());
+    }
+    return list.map((x) => `${x.name}: ${reactionUsedRound.get(x.enemyId) === round() ? "reacted" : "passed"}`);
+  }
+  /** A Step: one square, land Speed, provokes nothing (Player Core pg. 410). */
+  async function stepTo(ref, square) {
+    const t = tok(ref), here = sq(t);
+    if (Math.max(Math.abs(square.i - here.i), Math.abs(square.j - here.j)) !== 1) return { error: "a Step is one square" };
+    return move(t, [here, square], g().distance * 2, { isStep: true });
+  }
+
   /** Mark an enemy's reaction used this round (the agent does, when it takes one). */
-  function useReaction(ref) { reactionUsedRound.set(tok(ref).id, round()); pending = pending.filter((p) => p.enemyId !== tok(ref).id); }
+  function useReaction(ref, { flash = true, reaction = null } = {}) {
+    const t = tok(ref);
+    const name = reaction ?? pending.find((p) => p.enemyId === t.id)?.reaction ?? (reactionTable.get(t.id) ?? [])[0]?.name ?? "reaction";
+    reactionUsedRound.set(t.id, round());
+    pending = pending.filter((p) => p.enemyId !== t.id);
+    const api = game.modules.get("blank-inheritance")?.api;
+    if (flash && api?.watcherFlash) api.watcherFlash({ kind: "alert", text: `Reaction · ${t.name}: ${name}` });
+    return name;
+  }
   /** Reactions the page paused for and the agent hasn't settled. */
   const pendingReactions = () => pending.map((p) => ({ ...p }));
   /** Settle: forget the pending list and unpause. */
@@ -594,6 +699,8 @@
     const t = tok(ref), round = game.combat?.round ?? null, held = plans.get(t.id);
     const since = held && held.now === now ? held.since : round;
     plans.set(t.id, { now, next, since });
+    const api = game.modules.get("blank-inheritance")?.api;
+    if (api?.watcherPlan) return api.watcherPlan({ creature: t.name, round, now, next, since }); // GMs only, never a player's browser
     if (!Chat) return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ token: t.document }), content: `<p>${now}</p>`, whisper: gms() });
     return send(Chat.planMessage({ creature: t.name, round, now, next, since }), t);
   }
@@ -696,7 +803,8 @@
     beat, glide, point, target, untarget, idle, act, status, events, wait, enemyTurn,
     claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, snap, previewReset, resetTurn, go, open, stepCrossing, senses, burrowed,
     noteMoved: (id) => movedAt.set(id, Date.now()), memory: () => memory,
-    prepareReactions, onPcMove, onPcCard, useReaction, pendingReactions, resume, pcTurns, pcLog: () => pcLog, noteRecent: (id) => { if (id) recent = id; } };
+    prepareReactions, onPcMove, onPcCard, useReaction, pendingReactions, resume, pcTurns, pcLog: () => pcLog,
+    pcReactionsTo, firstLeave, offer, step: stepTo, noteRecent: (id) => { if (id) recent = id; } };
   prepareReactions().catch((err) => console.warn("Watcher | reactions not read", err));
   idle(true); // the hand is alive from the moment the helper loads (forgetting this left it still in the first test)
   return "W ready: " + Object.keys(window.W).join(", ");

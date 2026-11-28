@@ -13,7 +13,8 @@
  */
 
 import {
-  WATCHER_ASK, WATCHER_LINES, cleanLines, findWatcherUser, gmRecipients, lampView, linesMessage, watcherStatusFlag
+  WATCHER_ASK, WATCHER_LINES, WATCHER_PLAN, cleanLines, findWatcherUser, gmRecipients, lampView, linesMessage, mergePlans,
+  planMessage, planView, watcherStatusFlag
 } from "../core/watcher-lamp.mjs";
 
 const MODULE_ID = "blank-inheritance";
@@ -30,6 +31,22 @@ const STATE_LABEL = {
 /** In a GM's browser: the lines last heard. In the agent's own browser: what it last said, to answer a late GM. */
 let heard = [];
 let said = null;
+/** In a GM's browser: the plan log (latest per creature). In the agent's own: its latest plan per creature, to answer a late GM. */
+let plans = [];
+const myPlans = new Map();
+
+/**
+ * The agent's plan for a creature (the GM-only plan log, Ingram 2026-11-28: "what your plan is for that creature, even
+ * across multiple turns"). Like the lines, it goes by the module socket to the connected GMs alone, never a player.
+ *   watcherPlan({ creature, round, now, next, since })
+ */
+export function watcherPlan(plan) {
+  const message = planMessage(plan);
+  myPlans.set(message.creature, message);
+  const recipients = gmRecipients(game.users?.contents ?? [], game.user.id);
+  if (recipients.length) game.socket.emit(SOCKET, message, { recipients });
+  return { recipients: recipients.length, creature: message.creature };
+}
 
 /**
  * The agent says what it is doing. Its flag gets { active, at } (and loses any lines an older version left there);
@@ -59,7 +76,7 @@ export function deckWatcherFor() {
   if (user?.id === game.user.id) return null;
   const view = user ? lampView({ online: Boolean(user.active), flag: user.getFlag(MODULE_ID, "watcher"), lines: heard, now: Date.now() })
     : { state: "offline", lit: false, lines: [] };
-  return { ...view, label: STATE_LABEL[view.state] };
+  return { ...view, label: STATE_LABEL[view.state], plans: view.state === "offline" ? [] : plans.map(planView) };
 }
 
 /** Repaint the shoulder that carries the Watcher face (only a GM's deck has one). */
@@ -96,10 +113,15 @@ export function registerWatcherLamp() {
         if (!game.user?.isGM) return; // never kept outside a GM's browser
         heard = cleanLines(message.lines);
         redraw();
+      } else if (message?.type === WATCHER_PLAN) {
+        if (!game.user?.isGM) return; // never kept outside a GM's browser
+        plans = mergePlans(plans, message);
+        redraw();
       } else if (message?.type === WATCHER_ASK) {
         const asker = game.users?.get(senderId);
-        if (!said || !asker?.isGM) return;
-        game.socket.emit(SOCKET, said, { recipients: [asker.id] });
+        if (!asker?.isGM) return;
+        if (said) game.socket.emit(SOCKET, said, { recipients: [asker.id] });
+        for (const plan of myPlans.values()) game.socket.emit(SOCKET, plan, { recipients: [asker.id] });
       }
     });
     askForLines();

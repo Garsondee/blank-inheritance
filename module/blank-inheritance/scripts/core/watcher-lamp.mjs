@@ -72,6 +72,46 @@ export function lampView({ online, flag, lines = [], now }) {
 }
 
 /**
+ * The plan log (Ingram, 28 November 2026: "a private out of character chatlog for me to understand what that token is
+ * doing and what your plan is for that creature, even across multiple turns"; plans go truly GM-only, by her rule for the
+ * lamp). Each plan travels like the lines, by the module socket to the connected GMs alone; a GM's deck keeps the latest
+ * plan per creature and shows the newest few.
+ */
+export const WATCHER_PLAN = "watcher-plan";
+export const PLAN_LOG_SIZE = 3;
+
+const clip = (text, max) => {
+  const t = String(text ?? "").replace(/\s+/g, " ").trim();
+  return t.length > max ? `${t.slice(0, max - 1).trimEnd()}…` : t;
+};
+
+/** One creature's plan as it travels: who, the round, what it does now, what next, and since when. */
+export function planMessage({ creature, round = null, now, next = null, since = null }, at = Date.now()) {
+  if (!creature || !now) throw new Error("a plan needs the creature and what it is doing now");
+  return {
+    type: WATCHER_PLAN, creature: clip(creature, 60), round: Number.isFinite(round) ? round : null,
+    now: clip(now, 200), next: next ? clip(next, 160) : null, since: Number.isFinite(since) ? since : null, at
+  };
+}
+
+/** The log a GM keeps: the latest plan per creature, newest first, at most `size`. */
+export function mergePlans(plans, plan, size = PLAN_LOG_SIZE) {
+  const others = (plans ?? []).filter((p) => p.creature !== plan.creature);
+  return [plan, ...others].sort((a, b) => (b.at ?? 0) - (a.at ?? 0)).slice(0, size);
+}
+
+/** What the deck prints for a plan: "round 3" and "the plan since round 2" when carried. */
+export function planView(plan) {
+  const carried = plan.since != null && plan.round != null && plan.since < plan.round;
+  return {
+    creature: plan.creature,
+    when: plan.round != null ? `round ${plan.round}${carried ? `, the plan since round ${plan.since}` : ""}` : "",
+    now: plan.now,
+    next: plan.next
+  };
+}
+
+/**
  * Which user is the agent: the one carrying the flag. Name-free, so renaming "The Watcher" changes nothing.
  * @param {Array<{id: string, flags?: object}>} users
  */
