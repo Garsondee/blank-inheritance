@@ -1045,9 +1045,8 @@ Stage four is her look: the screenshots to the Boss for Ingram. Waiting elsewher
   published before his room was found; the merge's arguments swapped by its owner under the bridge (the entry came back
   null, so no desk opened); token letters from titles; and in the check itself, a label on two lines read as missing,
   and a GM's page measured while its tokens' glides were paused.
-- **Parked for C158 (bi-92s), 28 November:** the stages of Flood Tunnel Clearance (with the ladder head's own picture)
-  and Slack Water are in stages.json and the Scene Set (rig only), measured and judged (`reviews/scene-geometry/`), their
-  plans without words and every start target pressable (`test/rooms-plans.test.mjs`). Not yet proven in Foundry: card
-  **bi-guo** (the tunnel's rerun; Stagecraft could not take over the sea wall's scene). Still to build: Play this room
-  switching to a room's own picture and back; each scene's full staging. A held-back name on an actor and its token:
-  card **bi-7wy**.
+- **Flood Tunnel Clearance and Slack Water, proven 28 November** (bi-guo, closed): in stages.json and the Scene Set (rig
+  only, with their pages' backdrops), measured and judged (`reviews/scene-geometry/`), their plans without words and every
+  start target pressable (`test/rooms-plans.test.mjs`). The rig, as the GM and two players: each ALL PASS (14), and
+  Intake again after. Still to build: Play this room on a room's own picture and back (**bi-9zx**); each scene's full
+  staging. A held-back name on an actor and its token: **bi-7wy**.

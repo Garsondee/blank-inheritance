@@ -135,7 +135,11 @@ const watch = (p, who) => {
     // Foundry's own notices about the screen it is on: below 1366 x 768 (a 1280 x 720 laptop gets it too), and the rig's CPU
     // drawing (SwiftShader); neither is a fault of anything under test
     if (/requires a screen resolution of|hardware acceleration enabled/i.test(t)) return;
-    errors.push(`[${who}] ${t.slice(0, 600)}`);
+    // an Error logged as an argument reads "JSHandle@error" in the text: its message and stack are fetched instead
+    if (!/JSHandle@/.test(t)) return void errors.push(`[${who}] ${t.slice(0, 600)}`);
+    const at = errors.push(`[${who}] ${t.slice(0, 600)}`) - 1;
+    Promise.all(m.args().map((a) => a.evaluate((v) => (v instanceof Error ? v.stack ?? v.message : typeof v === "string" ? v : JSON.stringify(v))).catch(() => "?")))
+      .then((parts) => { errors[at] = `[${who}] ${parts.join(" ").slice(0, 900)}`; });
   });
 };
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: "new", args: chromeArgs({ width: 1920, height: 1080 }), defaultViewport: null });

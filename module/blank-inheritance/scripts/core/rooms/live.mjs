@@ -265,7 +265,9 @@ export function revealLine({ what, by = [] } = {}) {
  * menu, which opens over it), and the GM's desk below the session rail. One place for both the windows and the plan.
  */
 export const ROOMS_CORNERS = Object.freeze({
-  player: Object.freeze({ x: 72, y: 8, w: 320, h: 190 }),
+  // the prompt as it renders (its question, Something else, the count and a two-line hint: 220 px), with a little spare,
+  // so the plan need not move when it opens (regression: on a laptop it lay under the prompt's foot until the plan refitted)
+  player: Object.freeze({ x: 72, y: 8, w: 320, h: 240 }),
   gm: Object.freeze({ x: 80, y: 80, w: 380, h: 250 })
 });
 
