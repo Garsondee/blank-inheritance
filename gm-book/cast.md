@@ -176,3 +176,17 @@ short: Evangeline
 is: The Certifying Fitter, a mitflit, whose plate is on every machine. Her crate by the stores door is cold iron, and she touches it only with the tongs she keeps on its lid. On the sea wall she walks with a gauge, certifying mooring rings.
 wants: Kit kept as it should be, a machine brought back, a plate checked without being told; no machine hurt by carelessness, and no lie about a plate.
 start: indifferent
+
+## Whistle Sanza {#sanza}
+npc: sanza
+short: Sanza
+is: The Salt Dogs' collector: a wiry orc who whistles through his tusks when he is thinking of hitting somebody. The table's first sight of the gang whose yard it will be asked to raid.
+wants: To sit on the load until the tide goes out, and not to fight six uniforms.
+start: indifferent
+
+## Nib {#nib}
+npc: nib
+short: Nib
+is: A goblin boy of fifteen with a boat-hook, a tug-yard boy of the Salt Dogs; Auntie Chalk's nephew, though at the Day Board she will swear she has never seen him.
+wants: His boat-hook, more than being let go.
+start: indifferent

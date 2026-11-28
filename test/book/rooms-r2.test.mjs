@@ -160,6 +160,14 @@ test("a person is named in Who is there by any name their card gives them", asyn
   const section = SECTION.replace("| A stove | Mr. Porter |", "| A stove | The watchman |");
   assert.ok(r2(page(ROOMS).rooms, section).some((f) => /Who is there/.test(f.message)), "his first name alone does not find him");
   assert.ok(!r2(page(ROOMS).rooms, section, { names }).some((f) => /Who is there/.test(f.message)), "his card's name does");
+  const other = { watch: ["Mr. Porter", "the watchman"] };
+  assert.ok(!r2(page(ROOMS).rooms, section, { names: other }).some((f) => /Who is there/.test(f.message)), "and a card under another id, found by his name");
+});
+
+test("a Place piece's \"Magic. None\" is no magic, as a room with no Magic part", () => {
+  const none = SECTION.replace("    - **Environment.** Heat, warm.", "    - **Magic.** None: nothing shows to Detect Magic.\n    - **Environment.** Heat, warm.");
+  assert.equal(placePiece(none).rooms.find((r) => r.id === "office").magic, null);
+  assert.deepEqual(run(ROOMS, none), []);
 });
 
 test("warn-only, and a scene not yet keyed says so rather than failing the build", () => {

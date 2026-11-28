@@ -91,7 +91,8 @@ export function placePiece(text) {
         const ways = check ? readDcs(String(check.first).split(" · ")[0], card) : [];
         return { id: roomId(name), name, dc: check?.check?.dc ?? null, skills: [...new Set(ways.flatMap((d) => d.skills).map(slugify))], dcs: ways.map((d) => d.dc), ways: ways.map((d) => ({ skills: d.skills, dc: d.dc })), found: !!check };
       })() : null,
-      magic: parts.magic ? { hidden: /hidden from detect magic/i.test(parts.magic) } : null,
+      // "Magic. None: ..." says Detect Magic finds nothing here: no magic, as a room with no Magic part
+      magic: parts.magic && !/^none\b/i.test(plain(parts.magic)) ? { hidden: /hidden from detect magic/i.test(parts.magic) } : null,
       environment: parts.environment ?? null,
       // a name's own notes, in brackets, are not more names ("Doctor Mordant (he sees whoever passes, with no roll)")
       notice: parts.notice ? plain(parts.notice).replace(/\([^)]*\)/g, "").replace(/\.$/, "").split(/,\s*|\s+and\s+/).map((s) => s.trim()).filter((s) => s && !/^a crowd$/i.test(s)) : [],
@@ -164,7 +165,8 @@ export function r2(rooms, text, { people = [], section = "the scene", names = {}
       const row = table.find((r) => roomId(r.room) === p.at.split("@")[0]);
       // any name the story gives them: their first name on the page, or a name on their card ("the fitter" is Evangeline)
       const first = String(p.name ?? p.id).replace(/^(Mr|Mrs|Ms|Dr|Doctor|Dame|Sir)\.?\s+/i, "").split(/\s+/)[0];
-      const any = [first, ...(names[p.id] ?? [])].map((n) => n.replace(/^the\s+/i, ""));
+      const card = names[p.id] ?? Object.values(names).find((list) => list.includes(p.name)) ?? [];
+      const any = [first, ...card].map((n) => n.replace(/^the\s+/i, ""));
       const said = (n) => new RegExp(`\\b${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i").test(row.who ?? "");
       if (row && !any.some(said)) warn(null, `${p.name ?? p.id} starts in "${row.room}" on the page, but DEPTH.md's Who is there for it does not name them`);
     }

@@ -27,3 +27,17 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - took-the-note (log): Took the note. A recruit pocketed the doctor's note at Intake Medicals and kept it: he wrote it again, and that copy is the one his hand read; the recruit has the first.
 - lied-on-the-form (log): Lied on the form. A recruit wrote something untrue on their Intake form, and what: kept, to be paid later; the doctor reads that line back to them, quietly, in Episode Three, the morning after.
 - refused-the-needle (log): Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.
+- left-on-the-ledge (log): Left something on the ledge. A recruit left something on the panel's ledge in the drain: write down exactly what. It comes back in Chapter Three, and it may save their lives in Book Four.
+- left-the-ledge-alone (log): Left the ledge alone. A recruit left the panel's ledge as it was.
+- took-from-the-ledge (log): Took from the ledge. A recruit took one of the little ones' tools: their standing falls a step, and what comes back in Chapter Three does not.
+- said-the-banker (log): Said the Banker. A recruit said aloud what the Banker rang for, in the drain: the first bell anyone at the table solves.
+- said-old-salt (log): Said Old Salt. A recruit said what Old Salt rang for: a nest of sea-things under the old town.
+- arrested-the-salt-dogs (log): Arrested the Salt Dogs. Whistle Sanza is in a cell when the six are allowed to question detainees, and Nib asks for his boat-hook back.
+- let-the-salt-dogs-go (log): Let the Salt Dogs go. Whistle Sanza owes the six one answer.
+- took-the-share (log): Took the share. The Salt Dogs think they own a piece of Section Nine, and say so at the tug yard.
+- salt-dogs-got-away (log): The Salt Dogs got away. Sanza and Nib ran for the outfall, and the Salt Dogs know the number nine by morning.
+- talked-to-the-constable (log): Talked to the constable. Whoever calmed the patrol and talked to the constable at the top of the ladder is the police's first sight of the six.
+- brought-every-freelance-out (log): Brought every freelance out. Every one of the freelances came up the ladder: the Day Board is friendly from tonight, and the captain handed over the ward association's purse.
+- drain-cleared (log): Drain cleared. The sluice opened and the drain was cleared, though not every freelance came out whole.
+- drain-left (log): Drain left. The water took the room, and the drain was cleared in the morning by another section.
+- left-the-room (log): Left the room. The six went back up the ladder and left the room to the freelances, who took the crates: the Day Board thinks the island ran.

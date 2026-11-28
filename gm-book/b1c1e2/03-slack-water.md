@@ -4,6 +4,8 @@ title: Slack Water
 shape: job, look, talk, choice
 minutes: 20
 where: The sea wall on the island, at low water, on the second day.
+when: From half past two in the afternoon: low water, and the tide turns at half past four, as Vetch inspects.
+clock: day 2, afternoon
 cast: evangeline, vetch
 rig only: yes
 ---
@@ -115,12 +117,14 @@ room: the wall
 here: Walking the wall with her gauge, certifying the mooring rings.
 wants: The mooring rings certified, and to be asked.
 npc: evangeline
+portrait: portrait-c543f5a0
 dc: Perception 35
 
 ### Section Officer Vetch {#vetch}
 here: On the wall when the work is done, with his thumbnail.
 wants: The job done right, and on time, and nothing in his book.
 npc: vetch
+portrait: portrait-12c91462
 
 ## Secrets
 - The stencil is Cicada's.
