@@ -1626,3 +1626,11 @@ summary: Improve DEPTH.md and implement ideas. Start by creating a process of st
 words: 2026-11-28 · "two cups of tea which is designed to give critical oversight", and the rest, in the rants archive
 status: open
 did: The process is story/IMPROVE.md (a panel of critics with five lenses, attack, synthesis, one revision round at a time, again); the night's plan is reviews/improve/PLAN-2026-11-28.md.
+
+## C157 · Rooms mode with real content in Episode One and Two scenes, so that she can test it
+when: 28 Nov 2026
+where: her answer to the morning report's status row for rooms mode ("Live, and switched off. Unseen.")
+summary: A feature turned off by default is forgotten. Take some Episode One and Episode Two scenes and build them a layout for rooms mode and content to go with it, so that she can test whether it works.
+words: 2026-11-28 · "a feature turned off by default ends up being forgotten about", and the rest, in the rants archive
+status: open
+did: Card bi-lh3. Intake Medicals, Flood Tunnel Clearance and Slack Water gained rooms tables and Place pieces (37f0ccbe, aa67953c, 08a0e726); the page's ## Rooms was built (f891a141), and the three pages written (921296a6, 1ea53f48; two rig only); the plans and the runtime, and Intake Medicals proved in the rig (eb72f604).
