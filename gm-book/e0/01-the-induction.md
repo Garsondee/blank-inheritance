@@ -89,7 +89,7 @@ gets: Each recruit's road in, who is home, their hope and fear, and why they rep
 tool: record-of-the-six
 Once the recruits are made, ask each player four things, and write the answers down on their recruit's page in the record of the six (the key below opens it; only you see it). Their people, background, Lore and feat and credits left go on the same page, and your read of the six classes together on its last page. The road is read again at once, in The Road In; who is home, on every liberty, at Home; hope and fear, at each level mark; and why they stayed, on the night they meet the one who ran.
 
-- "Where does your recruit live? That says which road brings them in: the ferry, a lorry, the tram, the train, or from home, with the letter on the mat."
+- "Where does your recruit live? That says which road brings them in: the ferry, a lorry, the tram, the train, or from home, where their letter is wherever they leave it tonight."
 - "Who is home? Family in Kurose, or a letter to somebody a long way off."
 - "What do they hope for here, and what are they afraid of?"
 - "Why do they report on Moonday next, when they could have run?"

@@ -12,11 +12,21 @@ cast: banba, lorry-driver
 The point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.
 
 ## Open
-> The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.
+> The carriers on the hill road give recruits a lift, and one of their lorries has given you one. You ride down in the cab, on a bench seat with a spring coming through it, beside the driver. He is red-scaled and broad, in a flat cap, with a flask of tea wedged between his knees, and he takes the bends one-handed, with the other hand on the gear stick, which grinds at every change.
 >
-> At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.
+> The hill road comes down out of the mountains in long loops through the cedars. Mist still lies in the hollows under the trees, and the lorry's lamps are lit against it. Then the forest opens, and the whole city is below: grey roofs, smoke going up, the pale lines of the streets, and the temple hill standing up out of the middle with a bell tower on every roof. Beyond it all lies the bay, with the island black on the water.
 >
-> As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand.
+> Behind the cab, under a canvas cover, the lorry is loaded to the roof with crates. They are plain pine, roped down in rows, and every one of them carries the island's stores seal: a lead seal on a twist of wire, stamped with the island's mark. On every bend they creak against the ropes.
+>
+> The driver jerks his thumb back at them. *Island stores. Don't go leaning on those seals. Break one of them, and it's the Harbour Court for the pair of us.*
+>
+> On the last bend above the city there is a checkpoint. A striped pole lies across the road, a wooden hut beside it has a stovepipe smoking, and a police sergeant comes out of the hut at a walk. He is a lizardfolk, heavy and green-brown, with his cap set square on his head. The driver hands down the delivery slip. The sergeant reads it, all of it, and then turns it over and reads the back. He walks the length of the lorry and looks at the seals without touching them, and walks back again. Nothing about him hurries. The driver drums his fingers on the wheel.
+>
+> The sergeant nods, and lifts his free hand to wave the load through. A constable at the pole starts to raise it.
+>
+> As he waves you on, a bell rings on the hill.
+>
+> The sergeant looks up at the hill. Then he looks down at the slip in his hand.
 
 ### Then say
 - You may ask one question of whoever is beside you.
@@ -42,7 +52,7 @@ here: At the checkpoint, reading the slip; he keeps the counterfoil.
 portrait: portrait-02608786
 
 ### The lorry's driver {#lorry-driver}
-here: At the wheel, waiting to be waved through.
+here: At the wheel, red-scaled, in a flat cap, a flask of tea between his knees; he warns the recruit off the seals (the Harbour Court).
 portrait: portrait-3ef63ca3
 
 ## Secrets
@@ -50,7 +60,7 @@ portrait: portrait-3ef63ca3
 - Whoever heard the Banker can solve it tonight, in the storm drain.
 
 ## Stage
-- banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.
+- banker-bell: As the sergeant waves the load through, a bell rings on the hill; he looks up at the hill, then down at the slip.
 
 ## If they
 - try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on. A recruit who insists, or comes back to the lorry at the causeway gate, may open one (the card A recruit opens a crate).

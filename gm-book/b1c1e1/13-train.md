@@ -2,7 +2,7 @@
 id: b1c1e1s2-train
 title: The Road In · The train
 shape: talk
-minutes: 3
+minutes: 4
 backdrop: b1c1e1s2-train
 where: The train in from the country, to the city station, then the causeway train.
 clock: day 1, morning
@@ -12,7 +12,19 @@ cast: bragga
 The point: The train's road: an old soldier tells the carriage the city's version of Bell Street, nearly right and entirely wrong, planted in the first hour so the players feel the difference when they learn what happened.
 
 ## Open
-> On the train, an old orc who once served in the garrison is telling the whole carriage what he thinks. The Directorate, he says, is a foreign army in the harbour. All it ever did was shoot a woman in Bell Street last spring, and call it a séance.
+> The train comes in from the country along the shore. It is an old carriage, all warm brown wood, with long benches facing one another and big windows on both sides. On the sea side the sun is low and bright, and it comes in across the floor in long gold bars that slide over the boards every time the line bends. On the other side, through the windows, the first roofs of the city go by: grey tile and black, close packed, with washing hung between them and smoke going straight up out of their chimneys.
+>
+> You are in the carriage, and so is an old orc. He is big, grey-green and grizzled, and his tusks are yellow at the tips. He sits square on his bench in a heavy dark greatcoat buttoned to the throat, with a scarf wound round his neck and a medal ribbon on his chest, faded nearly white. His hands rest flat on his knees. He has been talking since the last station, loud enough to carry over the wheels, in the voice of a man who once gave orders on a parade ground and has never lowered it since.
+>
+> The seats nearest him have emptied. A newspaper lies folded on one, and a canvas bag on another, and their owners are standing at the far end of the carriage, by the door, looking out of the window as though the view were very interesting. A mother has her small son on her lap with her hand over his ear. A man in a good suit is reading the same page of his book that he was reading two stations ago.
+>
+> Out on the sea side the harbour opens up, flat and shining. Cranes stand along the quays with their arms raised, black against the sun, and beyond them, out on the water, the island lies at the end of its causeway.
+>
+> The orc lifts one hand off his knee, and points through the glass at it.
+>
+> *I served in the garrison,* he says. *Twenty years. I know what an army looks like, and that is one. A foreign army, sitting in our harbour, eating our rice. And what has it ever done for this city? I'll tell you. Last spring it went into Bell Street and shot a woman dead. And then it called it a séance.*
+>
+> He puts his hand back on his knee. The wheels rattle over a join in the rails, and the gold bars of sunlight slide across the floor. Nobody in the carriage answers him.
 
 ### Then say
 - You may ask one question of whoever is beside you.
@@ -31,7 +43,7 @@ portrait: portrait-8081dc02
 - He has it nearly right and entirely wrong, and his is the version the city tells.
 
 ## Stage
-- bragga-seance: The old soldier: "and called it a séance."
+- bragga-seance: The old soldier: "And then it called it a séance."
 
 ## Landings
 ### Heard out {#heard-out}

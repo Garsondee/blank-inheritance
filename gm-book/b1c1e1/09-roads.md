@@ -11,11 +11,14 @@ clock: day 1, morning
 The point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; any number may share one. Then each road is played once, on its own page, for all of its recruits.
 
 ## Open
-> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Any number of you may share one.
+> It is reporting morning.
+>
+> The sun is up out of the sea, and the bay lies bright and wrinkled under it. Across the water the island sits black at the end of its long causeway, with gulls turning over its walls. On that causeway stands a gate, and every one of you is expected at it.
+>
+> Each of you comes into Kurose this morning by one of five roads. There is the ferry across the bay. There is a lorry down the hill road. There is the tram, and there is the train in from the country. And there is home, for whoever has one here. Any number of you may share a road. Every one of them ends at the causeway gate, before eight o'clock.
 
 ### Then say
 - Where your recruit spent the night says which road brings them in.
-- Every road ends at the causeway gate, before eight o'clock.
 
 ## Levers
 ### Choice · Which road {#which-road}

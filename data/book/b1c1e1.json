@@ -1427,7 +1427,9 @@
             "id": "read-1",
             "line": 14,
             "paragraphs": [
-              "Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Any number of you may share one."
+              "It is reporting morning.",
+              "The sun is up out of the sea, and the bay lies bright and wrinkled under it. Across the water the island sits black at the end of its long causeway, with gulls turning over its walls. On that causeway stands a gate, and every one of you is expected at it.",
+              "Each of you comes into Kurose this morning by one of five roads. There is the ferry across the bay. There is a lorry down the hill road. There is the tram, and there is the train in from the country. And there is home, for whoever has one here. Any number of you may share a road. Every one of them ends at the causeway gate, before eight o'clock."
             ]
           }
         ],
@@ -1439,8 +1441,7 @@
           }
         ],
         "say": [
-          "Where your recruit spent the night says which road brings them in.",
-          "Every road ends at the causeway gate, before eight o'clock."
+          "Where your recruit spent the night says which road brings them in."
         ]
       },
       "levers": [
@@ -1448,7 +1449,7 @@
           "id": "which-road",
           "kind": "choice",
           "title": "Which road",
-          "line": 21,
+          "line": 24,
           "text": "Each player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.",
           "ask": "Which road brings your recruit into Kurose this morning?",
           "each": true,
@@ -1528,7 +1529,7 @@
         {
           "id": "roads",
           "title": "Five roads",
-          "line": 35,
+          "line": 38,
           "looksLike": "Every player has picked a road.",
           "becomes": null,
           "effects": [],
@@ -1538,7 +1539,7 @@
         {
           "id": "away",
           "title": "Somebody is away",
-          "line": 39,
+          "line": 42,
           "looksLike": "A player is not at the table this morning.",
           "becomes": "Their recruit came in by whichever road their player says next time, and reports with the rest.",
           "effects": [],
@@ -1552,8 +1553,8 @@
       "rooms": null,
       "notes": "A made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it. The knight is met for the first time at the tram stop.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.",
       "file": "gm-book/b1c1e1/09-roads.md",
-      "source": "---\nid: b1c1e1s2-roads\ntitle: The Road In · Five roads\nshape: choice\nminutes: 3\nbackdrop: b1c1e1s1-close\nwhere: Over the city, the morning the six report. Off the map: each road is its own page.\nclock: day 1, morning\n---\n\nThe point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; any number may share one. Then each road is played once, on its own page, for all of its recruits.\n\n## Open\n> Each of you comes into Kurose this morning by one of five roads: the ferry across the bay, a lorry down the hill road, the tram, the train, or from home. Any number of you may share one.\n\n### Then say\n- Where your recruit spent the night says which road brings them in.\n- Every road ends at the causeway gate, before eight o'clock.\n\n## Levers\n### Choice · Which road {#which-road}\nask: Which road brings your recruit into Kurose this morning?\neach: yes\n- The ferry | Across the bay on the morning ferry. | Hears the Dreamer as the ferry clears the breakwater, and sees the tug off the point. [+took-the-ferry]\n- The lorry | Down the hill road in the cab of a carrier's lorry. | Hears the Banker as the sergeant reads the slip, and sees the island's seal on every crate. [+took-the-lorry]\n- The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]\n- The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]\n- From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]\nEach player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.\n\n## If they\n- come by some other road: Over the hills on foot, by their own boat: they meet the moment of the nearest road. On foot, the checkpoint and the lorry; by boat, the breakwater and the bell.\n\n## Landings\n### Five roads {#roads}\nlooks like: Every player has picked a road.\ntold: Then the first road.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table this morning.\nbecomes: Their recruit came in by whichever road their player says next time, and reports with the rest.\ntold: Then the first road.\n\n## Notes\nA made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it. The knight is met for the first time at the tram stop.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.\n",
-      "sourceHash": "b5a445119c357805"
+      "source": "---\nid: b1c1e1s2-roads\ntitle: The Road In · Five roads\nshape: choice\nminutes: 3\nbackdrop: b1c1e1s1-close\nwhere: Over the city, the morning the six report. Off the map: each road is its own page.\nclock: day 1, morning\n---\n\nThe point: The morning the six report, each recruit comes into Kurose by one of five roads, and each road shows a different face of the city. Each player picks the road their recruit takes; any number may share one. Then each road is played once, on its own page, for all of its recruits.\n\n## Open\n> It is reporting morning.\n>\n> The sun is up out of the sea, and the bay lies bright and wrinkled under it. Across the water the island sits black at the end of its long causeway, with gulls turning over its walls. On that causeway stands a gate, and every one of you is expected at it.\n>\n> Each of you comes into Kurose this morning by one of five roads. There is the ferry across the bay. There is a lorry down the hill road. There is the tram, and there is the train in from the country. And there is home, for whoever has one here. Any number of you may share a road. Every one of them ends at the causeway gate, before eight o'clock.\n\n### Then say\n- Where your recruit spent the night says which road brings them in.\n\n## Levers\n### Choice · Which road {#which-road}\nask: Which road brings your recruit into Kurose this morning?\neach: yes\n- The ferry | Across the bay on the morning ferry. | Hears the Dreamer as the ferry clears the breakwater, and sees the tug off the point. [+took-the-ferry]\n- The lorry | Down the hill road in the cab of a carrier's lorry. | Hears the Banker as the sergeant reads the slip, and sees the island's seal on every crate. [+took-the-lorry]\n- The tram | In on the tram, past the stop for the temples. | Sees the empty stop, and the four who have not slept. [+took-the-tram]\n- The train | In on the train from the country. | Hears the old soldier's Bell Street in the carriage. [+took-the-train]\n- From home | You live in Kurose: the letter is on the mat. | Whose home is in Kurose: the table's ear for the bells, all Book long. [+came-from-home]\nEach player picks here, or let them choose on The City: tick the four road pages and Let them choose offers each its end place (home has none, so a recruit from home is sent by the chips). Then send each road's recruits to its page with Go live's chips; the party block keeps track of who is where.\n\n## If they\n- come by some other road: Over the hills on foot, by their own boat: they meet the moment of the nearest road. On foot, the checkpoint and the lorry; by boat, the breakwater and the bell.\n\n## Landings\n### Five roads {#roads}\nlooks like: Every player has picked a road.\ntold: Then the first road.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table this morning.\nbecomes: Their recruit came in by whichever road their player says next time, and reports with the rest.\ntold: Then the first road.\n\n## Notes\nA made recruit or a hidden one takes any road. Each road's page has only the recruits on it.\n\nA mitflit recruit, on any road, meets the city's manners: the seat beside them left empty, the ticket clerk who serves the person behind them first.\n\nIf nobody takes the ferry, nobody sees the tug, and nobody hears the deckhand name the Dreamer. The crates are still in the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand still knows the tug by name when they see it. The knight is met for the first time at the tram stop.\n\nIf nobody rides the lorry, the Banker still rings at ten past six, and whoever is awake hears a bell. The ear for the bells, or a Temple-Hill Child, names it for whoever describes it. The sergeant keeps his counterfoil all the same, and is met later, with it in his pocket.\n\nOne road at a time: going live on a road with a place starts its journey across The City, and while it runs the next page shows no chips. Let each journey arrive, and play that road, before you send the next. Home is off the map, so it is a straight cut.\n",
+      "sourceHash": "1d49f5e25f4e6342"
     },
     {
       "id": "b1c1e1s2-ferry",
@@ -1562,7 +1563,7 @@
       "shape": [
         "talk"
       ],
-      "minutes": 4,
+      "minutes": 5,
       "where": "The morning ferry across the bay, to the ferry terminal.",
       "when": null,
       "clock": {
@@ -1585,10 +1586,15 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.",
-              "A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.",
-              "As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*",
-              "Off the island's point a dark tug tips three crates into the water and runs."
+              "The morning ferry is crowded to the rails. Its engine thuds away under the deck boards, its stack lays a long stripe of coal smoke back across the water, and every bench, coil of rope and upturned bucket aboard has somebody sitting on it. You are among them.",
+              "Most of the people on this ferry are freelances. They have come from all over the world to be here when it ends, and to fight it, and every one of them has brought something to fight it with. A dwarf sleeps sitting up, with a halberd across her knees. Two young men in matching green coats share one rifle in an oilcloth case, and argue in low voices about which of them gets to carry it ashore. Somebody has wrapped a greatsword in a blanket and tied it up with string, and its hilt sticks out of the bundle beside its owner's ear. At the stern an elf is oiling a crossbow, one part at a time, while the deck lifts and drops under him. The air smells of salt and coal smoke and gun oil, and of fried fish from a paper bag that somebody is eating breakfast out of.",
+              "At the rail stands a deckhand, an athamaru, one of the fish-folk. A fin runs along the crown of his head, and it lifts and flattens in the wind. His skin is the blue-green of wet slate, and he wears a cream shirt with the sleeves rolled and a brown neckerchief. He calls out the name of everything the ferry passes, loud and flat, the way a tram conductor calls the stops. *Lighthouse. Breakwater. Shipyards, port side.* He points across the water at the black island. *The Rock, and its causeway.* He points over the city to the steep hill crowded with temple roofs. *Temple hill.*",
+              "Further along the rail, a knight is being sick over the side, with her visor up. Her armour is good steel gone dull with salt, under a long pale cloak. When she can, she straightens up, and wipes her mouth on the back of her gauntlet.",
+              "*Which way is the end of the world?* she asks.",
+              "The deckhand does not turn his head. He points ahead, along the waterfront, to a long hall with its doors already open. *Hiring hall,* he says. The knight nods to him, and bends over the rail again.",
+              "The ferry clears the end of the breakwater, and the swell falls away behind it into flat harbour water. As it does, a bell rings on the hill. It comes clear across the water from the temple hill, one bell alone, over the thud of the engine.",
+              "The deckhand stops calling. He stands with his head on one side and listens until it is done, and then he says: *That one is the Dreamer, for something arriving. That will be us.*",
+              "Back across the water, off the island's point, a dark tug lies close in under the rocks. It is low and broad, with a squat black stack, and a small figure stands at its wheel. Three crates go over its side, one after another, and three splashes go up white against the black rock. Then the stack puffs out a burst of smoke, the stern digs into the water, and the tug swings away from the point, and runs."
             ]
           }
         ],
@@ -1608,7 +1614,7 @@
           "id": "ask-saba",
           "kind": "talk",
           "title": "Ask the deckhand",
-          "line": 27,
+          "line": 37,
           "text": "Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. Nobody learns what a bell was for. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.",
           "gets": "Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.",
           "ask": "What do you ask the deckhand?"
@@ -1617,7 +1623,7 @@
           "id": "ask-the-knight",
           "kind": "talk",
           "title": "Ask the knight",
-          "line": 32,
+          "line": 42,
           "text": "Kindness to a seasick stranger opens her: whoever showed it is the first face she knows at the tram stop this afternoon (the landing Kind to the knight). Her card keeps the name the seasick knight all morning: she gives hers only at the tram stop.",
           "gets": "Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did; she came a year ago. Where she is going: wherever the deckhand points her, the hiring hall, to be paid for a job across the water, and then to her tram stop. Her name: she is too busy being sick to give it.",
           "ask": "What do you ask the seasick knight?"
@@ -1627,15 +1633,15 @@
         {
           "id": "saba",
           "name": "Saba",
-          "line": 38,
+          "line": 48,
           "here": "At the rail, naming every bell and the harbour.",
           "portrait": "portrait-bc7f2213"
         },
         {
           "id": "seasick-knight",
           "name": "The seasick knight",
-          "line": 42,
-          "here": "At the rail, asking which way the end of the world is, and about to be sick.",
+          "line": 52,
+          "here": "At the rail, being sick with her visor up; she asks which way the end of the world is, and bends over the rail again.",
           "portrait": "portrait-c06f9a67"
         }
       ],
@@ -1662,7 +1668,7 @@
         {
           "id": "remembered",
           "title": "He remembers them",
-          "line": 61,
+          "line": 71,
           "looksLike": "A recruit asked the deckhand, and listened.",
           "becomes": "He remembers them by name, for the ferry at First Contact.",
           "effects": [
@@ -1678,7 +1684,7 @@
         {
           "id": "reported",
           "title": "Reported the tug",
-          "line": 66,
+          "line": 76,
           "looksLike": "A recruit reported the tug, to the deckhand or at the causeway gate.",
           "becomes": "Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there.",
           "effects": [
@@ -1693,7 +1699,7 @@
         {
           "id": "kind-to-the-knight",
           "title": "Kind to the knight",
-          "line": 71,
+          "line": 81,
           "looksLike": "A recruit was kind to the seasick knight, or laughed at her.",
           "becomes": "Write down who, and which. It matters at the tram stop this afternoon: whoever was kind is the first face she knows there, and whoever laughed she knows too.",
           "effects": [
@@ -1708,7 +1714,7 @@
         {
           "id": "in",
           "title": "Into the terminal",
-          "line": 76,
+          "line": 86,
           "looksLike": "Nobody asked him anything, or somebody laughed at the bells.",
           "becomes": null,
           "effects": [],
@@ -1723,20 +1729,20 @@
           "id": "dreamer-bell",
           "lever": null,
           "label": "As the ferry clears the breakwater, a bell rings on the hill.",
-          "line": 52
+          "line": 62
         },
         {
           "id": "tug-tips-crates",
           "lever": null,
           "label": "Off the island's point a dark tug tips three crates into the water and runs.",
-          "line": 53
+          "line": 63
         }
       ],
       "rooms": null,
       "notes": "Who saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.",
       "file": "gm-book/b1c1e1/10-ferry.md",
-      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: talk\nminutes: 4\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\nclock: day 1, morning\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight coming home, who asks the way to the end of the world, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.\n>\n> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.\n>\n> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*\n>\n> Off the island's point a dark tug tips three crates into the water and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. Nobody learns what a bell was for. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did; she came a year ago. Where she is going: wherever the deckhand points her, the hiring hall, to be paid for a job across the water, and then to her tram stop. Her name: she is too busy being sick to give it.\nKindness to a seasick stranger opens her: whoever showed it is the first face she knows at the tram stop this afternoon (the landing Kind to the knight). Her card keeps the name the seasick knight all morning: she gives hers only at the tram stop.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, asking which way the end of the world is, and about to be sick.\nportrait: portrait-c06f9a67\n\n## Secrets\n- Who the knight is. She is Dame Ottoline Marsh, whom the six meet again this afternoon at a tram stop (Scene 8). She has lived in Kurose for a year, and she is coming home from a job across the water that the Day Board found her, because three credits a day does not keep a knight. She is sick on every crossing, and on every crossing she asks the deckhand which way the end of the world is, and he points her at the hiring hall. It is their joke. She is too busy being sick to give anybody her name, so on the ferry she is only the seasick knight.\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Reported the tug {#reported}\nlooks like: A recruit reported the tug, to the deckhand or at the causeway gate.\nbecomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Kind to the knight {#kind-to-the-knight}\nlooks like: A recruit was kind to the seasick knight, or laughed at her.\nbecomes: Write down who, and which. It matters at the tram stop this afternoon: whoever was kind is the first face she knows there, and whoever laughed she knows too. [+met-the-knight]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nWho saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
-      "sourceHash": "f72fab5fd9a2d11c"
+      "source": "---\nid: b1c1e1s2-ferry\ntitle: The Road In · The ferry\nshape: talk\nminutes: 5\nbackdrop: b1c1e1s2-ferry\nwhere: The morning ferry across the bay, to the ferry terminal.\nclock: day 1, morning\ncast: saba, seasick-knight\n---\n\nThe point: The ferry's road: a deckhand who names everything from the rail, a seasick knight coming home, who asks the way to the end of the world, a bell for something arriving, and a dark tug tipping three crates off the island's point.\n\n## Open\n> The morning ferry is crowded to the rails. Its engine thuds away under the deck boards, its stack lays a long stripe of coal smoke back across the water, and every bench, coil of rope and upturned bucket aboard has somebody sitting on it. You are among them.\n>\n> Most of the people on this ferry are freelances. They have come from all over the world to be here when it ends, and to fight it, and every one of them has brought something to fight it with. A dwarf sleeps sitting up, with a halberd across her knees. Two young men in matching green coats share one rifle in an oilcloth case, and argue in low voices about which of them gets to carry it ashore. Somebody has wrapped a greatsword in a blanket and tied it up with string, and its hilt sticks out of the bundle beside its owner's ear. At the stern an elf is oiling a crossbow, one part at a time, while the deck lifts and drops under him. The air smells of salt and coal smoke and gun oil, and of fried fish from a paper bag that somebody is eating breakfast out of.\n>\n> At the rail stands a deckhand, an athamaru, one of the fish-folk. A fin runs along the crown of his head, and it lifts and flattens in the wind. His skin is the blue-green of wet slate, and he wears a cream shirt with the sleeves rolled and a brown neckerchief. He calls out the name of everything the ferry passes, loud and flat, the way a tram conductor calls the stops. *Lighthouse. Breakwater. Shipyards, port side.* He points across the water at the black island. *The Rock, and its causeway.* He points over the city to the steep hill crowded with temple roofs. *Temple hill.*\n>\n> Further along the rail, a knight is being sick over the side, with her visor up. Her armour is good steel gone dull with salt, under a long pale cloak. When she can, she straightens up, and wipes her mouth on the back of her gauntlet.\n>\n> *Which way is the end of the world?* she asks.\n>\n> The deckhand does not turn his head. He points ahead, along the waterfront, to a long hall with its doors already open. *Hiring hall,* he says. The knight nods to him, and bends over the rail again.\n>\n> The ferry clears the end of the breakwater, and the swell falls away behind it into flat harbour water. As it does, a bell rings on the hill. It comes clear across the water from the temple hill, one bell alone, over the thud of the engine.\n>\n> The deckhand stops calling. He stands with his head on one side and listens until it is done, and then he says: *That one is the Dreamer, for something arriving. That will be us.*\n>\n> Back across the water, off the island's point, a dark tug lies close in under the rocks. It is low and broad, with a squat black stack, and a small figure stands at its wheel. Three crates go over its side, one after another, and three splashes go up white against the black rock. Then the stack puffs out a burst of smoke, the stern digs into the water, and the tug swings away from the point, and runs.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the deckhand {#ask-saba}\nask: What do you ask the deckhand?\ngets: Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a deckhand saw, and no more. The end of the world: the hiring hall, for the knights. Asked his name, he says it means mackerel, and he remembers them.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean, with no roll. Nobody learns what a bell was for. A Tug-Yard Hand names the tug and its captain at once, but not what the crates held. Whoever sees the woman at its wheel knows her again at the tug yard.\n\n### Talk · Ask the knight {#ask-the-knight}\nask: What do you ask the seasick knight?\ngets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did; she came a year ago. Where she is going: wherever the deckhand points her, the hiring hall, to be paid for a job across the water, and then to her tram stop. Her name: she is too busy being sick to give it.\nKindness to a seasick stranger opens her: whoever showed it is the first face she knows at the tram stop this afternoon (the landing Kind to the knight). Her card keeps the name the seasick knight all morning: she gives hers only at the tram stop.\n\n## People\n### Saba {#saba}\nhere: At the rail, naming every bell and the harbour.\nportrait: portrait-bc7f2213\n\n### The seasick knight {#seasick-knight}\nhere: At the rail, being sick with her visor up; she asks which way the end of the world is, and bends over the rail again.\nportrait: portrait-c06f9a67\n\n## Secrets\n- Who the knight is. She is Dame Ottoline Marsh, whom the six meet again this afternoon at a tram stop (Scene 8). She has lived in Kurose for a year, and she is coming home from a job across the water that the Day Board found her, because three credits a day does not keep a knight. She is sick on every crossing, and on every crossing she asks the deckhand which way the end of the world is, and he points her at the hiring hall. It is their joke. She is too busy being sick to give anybody her name, so on the ferry she is only the seasick knight.\n- The Dreamer rang for the six, or for as many of them as carry the makers' blood: the gods can see people, and their arriving at once is something arriving from far away.\n- The tug is one of the Salt Dogs' four: a patrol was coming round the point, and the smugglers' rule is that the cargo goes over the side. She was carrying all three crates for Dry Jiro, who has never known what was in the grey one. One of them held Sap, leaking into the water off the firing range; on the third day that is where three things stand up.\n\n## Stage\n- dreamer-bell: As the ferry clears the breakwater, a bell rings on the hill.\n- tug-tips-crates: Off the island's point a dark tug tips three crates into the water and runs.\n\n## If they\n- ask what the bell rang for: Nobody knows: it is the Dreamer, for something arriving.\n- want to stop the tug: It is far off across the water, and gone before the ferry turns.\n- report the tug: To the deckhand, or at the causeway gate. He saw it too, and shrugs: tugs dump what they should not. At the gate it goes into the gate book as a tug dumping rubbish off the point, and nobody goes to look.\n\n## Landings\n### He remembers them {#remembered}\nlooks like: A recruit asked the deckhand, and listened.\nbecomes: He remembers them by name, for the ferry at First Contact. [saba +1]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Reported the tug {#reported}\nlooks like: A recruit reported the tug, to the deckhand or at the causeway gate.\nbecomes: Write down who reported it. It is in the gate book as a tug dumping rubbish off the point, in their name, and on the third day it is still there. [+reported-the-tug]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Kind to the knight {#kind-to-the-knight}\nlooks like: A recruit was kind to the seasick knight, or laughed at her.\nbecomes: Write down who, and which. It matters at the tram stop this afternoon: whoever was kind is the first face she knows there, and whoever laughed she knows too. [+met-the-knight]\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n### Into the terminal {#in}\nlooks like: Nobody asked him anything, or somebody laughed at the bells.\ntold: The ferry comes in to the terminal, and the road goes on to the causeway gate.\n\n## Notes\nWho saw the tug matters at Slack Water on the third day, at the Salt Dogs' yard and at the Point. A hidden recruit's glamour itches as they cross the causeway, an hour before the doctor sees through it: say it to that player alone.\n",
+      "sourceHash": "746627796ae703dc"
     },
     {
       "id": "b1c1e1s2-lorry",
@@ -1768,9 +1774,14 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.",
-              "At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.",
-              "As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand."
+              "The carriers on the hill road give recruits a lift, and one of their lorries has given you one. You ride down in the cab, on a bench seat with a spring coming through it, beside the driver. He is red-scaled and broad, in a flat cap, with a flask of tea wedged between his knees, and he takes the bends one-handed, with the other hand on the gear stick, which grinds at every change.",
+              "The hill road comes down out of the mountains in long loops through the cedars. Mist still lies in the hollows under the trees, and the lorry's lamps are lit against it. Then the forest opens, and the whole city is below: grey roofs, smoke going up, the pale lines of the streets, and the temple hill standing up out of the middle with a bell tower on every roof. Beyond it all lies the bay, with the island black on the water.",
+              "Behind the cab, under a canvas cover, the lorry is loaded to the roof with crates. They are plain pine, roped down in rows, and every one of them carries the island's stores seal: a lead seal on a twist of wire, stamped with the island's mark. On every bend they creak against the ropes.",
+              "The driver jerks his thumb back at them. *Island stores. Don't go leaning on those seals. Break one of them, and it's the Harbour Court for the pair of us.*",
+              "On the last bend above the city there is a checkpoint. A striped pole lies across the road, a wooden hut beside it has a stovepipe smoking, and a police sergeant comes out of the hut at a walk. He is a lizardfolk, heavy and green-brown, with his cap set square on his head. The driver hands down the delivery slip. The sergeant reads it, all of it, and then turns it over and reads the back. He walks the length of the lorry and looks at the seals without touching them, and walks back again. Nothing about him hurries. The driver drums his fingers on the wheel.",
+              "The sergeant nods, and lifts his free hand to wave the load through. A constable at the pole starts to raise it.",
+              "As he waves you on, a bell rings on the hill.",
+              "The sergeant looks up at the hill. Then he looks down at the slip in his hand."
             ]
           }
         ],
@@ -1790,7 +1801,7 @@
           "id": "ask-banba",
           "kind": "talk",
           "title": "Ask the sergeant",
-          "line": 25,
+          "line": 35,
           "text": "Nothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. Nobody learns what a bell was for. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.",
           "gets": "The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.",
           "ask": "What do you ask the police sergeant?"
@@ -1799,7 +1810,7 @@
           "id": "ask-the-driver",
           "kind": "talk",
           "title": "Ask the driver",
-          "line": 30,
+          "line": 40,
           "text": null,
           "gets": "The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.",
           "ask": "What do you ask the driver?"
@@ -1808,7 +1819,7 @@
           "id": "open-a-crate",
           "kind": "do",
           "title": "A recruit opens a crate",
-          "line": 34,
+          "line": 44,
           "text": "The seal is broken, and that is now a matter for the Harbour Court. The sergeant writes the recruit's name on his counterfoil beside the slip, and asks them about it when he crosses to the island. Nobody learns what the grey paste is.",
           "gets": "Only if a recruit insists, or comes back to the lorry at the causeway gate: chemicals in island stores packing, and in one of them a grey paste that nobody can name.",
           "outcomes": {
@@ -1828,15 +1839,15 @@
         {
           "id": "banba",
           "name": "Sergeant Banba",
-          "line": 40,
+          "line": 50,
           "here": "At the checkpoint, reading the slip; he keeps the counterfoil.",
           "portrait": "portrait-02608786"
         },
         {
           "id": "lorry-driver",
           "name": "The lorry's driver",
-          "line": 44,
-          "here": "At the wheel, waiting to be waved through.",
+          "line": 54,
+          "here": "At the wheel, red-scaled, in a flat cap, a flask of tea between his knees; he warns the recruit off the seals (the Harbour Court).",
           "portrait": "portrait-3ef63ca3"
         }
       ],
@@ -1858,7 +1869,7 @@
         {
           "id": "remembered",
           "title": "He knows their name",
-          "line": 60,
+          "line": 70,
           "looksLike": "A recruit told the sergeant plainly what they saw.",
           "becomes": "He remembers them by name, as the police do.",
           "effects": [
@@ -1874,7 +1885,7 @@
         {
           "id": "through",
           "title": "Waved through",
-          "line": 65,
+          "line": 75,
           "looksLike": "Nobody told him anything.",
           "becomes": null,
           "effects": [],
@@ -1888,15 +1899,15 @@
         {
           "id": "banker-bell",
           "lever": null,
-          "label": "A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.",
-          "line": 53
+          "label": "As the sergeant waves the load through, a bell rings on the hill; he looks up at the hill, then down at the slip.",
+          "line": 63
         }
       ],
       "rooms": null,
       "notes": "A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
       "file": "gm-book/b1c1e1/11-lorry.md",
-      "source": "---\nid: b1c1e1s2-lorry\ntitle: The Road In · The lorry\nshape: talk\nminutes: 4\nbackdrop: b1c1e1s2-lorry\nwhere: The checkpoint on the hill road, north of the city station.\nclock: day 1, morning\ncast: banba, lorry-driver\n---\n\nThe point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.\n\n## Open\n> The carriers on the hill road give recruits a lift, and you ride down in the cab of a lorry full of crates. Every crate carries the island's stores seal.\n>\n> At the checkpoint a police sergeant, an unhurried lizardfolk, reads the delivery slip and waves the load through.\n>\n> As he waves you on, a bell rings on the hill. He looks up at the hill, and then down at the slip in his hand.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the sergeant {#ask-banba}\nask: What do you ask the police sergeant?\ngets: The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. Nobody learns what a bell was for. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.\n\n### Talk · Ask the driver {#ask-the-driver}\nask: What do you ask the driver?\ngets: The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.\n\n### Do · A recruit opens a crate {#open-a-crate}\ngets: Only if a recruit insists, or comes back to the lorry at the causeway gate: chemicals in island stores packing, and in one of them a grey paste that nobody can name.\nThe seal is broken, and that is now a matter for the Harbour Court. The sergeant writes the recruit's name on his counterfoil beside the slip, and asks them about it when he crosses to the island. Nobody learns what the grey paste is.\nmark: A recruit opened a crate. [+opened-a-crate]\n\n## People\n### Sergeant Banba {#banba}\nhere: At the checkpoint, reading the slip; he keeps the counterfoil.\nportrait: portrait-02608786\n\n### The lorry's driver {#lorry-driver}\nhere: At the wheel, waiting to be waved through.\nportrait: portrait-3ef63ca3\n\n## Secrets\n- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has spent forty-two years making up for something he saw at seventeen, and never understood. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.\n- Whoever heard the Banker can solve it tonight, in the storm drain.\n\n## Stage\n- banker-bell: A different bell rings as the sergeant reads the slip; he looks up at the hill, then down at the paper.\n\n## If they\n- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on. A recruit who insists, or comes back to the lorry at the causeway gate, may open one (the card A recruit opens a crate).\n- ask what the bell rang for: Nobody knows: it is the Banker, for fraud.\n\n## Landings\n### He knows their name {#remembered}\nlooks like: A recruit told the sergeant plainly what they saw.\nbecomes: He remembers them by name, as the police do. [banba +1]\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n### Waved through {#through}\nlooks like: Nobody told him anything.\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n## Notes\nA hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
-      "sourceHash": "c06899a6cb949d43"
+      "source": "---\nid: b1c1e1s2-lorry\ntitle: The Road In · The lorry\nshape: talk\nminutes: 4\nbackdrop: b1c1e1s2-lorry\nwhere: The checkpoint on the hill road, north of the city station.\nclock: day 1, morning\ncast: banba, lorry-driver\n---\n\nThe point: The lorry's road: a carrier gives a recruit a lift down the hill road, a police sergeant reads the slip and waves the crates through, and a different bell rings as he does it.\n\n## Open\n> The carriers on the hill road give recruits a lift, and one of their lorries has given you one. You ride down in the cab, on a bench seat with a spring coming through it, beside the driver. He is red-scaled and broad, in a flat cap, with a flask of tea wedged between his knees, and he takes the bends one-handed, with the other hand on the gear stick, which grinds at every change.\n>\n> The hill road comes down out of the mountains in long loops through the cedars. Mist still lies in the hollows under the trees, and the lorry's lamps are lit against it. Then the forest opens, and the whole city is below: grey roofs, smoke going up, the pale lines of the streets, and the temple hill standing up out of the middle with a bell tower on every roof. Beyond it all lies the bay, with the island black on the water.\n>\n> Behind the cab, under a canvas cover, the lorry is loaded to the roof with crates. They are plain pine, roped down in rows, and every one of them carries the island's stores seal: a lead seal on a twist of wire, stamped with the island's mark. On every bend they creak against the ropes.\n>\n> The driver jerks his thumb back at them. *Island stores. Don't go leaning on those seals. Break one of them, and it's the Harbour Court for the pair of us.*\n>\n> On the last bend above the city there is a checkpoint. A striped pole lies across the road, a wooden hut beside it has a stovepipe smoking, and a police sergeant comes out of the hut at a walk. He is a lizardfolk, heavy and green-brown, with his cap set square on his head. The driver hands down the delivery slip. The sergeant reads it, all of it, and then turns it over and reads the back. He walks the length of the lorry and looks at the seals without touching them, and walks back again. Nothing about him hurries. The driver drums his fingers on the wheel.\n>\n> The sergeant nods, and lifts his free hand to wave the load through. A constable at the pole starts to raise it.\n>\n> As he waves you on, a bell rings on the hill.\n>\n> The sergeant looks up at the hill. Then he looks down at the slip in his hand.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the sergeant {#ask-banba}\nask: What do you ask the police sergeant?\ngets: The bell: the Banker, for fraud. The slip: in order, as far as paper goes. He keeps the counterfoil, and tells nobody why yet.\nNothing is rolled. A Temple-Hill Child names the bell, and what it is said to mean. Nobody learns what a bell was for. A Constable's Child knows what it means that he kept the counterfoil: he has not finished with it.\n\n### Talk · Ask the driver {#ask-the-driver}\nask: What do you ask the driver?\ngets: The carriers give recruits a lift; nobody looks twice at a lorry with a recruit in the cab. The crates: island stores, sealed. The driver has never opened one, and breaking the seal is a matter for the Harbour Court.\n\n### Do · A recruit opens a crate {#open-a-crate}\ngets: Only if a recruit insists, or comes back to the lorry at the causeway gate: chemicals in island stores packing, and in one of them a grey paste that nobody can name.\nThe seal is broken, and that is now a matter for the Harbour Court. The sergeant writes the recruit's name on his counterfoil beside the slip, and asks them about it when he crosses to the island. Nobody learns what the grey paste is.\nmark: A recruit opened a crate. [+opened-a-crate]\n\n## People\n### Sergeant Banba {#banba}\nhere: At the checkpoint, reading the slip; he keeps the counterfoil.\nportrait: portrait-02608786\n\n### The lorry's driver {#lorry-driver}\nhere: At the wheel, red-scaled, in a flat cap, a flask of tea between his knees; he warns the recruit off the seals (the Harbour Court).\nportrait: portrait-3ef63ca3\n\n## Secrets\n- The Banker rang for the lorry: one of those crates is Cicada's chemical, moving under a Directorate stores slip, because the quartermaster who signs it has spent forty-two years making up for something he saw at seventeen, and never understood. Nothing in it came from the stores. Once a month he signs a slip that lets sealed crates from the town cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. What is in them is made in the town, at the still, and he has never opened one.\n- Whoever heard the Banker can solve it tonight, in the storm drain.\n\n## Stage\n- banker-bell: As the sergeant waves the load through, a bell rings on the hill; he looks up at the hill, then down at the slip.\n\n## If they\n- try to open a crate: The driver stops them: breaking the seal is a matter for the Harbour Court, and he is not losing his licence for a recruit. He says it once, and the lorry goes on. A recruit who insists, or comes back to the lorry at the causeway gate, may open one (the card A recruit opens a crate).\n- ask what the bell rang for: Nobody knows: it is the Banker, for fraud.\n\n## Landings\n### He knows their name {#remembered}\nlooks like: A recruit told the sergeant plainly what they saw.\nbecomes: He remembers them by name, as the police do. [banba +1]\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n### Waved through {#through}\nlooks like: Nobody told him anything.\ntold: The lorry rolls on down to the city, and the road goes on to the causeway gate.\n\n## Notes\nA hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
+      "sourceHash": "e26e591109218331"
     },
     {
       "id": "b1c1e1s2-tram",
@@ -1905,7 +1916,7 @@
       "shape": [
         "speech"
       ],
-      "minutes": 2,
+      "minutes": 4,
       "where": "The tram, past the stop for the temples at the foot of the hill.",
       "when": null,
       "clock": {
@@ -1925,7 +1936,15 @@
             "id": "read-1",
             "line": 14,
             "paragraphs": [
-              "On the tram, nobody gets on at the stop for the temples. Four people get off there, and they look as if they have not slept."
+              "The tram runs in towards the city under its wire. It is a green car with a brass rail round each platform, and its pole hisses along the wire overhead, throwing off a blue spark at every join. Inside, the seats are slatted wood, worn pale where people sit, and leather straps hang from a rail for whoever has to stand. You are aboard with the morning crowd. There are schoolchildren in caps, their satchels full of cram-school books, a fishwife with an empty basket on her knee, two clerks reading one newspaper between them, and a porter asleep with his mouth open. The conductor works his way down the car with a ticket punch on a strap round his neck, and calls each stop as it comes.",
+              "The tram turns away from the water, and climbs. The streets thin out into lanes, and then the lanes give way to trees. The rails curve along a wooded hillside, with the drop on one side and the slope on the other, and the light under the cedars is still blue, as if the morning had not reached it yet. The wheels squeal on the bend. The porter wakes, looks out, and shuts his eyes again.",
+              "*Temples,* the conductor calls. *Stop for the temples.*",
+              "The schoolchildren shuffle along their seats without being asked, to make room. The fishwife lifts her basket off the bench beside her and holds it against her chest. The conductor steps down onto the platform and puts his hand out to the rail, ready to help people up.",
+              "The tram stops beside a small wooden shelter. It has a bench, and one lamp lit under its roof. Behind it, tall stone steps climb the hill into the trees, and high above, among the trunks, there are lit windows. The bench is empty, and so is the pavement. Nobody is waiting at all.",
+              "The conductor stays where he is, with his hand on the rail, and looks up the steps. The schoolchildren stop whispering. The fishwife puts her basket down again, slowly, on the seat she cleared for it.",
+              "Four people get off.",
+              "They come down from the back platform one at a time and stand on the pavement under the lamp. Their coats are creased, as if they had been slept in, though none of them looks as if they have slept. One holds a paper bag that has not been opened. One rubs his eyes with the heels of both hands. Nobody speaks to anybody else.",
+              "The conductor steps back up onto the platform. *Hold tight,* he says, and the tram moves off along the hillside, with nobody aboard from that stop. Behind it, the four stand in the lamplight by the empty bench."
             ]
           }
         ],
@@ -1945,7 +1964,7 @@
           "id": "the-stop",
           "kind": "look",
           "title": "The empty stop",
-          "line": 20,
+          "line": 36,
           "text": "A Tram Family recruit knows, with no roll, that the stop is never empty at that hour.",
           "gets": "Whoever takes the tram sees nobody get on at the stop for the temples, and four people get off who have not slept."
         }
@@ -1959,7 +1978,7 @@
         {
           "id": "on",
           "title": "On to the gate",
-          "line": 28,
+          "line": 44,
           "looksLike": "The tram has passed the temples.",
           "becomes": null,
           "effects": [],
@@ -1971,10 +1990,10 @@
       "objectives": [],
       "stage": [],
       "rooms": null,
-      "notes": "The four who have not slept are felt, not cards: nobody is on the tram stage, so stepping off is yours to tell. Whoever is beside a recruit, for the one question, is another recruit on the tram, if any: nobody else on it is a card, and nobody on it says why the stop is empty. Nobody learns why the stop is empty. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
+      "notes": "The four who have not slept are felt, not cards: nobody is on the tram stage, so stepping off is yours to tell. Whoever is beside a recruit, for the one question, is another recruit, or anybody the read-aloud puts on the tram: the conductor, the schoolchildren, the fishwife, the two clerks or the porter. None of them is a card, and nobody on it says why the stop is empty. Nobody learns why the stop is empty. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
       "file": "gm-book/b1c1e1/12-tram.md",
-      "source": "---\nid: b1c1e1s2-tram\ntitle: The Road In · The tram\nshape: speech\nminutes: 2\nbackdrop: b1c1e1s2-tram\nwhere: The tram, past the stop for the temples at the foot of the hill.\nclock: day 1, morning\n---\n\nThe point: The tram's road: nobody gets on at the stop for the temples, and four people get off who look as if they have not slept.\n\n## Open\n> On the tram, nobody gets on at the stop for the temples. Four people get off there, and they look as if they have not slept.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Look · The empty stop {#the-stop}\ngets: Whoever takes the tram sees nobody get on at the stop for the temples, and four people get off who have not slept.\nA Tram Family recruit knows, with no roll, that the stop is never empty at that hour.\n\n## Secrets\n- Who the four at the temple stop are. The Dreamer has just rung, so the hill's people have stayed up the hill to listen, and nobody boards there. The four who get off are people from the city who heard it too, and have not slept, and have come up to listen with them.\n\n## Landings\n### On to the gate {#on}\nlooks like: The tram has passed the temples.\ntold: The tram runs on into the city, and the road goes on to the causeway gate.\n\n## Notes\nThe four who have not slept are felt, not cards: nobody is on the tram stage, so stepping off is yours to tell. Whoever is beside a recruit, for the one question, is another recruit on the tram, if any: nobody else on it is a card, and nobody on it says why the stop is empty. Nobody learns why the stop is empty. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
-      "sourceHash": "8a35b0a7e056a169"
+      "source": "---\nid: b1c1e1s2-tram\ntitle: The Road In · The tram\nshape: speech\nminutes: 4\nbackdrop: b1c1e1s2-tram\nwhere: The tram, past the stop for the temples at the foot of the hill.\nclock: day 1, morning\n---\n\nThe point: The tram's road: nobody gets on at the stop for the temples, and four people get off who look as if they have not slept.\n\n## Open\n> The tram runs in towards the city under its wire. It is a green car with a brass rail round each platform, and its pole hisses along the wire overhead, throwing off a blue spark at every join. Inside, the seats are slatted wood, worn pale where people sit, and leather straps hang from a rail for whoever has to stand. You are aboard with the morning crowd. There are schoolchildren in caps, their satchels full of cram-school books, a fishwife with an empty basket on her knee, two clerks reading one newspaper between them, and a porter asleep with his mouth open. The conductor works his way down the car with a ticket punch on a strap round his neck, and calls each stop as it comes.\n>\n> The tram turns away from the water, and climbs. The streets thin out into lanes, and then the lanes give way to trees. The rails curve along a wooded hillside, with the drop on one side and the slope on the other, and the light under the cedars is still blue, as if the morning had not reached it yet. The wheels squeal on the bend. The porter wakes, looks out, and shuts his eyes again.\n>\n> *Temples,* the conductor calls. *Stop for the temples.*\n>\n> The schoolchildren shuffle along their seats without being asked, to make room. The fishwife lifts her basket off the bench beside her and holds it against her chest. The conductor steps down onto the platform and puts his hand out to the rail, ready to help people up.\n>\n> The tram stops beside a small wooden shelter. It has a bench, and one lamp lit under its roof. Behind it, tall stone steps climb the hill into the trees, and high above, among the trunks, there are lit windows. The bench is empty, and so is the pavement. Nobody is waiting at all.\n>\n> The conductor stays where he is, with his hand on the rail, and looks up the steps. The schoolchildren stop whispering. The fishwife puts her basket down again, slowly, on the seat she cleared for it.\n>\n> Four people get off.\n>\n> They come down from the back platform one at a time and stand on the pavement under the lamp. Their coats are creased, as if they had been slept in, though none of them looks as if they have slept. One holds a paper bag that has not been opened. One rubs his eyes with the heels of both hands. Nobody speaks to anybody else.\n>\n> The conductor steps back up onto the platform. *Hold tight,* he says, and the tram moves off along the hillside, with nobody aboard from that stop. Behind it, the four stand in the lamplight by the empty bench.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Look · The empty stop {#the-stop}\ngets: Whoever takes the tram sees nobody get on at the stop for the temples, and four people get off who have not slept.\nA Tram Family recruit knows, with no roll, that the stop is never empty at that hour.\n\n## Secrets\n- Who the four at the temple stop are. The Dreamer has just rung, so the hill's people have stayed up the hill to listen, and nobody boards there. The four who get off are people from the city who heard it too, and have not slept, and have come up to listen with them.\n\n## Landings\n### On to the gate {#on}\nlooks like: The tram has passed the temples.\ntold: The tram runs on into the city, and the road goes on to the causeway gate.\n\n## Notes\nThe four who have not slept are felt, not cards: nobody is on the tram stage, so stepping off is yours to tell. Whoever is beside a recruit, for the one question, is another recruit, or anybody the read-aloud puts on the tram: the conductor, the schoolchildren, the fishwife, the two clerks or the porter. None of them is a card, and nobody on it says why the stop is empty. Nobody learns why the stop is empty. A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
+      "sourceHash": "cb331ce1b1fa508c"
     },
     {
       "id": "b1c1e1s2-train",
@@ -1983,7 +2002,7 @@
       "shape": [
         "talk"
       ],
-      "minutes": 3,
+      "minutes": 4,
       "where": "The train in from the country, to the city station, then the causeway train.",
       "when": null,
       "clock": {
@@ -2005,7 +2024,13 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "On the train, an old orc who once served in the garrison is telling the whole carriage what he thinks. The Directorate, he says, is a foreign army in the harbour. All it ever did was shoot a woman in Bell Street last spring, and call it a séance."
+              "The train comes in from the country along the shore. It is an old carriage, all warm brown wood, with long benches facing one another and big windows on both sides. On the sea side the sun is low and bright, and it comes in across the floor in long gold bars that slide over the boards every time the line bends. On the other side, through the windows, the first roofs of the city go by: grey tile and black, close packed, with washing hung between them and smoke going straight up out of their chimneys.",
+              "You are in the carriage, and so is an old orc. He is big, grey-green and grizzled, and his tusks are yellow at the tips. He sits square on his bench in a heavy dark greatcoat buttoned to the throat, with a scarf wound round his neck and a medal ribbon on his chest, faded nearly white. His hands rest flat on his knees. He has been talking since the last station, loud enough to carry over the wheels, in the voice of a man who once gave orders on a parade ground and has never lowered it since.",
+              "The seats nearest him have emptied. A newspaper lies folded on one, and a canvas bag on another, and their owners are standing at the far end of the carriage, by the door, looking out of the window as though the view were very interesting. A mother has her small son on her lap with her hand over his ear. A man in a good suit is reading the same page of his book that he was reading two stations ago.",
+              "Out on the sea side the harbour opens up, flat and shining. Cranes stand along the quays with their arms raised, black against the sun, and beyond them, out on the water, the island lies at the end of its causeway.",
+              "The orc lifts one hand off his knee, and points through the glass at it.",
+              "*I served in the garrison,* he says. *Twenty years. I know what an army looks like, and that is one. A foreign army, sitting in our harbour, eating our rice. And what has it ever done for this city? I'll tell you. Last spring it went into Bell Street and shot a woman dead. And then it called it a séance.*",
+              "He puts his hand back on his knee. The wheels rattle over a join in the rails, and the gold bars of sunlight slide across the floor. Nobody in the carriage answers him."
             ]
           }
         ],
@@ -2025,7 +2050,7 @@
           "id": "ask-bragga",
           "kind": "talk",
           "title": "Ask the old soldier",
-          "line": 21,
+          "line": 33,
           "text": null,
           "gets": "The Directorate: a foreign army in the harbour, which shot a woman in Bell Street last spring and called it a séance. Pressed, he only says it louder: he served in the garrison, and he knows. Nobody argues him round today.",
           "ask": "What do you ask the old soldier?"
@@ -2035,7 +2060,7 @@
         {
           "id": "bragga",
           "name": "Old Bragga",
-          "line": 26,
+          "line": 38,
           "here": "In the carriage, telling Bell Street as he knows it; the carriage is felt by its noise.",
           "portrait": "portrait-8081dc02"
         }
@@ -2048,7 +2073,7 @@
         {
           "id": "heard-out",
           "title": "Heard out",
-          "line": 37,
+          "line": 49,
           "looksLike": "A recruit heard him out, which nobody has done in years.",
           "becomes": null,
           "effects": [
@@ -2064,7 +2089,7 @@
         {
           "id": "told-wrong",
           "title": "Told he is wrong",
-          "line": 42,
+          "line": 54,
           "looksLike": "A recruit told him he is wrong.",
           "becomes": null,
           "effects": [
@@ -2080,7 +2105,7 @@
         {
           "id": "nobody-spoke",
           "title": "Nobody spoke",
-          "line": 47,
+          "line": 59,
           "looksLike": "Nobody asked him anything.",
           "becomes": null,
           "effects": [],
@@ -2094,15 +2119,15 @@
         {
           "id": "bragga-seance",
           "lever": null,
-          "label": "The old soldier: \"and called it a séance.\"",
-          "line": 34
+          "label": "The old soldier: \"And then it called it a séance.\"",
+          "line": 46
         }
       ],
       "rooms": null,
       "notes": "A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
       "file": "gm-book/b1c1e1/13-train.md",
-      "source": "---\nid: b1c1e1s2-train\ntitle: The Road In · The train\nshape: talk\nminutes: 3\nbackdrop: b1c1e1s2-train\nwhere: The train in from the country, to the city station, then the causeway train.\nclock: day 1, morning\ncast: bragga\n---\n\nThe point: The train's road: an old soldier tells the carriage the city's version of Bell Street, nearly right and entirely wrong, planted in the first hour so the players feel the difference when they learn what happened.\n\n## Open\n> On the train, an old orc who once served in the garrison is telling the whole carriage what he thinks. The Directorate, he says, is a foreign army in the harbour. All it ever did was shoot a woman in Bell Street last spring, and call it a séance.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the old soldier {#ask-bragga}\nask: What do you ask the old soldier?\ngets: The Directorate: a foreign army in the harbour, which shot a woman in Bell Street last spring and called it a séance. Pressed, he only says it louder: he served in the garrison, and he knows. Nobody argues him round today.\n\n## People\n### Old Bragga {#bragga}\nhere: In the carriage, telling Bell Street as he knows it; the carriage is felt by its noise.\nportrait: portrait-8081dc02\n\n## Secrets\n- He has it nearly right and entirely wrong, and his is the version the city tells.\n\n## Stage\n- bragga-seance: The old soldier: \"and called it a séance.\"\n\n## Landings\n### Heard out {#heard-out}\nlooks like: A recruit heard him out, which nobody has done in years.\nbecomes: [bragga +1]\ntold: The train comes in to the city station, and from there the causeway train takes you on to the gate.\n\n### Told he is wrong {#told-wrong}\nlooks like: A recruit told him he is wrong.\nbecomes: [bragga -1]\ntold: The train comes in to the city station, and from there the causeway train takes you on to the gate.\n\n### Nobody spoke {#nobody-spoke}\nlooks like: Nobody asked him anything.\ntold: The train comes in to the city station, and from there the causeway train takes you on to the gate.\n\n## Notes\nA hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
-      "sourceHash": "bf29f51d7cb7cf3e"
+      "source": "---\nid: b1c1e1s2-train\ntitle: The Road In · The train\nshape: talk\nminutes: 4\nbackdrop: b1c1e1s2-train\nwhere: The train in from the country, to the city station, then the causeway train.\nclock: day 1, morning\ncast: bragga\n---\n\nThe point: The train's road: an old soldier tells the carriage the city's version of Bell Street, nearly right and entirely wrong, planted in the first hour so the players feel the difference when they learn what happened.\n\n## Open\n> The train comes in from the country along the shore. It is an old carriage, all warm brown wood, with long benches facing one another and big windows on both sides. On the sea side the sun is low and bright, and it comes in across the floor in long gold bars that slide over the boards every time the line bends. On the other side, through the windows, the first roofs of the city go by: grey tile and black, close packed, with washing hung between them and smoke going straight up out of their chimneys.\n>\n> You are in the carriage, and so is an old orc. He is big, grey-green and grizzled, and his tusks are yellow at the tips. He sits square on his bench in a heavy dark greatcoat buttoned to the throat, with a scarf wound round his neck and a medal ribbon on his chest, faded nearly white. His hands rest flat on his knees. He has been talking since the last station, loud enough to carry over the wheels, in the voice of a man who once gave orders on a parade ground and has never lowered it since.\n>\n> The seats nearest him have emptied. A newspaper lies folded on one, and a canvas bag on another, and their owners are standing at the far end of the carriage, by the door, looking out of the window as though the view were very interesting. A mother has her small son on her lap with her hand over his ear. A man in a good suit is reading the same page of his book that he was reading two stations ago.\n>\n> Out on the sea side the harbour opens up, flat and shining. Cranes stand along the quays with their arms raised, black against the sun, and beyond them, out on the water, the island lies at the end of its causeway.\n>\n> The orc lifts one hand off his knee, and points through the glass at it.\n>\n> *I served in the garrison,* he says. *Twenty years. I know what an army looks like, and that is one. A foreign army, sitting in our harbour, eating our rice. And what has it ever done for this city? I'll tell you. Last spring it went into Bell Street and shot a woman dead. And then it called it a séance.*\n>\n> He puts his hand back on his knee. The wheels rattle over a join in the rails, and the gold bars of sunlight slide across the floor. Nobody in the carriage answers him.\n\n### Then say\n- You may ask one question of whoever is beside you.\n\n## Levers\n### Talk · Ask the old soldier {#ask-bragga}\nask: What do you ask the old soldier?\ngets: The Directorate: a foreign army in the harbour, which shot a woman in Bell Street last spring and called it a séance. Pressed, he only says it louder: he served in the garrison, and he knows. Nobody argues him round today.\n\n## People\n### Old Bragga {#bragga}\nhere: In the carriage, telling Bell Street as he knows it; the carriage is felt by its noise.\nportrait: portrait-8081dc02\n\n## Secrets\n- He has it nearly right and entirely wrong, and his is the version the city tells.\n\n## Stage\n- bragga-seance: The old soldier: \"And then it called it a séance.\"\n\n## Landings\n### Heard out {#heard-out}\nlooks like: A recruit heard him out, which nobody has done in years.\nbecomes: [bragga +1]\ntold: The train comes in to the city station, and from there the causeway train takes you on to the gate.\n\n### Told he is wrong {#told-wrong}\nlooks like: A recruit told him he is wrong.\nbecomes: [bragga -1]\ntold: The train comes in to the city station, and from there the causeway train takes you on to the gate.\n\n### Nobody spoke {#nobody-spoke}\nlooks like: Nobody asked him anything.\ntold: The train comes in to the city station, and from there the causeway train takes you on to the gate.\n\n## Notes\nA hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
+      "sourceHash": "7a948c7ba5d21230"
     },
     {
       "id": "b1c1e1s2-home",
@@ -2125,7 +2150,7 @@
       ],
       "next": null,
       "status": "drafted",
-      "point": "The road from home: a recruit who lives in Kurose has the letter on the mat, and somebody at home with an opinion about it. That player is the table's ear for the bells.",
+      "point": "The road from home: a recruit who lives in Kurose, their letter where they left it last night, and somebody at home with an opinion about this morning. That player is the table's ear for the bells.",
       "because": [],
       "open": {
         "read": [
@@ -2133,15 +2158,26 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "The letter is on the mat, and somebody at home has an opinion about it."
+              "You are at home, in Kurose, on the morning you report.",
+              "The house is wooden, like the others in the street. Inside the front door a step goes up into a corridor of paper screens, and warm light comes through them from the back of the house, where somebody is already up. The boards smell of beeswax and of the morning's rice. A kettle is ticking as it cools. A pair of slippers stands on the step, side by side, toes to the door.",
+              "Outside, the street is waking. Shutters bang open along it, and a bicycle bell rings as somebody goes down the hill to work. Next door's bag stands beside next door's step, the same as every morning, with its strap buckled.",
+              "Your letter is where you left it last night.",
+              "Behind the paper screens a footstep crosses the boards, and stops in the corridor. Whoever it is knows what morning this is.",
+              "Somebody at home has an opinion about it."
             ]
           }
         ],
-        "notes": [],
+        "notes": [
+          "Whoever comes from home. Their letter is where they left it last night, as their player said in the Mind's Eye, and somebody at home has an opinion about this morning. From now on that player is the table's ear for the bells."
+        ],
         "flow": [
           {
             "kind": "read",
             "id": "read-1"
+          },
+          {
+            "kind": "note",
+            "text": "Whoever comes from home. Their letter is where they left it last night, as their player said in the Mind's Eye, and somebody at home has an opinion about this morning. From now on that player is the table's ear for the bells."
           }
         ],
         "say": [
@@ -2153,7 +2189,7 @@
           "id": "the-opinion",
           "kind": "talk",
           "title": "Somebody with an opinion",
-          "line": 21,
+          "line": 33,
           "text": null,
           "gets": "A card the player names: who they are, and what they think of the letter. Nothing is rolled.",
           "ask": "Who at home has an opinion about the letter, and what is it?"
@@ -2163,8 +2199,8 @@
         {
           "id": "home-opinion",
           "name": "Somebody with an opinion",
-          "line": 26,
-          "here": "At home, with the letter on the mat: the player names them.",
+          "line": 38,
+          "here": "At home, behind the paper screens: the footstep that stops in the corridor. The player names them.",
           "portrait": "generic-coat"
         }
       ],
@@ -2174,7 +2210,7 @@
         {
           "id": "the-ear",
           "title": "The ear for the bells",
-          "line": 34,
+          "line": 46,
           "looksLike": "A recruit came in from their home in Kurose.",
           "becomes": "That player is the table's ear for the bells, all Book long.",
           "effects": [
@@ -2189,7 +2225,7 @@
         {
           "id": "nobody-home",
           "title": "Nobody lives here",
-          "line": 39,
+          "line": 51,
           "looksLike": "No recruit lives in Kurose.",
           "becomes": "The ear for the bells is whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a Temple-Hill Child; failing those, whoever chooses to learn.",
           "effects": [
@@ -2208,15 +2244,15 @@
         {
           "id": "letter-on-the-mat",
           "lever": null,
-          "label": "The letter on the mat.",
-          "line": 31
+          "label": "The letter where it was left last night, and the footstep that stops in the corridor.",
+          "line": 43
         }
       ],
       "rooms": null,
-      "notes": "A hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
+      "notes": "The house is the Slope's kind, wooden, with a corridor of paper screens. If the player said at the Induction where their recruit lives, fit the house to that.\n\nA hidden recruit's glamour itches as they cross the causeway: say it to that player alone.",
       "file": "gm-book/b1c1e1/14-home.md",
-      "source": "---\nid: b1c1e1s2-home\ntitle: The Road In · From home\nshape: talk\nminutes: 3\nbackdrop: b1c1e1s2-home\nwhere: The recruit's own home in Kurose, with no place on the map.\nclock: day 1, morning\ncast: home-opinion\n---\n\nThe point: The road from home: a recruit who lives in Kurose has the letter on the mat, and somebody at home with an opinion about it. That player is the table's ear for the bells.\n\n## Open\n> The letter is on the mat, and somebody at home has an opinion about it.\n\n### Then say\n- Who is it at home, and what is their opinion?\n\n## Levers\n### Talk · Somebody with an opinion {#the-opinion}\nask: Who at home has an opinion about the letter, and what is it?\ngets: A card the player names: who they are, and what they think of the letter. Nothing is rolled.\n\n## People\n### Somebody with an opinion {#home-opinion}\nhere: At home, with the letter on the mat: the player names them.\nportrait: generic-coat\n\n## Stage\n- letter-on-the-mat: The letter on the mat.\n\n## Landings\n### The ear for the bells {#the-ear}\nlooks like: A recruit came in from their home in Kurose.\nbecomes: That player is the table's ear for the bells, all Book long. [+ear-for-the-bells]\ntold: Then out of the door, and the road goes on to the causeway gate.\n\n### Nobody lives here {#nobody-home}\nlooks like: No recruit lives in Kurose.\nbecomes: The ear for the bells is whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a Temple-Hill Child; failing those, whoever chooses to learn. [+ear-for-the-bells]\ntold: Every road ends at the causeway gate.\n\n## Notes\nA hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
-      "sourceHash": "a578d3c113c4babd"
+      "source": "---\nid: b1c1e1s2-home\ntitle: The Road In · From home\nshape: talk\nminutes: 3\nbackdrop: b1c1e1s2-home\nwhere: The recruit's own home in Kurose, with no place on the map.\nclock: day 1, morning\ncast: home-opinion\n---\n\nThe point: The road from home: a recruit who lives in Kurose, their letter where they left it last night, and somebody at home with an opinion about this morning. That player is the table's ear for the bells.\n\n## Open\n> You are at home, in Kurose, on the morning you report.\n>\n> The house is wooden, like the others in the street. Inside the front door a step goes up into a corridor of paper screens, and warm light comes through them from the back of the house, where somebody is already up. The boards smell of beeswax and of the morning's rice. A kettle is ticking as it cools. A pair of slippers stands on the step, side by side, toes to the door.\n>\n> Outside, the street is waking. Shutters bang open along it, and a bicycle bell rings as somebody goes down the hill to work. Next door's bag stands beside next door's step, the same as every morning, with its strap buckled.\n>\n> Your letter is where you left it last night.\n>\n> Behind the paper screens a footstep crosses the boards, and stops in the corridor. Whoever it is knows what morning this is.\n>\n> Somebody at home has an opinion about it.\n\nWhoever comes from home. Their letter is where they left it last night, as their player said in the Mind's Eye, and somebody at home has an opinion about this morning. From now on that player is the table's ear for the bells.\n\n### Then say\n- Who is it at home, and what is their opinion?\n\n## Levers\n### Talk · Somebody with an opinion {#the-opinion}\nask: Who at home has an opinion about the letter, and what is it?\ngets: A card the player names: who they are, and what they think of the letter. Nothing is rolled.\n\n## People\n### Somebody with an opinion {#home-opinion}\nhere: At home, behind the paper screens: the footstep that stops in the corridor. The player names them.\nportrait: generic-coat\n\n## Stage\n- letter-on-the-mat: The letter where it was left last night, and the footstep that stops in the corridor.\n\n## Landings\n### The ear for the bells {#the-ear}\nlooks like: A recruit came in from their home in Kurose.\nbecomes: That player is the table's ear for the bells, all Book long. [+ear-for-the-bells]\ntold: Then out of the door, and the road goes on to the causeway gate.\n\n### Nobody lives here {#nobody-home}\nlooks like: No recruit lives in Kurose.\nbecomes: The ear for the bells is whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a Temple-Hill Child; failing those, whoever chooses to learn. [+ear-for-the-bells]\ntold: Every road ends at the causeway gate.\n\n## Notes\nThe house is the Slope's kind, wooden, with a corridor of paper screens. If the player said at the Induction where their recruit lives, fit the house to that.\n\nA hidden recruit's glamour itches as they cross the causeway: say it to that player alone.\n",
+      "sourceHash": "8a4cfe5fcf388e14"
     },
     {
       "id": "b1c1e1s3-intake-medicals",

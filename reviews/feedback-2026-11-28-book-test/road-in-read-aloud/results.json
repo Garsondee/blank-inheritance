@@ -1,0 +1,58 @@
+[
+  {
+    "id": "b1c1e1s2-roads",
+    "title": "9The Road In · Five roads",
+    "runtime": "3 min",
+    "reads": 3,
+    "first": "It is reporting morning.",
+    "last": "ad. Every one of them ends at the causeway gate, before eight o'clock."
+  },
+  {
+    "id": "b1c1e1s2-ferry",
+    "title": "10The Road In · The ferry",
+    "runtime": "5 min",
+    "reads": 9,
+    "first": "The morning ferry is crowded to the rails. Its engine thuds away under",
+    "last": "digs into the water, and the tug swings away from the point, and runs."
+  },
+  {
+    "id": "b1c1e1s2-lorry",
+    "title": "11The Road In · The lorry",
+    "runtime": "4 min",
+    "reads": 8,
+    "first": "The carriers on the hill road give recruits a lift, and one of their l",
+    "last": "eant looks up at the hill. Then he looks down at the slip in his hand."
+  },
+  {
+    "id": "b1c1e1s2-tram",
+    "title": "12The Road In · The tram",
+    "runtime": "4 min",
+    "reads": 9,
+    "first": "The tram runs in towards the city under its wire. It is a green car wi",
+    "last": "t stop. Behind it, the four stand in the lamplight by the empty bench."
+  },
+  {
+    "id": "b1c1e1s2-train",
+    "title": "13The Road In · The train",
+    "runtime": "4 min",
+    "reads": 7,
+    "first": "The train comes in from the country along the shore. It is an old carr",
+    "last": "f sunlight slide across the floor. Nobody in the carriage answers him."
+  },
+  {
+    "id": "b1c1e1s2-home",
+    "title": "14The Road In · From home",
+    "runtime": "3 min",
+    "reads": 6,
+    "first": "You are at home, in Kurose, on the morning you report.",
+    "last": "Somebody at home has an opinion about it."
+  },
+  {
+    "id": "e0:e0-the-induction",
+    "title": "1The Induction",
+    "runtime": "180 min",
+    "reads": 10,
+    "first": "How long. The adventure runs on Monday evenings, for about four or fiv",
+    "last": "pes for here and what they fear, and will ask again at each new level."
+  }
+]

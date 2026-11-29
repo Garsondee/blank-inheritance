@@ -2,7 +2,7 @@
 id: b1c1e1s2-ferry
 title: The Road In · The ferry
 shape: talk
-minutes: 4
+minutes: 5
 backdrop: b1c1e1s2-ferry
 where: The morning ferry across the bay, to the ferry terminal.
 clock: day 1, morning
@@ -12,13 +12,23 @@ cast: saba, seasick-knight
 The point: The ferry's road: a deckhand who names everything from the rail, a seasick knight coming home, who asks the way to the end of the world, a bell for something arriving, and a dark tug tipping three crates off the island's point.
 
 ## Open
-> On the ferry, a deckhand calls out the name of everything you pass. He is an athamaru, one of the fish-folk.
+> The morning ferry is crowded to the rails. Its engine thuds away under the deck boards, its stack lays a long stripe of coal smoke back across the water, and every bench, coil of rope and upturned bucket aboard has somebody sitting on it. You are among them.
 >
-> A seasick knight asks him which way the end of the world is, and he points her at the hiring hall.
+> Most of the people on this ferry are freelances. They have come from all over the world to be here when it ends, and to fight it, and every one of them has brought something to fight it with. A dwarf sleeps sitting up, with a halberd across her knees. Two young men in matching green coats share one rifle in an oilcloth case, and argue in low voices about which of them gets to carry it ashore. Somebody has wrapped a greatsword in a blanket and tied it up with string, and its hilt sticks out of the bundle beside its owner's ear. At the stern an elf is oiling a crossbow, one part at a time, while the deck lifts and drops under him. The air smells of salt and coal smoke and gun oil, and of fried fish from a paper bag that somebody is eating breakfast out of.
 >
-> As the ferry clears the breakwater, a bell rings on the hill. *That one is the Dreamer,* he says, *for something arriving. That will be us.*
+> At the rail stands a deckhand, an athamaru, one of the fish-folk. A fin runs along the crown of his head, and it lifts and flattens in the wind. His skin is the blue-green of wet slate, and he wears a cream shirt with the sleeves rolled and a brown neckerchief. He calls out the name of everything the ferry passes, loud and flat, the way a tram conductor calls the stops. *Lighthouse. Breakwater. Shipyards, port side.* He points across the water at the black island. *The Rock, and its causeway.* He points over the city to the steep hill crowded with temple roofs. *Temple hill.*
 >
-> Off the island's point a dark tug tips three crates into the water and runs.
+> Further along the rail, a knight is being sick over the side, with her visor up. Her armour is good steel gone dull with salt, under a long pale cloak. When she can, she straightens up, and wipes her mouth on the back of her gauntlet.
+>
+> *Which way is the end of the world?* she asks.
+>
+> The deckhand does not turn his head. He points ahead, along the waterfront, to a long hall with its doors already open. *Hiring hall,* he says. The knight nods to him, and bends over the rail again.
+>
+> The ferry clears the end of the breakwater, and the swell falls away behind it into flat harbour water. As it does, a bell rings on the hill. It comes clear across the water from the temple hill, one bell alone, over the thud of the engine.
+>
+> The deckhand stops calling. He stands with his head on one side and listens until it is done, and then he says: *That one is the Dreamer, for something arriving. That will be us.*
+>
+> Back across the water, off the island's point, a dark tug lies close in under the rocks. It is low and broad, with a squat black stack, and a small figure stands at its wheel. Three crates go over its side, one after another, and three splashes go up white against the black rock. Then the stack puffs out a burst of smoke, the stern digs into the water, and the tug swings away from the point, and runs.
 
 ### Then say
 - You may ask one question of whoever is beside you.
@@ -40,7 +50,7 @@ here: At the rail, naming every bell and the harbour.
 portrait: portrait-bc7f2213
 
 ### The seasick knight {#seasick-knight}
-here: At the rail, asking which way the end of the world is, and about to be sick.
+here: At the rail, being sick with her visor up; she asks which way the end of the world is, and bends over the rail again.
 portrait: portrait-c06f9a67
 
 ## Secrets
