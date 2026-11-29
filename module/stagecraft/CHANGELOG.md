@@ -4,6 +4,16 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.27.0 — 2026-11-29
+
+**The Luck Throw's music, and the hook `stagecraft.luckHush`.** Her word after trying it with its sounds: "fade down the
+music playing in the scene during the Fade to black and slowly fade in quietly the music I've downloaded". As the curtain
+falls, Foundry's music and ambience channels fade to silence, and `stagecraft.luckHush` (`{ hushed, seconds }`) asks any
+module with sound of its own to do the same; once the wheel shows, its own loop (the cue `luck-music` in
+`assets/luck/sounds.json`) fades in over four seconds, quiet, under the effects; on close it fades out, and as the curtain
+lifts the scene comes back to each player's own volume. The spin also starts the moment the wheel is let go (it waited a
+quarter second before), and a screen that hears of it late eases onto it.
+
 ## 0.26.0 — 2026-11-29
 
 **Luck Throws.** `api.luck.choose()`, `start(player, ask)` and `close()`, and the hook `stagecraft.luckThrow`. A GM's

@@ -197,6 +197,33 @@ export function ledState(entry, { gm = false, known = null } = {}) {
 /** Did this gem light up a moment ago? Then it plays its arrival, once. */
 export const isFresh = (entry, now, ms = FRESH_MS) => Boolean(entry?.at) && now - entry.at >= 0 && now - entry.at < ms;
 
+/**
+ * A check left open longer than an evening is stale: nobody closed it, and it must not greet anyone again. Found
+ * 2026-11-29, her word: a check window "every time a player logs in", from a check left standing in the world.
+ */
+export const CHECK_STALE_MS = 4 * 60 * 60 * 1000;
+
+/** Is this open check stale at `now`? A check with no time it was opened (made before openedAt) is. */
+export function checkIsStale(session, now, ms = CHECK_STALE_MS) {
+  if (!session) return false;
+  const at = Number(session.openedAt) || 0;
+  return !at || now - at > ms;
+}
+
+/**
+ * What a screen does with the check standing open when it arrives (logs in or reloads):
+ *   "close" the active GM closes a stale one (its rolls go in the log);
+ *   "show"  a GM gets their window on a live one, so a check nobody can see is never left open;
+ *   "open"  a player gets theirs back, only on a live one with a GM in the world to run it;
+ *   "none"  otherwise.
+ */
+export function onArrival(session, { now, isGM = false, isActiveGM = false, gmPresent = false } = {}) {
+  if (!session) return "none";
+  const stale = checkIsStale(session, now);
+  if (isGM) return stale ? (isActiveGM ? "close" : "none") : "show";
+  return !stale && gmPresent ? "open" : "none";
+}
+
 /** Did everyone asked roll? */
 export function allIn(session) {
   if (!session?.asked?.length) return false;

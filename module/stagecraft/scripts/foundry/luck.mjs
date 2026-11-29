@@ -14,9 +14,10 @@
  */
 
 import { openChannel } from "./socket.mjs";
-import { OUTCOMES, RATING_WORDS, arrange, spinOf, mayAct, makesMacro } from "../core/luck.mjs";
+import { OUTCOMES, RATING_WORDS, CURTAIN, CUE_LEVEL, MUSIC, arrange, spinOf, mayAct, makesMacro } from "../core/luck.mjs";
 import { LuckWheel } from "../render/luck-wheel.mjs";
 import { cover } from "./cover.mjs";
+import { hush, musicIn, musicOut } from "./luck-music.mjs";
 
 const NS = "stagecraft";
 const CUES = `modules/${NS}/assets/luck`;
@@ -117,7 +118,7 @@ async function open(m) {
   await Promise.all([loadSounds(), document.fonts?.load?.('700 40px "Modesto Condensed"').catch(() => {})]);
   const wheel = new LuckWheel({
     outcomes: m.outcomes, player: { id: m.player, name: m.name, colour: m.colour }, ask: m.ask ?? "",
-    thrower: game.user.id === m.player, isGM: !!game.user.isGM, now, words: say, sound: play,
+    thrower: game.user.id === m.player, isGM: !!game.user.isGM, now, words: say, sound: cue,
     onHold: (turn) => send({ type: "wheel", op: "hold", id: m.id, turn }),
     onHand: (x, y, grip) => send({ type: "wheel", op: "hand", id: m.id, x, y, grip: !!grip }),
     onThrow: (spin) => throwIt(m, wheel, spin),
@@ -129,7 +130,8 @@ async function open(m) {
   // the stage beneath rests while the wheel is up: drawn unseen, it made the wheel slow and jerky (2026-11-29)
   const uncover = cover();
   const dispose = wheel.dispose.bind(wheel);
-  wheel.dispose = () => { uncover(); dispose(); };
+  // the scene's own sound comes back as the curtain lifts, whatever put the wheel away
+  wheel.dispose = () => { uncover(); musicOut(); hush(false, MUSIC.back); dispose(); };
   wheel.root.dataset.luck = m.id;          // for checks (tools/stagecraft/luck-rig-check.mjs)
   current = { id: m.id, player: m.player, wheel, outcomes: m.outcomes };
   // tidied away once the curtain has lifted again
@@ -141,7 +143,9 @@ async function open(m) {
 
 /** A spin, sent to every screen as its numbers and played here too, all from the same moment on the server's clock. */
 function throwIt(m, wheel, spin) {
-  const message = { type: "wheel", op: "spin", id: m.id, spin, at: now() + 0.25 };
+  // from the moment of letting go: a lead here froze the wheel on the thrower's screen (her word, 2026-11-29: "the moment it
+  // starts to spin it spends time frozen first"); the screens that hear it late catch up smoothly (LuckWheel#throw)
+  const message = { type: "wheel", op: "spin", id: m.id, spin, at: now() };
   send(message);
   wheel.throw(spin, message.at);
 }
@@ -172,12 +176,27 @@ async function loadSounds() {
   return sounds;
 }
 
+/**
+ * A moment in the wheel, on this screen: its sound, and the music round it. The curtain falling hushes the scene; the wheel
+ * shown brings its music in; the wheel put away takes it out (her word, 2026-11-29: "fade down the music playing in the scene during the Fade to black and slowly fade in quietly the music I've downloaded").
+ */
+function cue(name) {
+  if (name === "luck-curtain") hush(true, CURTAIN.down);
+  else if (name === "luck-reveal") musicIn(sounds?.["luck-music"] ? `${CUES}/${sounds["luck-music"]}` : null, interfaceVolume());
+  else if (name === "luck-close") musicOut();
+  play(name);
+}
+
+function interfaceVolume() {
+  try { return Number(game.settings.get("core", "globalInterfaceVolume") ?? 0.5); } catch { return 0.5; }
+}
+
 /** Play a cue on this screen alone (every screen plays its own, in time with its own wheel). */
 function play(cue) {
   const file = sounds?.[cue];
   if (!file) return;
   try {
-    const volume = 0.8 * (game.settings.get("core", "globalInterfaceVolume") ?? 0.5);
+    const volume = CUE_LEVEL * interfaceVolume();
     foundry.audio.AudioHelper.play({ src: `${CUES}/${file}`, volume, loop: false }, false);
   } catch { /* a sound that cannot play is simply not heard */ }
 }

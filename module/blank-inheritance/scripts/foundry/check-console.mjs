@@ -27,6 +27,7 @@ import {
   STANDARD_DC,
   allIn,
   bankOrder,
+  onArrival,
   bankSlots,
   clearRoll,
   consoleRollOptions,
@@ -479,7 +480,30 @@ export function registerCheckConsoleConversation() {
       await writeSession(next);
     }).catch((err) => console.error("Blank Inheritance | The check console could not record that roll:", err));
   });
-  syncCheckConsoleWindows();
+  arriveAtCheckConsole();
+  // a player who came in before the GM gets the open check once a GM joins
+  Hooks.on("userConnected", (user, connected) => {
+    if (connected && user?.isGM && !game.user?.isGM) arriveAtCheckConsole();
+  });
+}
+
+/**
+ * This screen has just come in (a login or a reload) with a check perhaps standing open: core/check-console.mjs#onArrival
+ * says what to do. Until 2026-11-29 every arrival opened a player window on whatever check stood in the world, even one
+ * left open since an earlier evening, so a check nobody had asked for greeted every player at every login (her word:
+ * "every time a player logs in"), and the GM, whose window never came back, could not see it to close it.
+ */
+export function arriveAtCheckConsole() {
+  const session = currentCheck();
+  const action = onArrival(session, {
+    now: Date.now(),
+    isGM: !!game.user?.isGM,
+    isActiveGM: !!game.user?.isGM && (!game.users?.activeGM || game.users.activeGM.id === game.user.id),
+    gmPresent: !!game.users?.activeGM
+  });
+  if (action === "close") closeCheckConsole().catch((err) => console.error("Blank Inheritance | Could not close a stale check:", err));
+  else if (action === "show") showCheckConsole();
+  else if (action === "open") syncCheckConsoleWindows();
 }
 
 /* ------------------------------------------------------------------ */

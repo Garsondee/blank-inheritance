@@ -349,3 +349,33 @@ test("a scene's own DC for a way is what reset brings back, and an old session w
   assert.equal(hasWayDcs(old), false);
   assert.match(summaryLine("Hide", 15, [], [{ label: "Nature", dc: 15 }, { label: "Perception", dc: 18 }]), /Hide \(Nature DC 15, Perception DC 18\): nobody rolled\./);
 });
+
+// A check left open must not greet every player at every login (her word, 2026-11-29: a check window "every time a
+// player logs in"). What each screen does on arriving: core/check-console.mjs#onArrival.
+test("a check standing open greets nobody once stale, and the active GM closes it", async () => {
+  const { onArrival, checkIsStale, CHECK_STALE_MS } = await import("../module/blank-inheritance/scripts/core/check-console.mjs");
+  const now = 1_800_000_000_000;
+  const live = { id: "c1", openedAt: now - 60_000 };
+  const old = { id: "c2", openedAt: now - CHECK_STALE_MS - 1 };
+  const undated = { id: "c3" };
+  assert.equal(checkIsStale(live, now), false);
+  assert.equal(checkIsStale(old, now), true);
+  assert.equal(checkIsStale(undated, now), true, "a check with no time it was opened is stale");
+  // players
+  assert.equal(onArrival(live, { now, gmPresent: true }), "open", "a player reloading mid-check gets it back");
+  assert.equal(onArrival(live, { now, gmPresent: false }), "none", "no GM in the world: nobody to run it");
+  assert.equal(onArrival(old, { now, gmPresent: true }), "none", "a stale check never opens for a player");
+  assert.equal(onArrival(undated, { now, gmPresent: true }), "none");
+  // GMs
+  assert.equal(onArrival(old, { now, isGM: true, isActiveGM: true }), "close", "the active GM clears a stale check");
+  assert.equal(onArrival(old, { now, isGM: true, isActiveGM: false }), "none", "only the active GM writes");
+  assert.equal(onArrival(live, { now, isGM: true, isActiveGM: true }), "show", "a GM sees a check that stands open");
+  assert.equal(onArrival(null, { now, gmPresent: true }), "none");
+});
+
+test("arriving no longer opens a player window on whatever check stands in the world", () => {
+  const src = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../module/blank-inheritance/scripts/foundry/check-console.mjs"), "utf8");
+  const body = src.slice(src.indexOf("export function registerCheckConsoleConversation"), src.indexOf("export function arriveAtCheckConsole"));
+  assert.ok(body.includes("arriveAtCheckConsole();"), "the conversation's start goes through the arrival rules");
+  assert.ok(!/\n  syncCheckConsoleWindows\(\);\n\}/.test(body), "not straight to the player's window");
+});

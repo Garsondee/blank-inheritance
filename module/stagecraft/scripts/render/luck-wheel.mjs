@@ -20,6 +20,7 @@ export const RATING_COLOURS = Object.freeze({
 /** The colour of the words on each, so they read on it. */
 const INK = Object.freeze({ jackpot: "#2a1804" });
 const BULBS = 40;
+const CATCH_UP = 0.35;   // seconds a screen takes to ease onto a spin it heard of late
 const OPEN_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M20 70 C14 60 8 48 6 38 C4 31 11 28 15 34 L20 43 L20 12 C20 5 28 5 28 12 L28 34 L29 7 C29 0 37 0 37 7 L37 34 L38 10 C38 3 46 3 46 10 L46 36 L48 18 C48 11 56 11 56 18 L54 48 C53 58 48 66 44 70 Z\"/><path class=\"sl-cuff\" d=\"M19 64 L45 64 L44 72 L20 72 Z\"/></svg>";
 const GRIP_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M18 70 C12 62 9 52 10 42 C10 34 14 30 20 30 L22 24 C24 18 31 18 32 24 C34 18 41 18 42 24 C44 19 51 20 51 27 C55 26 58 30 57 36 L55 50 C54 59 49 66 45 70 Z\"/><path class=\"sl-knuckle\" d=\"M24 32 L24 40 M33 30 L33 39 M42 31 L42 40\"/><path class=\"sl-cuff\" d=\"M18 64 L46 64 L45 72 L19 72 Z\"/></svg>";
 
@@ -109,6 +110,10 @@ export class LuckWheel {
     if (this.spin) return;
     this.spin = spin;
     this.spinAt = at;
+    // the spin starts the moment it was let go; a screen that hears of it late, or showed the held wheel a little behind,
+    // eases from what it shows onto the spin's own path, never a jump (her word, 2026-11-29: "spends time frozen first")
+    const now = this.#clock();
+    this.catchUp = { gap: this.turn - turnAt(spin, Math.max(0, now - at)), from: now };
     this.held = null;
     this.heldTurn = null;
     this.heldTarget = null;
@@ -495,10 +500,16 @@ export class LuckWheel {
     this.lastT = now;
     let speed = 0;
     let turn;
-    if (this.spin && now >= this.spinAt) {
-      const t = now - this.spinAt;
+    if (this.spin) {
+      // a spin due a moment ahead (a smoothed clock a hair behind) holds its first place, never falls back to the sway
+      const t = Math.max(0, now - this.spinAt);
       turn = turnAt(this.spin, t);
       speed = Math.abs((turnAt(this.spin, t + 0.02) - turn) / 0.02);
+      if (this.catchUp) {
+        const k = Math.min(1, (now - this.catchUp.from) / CATCH_UP);
+        turn += this.catchUp.gap * (1 - k) * (1 - k) * (1 - k);
+        if (k >= 1) this.catchUp = null;
+      }
       // as it settles, the flapper catches the last pin and the wheel rocks back a hair
       const after = t - this.spin.duration;
       if (after > 0 && after < 0.5) turn -= Math.sign(this.spin.distance) * (0.12 / this.n) * Math.sin(Math.PI * Math.min(1, after / 0.5)) * (1 - after / 0.5);

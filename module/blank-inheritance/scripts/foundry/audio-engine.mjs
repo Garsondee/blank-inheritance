@@ -42,6 +42,7 @@ const CONTEXT_BUS = Object.freeze({ music: "music", environment: "ambience", int
 const chains = new Map();
 let activeDucks = [];
 let installed = false;
+let hushed = false;   // Stagecraft's Luck Throw is up: every bus faded to silence (hushEngine)
 
 /* -------------------------------------------- */
 /*  Settings                                    */
@@ -209,6 +210,7 @@ export function uninstallAudioEngine() {
 
 /** Push a mix onto the nodes. Ramped, never stepped: a fader jump is a click. */
 export function applyMix(mix) {
+  if (hushed) return;   // the mix comes back as it stands when the hush lifts
   const m = normaliseMix(mix);
   for (const [name, busName] of Object.entries(CONTEXT_BUS)) {
     const chain = chains.get(name);
@@ -217,6 +219,28 @@ export function applyMix(mix) {
     const bedGain = busName ? busGain(m, busName) : 1;
     chain.bus.gain.setTargetAtTime(bedGain, now, 0.02);
     chain.stingBus.gain.setTargetAtTime(busName ? busGain(m, "stings") : 1, now, 0.02);
+  }
+}
+
+/**
+ * Fade every bus, beds, music stems and stings alike, to silence (true) or back to the GM's mix (false), over `seconds`.
+ * Stagecraft's Luck Throw asks for it as its curtain falls and lifts (the hook `stagecraft.luckHush`, answered in
+ * foundry/stagecraft-bridge.mjs); Stagecraft fades Foundry's own channels itself, but the stems and stings come in past
+ * them. Her word, 2026-11-29: "fade down the music playing in the scene during the Fade to black".
+ */
+export function hushEngine(on, seconds = 1) {
+  hushed = !!on;
+  const m = normaliseMix(currentMix());
+  for (const [name, busName] of Object.entries(CONTEXT_BUS)) {
+    const chain = chains.get(name);
+    if (!chain || !busName) continue;
+    const t = chain.ctx.currentTime;
+    const end = t + Math.max(0.05, Number(seconds) || 0);
+    for (const [param, to] of [[chain.bus.gain, hushed ? 0 : busGain(m, busName)], [chain.stingBus.gain, hushed ? 0 : busGain(m, "stings")]]) {
+      param.cancelScheduledValues(t);
+      param.setValueAtTime(param.value, t);
+      param.linearRampToValueAtTime(to, end);
+    }
   }
 }
 

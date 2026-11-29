@@ -1,7 +1,7 @@
 # Luck Throws: the prize wheel
 
 *Built 2026-11-29 from Ingram's message of the same day (rants archive). Stagecraft 0.26.0: `api.luck`, the hook
-`stagecraft.luckThrow`. Code: `scripts/core/luck.mjs` (pure), `scripts/render/luck-wheel.mjs` (on screen),
+`stagecraft.luckThrow`; 0.27.0 (the same day): its music, and the hook `stagecraft.luckHush`. Code: `scripts/core/luck.mjs` (pure), `scripts/render/luck-wheel.mjs` (on screen),
 `scripts/foundry/luck.mjs` (Foundry). Tests: `test/luck.test.mjs`; in Foundry, `tools/stagecraft/luck-rig-check.mjs`.*
 
 > I love the idea of 'Luck Throws' where a player asks to do something outside the rules and we roll dice to decide if
@@ -77,6 +77,20 @@ Cues, played on each screen in time with its own wheel, from `module/stagecraft/
 them in `sounds.json` (`"<cue>": "<file>"`); silent until then. The list went to the Boss for the Audio Technician:
 `luck-curtain`, `luck-reveal`, `luck-tick-1` to `-4`, `luck-grab`, `luck-throw`, `luck-rattle`, `luck-stop`,
 `luck-jackpot`, `luck-yes`, `luck-wild`, `luck-no`, `luck-disaster`, `luck-close`.
+
+**The music** (her word after trying it with its sounds, 29 November: *"fade down the music playing in the scene during the
+Fade to black and slowly fade in quietly the music I've downloaded"*; the track, Kevin MacLeod's "Winner Winner", is credited in
+CREDITS.md). On each screen, as the curtain falls, Foundry's music and ambience channels fade to silence by their own
+master gains, and the hook `stagecraft.luckHush` (`{ hushed, seconds }`) asks a module with sound of its own to do the
+same (the adventure's mixer answers it, foundry/stagecraft-bridge.mjs). Once the wheel shows, the music, **luck-music** in `sounds.json` (not one of the cut cues above), fades
+in over four seconds on the interface channel, looping, at under a third of the effects' level (`core/luck.mjs#MUSIC`);
+on close it fades out, and as the curtain lifts the scene comes back to each player's own volume
+(`foundry/luck-music.mjs`).
+
+**Letting go** (her word, 29 November: *"the moment it starts to spin it spends time frozen first"*): a spin starts at
+the moment of letting go. It used to start a quarter second later, so that every screen heard of it first, and the
+thrower's own wheel stood still for that long. A screen that hears of it late, or showed the held wheel a little behind,
+eases onto the spin's own path over 0.35 s, and lands where every other screen does.
 
 ## 5. Open
 

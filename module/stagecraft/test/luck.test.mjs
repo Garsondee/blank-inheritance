@@ -2,7 +2,7 @@
 // 2026-11-29: "let's build one of those big wheels that you spin"; "make it really fun ... a gag for the players".
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { OUTCOMES, RATINGS, RATING_WORDS, arrange, wedgeAt, spinOf, turnAt, pinsPassed, throwOf, throwSpeed, curtainAt, CURTAIN, SPIN, mayAct, makesMacro } from "../scripts/core/luck.mjs";
+import { OUTCOMES, RATINGS, RATING_WORDS, arrange, wedgeAt, spinOf, turnAt, pinsPassed, throwOf, throwSpeed, curtainAt, CURTAIN, SPIN, MUSIC, CUE_LEVEL, mayAct, makesMacro } from "../scripts/core/luck.mjs";
 
 test("the wheel holds lots of outcomes, plain and very silly, hers among them word for word, every rating with a name", () => {
   assert.ok(OUTCOMES.length >= 20, `${OUTCOMES.length} outcomes`);
@@ -139,4 +139,22 @@ test("the macro is made only on a full Gamemaster's screen, the designated one: 
   assert.equal(makesMacro({ role: GM, designated: false, gamemaster: GM }), false);
   assert.equal(makesMacro({ role: 1, designated: false, gamemaster: GM }), false, "a player");
   assert.equal(makesMacro(), false);
+});
+
+test("the music under the wheel is quiet, slow to come in, and the effects stay on top", () => {
+  // her word, 2026-11-29: "slowly fade in quietly"
+  assert.ok(MUSIC.level > 0 && MUSIC.level < 0.5, "under half the effects' level");
+  assert.ok(MUSIC.level * CUE_LEVEL < CUE_LEVEL);
+  assert.ok(MUSIC.fadeIn >= 3, "slowly");
+  assert.ok(MUSIC.fadeOut > 0 && MUSIC.back > 0);
+});
+
+test("a spin starts the moment it is let go, never a lead that froze the thrower's wheel", async () => {
+  // her word, 2026-11-29: "the moment it starts to spin it spends time frozen first"
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../scripts/foundry/luck.mjs", import.meta.url), "utf8");
+  const send = src.slice(src.indexOf("function throwIt"), src.indexOf("function settled"));
+  assert.ok(send.includes(`op: "spin", id: m.id, spin, at: now() }`), "sent for the moment of letting go");
+  const wheel = readFileSync(new URL("../scripts/render/luck-wheel.mjs", import.meta.url), "utf8");
+  assert.ok(wheel.includes("this.catchUp = { gap:"), "a screen that hears of it late eases onto it");
 });

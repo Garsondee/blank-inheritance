@@ -9,7 +9,8 @@
  *
  * --push first copies Stagecraft's release files into the rig. Use the rig only when no one holds it (users 0).
  */
-import { cpSync, mkdirSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { chromeArgs } from "./bench/kit.mjs";
@@ -28,7 +29,22 @@ if (args.get("push")) {
   const sc = path.join(REPO, "module", "stagecraft");
   const to = path.join(path.dirname(MODULE_DIR), "stagecraft");
   for (const part of ["dist", "lang", "styles", "module.json", "assets"]) cpSync(path.join(sc, part), path.join(to, part), { recursive: true });
+  // the music under the wheel: until assets/luck has its own, the rig is given one cut from the same track by the Audio
+  // Technician's tool, so the hush and the fades can be checked (it lives in the rig alone)
+  const luck = path.join(to, "assets", "luck");
+  const list = JSON.parse(readFileSync(path.join(luck, "sounds.json"), "utf8"));
+  if (!list["luck-music"]) {
+    if (!existsSync(path.join(luck, "luck-music.ogg"))) execFileSync(process.execPath, [path.join(REPO, "tools", "audio-sketches", "luck-throw.mjs"), "--music", luck], { stdio: "inherit" });
+    writeFileSync(path.join(luck, "sounds.json"), JSON.stringify({ ...list, "luck-music": "luck-music.ogg" }, null, 2));
+  }
 }
+/** What this screen hears: Foundry's music and ambience channels' own levels, and whether the wheel's music plays. */
+const hearing = (page) => page.evaluate(() => ({
+  music: game.audio.music?.gainNode?.gain.value ?? null,
+  ambience: game.audio.environment?.gainNode?.gain.value ?? null,
+  playlistSetting: game.settings.get("core", "globalPlaylistVolume"),
+  wheelMusic: [...game.audio.playing.values()].some((s) => /luck-music/.test(s.src) && s.playing)
+}));
 
 const results = [];
 const check = (name, ok, detail = "") => { results.push({ name, ok: !!ok }); console.log(`${ok ? "PASS" : "FAIL"}  ${name}${detail ? `  (${detail})` : ""}`); };
@@ -80,6 +96,9 @@ try {
   p1 = await open("PT Player 1");
   p2 = await open("PT Player 2");
   const ids = await gm.evaluate(() => ({ p1: game.users.getName("PT Player 1")?.id, p2: game.users.getName("PT Player 2")?.id, macros: game.macros.filter((m) => m.getFlag("stagecraft", "luck")).length, full: CONST.USER_ROLES.GAMEMASTER }));
+  // a key on each screen: the browser lets a page sound only after a gesture
+  for (const p of [gm, p1, p2]) await p.keyboard.press("Shift");
+  await sleep(500);
   check("a full Gamemaster's screen made the Luck Throw macro, once", role === ids.full && ids.macros === 1, `role ${role}, ${ids.macros} macro(s)`);
 
   // 1. the GM brings out the wheel for the first player
@@ -96,6 +115,9 @@ try {
   check("the flapper lies over the wheel, its pivot knob over its shaft", layers.flapper > layers.wheel && layers.shaftFirst && layers.last === "circle", JSON.stringify(layers));
   check("only a GM has the GM's controls", g?.gmbar && !a?.gmbar && !b?.gmbar);
   check("no word under 14 px", [g, a, b].every((s) => s.smallest >= 14), `${g?.smallest}, ${a?.smallest}, ${b?.smallest}`);
+  // her word, 2026-11-29: "fade down the music playing in the scene during the Fade to black and slowly fade in quietly"
+  const under = await hearing(p2);
+  check("under the wheel the scene's music and ambience are faded down, and the wheel's music plays", under.music !== null && under.music < 0.02 && (under.ambience === null || under.ambience < 0.02) && under.wheelMusic, JSON.stringify(under));
   await shoot(gm, "02-gm-wheel-up.png");
   await shoot(p1, "02-p1-wheel-up.png");
   await shoot(p2, "02-p2-wheel-up.png");
@@ -120,7 +142,27 @@ try {
   await p1.mouse.move(at.x, at.y);
   await p1.mouse.down();
   for (let k = 1; k <= 7; k++) { await p1.mouse.move(at.x + k * 6, at.y - k * 34); await sleep(12); }
+  // her word, 2026-11-29: "the moment it starts to spin it spends time frozen first". On the thrower's own screen: the
+  // shared clock at the moment of letting go, the moment the spin was sent to start from (it was a quarter second later),
+  // and whether the very next picture has already moved. A picture here takes a quarter second or more (three software
+  // screens share one processor), so the time to the first picture says nothing; the spin's own start does.
+  await p2.evaluate(() => { window.__spinAt = null; game.socket.on("module.stagecraft", (m) => { if (m?.type === "wheel" && m.op === "spin") window.__spinAt = m.at; }); });
+  await p1.evaluate(() => {
+    window.__release = null;
+    window.addEventListener("pointerup", () => {
+      const face = document.querySelector("#stagecraft-luck .sl-face");
+      const before = face.style.transform;
+      const at = game.time.serverTime / 1000;
+      requestAnimationFrame(() => { window.__release = { at, before, after: face.style.transform }; });
+    }, { capture: true, once: true });
+  });
   await p1.mouse.up();
+  await p1.waitForFunction(() => window.__release, { timeout: 15000 }).catch(() => {});
+  await p2.waitForFunction(() => window.__spinAt !== null, { timeout: 15000 }).catch(() => {});
+  const release = await p1.evaluate(() => window.__release);
+  const spinAt = await p2.evaluate(() => window.__spinAt);
+  const lead = release && Number.isFinite(spinAt) ? spinAt - release.at : null;
+  check("the wheel spins on from the moment it is let go, never frozen first", lead !== null && lead < 0.1 && release.after !== release.before, lead === null ? "no spin heard" : `the spin starts ${(lead * 1000).toFixed(0)} ms after letting go; the next picture ${release.after !== release.before ? "has moved" : "had not moved"}`);
   // how smoothly it is drawn while it spins, on a bystander's screen: the gaps between pictures over two seconds
   const frames = await p2.evaluate(() => new Promise((resolve) => {
     const gaps = [];
@@ -153,6 +195,9 @@ try {
   await sleep(3200);
   const gone = await Promise.all([gm, p1, p2].map((p) => p.evaluate(() => !document.getElementById("stagecraft-luck"))));
   check("the GM puts it away on every screen", gone.every(Boolean), JSON.stringify(gone));
+  await sleep(3000);
+  const back = await hearing(p2);
+  check("once it is put away the wheel's music has stopped and the scene's music is back at the player's own level", !back.wheelMusic && back.music !== null && Math.abs(back.music - back.playlistSetting) < 0.05, JSON.stringify(back));
 } catch (err) {
   check("the check ran to the end", false, err.message);
 } finally {

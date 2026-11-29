@@ -35,6 +35,7 @@ import { isNameProtected, rawStageId, stagePortraitKey } from "../core/stage-nam
 import { isDiagnosticName } from "../core/diagnostic-content.mjs";
 import { WAY_IDS, cardActionIds, castPlaced, cueChanges, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
 import { brass } from "./stagecraft-brass-skin.mjs";
+import { hushEngine } from "./audio-engine.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
@@ -42,6 +43,12 @@ import { isBasicActor, STAGECRAFT_ID as NS, partyUsersFor, STAGES_PATH, KEPT_PAT
 
 // Registered when this file loads, which is before Foundry's init, so Stagecraft finds the skin waiting.
 Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
+
+// Stagecraft's Luck Throw hushes the scene under its wheel (Stagecraft 0.27.0): the adventure's own mixer, whose music stems
+// and stings come in past Foundry's channels, fades with it, and comes back to the GM's mix as the curtain lifts.
+Hooks.on("stagecraft.luckHush", ({ hushed, seconds } = {}) => {
+  try { hushEngine(hushed, seconds); } catch (err) { console.warn("Blank Inheritance | Could not hush the mixer for the Luck Throw:", err); }
+});
 
 // The scene's authored moments become buttons on the GM's blocking strip (stage.md §7), and the deck along the bottom of
 // every screen, with the orb rising out of its middle, is what the adventure's interface covers of a stage: formations keep

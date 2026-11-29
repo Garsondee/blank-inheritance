@@ -173,6 +173,14 @@ export function throwOf(samples = [], { radius = 400, window = 0.12 } = {}) {
  */
 export const CURTAIN = Object.freeze({ down: 0.8, hold: 0.7, up: 1.0 });
 
+/**
+ * The music under the wheel (foundry/luck-music.mjs), her word of 2026-11-29: "fade down the music playing in the scene during the Fade to black and slowly fade in quietly the music I've downloaded". `level` is a share of the cues' own
+ * level (CUE_LEVEL), so the effects stay on top; the scene fades down over the curtain's fall, and comes back over `back`
+ * seconds as it lifts.
+ */
+export const CUE_LEVEL = 0.8;
+export const MUSIC = Object.freeze({ level: 0.3, fadeIn: 4, fadeOut: 1.2, back: 2.5 });
+
 const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 /**
