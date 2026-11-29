@@ -252,7 +252,9 @@ test("the whole-book request caches the brief, the book and the guide for an hou
   assert.equal(noGuide.messages[0].content.find((b) => b.cache_control).text, "BOOK");
   const usual = buildRequest({ brief: "B", packageText: "P", guideText: "GUIDE" });
   assert.deepEqual(usual.messages[0].content.map((b) => b.text).slice(0, 2), ["GUIDE", "P"]);
-  assert.equal(usual.messages[0].content.find((b) => b.cache_control).text, "P", "the usual mode still caches its package, the guide with it");
+  assert.deepEqual(usual.messages[0].content.filter((b) => b.cache_control).map((b) => b.text), ["GUIDE", "P"],
+    "the usual mode caches the guide on its own (shared by every scene of a sitting) and the package after it");
+  assert.ok([usual, p, noGuide].every((r) => 1 + r.messages[0].content.filter((b) => b.cache_control).length <= 4), "never more than four breakpoints");
   assert.equal(requestRecord(p, 1).cache_ttl, "1h");
   assert.equal(requestRecord(usual, 1).cache_ttl, "5m");
 });

@@ -229,8 +229,10 @@ export function buildRequest({ model = DEFAULT_MODEL, effort = DEFAULT_EFFORT, m
   const cache = whole ? { type: "ephemeral", ttl: "1h" } : { type: "ephemeral" };
   const content = [];
   if (whole) content.push({ type: "text", text: bookText });
-  if (guideText) content.push({ type: "text", text: guideText });
-  if (whole) content[content.length - 1].cache_control = cache;
+  // The guide gets its own cache point in both modes: it is the same for every scene of a sitting, so the second scene
+  // reads it back instead of writing it again (about $0.10 a job saved; her budget, 29 Nov 2026).
+  if (guideText) content.push({ type: "text", text: guideText, cache_control: cache });
+  else if (whole) content[content.length - 1].cache_control = cache;
   content.push(whole ? { type: "text", text: packageText } : { type: "text", text: packageText, cache_control: cache });
   if (round > 1) {
     if (!previousDraft) throw new Error(`round ${round} needs round ${round - 1}'s draft.md`);
