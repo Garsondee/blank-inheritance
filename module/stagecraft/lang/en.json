@@ -362,6 +362,23 @@
       "Label": "The party’s deck",
       "Yours": "{name}: yours. Drag onto the stage to bring them on",
       "Back": "Back to the deck"
+    },
+    "Luck": {
+      "Title": "Luck Throw",
+      "Kicker": "運試し",
+      "AtTheWheel": "at the wheel",
+      "HintThrower": "Grab the wheel, give it a fling, and let go!",
+      "HintWatcher": "Only {name} can spin it.",
+      "SpinFor": "Spin for them",
+      "Close": "Close",
+      "ChooseTitle": "Luck Throw",
+      "ChoosePlayer": "Who is pushing their luck?",
+      "ChooseAsk": "What are they asking for?",
+      "ChooseAskHint": "Optional: shown beside the wheel",
+      "ChooseGo": "Bring out the wheel",
+      "NoPlayers": "No players are here to spin the wheel.",
+      "ChatSpun": "{name} spun the wheel",
+      "MacroName": "Luck Throw"
     }
   }
 }

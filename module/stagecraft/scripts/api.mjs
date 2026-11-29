@@ -4,6 +4,7 @@
  * this file and that one disagree (module.md §3, rule 4).
  */
 
+import { chooseLuck, startLuck, closeLuck } from "./foundry/luck.mjs";
 import { describeScene, ZONE_KINDS, CHALK_MODES } from "./core/scene.mjs";
 import { isStageScene, readStage } from "./foundry/scene-data.mjs";
 import { FORMATIONS } from "./core/formations.mjs";
@@ -29,10 +30,16 @@ import {
   setTokenHidden, setFocus, viewFor, landingOf, parseLanding, indexPlan, landingVisible
 } from "./core/rooms.mjs";
 
-export const API_VERSION = "0.25.0";
+export const API_VERSION = "0.26.0";
 
 export function createApi({ skins, current }) {
   return {
+    // Luck Throws: the prize wheel a GM brings out for a player who asks for something outside the rules (foundry/luck.mjs)
+    luck: {
+      choose: () => chooseLuck(),
+      start: (player, ask = "") => startLuck(player, ask),
+      close: () => closeLuck()
+    },
     version: API_VERSION,
 
     skins: {

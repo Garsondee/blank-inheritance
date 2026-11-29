@@ -156,6 +156,19 @@ test("the probe's constants agree with the rest of the repo, so it cannot quietl
   assert.ok(SERVED_FILES.some(([s]) => s === "data/campaign/campaign/codex.json") && SERVED_FILES.some(([s]) => s === "styles/bi-book.css"));
 });
 
+test("another module's file is asked for from the server's root, Stagecraft's Luck Throw sounds list among them, and the script passes its vetting", () => {
+  const script = buildProbeScript();
+  assert.ok(assertReadOnlyScript(script));
+  const line = script.split("\n").find((l) => l.startsWith("echo SERVED /modules/stagecraft/assets/luck/sounds.json "));
+  assert.ok(line, "the sounds list is asked for");
+  assert.ok(line.includes("curl -s -m 10 http://localhost:30000/modules/stagecraft/assets/luck/sounds.json |"), line);
+  assert.ok(!line.includes("/modules/blank-inheritance/"), "not under the adventure's folder");
+  const plain = script.split("\n").find((l) => l.startsWith("echo SERVED module.json "));
+  assert.ok(plain.includes("http://localhost:30000/modules/blank-inheritance/module.json"), "the adventure's own files as before");
+  const parsed = parseProbeOutput(`SERVED /modules/stagecraft/assets/luck/sounds.json ${hex("c")}`);
+  assert.equal(parsed.served.get("/modules/stagecraft/assets/luck/sounds.json"), hex("c"), "and read back by its own path");
+});
+
 // ---- the Campaign Map's quarter tiles (bi-s1l): the server must show the picture of record ----------------------------
 
 const TILES = [{ path: "assets/campaign-map-nw.webp", sha256: hex("a") }, { path: "assets/campaign-map-ne.webp", sha256: hex("b") }];

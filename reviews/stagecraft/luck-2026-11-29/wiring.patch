@@ -1,0 +1,164 @@
+diff --git a/module/stagecraft/API.md b/module/stagecraft/API.md
+index ac7fc9f5..b1de01cb 100644
+--- a/module/stagecraft/API.md
++++ b/module/stagecraft/API.md
+@@ -89,6 +89,9 @@ published card whose `home` changes now goes about its routine round the new one
+ | `api.rooms.showing()` | Whether a plan is up on this screen |
+ | `api.rooms.drawn()` | The drawing as it stands on this screen, for checks: `{ svg, tokens, picks, report }`, the report saying where every sheet, label, key, chip and token went, and any crowd counted as "+n"; `null` when no plan is up |
+ | `api.rooms.core` | The plan's rules, pure (core/rooms.mjs): `checkPlan`, `startState`, `targetsFor`, `publicTarget`, `resolveMoves`, `reveal`, `setWayState`, `setCondition`, `placeToken`, `setTokenHidden`, `setFocus`, `viewFor`, `landingOf`, `parseLanding`. A plan is floors (lowest first), rooms (on one floor, or a stair or a climb through several, each with a shape on each), and ways (a door, an exit, a window, a hatch, a stair, a climb), hidden from both sides or one, and barred on one side or none; distances are metres, and a position is a landing, `room@floor` |
++| `api.luck.choose()` | A Luck Throw (`design/stagecraft/luck.md`): a GM picks a player who is asking for something outside the rules, and what they ask, and the prize wheel comes out on every screen. The macro "Luck Throw", made once on the acting GM's screen, calls this. Resolves to whether it came out |
++| `api.luck.start(player, ask)` | The same without the dialog: the wheel for the user `player` (an id), with `ask` (optional) shown beside it. A GM's only; returns whether it came out |
++| `api.luck.close()` | A GM puts the wheel away on every screen (Escape does too, on a GM's screen) |
+ | `api.stage()` | The stage on screen now as `{ stage, backend, dice }`, or `null` (`dice` is its dice, for checks: `dice.layer.rolls` holds what is out) |
+ | `api.zoneKinds` | The zone kinds the module knows. Any other kind is treated as a trigger |
+ | `api.chalkModes` | `off`, `zones`, `anywhere` |
+@@ -123,6 +126,7 @@ Raised with `Hooks.callAll`. The first argument is the event; the second is the
+ | `stagecraft.keepLook` | The GM recorded a look (`api.lights.record`): `{ scene, looks }`, the scene's whole list of its own looks as it is now. Raised once, on the GM's screen |
+ | `stagecraft.diceRest` | A roll's dice have come up and turned to the table: `{ id, results, t }` (`id` the chat message's, `results` the numbers on this screen, or null where it may not read them, `t` the shared clock). Raised on every screen that threw it |
+ | `stagecraft.controls` | What the GM's controls call for has changed (`api.controls.state()`): a screen at the table began to struggle, or recovered; a mode such as Edit stage went on or off. Raised on the GM's screen, for a home's own key to show |
++| `stagecraft.luckThrow` | A Luck Throw's wheel came to rest: `{ id, player, name, ask, outcome: { id, rating, text } }`. Raised on every screen it came to rest on; the chat line that keeps it is written by the acting GM alone |
+ | `stagecraft.roomClicked` | A room, a way or a token on a floor plan was pressed (`api.rooms`): `{ scene, user, landing, way, token }`, whichever was pressed set and the rest null (`way` as this screen knows it: a player's is a way's number). A stair's Up or Down gives both its `way` and the `landing` it stands at: "this flight, from here". Raised on the screen that pressed it; what it means (a pick in a round) is the caller's to decide |
+ 
+ ## A stage scene
+diff --git a/module/stagecraft/CHANGELOG.md b/module/stagecraft/CHANGELOG.md
+index 664ae2bd..ff326dff 100644
+--- a/module/stagecraft/CHANGELOG.md
++++ b/module/stagecraft/CHANGELOG.md
+@@ -4,6 +4,16 @@ Stagecraft's own package version and its interface version (`api.version`) are o
+ (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
+ reason for them to move independently. The major version stays `0` while the interface may still change outright.
+ 
++## 0.26.0 — 2026-11-29
++
++**Luck Throws.** `api.luck.choose()`, `start(player, ask)` and `close()`, and the hook `stagecraft.luckThrow`. A GM's
++macro picks a player who is asking for something outside the rules; every screen drops to black, the UI too, and a big
++brass prize wheel comes up on the right, a flapper at the screen's middle pointing into it. Only that player can grab and
++fling it (any way: it is forgiving); every screen plays the same spin by the server's clock and lands on the same wedge;
++pins tick the flapper, bulbs chase round the rim, and the left of the screen says what they won, with confetti for a
++jackpot. Twenty-four outcomes on a scale from jackpot gold to disaster crimson, two of them Ingram's own words. Sounds are
++cues played from `assets/luck/` once there are files for them (`sounds.json`); silent until then.
++
+ ## 0.25.0 — 2026-11-28
+ 
+ **The plan keeps clear of what stands over it.** Foundry's chat input, floated in the lower right beside a folded
+diff --git a/module/stagecraft/api.schema.json b/module/stagecraft/api.schema.json
+index 69c83feb..f1f71d31 100644
+--- a/module/stagecraft/api.schema.json
++++ b/module/stagecraft/api.schema.json
+@@ -1,6 +1,6 @@
+ {
+   "$comment": "The module's public interface, exactly. test/api-contract.test.mjs fails if scripts/api.mjs or the hooks it raises differ from this file, so adding, renaming or removing anything is a deliberate act: change this file, API.md and the version together.",
+-  "version": "0.25.0",
++  "version": "0.26.0",
+   "api": {
+     "version": "string",
+     "skins": [
+@@ -91,6 +91,11 @@
+       "showing",
+       "drawn",
+       "core"
++    ],
++    "luck": [
++      "choose",
++      "start",
++      "close"
+     ]
+   },
+   "hooks": [
+@@ -116,6 +121,7 @@
+     "stagecraft.keepLook",
+     "stagecraft.controls",
+     "stagecraft.diceRest",
+-    "stagecraft.roomClicked"
++    "stagecraft.roomClicked",
++    "stagecraft.luckThrow"
+   ]
+ }
+diff --git a/module/stagecraft/module.json b/module/stagecraft/module.json
+index dca3da1a..eb567937 100644
+--- a/module/stagecraft/module.json
++++ b/module/stagecraft/module.json
+@@ -2,7 +2,7 @@
+   "id": "stagecraft",
+   "title": "Stagecraft: Puppet Show",
+   "description": "<p>Theatre-of-the-mind scenes where the players hold the puppets. A scene is a painting; people are cards that stand in it, lit by its lamps, and each player picks up their own card by its stick, moves it about and bumps it into others. Zones, marks to rest on, and a box of chalk.</p>",
+-  "version": "0.25.0",
++  "version": "0.26.0",
+   "compatibility": {
+     "minimum": "14",
+     "verified": "14.367"
+diff --git a/module/stagecraft/package.json b/module/stagecraft/package.json
+index b213e69c..6de95764 100644
+--- a/module/stagecraft/package.json
++++ b/module/stagecraft/package.json
+@@ -1,6 +1,6 @@
+ {
+   "name": "stagecraft",
+-  "version": "0.25.0",
++  "version": "0.26.0",
+   "private": true,
+   "type": "module",
+   "description": "Stagecraft: Puppet Show. A Foundry VTT module for theatre-of-the-mind scenes where the players hold the puppets.",
+diff --git a/module/stagecraft/scripts/api.mjs b/module/stagecraft/scripts/api.mjs
+index 62b61a3b..3ac3b3a0 100644
+--- a/module/stagecraft/scripts/api.mjs
++++ b/module/stagecraft/scripts/api.mjs
+@@ -4,6 +4,7 @@
+  * this file and that one disagree (module.md §3, rule 4).
+  */
+ 
++import { chooseLuck, startLuck, closeLuck } from "./foundry/luck.mjs";
+ import { describeScene, ZONE_KINDS, CHALK_MODES } from "./core/scene.mjs";
+ import { isStageScene, readStage } from "./foundry/scene-data.mjs";
+ import { FORMATIONS } from "./core/formations.mjs";
+@@ -29,10 +30,16 @@ import {
+   setTokenHidden, setFocus, viewFor, landingOf, parseLanding, indexPlan, landingVisible
+ } from "./core/rooms.mjs";
+ 
+-export const API_VERSION = "0.25.0";
++export const API_VERSION = "0.26.0";
+ 
+ export function createApi({ skins, current }) {
+   return {
++    // Luck Throws: the prize wheel a GM brings out for a player who asks for something outside the rules (foundry/luck.mjs)
++    luck: {
++      choose: () => chooseLuck(),
++      start: (player, ask = "") => startLuck(player, ask),
++      close: () => closeLuck()
++    },
+     version: API_VERSION,
+ 
+     skins: {
+diff --git a/module/stagecraft/scripts/foundry/host.mjs b/module/stagecraft/scripts/foundry/host.mjs
+index 3eeec8db..ac98f4b7 100644
+--- a/module/stagecraft/scripts/foundry/host.mjs
++++ b/module/stagecraft/scripts/foundry/host.mjs
+@@ -129,6 +129,7 @@ export class StageHost {
+       else if (message?.type === "health") { this.health?.receive(message); this.healthBoard?.receive(message, sender); }
+       else if (message?.type === "emote") this.menu?.receive(message, sender);
+       else if (message?.type === "dice") { if (message.scene === this.scene.id) this.dice?.receive(message, sender); }
++      else if (message?.type === "wheel") return;               // Luck Throws have a listener of their own (luck.mjs)
+       else this.sync.receive(message, sender);
+     });
+ 
+diff --git a/module/stagecraft/scripts/stagecraft.mjs b/module/stagecraft/scripts/stagecraft.mjs
+index 957a5fe5..a2961d07 100644
+--- a/module/stagecraft/scripts/stagecraft.mjs
++++ b/module/stagecraft/scripts/stagecraft.mjs
+@@ -15,6 +15,7 @@ import { ChalkStore } from "./foundry/chalk-store.mjs";
+ import { hideChalkJournal } from "./foundry/journal-tidy.mjs";
+ import { registerDiceSettings } from "./foundry/dice-settings.mjs";
+ import { installDice } from "./foundry/dice.mjs";
++import { installLuck } from "./foundry/luck.mjs";
+ 
+ const skins = new SkinRegistry();
+ const services = { chalkStore: null };       // shared by every stage this client draws
+@@ -36,6 +37,8 @@ Hooks.once("ready", async () => {
+   module.api = createApi({ skins, current });
+   // the chalk journal is made only where a scene allows chalk, so a world that never uses it never gets one
+   try { if (ChalkStore.wanted()) await ChalkStore.ensure(); } catch (err) { console.warn("stagecraft | could not make the chalk journal", err); }
++  // Luck Throws: every screen listens for the wheel, on any scene (foundry/luck.mjs)
++  installLuck({ landed: (detail) => Hooks.callAll("stagecraft.luckThrow", detail) });
+   Hooks.callAll("stagecraft.ready", module.api);
+   // the acting GM's client tidies the chalk journal a little after everything has loaded: old history out, empty layers gone
+   setTimeout(() => services.chalkStore?.tidy().catch((err) => console.warn("stagecraft | could not tidy the chalk journal", err)), 8000);

@@ -2486,3 +2486,290 @@
   .stagecraft-dice-results .sc-crack-line, .stagecraft-dice-results .sc-crack-seam { stroke-dashoffset: 0; }
   .stagecraft-dice-results .sc-rays { opacity: 0.6; }
 }
+
+/*
+ * Luck Throws (render/luck-wheel.mjs, design/stagecraft/luck.md): over everything, Foundry's interface too, while it is out.
+ * Its movement is all set by the script each time the browser paints (the curtain, the turn, the bulbs, the flapper), never by
+ * CSS timers. No word under 14 px.
+ */
+#stagecraft-luck {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  pointer-events: none;
+  --sl-r: 400px;
+  --sl-who: #d2a752;
+  --sl-brass-hi: #f7dfa0;
+  --sl-brass: #d2a752;
+  --sl-brass-lo: #6f4c1d;
+  --sl-ivory: #f2e7cd;
+  --sl-cap: "Modesto Condensed", "Antonio", "Arial Narrow", sans-serif;
+  --sl-serif: "Spectral", "Shippori Mincho", Georgia, serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#stagecraft-luck.sl-open { pointer-events: auto; }
+/* only the chosen player has a pointer while the wheel is out (her word: "the only one with a visible mouse cursor") */
+#stagecraft-luck.sl-watcher.sl-open,
+#stagecraft-luck.sl-watcher.sl-open * { cursor: none; }
+#stagecraft-luck.sl-gm .sl-gmbar,
+#stagecraft-luck.sl-gm .sl-gmbar * { cursor: pointer; }
+#stagecraft-luck.sl-thrower .sl-stand { cursor: grab; }
+#stagecraft-luck.sl-thrower.sl-holding,
+#stagecraft-luck.sl-thrower.sl-holding * { cursor: grabbing; }
+#stagecraft-luck.sl-thrower.sl-spinning .sl-stand,
+#stagecraft-luck.sl-thrower.sl-settled .sl-stand { cursor: default; }
+
+#stagecraft-luck .sl-black { position: absolute; inset: 0; background: #000; opacity: 0; }
+#stagecraft-luck .sl-scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
+
+/* the dark of a stage after the house lights go, a warm spotlight on the wheel */
+#stagecraft-luck .sl-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 46% 62% at 75% 52%, rgba(150, 100, 38, 0.5), rgba(60, 36, 14, 0.22) 55%, transparent 78%),
+    radial-gradient(ellipse 40% 55% at 24% 48%, rgba(80, 58, 34, 0.32), transparent 70%),
+    #050302;
+}
+#stagecraft-luck .sl-rays {
+  position: absolute;
+  left: 75%;
+  top: 52%;
+  width: calc(var(--sl-r) * 4.4);
+  height: calc(var(--sl-r) * 4.4);
+  margin: calc(var(--sl-r) * -2.2) 0 0 calc(var(--sl-r) * -2.2);
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 214, 140, 0.075) 0deg 5deg, transparent 5deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 18%, transparent 60%);
+  mask: radial-gradient(circle, #000 18%, transparent 60%);
+  opacity: calc(0.55 + var(--sl-spin, 0) * 0.45);
+}
+
+/* ---------------------------------------------------------------- the wheel on its stand */
+
+#stagecraft-luck .sl-stand { position: absolute; touch-action: none; }
+#stagecraft-luck .sl-glow {
+  position: absolute;
+  inset: -16%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 190, 100, 0.3), rgba(255, 160, 70, 0.1) 52%, transparent 70%);
+  pointer-events: none;
+}
+#stagecraft-luck .sl-face,
+#stagecraft-luck .sl-win {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#stagecraft-luck .sl-face { box-shadow: 0 0 calc(var(--sl-r) * 0.1) rgba(0, 0, 0, 0.85); }
+#stagecraft-luck .sl-win { opacity: 0; }
+
+/* the brass rim the bulbs stand in: still, while the wheel turns inside it; seamless all round, lit from the upper left */
+#stagecraft-luck .sl-rim {
+  position: absolute;
+  inset: calc(var(--sl-r) * -0.1);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 87.5%, rgba(0, 0, 0, 0.45) 88.4%, transparent 90.5%, transparent 96%, rgba(0, 0, 0, 0.35) 100%),
+    conic-gradient(from 0deg, #c39443 0deg, #8f6729 38deg, #6f4c1d 72deg, #a07432 108deg, #e3c27a 140deg, #a07432 172deg, #6f4c1d 212deg, #b0843a 262deg, #f3d995 298deg, #fff3cc 318deg, #e6c272 338deg, #c39443 360deg);
+  -webkit-mask: radial-gradient(circle, transparent 87.6%, #000 88%);
+  mask: radial-gradient(circle, transparent 87.6%, #000 88%);
+  filter: drop-shadow(0 0 calc(var(--sl-r) * 0.06) rgba(0, 0, 0, 0.8));
+  pointer-events: none;
+}
+#stagecraft-luck .sl-bulbs { position: absolute; inset: 0; pointer-events: none; }
+#stagecraft-luck .sl-bulb {
+  position: absolute;
+  width: calc(var(--sl-r) * 0.05);
+  height: calc(var(--sl-r) * 0.05);
+  margin: calc(var(--sl-r) * -0.025) 0 0 calc(var(--sl-r) * -0.025);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #ffe9b8, #8a5a22 55%, #3a240c);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 0 calc(var(--sl-r) * 0.006) #5a3d16;
+  opacity: 0.55;
+}
+#stagecraft-luck .sl-bulb.sl-on {
+  background: radial-gradient(circle at 38% 34%, #ffffff, #fff1c4 40%, #ffbf4a 75%, #b66a10);
+  box-shadow: 0 0 calc(var(--sl-r) * 0.03) #ffd27a, 0 0 calc(var(--sl-r) * 0.07) rgba(255, 190, 80, 0.75), 0 0 0 calc(var(--sl-r) * 0.006) #5a3d16;
+  opacity: 1;
+}
+#stagecraft-luck .sl-hub {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--sl-r) * 0.26);
+  height: calc(var(--sl-r) * 0.26);
+  margin: calc(var(--sl-r) * -0.13) 0 0 calc(var(--sl-r) * -0.13);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 36% 30%, rgba(255, 248, 225, 0.55), transparent 40%),
+    conic-gradient(from 0deg, #c39443 0deg, #8f6729 60deg, #6f4c1d 110deg, #e3c27a 160deg, #8f6729 230deg, #fff3cc 315deg, #c39443 360deg);
+  box-shadow: 0 0 0 calc(var(--sl-r) * 0.012) #4a3214, 0 0 calc(var(--sl-r) * 0.06) rgba(0, 0, 0, 0.8), inset 0 0 calc(var(--sl-r) * 0.03) rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+}
+#stagecraft-luck .sl-hub-star {
+  width: 48%;
+  height: 48%;
+  background: linear-gradient(160deg, #fff5d2, #d8ad5a 55%, #6f4c1d);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
+}
+
+/* the flapper the pins tick, at the screen's middle, pointing into the wheel */
+#stagecraft-luck .sl-flapper {
+  position: absolute;
+  transform-origin: 13.3% 50%;
+  filter: drop-shadow(0 0 calc(var(--sl-r) * 0.03) rgba(0, 0, 0, 0.85));
+  pointer-events: none;
+  z-index: 2;
+}
+#stagecraft-luck .sl-flapper svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+/* the thrower's hand, on the other screens, while they hold the wheel */
+#stagecraft-luck .sl-hand {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 3px solid var(--sl-who);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 70%);
+  box-shadow: 0 0 14px var(--sl-who), 0 0 0 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  z-index: 3;
+}
+#stagecraft-luck .sl-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+
+/* ---------------------------------------------------------------- the left: what it is, who is at it, what they won */
+
+#stagecraft-luck .sl-panel {
+  position: absolute;
+  left: 6vw;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2.4vh, 30px);
+  color: var(--sl-ivory);
+  z-index: 1;
+}
+#stagecraft-luck .sl-head { display: flex; flex-direction: column; gap: clamp(4px, 0.8vh, 10px); }
+#stagecraft-luck .sl-kicker {
+  font: 700 clamp(16px, 2.3vh, 28px) / 1 "Shippori Mincho", "Zen Old Mincho", serif;
+  letter-spacing: 0.4em;
+  color: var(--sl-brass);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+}
+#stagecraft-luck .sl-title {
+  font: 700 clamp(48px, 10vh, 124px) / 0.9 var(--sl-cap);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff6d6 0%, #f0cd78 48%, #a9772f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 calc(var(--sl-r) * 0.04) rgba(0, 0, 0, 0.9)) drop-shadow(0 0 2px rgba(0, 0, 0, 0.8));
+}
+#stagecraft-luck .sl-who { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0.4em; }
+#stagecraft-luck .sl-who-name {
+  font: 700 clamp(22px, 3.6vh, 44px) / 1 var(--sl-cap);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sl-who);
+  text-shadow: 0 0 2px #000, 0 0 16px rgba(0, 0, 0, 0.9);
+}
+#stagecraft-luck .sl-who-at {
+  font: 700 clamp(16px, 2.2vh, 26px) / 1 var(--sl-cap);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(242, 231, 205, 0.72);
+}
+#stagecraft-luck .sl-ask {
+  font: italic 600 clamp(18px, 3vh, 34px) / 1.25 var(--sl-serif);
+  color: rgba(242, 231, 205, 0.92);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+}
+#stagecraft-luck .sl-hint {
+  font: 700 clamp(16px, 2.5vh, 28px) / 1.2 var(--sl-cap);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--sl-brass-hi);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+}
+#stagecraft-luck .sl-result { display: flex; flex-direction: column; gap: clamp(8px, 1.4vh, 18px); opacity: 0; }
+#stagecraft-luck .sl-rating {
+  font: 700 clamp(40px, 8vh, 100px) / 0.95 var(--sl-cap);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform-origin: left center;
+  text-shadow: 0 0 2px #000, 0 0 22px rgba(0, 0, 0, 0.85);
+}
+#stagecraft-luck.sl-won-jackpot .sl-rating { text-shadow: 0 0 2px #000, 0 0 18px rgba(255, 200, 80, 0.85), 0 0 40px rgba(255, 170, 40, 0.6); }
+#stagecraft-luck .sl-text {
+  font: 700 clamp(24px, 4.4vh, 54px) / 1.12 var(--sl-serif);
+  color: #fff6e0;
+  text-shadow: 0 0 2px #000, 0 0 18px rgba(0, 0, 0, 0.9);
+}
+#stagecraft-luck .sl-detail {
+  font: 500 clamp(16px, 2.5vh, 28px) / 1.35 var(--sl-serif);
+  color: rgba(242, 231, 205, 0.84);
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+}
+/* the colours' key: what each colour of wedge means */
+#stagecraft-luck .sl-key {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: clamp(6px, 1vh, 12px) clamp(16px, 2.4vw, 36px);
+  margin-top: clamp(6px, 1.6vh, 20px);
+}
+#stagecraft-luck .sl-key-row { display: flex; align-items: center; gap: 0.6em; }
+#stagecraft-luck .sl-key-chip {
+  width: clamp(14px, 1.8vh, 20px);
+  height: clamp(14px, 1.8vh, 20px);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(210, 167, 82, 0.6);
+}
+#stagecraft-luck .sl-key-word {
+  font: 700 clamp(14px, 1.9vh, 20px) / 1 var(--sl-cap);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(242, 231, 205, 0.8);
+}
+
+/* a GM's own controls, small, at the top left */
+#stagecraft-luck .sl-gmbar { position: absolute; left: 16px; top: 16px; display: flex; gap: 10px; z-index: 5; }
+#stagecraft-luck .sl-gm-button {
+  font: 700 15px / 1 var(--sl-cap);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  color: #1c1208;
+  background: linear-gradient(180deg, var(--sl-brass-hi), var(--sl-brass) 55%, #a87a33);
+  border: 1px solid #4a3214;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
+}
+#stagecraft-luck .sl-gm-button:hover { filter: brightness(1.1); }
+
+/* the result in the chat, kept by the acting GM */
+.stagecraft-luck-chat { display: flex; flex-direction: column; gap: 4px; }
+.stagecraft-luck-chat-who { font-weight: 700; }
+.stagecraft-luck-chat-ask { font-style: italic; opacity: 0.85; }
+.stagecraft-luck-chat-rating { font: 700 18px/1.1 "Modesto Condensed", "Arial Narrow", sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.stagecraft-luck-chat-rating.stagecraft-luck-jackpot { color: #b88518; }
+.stagecraft-luck-chat-rating.stagecraft-luck-yes { color: #2f7a4f; }
+.stagecraft-luck-chat-rating.stagecraft-luck-yes-but { color: #23727a; }
+.stagecraft-luck-chat-rating.stagecraft-luck-wild { color: #6b4192; }
+.stagecraft-luck-chat-rating.stagecraft-luck-no-but { color: #a8661f; }
+.stagecraft-luck-chat-rating.stagecraft-luck-no { color: #8e3d22; }
+.stagecraft-luck-chat-rating.stagecraft-luck-disaster { color: #8d2023; }

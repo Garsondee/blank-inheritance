@@ -89,6 +89,9 @@ published card whose `home` changes now goes about its routine round the new one
 | `api.rooms.showing()` | Whether a plan is up on this screen |
 | `api.rooms.drawn()` | The drawing as it stands on this screen, for checks: `{ svg, tokens, picks, report }`, the report saying where every sheet, label, key, chip and token went, and any crowd counted as "+n"; `null` when no plan is up |
 | `api.rooms.core` | The plan's rules, pure (core/rooms.mjs): `checkPlan`, `startState`, `targetsFor`, `publicTarget`, `resolveMoves`, `reveal`, `setWayState`, `setCondition`, `placeToken`, `setTokenHidden`, `setFocus`, `viewFor`, `landingOf`, `parseLanding`. A plan is floors (lowest first), rooms (on one floor, or a stair or a climb through several, each with a shape on each), and ways (a door, an exit, a window, a hatch, a stair, a climb), hidden from both sides or one, and barred on one side or none; distances are metres, and a position is a landing, `room@floor` |
+| `api.luck.choose()` | A Luck Throw (`design/stagecraft/luck.md`): a GM picks a player who is asking for something outside the rules, and what they ask, and the prize wheel comes out on every screen. The macro "Luck Throw", made once on the acting GM's screen, calls this. Resolves to whether it came out |
+| `api.luck.start(player, ask)` | The same without the dialog: the wheel for the user `player` (an id), with `ask` (optional) shown beside it. A GM's only; returns whether it came out |
+| `api.luck.close()` | A GM puts the wheel away on every screen (Escape does too, on a GM's screen) |
 | `api.stage()` | The stage on screen now as `{ stage, backend, dice }`, or `null` (`dice` is its dice, for checks: `dice.layer.rolls` holds what is out) |
 | `api.zoneKinds` | The zone kinds the module knows. Any other kind is treated as a trigger |
 | `api.chalkModes` | `off`, `zones`, `anywhere` |
@@ -123,6 +126,7 @@ Raised with `Hooks.callAll`. The first argument is the event; the second is the 
 | `stagecraft.keepLook` | The GM recorded a look (`api.lights.record`): `{ scene, looks }`, the scene's whole list of its own looks as it is now. Raised once, on the GM's screen |
 | `stagecraft.diceRest` | A roll's dice have come up and turned to the table: `{ id, results, t }` (`id` the chat message's, `results` the numbers on this screen, or null where it may not read them, `t` the shared clock). Raised on every screen that threw it |
 | `stagecraft.controls` | What the GM's controls call for has changed (`api.controls.state()`): a screen at the table began to struggle, or recovered; a mode such as Edit stage went on or off. Raised on the GM's screen, for a home's own key to show |
+| `stagecraft.luckThrow` | A Luck Throw's wheel came to rest: `{ id, player, name, ask, outcome: { id, rating, text } }`. Raised on every screen it came to rest on; the chat line that keeps it is written by the acting GM alone |
 | `stagecraft.roomClicked` | A room, a way or a token on a floor plan was pressed (`api.rooms`): `{ scene, user, landing, way, token }`, whichever was pressed set and the rest null (`way` as this screen knows it: a player's is a way's number). A stair's Up or Down gives both its `way` and the `landing` it stands at: "this flight, from here". Raised on the screen that pressed it; what it means (a pick in a round) is the caller's to decide |
 
 ## A stage scene

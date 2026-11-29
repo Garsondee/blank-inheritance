@@ -146,6 +146,9 @@ export async function stagecraftSources(repoRoot) {
     const abs = path.join(dir, rel);
     if (existsSync(abs)) sources.set(rel, abs);
   }
+  // and the files its bundle loads by path, such as the Luck Throw's sounds (assets/luck/): without these, never on the server
+  const assets = path.join(dir, "assets");
+  if (existsSync(assets)) for (const [rel, abs] of await listSources(assets)) sources.set(`assets/${rel}`, abs);
   return sources;
 }
 

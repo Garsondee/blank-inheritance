@@ -539,9 +539,30 @@ test("deploy: CRITICAL -- a failed art step refuses the whole deploy, same as a 
 
 import { gatherChannels, stagecraftSources, staleStagecraftBundle, DEFAULT_CONFIG, REPO_ROOT } from "../../tools/module-sync/deploy.mjs";
 
-test("the real repo's Stagecraft release is its manifest, licence, built bundle, language and style, and nothing else", async () => {
+test("the real repo's Stagecraft release is its manifest, licence, built bundle, language, style and assets, and nothing else", async () => {
   const sources = await stagecraftSources(REPO_ROOT);
-  assert.deepEqual([...sources.keys()].sort(), ["LICENSE", "dist/stagecraft.js", "lang/en.json", "module.json", "styles/stagecraft.css"]);
+  const keys = [...sources.keys()].sort();
+  assert.deepEqual(keys.filter((k) => !k.startsWith("assets/")), ["LICENSE", "dist/stagecraft.js", "lang/en.json", "module.json", "styles/stagecraft.css"]);
+  // the files the bundle loads by path: the Luck Throw's sounds and their list would never have reached the server (the Boss, 2026-11-29)
+  assert.ok(keys.includes("assets/luck/sounds.json"), "the Luck Throw's list of sounds");
+  const kept = ["scripts/", "test/", "tools/", "node_modules/"];
+  assert.ok(keys.every((k) => !kept.some((p) => k.startsWith(p) || k.includes(`/${p}`))), "no source, tests, tools or packages");
+});
+
+test("every file in Stagecraft's assets folder ships, however deep, by its own path; a module without one ships just its five", async () => {
+  const repo = await mkdtemp(path.join(os.tmpdir(), "stagecraft-assets-"));
+  try {
+    const sc = path.join(repo, "module", "stagecraft");
+    await mkdir(path.join(sc, "assets", "luck"), { recursive: true });
+    await writeFile(path.join(sc, "module.json"), "{}");
+    await writeFile(path.join(sc, "assets", "luck", "luck-tick-1.ogg"), "x");
+    await writeFile(path.join(sc, "assets", "luck", "sounds.json"), "{}");
+    assert.deepEqual([...(await stagecraftSources(repo)).keys()].sort(), ["assets/luck/luck-tick-1.ogg", "assets/luck/sounds.json", "module.json"]);
+    await rm(path.join(sc, "assets"), { recursive: true, force: true });
+    assert.deepEqual([...(await stagecraftSources(repo)).keys()], ["module.json"]);
+  } finally {
+    await rm(repo, { recursive: true, force: true });
+  }
 });
 
 test("a deploy has a stagecraft channel, to its own folder, that is never pruned; a repo without the module has none", async () => {

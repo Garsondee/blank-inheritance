@@ -26,7 +26,10 @@ export const MODULE_ID = "blank-inheritance";
 /** SHA-256 of nothing: what the script reports when Foundry did not answer for a file. */
 export const EMPTY_SHA256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
 
-/** [the path Foundry serves under /modules/blank-inheritance/, the file in this tree it must be identical to]. */
+/**
+ * [the path Foundry serves under /modules/blank-inheritance/, the file in this tree it must be identical to]. A path that
+ * starts with "/" is asked for from the server's root: another module's file, such as Stagecraft's.
+ */
 export const SERVED_FILES = Object.freeze([
   ["module.json", "module/blank-inheritance/module.json"],
   ["styles/bi-book.css", "module/blank-inheritance/styles/bi-book.css"],
@@ -36,6 +39,8 @@ export const SERVED_FILES = Object.freeze([
   ["scripts/foundry/book.mjs", "module/blank-inheritance/scripts/foundry/book.mjs"],
   ["templates/book/book.hbs", "module/blank-inheritance/templates/book/book.hbs"],
   ["data/campaign/campaign/codex.json", "data/campaign/codex.json"],
+  // Stagecraft's own assets reach the server since 2026-11-29 (deploy.mjs, stagecraftSources): the Luck Throw's list of sounds
+  ["/modules/stagecraft/assets/luck/sounds.json", "module/stagecraft/assets/luck/sounds.json"],
 ].map((pair) => Object.freeze(pair)));
 
 // ---- the script, and the vetting of it ----------------------------------------------------------------------------
@@ -48,7 +53,7 @@ export function buildProbeScript({ files = SERVED_FILES, port = FOUNDRY_PORT, da
     "set -f",
     "echo NOW $(date +%s)",
     `echo STATUS $(curl -s -m 5 ${base}/api/status | tr -d '\\n' | head -c 700)`,
-    ...files.map(([served]) => `echo SERVED ${served} $(curl -s -m 10 ${base}/modules/${MODULE_ID}/${served} | sha256sum | head -c 64)`),
+    ...files.map(([served]) => `echo SERVED ${served} $(curl -s -m 10 ${served.startsWith("/") ? `${base}${served}` : `${base}/modules/${MODULE_ID}/${served}`} | sha256sum | head -c 64)`),
     ...mapTiles.map(({ path: served }) => `echo MAPTILE ${served} $(curl -s -m 60 ${base}/${served} | sha256sum | head -c 64)`),
     `echo WORLDS $(ls -1 ${dataRoot}/worlds 2>/dev/null | tr '\\n' ',')`,
     `echo WORLDWRITE $(find ${world} -maxdepth 2 -type f -printf '%T@\\n' 2>/dev/null | sort -rn | head -n 1)`,

@@ -129,6 +129,7 @@ export class StageHost {
       else if (message?.type === "health") { this.health?.receive(message); this.healthBoard?.receive(message, sender); }
       else if (message?.type === "emote") this.menu?.receive(message, sender);
       else if (message?.type === "dice") { if (message.scene === this.scene.id) this.dice?.receive(message, sender); }
+      else if (message?.type === "wheel") return;               // Luck Throws have a listener of their own (luck.mjs)
       else this.sync.receive(message, sender);
     });
 

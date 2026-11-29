@@ -4,6 +4,16 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.26.0 — 2026-11-29
+
+**Luck Throws.** `api.luck.choose()`, `start(player, ask)` and `close()`, and the hook `stagecraft.luckThrow`. A GM's
+macro picks a player who is asking for something outside the rules; every screen drops to black, the UI too, and a big
+brass prize wheel comes up on the right, a flapper at the screen's middle pointing into it. Only that player can grab and
+fling it (any way: it is forgiving); every screen plays the same spin by the server's clock and lands on the same wedge;
+pins tick the flapper, bulbs chase round the rim, and the left of the screen says what they won, with confetti for a
+jackpot. Twenty-four outcomes on a scale from jackpot gold to disaster crimson, two of them Ingram's own words. Sounds are
+cues played from `assets/luck/` once there are files for them (`sounds.json`); silent until then.
+
 ## 0.25.0 — 2026-11-28
 
 **The plan keeps clear of what stands over it.** Foundry's chat input, floated in the lower right beside a folded
