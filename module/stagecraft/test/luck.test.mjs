@@ -158,3 +158,52 @@ test("a spin starts the moment it is let go, never a lead that froze the thrower
   const wheel = readFileSync(new URL("../scripts/render/luck-wheel.mjs", import.meta.url), "utf8");
   assert.ok(wheel.includes("this.catchUp = { gap:"), "a screen that hears of it late eases onto it");
 });
+
+// Her word, 2026-11-29: "an option for the GM to allow a respin or to move the wheel to modify the result after a spin and a
+// button to accept and record it into the log".
+test("only a GM may spin it again, turn it a wedge, or accept it", () => {
+  for (const op of ["again", "nudge", "accept"]) {
+    assert.equal(mayAct(op, { sender: "gm", player: "p1", senderIsGM: true }), true, op);
+    assert.equal(mayAct(op, { sender: "p1", player: "p1", senderIsGM: false }), false, `${op}: not even the chosen player`);
+  }
+});
+
+test("a wedge on or back turns the wheel a short way to the middle of the neighbouring wedge", async () => {
+  const { nudgeOf, NUDGE_SECONDS } = await import("../scripts/core/luck.mjs");
+  const n = 24;
+  for (const from of [0.02, 0.37, 0.5, 0.9, 3.41]) {
+    for (const dir of [1, -1]) {
+      const s = nudgeOf({ from, n, dir });
+      const was = wedgeAt(from, n);
+      assert.equal(s.wedge, (was + dir + n) % n, `from ${from}, ${dir}`);
+      assert.equal(wedgeAt(turnAt(s, s.duration), n), s.wedge, "it lands where it says");
+      assert.ok(Math.abs(s.distance) <= 1.5 / n, "a short way: never more than a wedge and a half");
+      const inWedge = (((0.5 - (from + s.distance)) % 1) + 1) % 1 * n;
+      assert.ok(Math.abs(inWedge - Math.floor(inWedge) - 0.5) < 1e-9, "in the middle of its wedge, never near a pin");
+      assert.equal(s.duration, NUDGE_SECONDS);
+    }
+  }
+});
+
+test("nothing is recorded as the wheel comes to rest: Accept records it, once, on every screen", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../scripts/foundry/luck.mjs", import.meta.url), "utf8");
+  assert.ok(!src.includes("onSettled:"), "coming to rest records nothing");
+  assert.ok(src.includes("onAccept: () => acceptLuck(m, wheel)"));
+  const accepted = src.slice(src.indexOf("function accepted("), src.indexOf("/** Is this check"));
+  assert.ok(accepted.includes("const outcome = cur.wheel.accept();") && accepted.includes("if (outcome) recordLuck(cur.m, outcome);"));
+  assert.ok(src.includes('else if (m.op === "accept" && Number.isInteger(m.wedge)) accepted(current, m.wedge);'));
+  const wheel = readFileSync(new URL("../scripts/render/luck-wheel.mjs", import.meta.url), "utf8");
+  assert.match(wheel, /accept\(\) \{\s*\n\s*if \(!this\.settled \|\| this\.accepted\) return null;/, "accepted once; no change after");
+});
+
+test("Close warns while a landed wheel is not yet recorded, and stops warning once it is accepted", async () => {
+  const { readFileSync } = await import("node:fs");
+  const wheel = readFileSync(new URL("../scripts/render/luck-wheel.mjs", import.meta.url), "utf8");
+  assert.ok(wheel.includes('el("span", "sl-gm-unrecorded", this.words("STAGECRAFT.Luck.NotRecorded"))'));
+  const css = readFileSync(new URL("../styles/stagecraft.css", import.meta.url), "utf8");
+  assert.ok(css.includes("#stagecraft-luck .sl-gm-unrecorded { display: none; }"));
+  assert.ok(css.includes("#stagecraft-luck.sl-settled:not(.sl-accepted) .sl-gm-unrecorded { display: inline; }"));
+  const lang = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
+  assert.match(JSON.stringify(lang), /"NotRecorded":" · not recorded"/);
+});

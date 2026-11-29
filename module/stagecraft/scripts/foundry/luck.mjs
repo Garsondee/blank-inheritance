@@ -14,7 +14,7 @@
  */
 
 import { openChannel } from "./socket.mjs";
-import { OUTCOMES, RATING_WORDS, CURTAIN, CUE_LEVEL, MUSIC, arrange, spinOf, mayAct, makesMacro } from "../core/luck.mjs";
+import { OUTCOMES, RATING_WORDS, CURTAIN, CUE_LEVEL, MUSIC, arrange, spinOf, nudgeOf, mayAct, makesMacro } from "../core/luck.mjs";
 import { LuckWheel } from "../render/luck-wheel.mjs";
 import { cover } from "./cover.mjs";
 import { hush, musicIn, musicOut } from "./luck-music.mjs";
@@ -99,6 +99,43 @@ function receive(m, sender) {
   else if (m.op === "hand" && [m.x, m.y].every(Number.isFinite)) current.wheel.handAtShare(m.x, m.y, m.grip);
   else if (m.op === "spin" && validSpin(m.spin, current.outcomes.length) && Number.isFinite(m.at)) current.wheel.throw(m.spin, m.at);
   else if (m.op === "close" && Number.isFinite(m.at)) current.wheel.close(m.at);
+  else if (m.op === "again") current.wheel.again();
+  else if (m.op === "nudge" && validSpin(m.spin, current.outcomes.length) && Number.isFinite(m.at)) current.wheel.nudge(m.spin, m.at);
+  else if (m.op === "accept" && Number.isInteger(m.wedge)) accepted(current, m.wedge);
+}
+
+/* ---------------------------------------------------------------- the GM's last word on a landed wheel */
+
+/** The chosen player may throw it once more; nothing was recorded. A GM's only. */
+function againLuck(m, wheel) {
+  if (!game.user?.isGM) return;
+  send({ type: "wheel", op: "again", id: m.id });
+  wheel.again();
+}
+
+/** Turn the landed wheel a wedge, `dir` +1 or -1, on every screen; it lands there instead. A GM's only. */
+function nudgeLuck(m, wheel, dir) {
+  if (!game.user?.isGM || !wheel.settled || wheel.accepted) return;
+  const spin = nudgeOf({ from: wheel.turn, n: m.outcomes.length, dir });
+  const message = { type: "wheel", op: "nudge", id: m.id, spin, at: now() };
+  send(message);
+  wheel.nudge(spin, message.at);
+}
+
+/** The result stands: every screen marks it accepted, and it is recorded (the hook, and the chat line). A GM's only. */
+function acceptLuck(m, wheel) {
+  if (!game.user?.isGM || !wheel.settled || wheel.accepted) return;
+  const wedge = wheel.spin?.wedge;
+  if (!Number.isInteger(wedge)) return;
+  send({ type: "wheel", op: "accept", id: m.id, wedge });
+  accepted(current, wedge);
+}
+
+/** On every screen, the accepted wedge: the wheel marks it, and the result is recorded once. */
+function accepted(cur, wedge) {
+  if (!cur || cur.wheel.spin?.wedge !== wedge) return;
+  const outcome = cur.wheel.accept();
+  if (outcome) recordLuck(cur.m, outcome);
 }
 
 function validStart(m) {
@@ -124,7 +161,9 @@ async function open(m) {
     onThrow: (spin) => throwIt(m, wheel, spin),
     onSpinFor: () => { if (game.user.isGM) throwIt(m, wheel, spinOf({ from: wheel.turn, omega: 1.3 + Math.random() * 2.2, n: m.outcomes.length, nudge: Math.random() - 0.5 })); },
     onClose: () => closeLuck(),
-    onSettled: (outcome) => settled(m, outcome)
+    onAgain: () => againLuck(m, wheel),
+    onNudge: (dir) => nudgeLuck(m, wheel, dir),
+    onAccept: () => acceptLuck(m, wheel)
   });
   wheel.begin(m.at);
   // the stage beneath rests while the wheel is up: drawn unseen, it made the wheel slow and jerky (2026-11-29)
@@ -133,7 +172,7 @@ async function open(m) {
   // the scene's own sound comes back as the curtain lifts, whatever put the wheel away
   wheel.dispose = () => { uncover(); musicOut(); hush(false, MUSIC.back); dispose(); };
   wheel.root.dataset.luck = m.id;          // for checks (tools/stagecraft/luck-rig-check.mjs)
-  current = { id: m.id, player: m.player, wheel, outcomes: m.outcomes };
+  current = { id: m.id, player: m.player, wheel, outcomes: m.outcomes, m };
   // tidied away once the curtain has lifted again
   const watch = setInterval(() => {
     if (current?.wheel !== wheel) { clearInterval(watch); return; }
@@ -150,8 +189,11 @@ function throwIt(m, wheel, spin) {
   wheel.throw(spin, message.at);
 }
 
-/** It came to rest: the hook on every screen; the chat line, once, from the acting GM. */
-function settled(m, outcome) {
+/**
+ * The GM accepted it: the hook on every screen; the chat line, once, from the acting GM. Until 2026-11-29 this was done as
+ * the wheel came to rest; the GM now has the last word first (respin, a wedge either way), and Accept records it.
+ */
+function recordLuck(m, outcome) {
   announce({ id: m.id, player: m.player, name: m.name, ask: m.ask ?? "", outcome: { id: outcome.id, rating: outcome.rating, text: outcome.text } });
   if (!game.users.activeGM?.isSelf || recorded.has(m.id)) return;
   recorded.add(m.id);

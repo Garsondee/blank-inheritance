@@ -36,7 +36,14 @@ liven the mood up."*
 7. **It lands**: the winning wedge lights, the rest dim, the bulbs flash together, and the left half says what was won: the
    rating in its colour, the outcome, and how it plays at the table. A jackpot throws confetti; a yes, a little; a
    disaster shakes the screen. The acting GM's screen keeps it in the chat.
-8. **The GM puts it away** (Close, or Escape), and the curtain lifts the same way it fell. A GM can also *Spin for them*,
+8. **The GM has the last word** (her word, 29 November: *"an option for the GM to allow a respin or to move the wheel to
+   modify the result after a spin and a button to accept and record it into the log"*). Once it has landed, the GM's
+   screen has **Spin again** (it rests where it stopped, and the chosen player may throw it once more), **a wedge back**
+   and **a wedge on** (it turns to the neighbouring wedge on every screen and lands there instead, `core/luck.mjs#nudgeOf`),
+   and **Accept and record**. Only Accept records it: the hook `stagecraft.luckThrow`, the chat line, and so the
+   adventure's log and live page. Accept then reads ✓ Recorded and the wheel can no longer change.
+9. **The GM puts it away** (Close, or Escape), and the curtain lifts the same way it fell; closed without accepting,
+   nothing is recorded. A GM can also *Spin for them*,
    for a player who cannot.
 
 ## 2. The outcomes

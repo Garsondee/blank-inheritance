@@ -88,6 +88,23 @@ export function wedgeAt(turn, n) {
   return Math.min(n - 1, Math.floor(frac(0.5 - turn) * n));
 }
 
+/** How long the GM's turn of the wheel to a neighbouring wedge takes, in seconds: a short, deliberate push. */
+export const NUDGE_SECONDS = 0.7;
+
+/**
+ * The GM moves a landed wheel to change its result (her word, 2026-11-29: "move the wheel to modify the result after a
+ * spin"): a short spin from where it rests (`from`) to the middle of the wedge `dir` away, +1 the next wedge round the
+ * wheel's list, -1 the one before. The wedge under the flapper is wedgeAt's; its middle is where the flapper stands.
+ */
+export function nudgeOf({ from = 0, n, dir = 1 } = {}) {
+  const now = wedgeAt(from, n);
+  const wedge = (((now + Math.sign(dir || 1)) % n) + n) % n;
+  const middle = 0.5 - (wedge + 0.5) / n;
+  let distance = frac(middle - from);
+  if (distance >= 0.5) distance -= 1;
+  return { from, distance, duration: NUDGE_SECONDS, wedge };
+}
+
 /**
  * How a throw spins. A wheel let go at `omega` turns a second slows as it would against friction, an ease that ends at rest:
  * turn(t) = from + distance × (1 − (1 − t/duration)³), so it leaves the hand at exactly `omega`. A harder throw spins longer.
@@ -205,7 +222,8 @@ export function curtainAt(now, { start, close = null }) {
  * "Only her chosen player can grab and spin the wheel").
  */
 export function mayAct(op, { sender, player, senderIsGM = false } = {}) {
-  if (op === "start" || op === "close") return !!senderIsGM;
+  // the GM has the last word on a landed wheel: spin it again, turn it a wedge, or accept it (her word, 2026-11-29)
+  if (op === "start" || op === "close" || op === "again" || op === "nudge" || op === "accept") return !!senderIsGM;
   if (op === "hold" || op === "hand" || op === "spin") return !!sender && (sender === player || !!senderIsGM);
   return false;
 }

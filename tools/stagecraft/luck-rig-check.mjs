@@ -187,8 +187,48 @@ try {
   await shoot(p1, "04-p1-result.png");
   await shoot(p2, "04-p2-result.png");
   await sleep(1500);
-  const kept = await gm.evaluate((id) => game.messages.contents.filter((m) => m.getFlag("stagecraft", "luck")?.id === id).length, done[0].id);
-  check("the acting GM kept it in the chat, once", kept === 1, `${kept} chat line(s)`);
+  const chatLines = () => gm.evaluate((id) => game.messages.contents.filter((m) => m.getFlag("stagecraft", "luck")?.id === id).length, done[0].id);
+  // her word, 2026-11-29: "an option for the GM to allow a respin or to move the wheel to modify the result after a spin and
+  // a button to accept and record it into the log". Landed, it is not yet recorded.
+  check("a landed wheel is not yet recorded: no chat line until the GM accepts", (await chatLines()) === 0, `${await chatLines()} chat line(s)`);
+  const keys = await gm.evaluate(() => [...document.querySelectorAll("#stagecraft-luck .sl-gm-button")].filter((b) => getComputedStyle(b).display !== "none").map((b) => b.textContent.trim()));
+  check("the GM's keys once it has landed: Spin again, a wedge back, a wedge on, Accept and record, and Close saying it is not recorded", JSON.stringify(keys) === JSON.stringify(["Spin again", "◂ A wedge back", "A wedge on ▸", "Accept and record", "Close · not recorded"]), JSON.stringify(keys));
+  const noKeys = await p1.evaluate(() => [...document.querySelectorAll("#stagecraft-luck .sl-gm-button")].length);
+  check("the players have none of them", noKeys === 0, `${noKeys}`);
+
+  // a wedge on: every screen turns to the neighbouring wedge and lands there
+  const wedgeOf = (p) => p.evaluate(() => { const r = document.getElementById("stagecraft-luck"); return { settled: r.classList.contains("sl-settled"), text: r.querySelector(".sl-text")?.textContent ?? "" }; });
+  await gm.evaluate(() => [...document.querySelectorAll("#stagecraft-luck .sl-gm-on")][0]?.click());
+  await sleep(4000);
+  const nudged = await Promise.all([gm, p1, p2].map(wedgeOf));
+  check("a wedge on: every screen lands on the same new result", nudged.every((s) => s.settled) && new Set(nudged.map((s) => s.text)).size === 1 && nudged[0].text && nudged[0].text !== done[0].text, `${done[0].text} → ${nudged[0].text}`);
+  await shoot(gm, "05-gm-nudged.png");
+
+  // spin again: the chosen player throws once more
+  await gm.evaluate(() => [...document.querySelectorAll("#stagecraft-luck .sl-gm-again")][0]?.click());
+  await sleep(2000);
+  const reset = await Promise.all([gm, p1, p2].map(wedgeOf));
+  check("Spin again: on every screen the result goes and the wheel waits for the chosen player", reset.every((s) => !s.settled), JSON.stringify(reset.map((s) => s.settled)));
+  const at2 = await p1.evaluate(() => { const r = document.querySelector("#stagecraft-luck .sl-stand").getBoundingClientRect(); return { x: r.left + r.width * 0.18, y: r.top + r.height * 0.62 }; });
+  await p1.mouse.move(at2.x, at2.y);
+  await p1.mouse.down();
+  for (let k = 1; k <= 7; k++) { await p1.mouse.move(at2.x + k * 6, at2.y - k * 34); await sleep(12); }
+  await p1.mouse.up();
+  await p1.waitForFunction(() => document.querySelector("#stagecraft-luck.sl-settled"), { timeout: 25000 }).catch(() => {});
+  await Promise.all([gm, p2].map((p) => p.waitForFunction(() => document.querySelector("#stagecraft-luck.sl-settled"), { timeout: 10000 }).catch(() => {})));
+  await sleep(1500);
+  const second = await Promise.all([gm, p1, p2].map(wedgeOf));
+  check("the second throw lands on the same outcome on every screen", second.every((s) => s.settled) && new Set(second.map((s) => s.text)).size === 1, second[0].text);
+
+  // Accept and record: once, on every screen
+  await gm.evaluate(() => [...document.querySelectorAll("#stagecraft-luck .sl-gm-accept")][0]?.click());
+  await sleep(2500);
+  const kept = await chatLines();
+  const acc = await Promise.all([gm, p1, p2].map((p) => p.evaluate(() => document.getElementById("stagecraft-luck")?.classList.contains("sl-accepted"))));
+  const recorded = await gm.evaluate(() => document.querySelector("#stagecraft-luck .sl-gm-accept")?.textContent.trim());
+  const closeSays = await gm.evaluate(() => document.querySelector("#stagecraft-luck .sl-gm-close")?.innerText.trim());
+  check("Accept records it: the acting GM keeps it in the chat, once, every screen marks it accepted, and Close no longer warns", kept === 1 && acc.every(Boolean) && recorded === "✓ Recorded" && /^close$/i.test(closeSays ?? ""), `${kept} chat line(s), ${JSON.stringify(acc)}, ${recorded}, close: ${closeSays}`);
+  await shoot(gm, "06-gm-accepted.png");
 
   // 4. the GM puts it away
   await gm.evaluate(() => game.modules.get("stagecraft").api.luck.close());

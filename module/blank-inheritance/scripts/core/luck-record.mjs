@@ -1,5 +1,5 @@
 /**
- * A Luck Throw on the record: the line the session log and the live page keep when Stagecraft's wheel lands (its hook
+ * A Luck Throw on the record: the line the session log and the live page keep when the GM accepts a Stagecraft wheel's result (its hook
  * `stagecraft.luckThrow`, heard in foundry/stagecraft-bridge.mjs). Pure. The UI/UX audit of 2026-11-29 (§2.1): the wheel
  * could be started only from a macro, and its result went nowhere but a chat card, where every other press the Book
  * makes lands in the log; her go on its proposals the same day.

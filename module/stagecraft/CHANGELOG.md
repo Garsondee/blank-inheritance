@@ -4,6 +4,16 @@ Stagecraft's own package version and its interface version (`api.version`) are o
 (`test/api-contract.test.mjs` holds them to it): while the module has no release train of its own, there is no real
 reason for them to move independently. The major version stays `0` while the interface may still change outright.
 
+## 0.28.0 — 2026-11-29
+
+**The GM's last word on a Luck Throw.** Her word: "an option for the GM to allow a respin or to move the wheel to modify
+the result after a spin and a button to accept and record it into the log". Once the wheel has landed, the GM's screen
+has Spin again (the chosen player may throw once more), a wedge back and a wedge on (the wheel turns to the neighbouring
+wedge on every screen and lands there instead, `core/luck.mjs#nudgeOf`), and Accept and record. Nothing is recorded until
+Accept: **`stagecraft.luckThrow` is now raised when the GM accepts the result, not when the wheel comes to rest**, and the
+chat line is written then. Closing the wheel without accepting records nothing. New socket ops `again`, `nudge` and
+`accept`, a GM's only (`core/luck.mjs#mayAct`).
+
 ## 0.27.0 — 2026-11-29
 
 **The Luck Throw's music, and the hook `stagecraft.luckHush`.** Her word after trying it with its sounds: "fade down the

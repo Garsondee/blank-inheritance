@@ -42,13 +42,16 @@ export class LuckWheel {
    * @param o.onThrow   (spin) => void: the thrower let go
    * @param o.onSpinFor () => void: a GM spins for a player who cannot
    * @param o.onClose   () => void: a GM closes the wheel
-   * @param o.onSettled (outcome) => void: the spin came to rest, on this screen
+   * @param o.onSettled (outcome) => void: the spin came to rest, on this screen (nothing is recorded until Accept)
+   * @param o.onAgain   () => void: a GM let the chosen player throw it again
+   * @param o.onNudge   (dir) => void: a GM turns the landed wheel a wedge, +1 on or -1 back
+   * @param o.onAccept  () => void: a GM accepts the result, which records it
    */
   constructor(o) {
     Object.assign(this, { outcomes: o.outcomes, player: o.player, ask: o.ask ?? "", thrower: !!o.thrower, isGM: !!o.isGM, now: o.now });
     this.words = o.words ?? ((k) => k);
     this.sound = o.sound ?? (() => {});
-    this.cb = { hand: o.onHand ?? (() => {}), hold: o.onHold ?? (() => {}), thrown: o.onThrow ?? (() => {}), spinFor: o.onSpinFor ?? (() => {}), close: o.onClose ?? (() => {}), settled: o.onSettled ?? (() => {}) };
+    this.cb = { hand: o.onHand ?? (() => {}), hold: o.onHold ?? (() => {}), thrown: o.onThrow ?? (() => {}), spinFor: o.onSpinFor ?? (() => {}), close: o.onClose ?? (() => {}), settled: o.onSettled ?? (() => {}), again: o.onAgain ?? (() => {}), nudge: o.onNudge ?? (() => {}), accept: o.onAccept ?? (() => {}) };
     this.n = this.outcomes.length;
     this.start = null;
     this.closeAt = null;
@@ -68,6 +71,7 @@ export class LuckWheel {
     this.lastTurn = this.turn;
     this.lastT = null;
     this.settled = false;
+    this.accepted = false;         // the GM has accepted the result: it is recorded, and the wheel can no longer change
     this.told = new Set();
     this.#build();
     this.resize = () => this.#layout();
@@ -121,6 +125,53 @@ export class LuckWheel {
     this.root.classList.remove("sl-holding");
     this.root.classList.add("sl-spinning");
     this.sound("luck-throw");
+  }
+
+  /**
+   * The GM's last word on a landed wheel (her word, 2026-11-29: "an option for the GM to allow a respin or to move the wheel to modify the result after a spin
+ * and a button to accept and record it into the log"). `again`: the wheel rests where it stopped and the chosen player may
+   * throw it once more. `nudge`: it turns to a neighbouring wedge (core/luck.mjs#nudgeOf) and lands there instead.
+   * `accept`: the result stands, and is recorded (foundry/luck.mjs). Nothing is recorded until then.
+   */
+  again() {
+    if (!this.settled || this.accepted) return;
+    this.idleBase = this.turn;
+    this.#unsettle();
+    this.spin = null;
+    this.spinAt = null;
+    this.catchUp = null;
+    this.root.classList.remove("sl-spinning");
+  }
+
+  nudge(spin, at) {
+    if (!this.settled || this.accepted || !spin) return;
+    this.#unsettle();
+    this.spin = spin;
+    this.spinAt = at;
+    // from exactly where it rests: no catching up to do
+    this.catchUp = null;
+    this.root.classList.add("sl-spinning");
+    this.sound("luck-grab");
+  }
+
+  accept() {
+    if (!this.settled || this.accepted) return null;
+    this.accepted = true;
+    this.root.classList.add("sl-accepted");
+    const key = this.gmbar?.querySelector(".sl-gm-accept");
+    if (key) key.textContent = this.words("STAGECRAFT.Luck.Recorded");
+    return this.outcomes[this.spin.wedge];
+  }
+
+  /** The wheel no longer stands on its result: the result's words and the winning wedge's light go. */
+  #unsettle() {
+    this.settled = false;
+    this.settledAt = null;
+    this.root.classList.remove("sl-settled", ...[...this.root.classList].filter((c) => c.startsWith("sl-won-")));
+    this.hint.style.opacity = "1";
+    this.result.style.opacity = "0";
+    this.win.style.opacity = "0";
+    if (this.scene.style.transform) this.scene.style.transform = "";
   }
 
   /** The curtain rises again from `at`. */
@@ -196,14 +247,23 @@ export class LuckWheel {
     this.confetti = el("canvas", "sl-confetti");
     this.scene.append(this.backdrop, this.rays, panel, stand, this.flapper, this.confetti, this.hand);
 
-    // a GM's own controls: throw for a player who cannot, and close it
+    // a GM's own controls: throw for a player who cannot, and close it; once it has landed, the GM's last word on it:
+    // spin it again, turn it a wedge either way, or accept it, which records it (her word, 2026-11-29: "an option for the
+    // GM to allow a respin or to move the wheel to modify the result after a spin and a button to accept and record it")
     if (this.isGM) {
       const bar = el("div", "sl-gmbar");
-      const spinFor = el("button", "sl-gm-button", this.words("STAGECRAFT.Luck.SpinFor"));
-      const close = el("button", "sl-gm-button", this.words("STAGECRAFT.Luck.Close"));
-      spinFor.addEventListener("click", () => { if (!this.spin) this.cb.spinFor(); });
-      close.addEventListener("click", () => this.cb.close());
-      bar.append(spinFor, close);
+      const key = (cls, word, on) => { const b = el("button", `sl-gm-button ${cls}`, this.words(word)); b.addEventListener("click", on); return b; };
+      bar.append(
+        key("sl-gm-spinfor", "STAGECRAFT.Luck.SpinFor", () => { if (!this.spin) this.cb.spinFor(); }),
+        key("sl-gm-again", "STAGECRAFT.Luck.Again", () => { if (this.settled && !this.accepted) this.cb.again(); }),
+        key("sl-gm-back", "STAGECRAFT.Luck.Back", () => { if (this.settled && !this.accepted) this.cb.nudge(-1); }),
+        key("sl-gm-on", "STAGECRAFT.Luck.On", () => { if (this.settled && !this.accepted) this.cb.nudge(1); }),
+        key("sl-gm-accept", "STAGECRAFT.Luck.Accept", () => { if (this.settled && !this.accepted) this.cb.accept(); }),
+        key("sl-gm-close", "STAGECRAFT.Luck.Close", () => this.cb.close())
+      );
+      // landed and not accepted, Close says the result will not be recorded (the Boss Agent's point, 2026-11-29)
+      const unrecorded = el("span", "sl-gm-unrecorded", this.words("STAGECRAFT.Luck.NotRecorded"));
+      bar.querySelector(".sl-gm-close").append(unrecorded);
       this.scene.append(bar);
       this.gmbar = bar;
     }

@@ -2875,6 +2875,22 @@ body.stagecraft-luck-covered #interface { visibility: hidden; }
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.7);
 }
 #stagecraft-luck .sl-gm-button:hover { filter: brightness(1.1); }
+/* which of the GM's keys stand when (2026-11-29): Spin for them before it lands; once it has, Spin again, a wedge either
+   way and Accept; once accepted, only Close, and Accept says it is recorded */
+#stagecraft-luck .sl-gm-again,
+#stagecraft-luck .sl-gm-back,
+#stagecraft-luck .sl-gm-on,
+#stagecraft-luck .sl-gm-accept { display: none; }
+#stagecraft-luck.sl-settled .sl-gm-spinfor,
+#stagecraft-luck.sl-spinning .sl-gm-spinfor { display: none; }
+#stagecraft-luck.sl-settled:not(.sl-accepted) .sl-gm-again,
+#stagecraft-luck.sl-settled:not(.sl-accepted) .sl-gm-back,
+#stagecraft-luck.sl-settled:not(.sl-accepted) .sl-gm-on,
+#stagecraft-luck.sl-settled .sl-gm-accept { display: inline-block; }
+#stagecraft-luck .sl-gm-accept { color: #f6eed6; background: linear-gradient(180deg, #4fae78, #2f7d53 55%, #1d5636); border-color: #0e2f1c; }
+#stagecraft-luck.sl-accepted .sl-gm-accept { pointer-events: none; filter: saturate(0.7); }
+#stagecraft-luck .sl-gm-unrecorded { display: none; }
+#stagecraft-luck.sl-settled:not(.sl-accepted) .sl-gm-unrecorded { display: inline; }
 
 /* the result in the chat, kept by the acting GM */
 .stagecraft-luck-chat { display: flex; flex-direction: column; gap: 4px; }
