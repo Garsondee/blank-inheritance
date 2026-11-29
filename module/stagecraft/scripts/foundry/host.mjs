@@ -33,6 +33,7 @@ import { BlockingBar } from "./blocking-bar.mjs";
 import { Wings } from "./wings.mjs";
 import { PartyDeck, partyDeckOn } from "./party-deck.mjs";
 import { RoomsLayer, roomsOn } from "./rooms.mjs";
+import { covered as wheelCovers } from "./cover.mjs";
 import { StageControls } from "./rail.mjs";
 import { sharedNow, serially, lifeOn, boardOn, speakerOf, setSpeaker, turnOf, setDown, coverShapes, coverOnPage } from "./blocking.mjs";
 import { lightCueOf, authoredLooksOf } from "./lighting.mjs";
@@ -319,7 +320,8 @@ export class StageHost {
       this.dice?.frame();                    // the dice, as they are at the shared clock, drawn with the stage
       // under a floor plan (foundry/rooms.mjs) the cards are hidden and the stage is drawn once, to settle, and then not at
       // all until the plan goes or the GM peeks at the cards: a WebGL canvas keeps its last picture
-      const covered = !!this.rooms?.covering;
+      // and under anything that covers the whole screen (the Luck Throw's wheel: foundry/cover.mjs), the same
+      const covered = !!this.rooms?.covering || wheelCovers();
       if (!covered || !this.coveredDrawn) {
         const drawn = onStage(snap, partyDeckOn());   // a party card waiting in the party's deck is drawn there, not on the stage
         this.backend.draw(covered ? { ...drawn, cards: [] } : drawn);

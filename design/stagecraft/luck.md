@@ -20,16 +20,19 @@ liven the mood up."*
    0.7 s held, 1 s up). Her word: *"The UI and screen would fade to black for everyone including the GM and we'd pause
    for a moment then fade in from black a wheel taking up the entire right side of the screen."*
 3. **The wheel fills the right half**: a big brass-rimmed wheel of 24 coloured wedges, bulbs round its rim, a brass
-   flapper at the middle of the screen pointing into it, pins at every wedge's edge. The left half says *運試し · LUCK
-   THROW*, who is at the wheel, what they asked, and a colour key.
-4. **Only the chosen player has a pointer** (her word: *"the only one with a visible mouse cursor"*): on every other screen,
-   the GM's too, the pointer is hidden while the wheel is out. Their screen says *"Grab the wheel, give it a fling, and
-   let go!"*; every other says *"Only … can spin it."* While they hold it, the others watch it turn and see their hand.
+   flapper at the middle of the screen pointing into it, its shaft under its own pivot knob (her word of 29 November), pins at every wedge's edge. The left
+   half says *運試し · LUCK THROW*, who is at the wheel, what they asked, and a colour key.
+4. **The chosen player's hand is on every screen** (her word: *"the only one with a visible mouse cursor"*, changed after
+   her live try of 29 November: the GM keeps their own pointer, and the player's shows as *"the hand with a little shadow
+   on it cast on the wheel"*). The thrower's pointer becomes a brass-lit glove, open or gripping, its cuff in their
+   colour, casting a soft shadow on the wheel; every screen sees it move, sent twenty times a second and eased between.
+   Other players have no pointer. Their screen says *"Grab the wheel, give it a fling, and let go!"*; every other says
+   *"Only … can spin it."* While they hold it, the others watch it turn under the hand.
 5. **They grab it, turn it, and fling it**, any way at all (her word: *"we'll be forgiving about direction"*): a flick round
    the wheel spins it that way; a flick any other way still spins it as hard as it was fast; even a tap spins it twice
    round. The throw's own chance varies it a little, so nobody can learn a winning flick.
-6. **It spins and slows**, the pins ticking the flapper (it flicks and springs back), the bulbs chasing as fast as it turns,
-   the wedges' words smearing at full speed; as it stops, the flapper catches the last pin and the wheel rocks back a hair.
+6. **It spins and slows**, the pins ticking the flapper (it flicks and springs back), the bulbs chasing as fast as it turns;
+   as it stops, the flapper catches the last pin and the wheel rocks back a hair.
 7. **It lands**: the winning wedge lights, the rest dim, the bulbs flash together, and the left half says what was won: the
    rating in its colour, the outcome, and how it plays at the table. A jackpot throws confetti; a yes, a little; a
    disaster shakes the screen. The acting GM's screen keeps it in the chat.
@@ -60,7 +63,13 @@ screen), its **text** for the result, and a **detail**, how it plays.
 - **Writes come from the acting GM alone** (`game.users.activeGM`): the chat line, and the macro.
 - **It moves by the shared clock each time the browser paints**, never by CSS timers (the playtest rig's software
   drawing stalls those; memory note rig-animation-clock-stalls). The flapper's spring is stepped finely, however long a
-  slow screen takes over a picture.
+  slow screen takes over a picture. The shared clock is smoothed (its offset from the browser's own clock drifts 2% a
+  picture toward each new reading, and jumps only past a quarter second), or each re-sync of the server's time showed as
+  a jerk in the spin.
+- **It is cheap to draw** (her live try of 29 November: *"laggy and jerky"*). Under the full black the stage and Foundry's
+  canvas rest (`foundry/cover.mjs`: the stage draws once, Foundry's ticker stops) and are hidden; the rim is painted once
+  and the bulbs again only when one changes, each on one canvas; no blur, no per-picture style variable. In the rig, on
+  the CPU, a spinning picture went from 312 ms to 69 ms; on a graphics card the gain is the same work not done.
 
 ## 4. Sounds
 

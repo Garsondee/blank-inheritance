@@ -193,12 +193,12 @@ export function curtainAt(now, { start, close = null }) {
 
 /**
  * Whether a message about the wheel is honoured, by who sent it (Foundry's server vouches for the sender): only a GM starts
- * and closes it; only the chosen player holds and throws it, or a GM throwing for a player who cannot (the Boss, 2026-11-29:
+ * and closes it; only the chosen player holds, points at and throws it, or a GM throwing for a player who cannot (the Boss, 2026-11-29:
  * "Only her chosen player can grab and spin the wheel").
  */
 export function mayAct(op, { sender, player, senderIsGM = false } = {}) {
   if (op === "start" || op === "close") return !!senderIsGM;
-  if (op === "hold" || op === "spin") return !!sender && (sender === player || !!senderIsGM);
+  if (op === "hold" || op === "hand" || op === "spin") return !!sender && (sender === player || !!senderIsGM);
   return false;
 }
 

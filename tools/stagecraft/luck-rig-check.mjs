@@ -91,7 +91,9 @@ try {
   const [g, a, b] = await Promise.all([state(gm), state(p1), state(p2)]);
   check("every screen went to black and brought the wheel up", [g, a, b].every((s) => s && s.black > 0.99 && s.wheel > 0.99), JSON.stringify([g?.wheel, a?.wheel, b?.wheel]));
   check("the chosen player's screen holds the wheel; the others watch", a?.classes.includes("sl-thrower") && b?.classes.includes("sl-watcher") && g?.classes.includes("sl-watcher"));
-  check("only the chosen player has a pointer", b?.cursor === "none" && g?.cursor === "none" && a?.cursor !== "none", `p2 ${b?.cursor}, gm ${g?.cursor}, p1 ${a?.cursor}`);
+  check("the GM keeps their pointer; the spinner's is the hand; the other player has none", b?.cursor === "none" && g?.cursor !== "none" && a?.cursor === "none", `p2 ${b?.cursor}, gm ${g?.cursor}, p1 ${a?.cursor}`);
+  const layers = await p1.evaluate(() => { const z = (q) => Number(getComputedStyle(document.querySelector(q)).zIndex) || 0; const svg = document.querySelector("#stagecraft-luck .sl-flapper svg"); return { flapper: z("#stagecraft-luck .sl-flapper"), wheel: z("#stagecraft-luck .sl-stand"), last: svg?.lastElementChild?.tagName, shaftFirst: [...(svg?.children ?? [])].findIndex((e) => e.tagName === "path") < [...(svg?.children ?? [])].findIndex((e) => e.tagName === "circle") }; });
+  check("the flapper lies over the wheel, its pivot knob over its shaft", layers.flapper > layers.wheel && layers.shaftFirst && layers.last === "circle", JSON.stringify(layers));
   check("only a GM has the GM's controls", g?.gmbar && !a?.gmbar && !b?.gmbar);
   check("no word under 14 px", [g, a, b].every((s) => s.smallest >= 14), `${g?.smallest}, ${a?.smallest}, ${b?.smallest}`);
   await shoot(gm, "02-gm-wheel-up.png");
@@ -111,11 +113,26 @@ try {
 
   // 3. the chosen player flings it
   const at = await p1.evaluate(() => { const r = document.querySelector("#stagecraft-luck .sl-stand").getBoundingClientRect(); return { x: r.left + r.width * 0.18, y: r.top + r.height * 0.62 }; });
+  await p1.mouse.move(at.x - 40, at.y + 20);
+  await sleep(700);
+  const seen = await Promise.all([gm, p2].map((p) => p.evaluate(() => { const h = document.querySelector("#stagecraft-luck .sl-hand"); return !!h && !h.style.visibility && /translate3d/.test(h.style.transform); })));
+  check("the spinner's hand shows on the GM's screen and the other player's", seen.every(Boolean), JSON.stringify(seen));
   await p1.mouse.move(at.x, at.y);
   await p1.mouse.down();
   for (let k = 1; k <= 7; k++) { await p1.mouse.move(at.x + k * 6, at.y - k * 34); await sleep(12); }
   await p1.mouse.up();
-  await sleep(1500);
+  // how smoothly it is drawn while it spins, on a bystander's screen: the gaps between pictures over two seconds
+  const frames = await p2.evaluate(() => new Promise((resolve) => {
+    const gaps = [];
+    let last = performance.now();
+    const end = last + 2000;
+    const step = (t) => { gaps.push(t - last); last = t; if (t < end) requestAnimationFrame(step); else resolve(gaps); };
+    requestAnimationFrame(step);
+  }));
+  const sorted = [...frames].sort((a, b) => a - b);
+  const pick = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))];
+  console.log(`FRAMES while spinning (bystander): ${frames.length} in 2 s, median ${pick(0.5).toFixed(1)} ms, 95th ${pick(0.95).toFixed(1)} ms, over 50 ms: ${frames.filter((g) => g > 50).length}`);
+  await sleep(300);
   const spinning = await Promise.all([state(gm), state(p1), state(p2)]);
   check("the chosen player's fling spins it on every screen", spinning.every((s) => s.classes.includes("sl-spinning") || s.classes.includes("sl-settled")));
   await shoot(p2, "03-p2-spinning.png");

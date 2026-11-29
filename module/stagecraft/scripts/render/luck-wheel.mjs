@@ -20,6 +20,8 @@ export const RATING_COLOURS = Object.freeze({
 /** The colour of the words on each, so they read on it. */
 const INK = Object.freeze({ jackpot: "#2a1804" });
 const BULBS = 40;
+const OPEN_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M20 70 C14 60 8 48 6 38 C4 31 11 28 15 34 L20 43 L20 12 C20 5 28 5 28 12 L28 34 L29 7 C29 0 37 0 37 7 L37 34 L38 10 C38 3 46 3 46 10 L46 36 L48 18 C48 11 56 11 56 18 L54 48 C53 58 48 66 44 70 Z\"/><path class=\"sl-cuff\" d=\"M19 64 L45 64 L44 72 L20 72 Z\"/></svg>";
+const GRIP_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M18 70 C12 62 9 52 10 42 C10 34 14 30 20 30 L22 24 C24 18 31 18 32 24 C34 18 41 18 42 24 C44 19 51 20 51 27 C55 26 58 30 57 36 L55 50 C54 59 49 66 45 70 Z\"/><path class=\"sl-knuckle\" d=\"M24 32 L24 40 M33 30 L33 39 M42 31 L42 40\"/><path class=\"sl-cuff\" d=\"M18 64 L46 64 L45 72 L19 72 Z\"/></svg>";
 
 const el = (tag, cls, text = null) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== null) e.textContent = text; return e; };
 const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
@@ -45,7 +47,7 @@ export class LuckWheel {
     Object.assign(this, { outcomes: o.outcomes, player: o.player, ask: o.ask ?? "", thrower: !!o.thrower, isGM: !!o.isGM, now: o.now });
     this.words = o.words ?? ((k) => k);
     this.sound = o.sound ?? (() => {});
-    this.cb = { hold: o.onHold ?? (() => {}), thrown: o.onThrow ?? (() => {}), spinFor: o.onSpinFor ?? (() => {}), close: o.onClose ?? (() => {}), settled: o.onSettled ?? (() => {}) };
+    this.cb = { hand: o.onHand ?? (() => {}), hold: o.onHold ?? (() => {}), thrown: o.onThrow ?? (() => {}), spinFor: o.onSpinFor ?? (() => {}), close: o.onClose ?? (() => {}), settled: o.onSettled ?? (() => {}) };
     this.n = this.outcomes.length;
     this.start = null;
     this.closeAt = null;
@@ -53,6 +55,13 @@ export class LuckWheel {
     this.spinAt = null;
     this.turn = 0.5 / this.outcomes.length;   // the wheel's turn now, as drawn: the flapper starts in a wedge's middle, not on a pin
     this.heldTurn = null;          // turned by hand (the thrower's, or theirs as heard on another screen)
+    this.heldTarget = null;        // on another screen: the turn last heard, which the wheel eases to between messages
+    this.handAt = null;            // the spinner's hand: { x, y } in pixels, as drawn
+    this.handTo = null;            // and where it is going (heard from the spinner, or this screen's own pointer)
+    this.gripped = false;
+    this.offset = null;            // the server clock against this page's own steady clock (performance.now)
+    this.bulbOn = [];
+    this.raysOpacity = -1;
     this.held = null;              // the thrower's own grip: { from, angle, samples }
     this.flap = { a: 0, v: 0 };    // the flapper's own swing, a spring
     this.lastTurn = this.turn;
@@ -72,13 +81,27 @@ export class LuckWheel {
   begin(at) { this.start = at; }
 
   /** The thrower is turning the wheel by hand: as heard on this screen. */
-  hold(turn, x = null, y = null) {
+  hold(turn) {
     if (this.spin) return;
-    this.heldTurn = turn;
-    if (Number.isFinite(x) && Number.isFinite(y) && !this.thrower) {
-      this.hand.style.display = "block";
-      this.hand.style.transform = `translate3d(${(x * innerWidth).toFixed(1)}px, ${(y * innerHeight).toFixed(1)}px, 0)`;
-    }
+    this.heldTarget = turn;
+    if (this.heldTurn === null) this.heldTurn = this.turn;
+  }
+
+  /**
+   * The spinner's hand, as heard on this screen: `x` and `y` a share of the screen, `grip` whether it holds the wheel.
+   * Her word, 2026-11-29: "not showing the player's mouse cursor / hand like I'd want it to ... show the hand with a little
+   * shadow on it cast on the wheel".
+   */
+  handAtShare(x, y, grip) {
+    if (this.thrower) return;
+    this.handTo = { x: x * innerWidth, y: y * innerHeight };
+    this.#grip(!!grip);
+  }
+
+  #grip(on) {
+    if (on === this.gripped) return;
+    this.gripped = on;
+    this.hand.innerHTML = on ? GRIP_HAND : OPEN_HAND;
   }
 
   /** A spin, from `at`. Every screen plays the same numbers. */
@@ -88,7 +111,8 @@ export class LuckWheel {
     this.spinAt = at;
     this.held = null;
     this.heldTurn = null;
-    this.hand.style.display = "none";
+    this.heldTarget = null;
+    this.#grip(false);
     this.root.classList.remove("sl-holding");
     this.root.classList.add("sl-spinning");
     this.sound("luck-throw");
@@ -103,6 +127,7 @@ export class LuckWheel {
     cancelAnimationFrame(this.raf);
     window.removeEventListener("resize", this.resize);
     this.#unbind?.();
+    document.body.classList.remove("stagecraft-luck-covered");
     this.root.remove();
   }
 
@@ -150,18 +175,19 @@ export class LuckWheel {
     this.glow = el("div", "sl-glow");
     this.face = el("canvas", "sl-face");
     this.win = el("canvas", "sl-win");
-    this.rim = el("div", "sl-rim");
-    this.bulbs = [];
-    const bulbs = el("div", "sl-bulbs");
-    for (let i = 0; i < BULBS; i++) { const b = el("span", "sl-bulb"); this.bulbs.push(b); bulbs.append(b); }
+    // the brass rim and its bulbs: two canvases, the rim painted once for each size, the bulbs again only when one changes
+    // (forty glowing elements, each a layer, cost the wheel half its pictures: found in the rig, 2026-11-29)
+    this.rim = el("canvas", "sl-rim");
+    this.bulbCanvas = el("canvas", "sl-bulbs");
     this.hub = el("div", "sl-hub");
     this.hub.append(el("span", "sl-hub-star"));
-    stand.append(this.glow, this.face, this.win, this.rim, bulbs, this.hub);
+    stand.append(this.glow, this.face, this.win, this.rim, this.bulbCanvas, this.hub);
 
     this.flapper = el("div", "sl-flapper");
-    this.flapper.innerHTML = `<svg viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="sl-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset="0.45" stop-color="#d8ad5a"/><stop offset="1" stop-color="#6f4c1d"/></linearGradient></defs><circle cx="16" cy="30" r="13" fill="url(#sl-brass)" stroke="#4a3214" stroke-width="2"/><path d="M22 20 L112 30 L22 40 Z" fill="url(#sl-brass)" stroke="#4a3214" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="30" r="5" fill="#2a1d10"/></svg>`;
+    this.flapper.innerHTML = `<svg viewBox="0 0 120 60" aria-hidden="true"><defs><linearGradient id="sl-brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1c2"/><stop offset="0.45" stop-color="#d8ad5a"/><stop offset="1" stop-color="#6f4c1d"/></linearGradient></defs><path d="M22 20 L112 30 L22 40 Z" fill="url(#sl-brass)" stroke="#4a3214" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="30" r="13" fill="url(#sl-brass)" stroke="#4a3214" stroke-width="2"/><circle cx="16" cy="30" r="5" fill="#2a1d10"/></svg>`;
     this.hand = el("div", "sl-hand");
-    this.hand.style.display = "none";
+    this.hand.innerHTML = OPEN_HAND;
+    this.hand.style.visibility = "hidden";
     this.confetti = el("canvas", "sl-confetti");
     this.scene.append(this.backdrop, this.rays, panel, stand, this.flapper, this.confetti, this.hand);
 
@@ -195,25 +221,74 @@ export class LuckWheel {
     this.stand.style.top = `${(cy - R).toFixed(1)}px`;
     this.stand.style.width = this.stand.style.height = `${(2 * R).toFixed(1)}px`;
     // the flapper's tip just over the pins on the rim, its pivot out to the left, at the screen's middle
-    const len = R * 0.44;
+    const len = R * 0.62;
     this.flapper.style.width = `${len.toFixed(1)}px`;
     this.flapper.style.height = `${(len * 0.5).toFixed(1)}px`;
     this.flapper.style.left = `${(cx - R * 0.9 - len * 0.93).toFixed(1)}px`;
     this.flapper.style.top = `${(cy - len * 0.25).toFixed(1)}px`;
     this.panel.style.width = `${Math.max(280, cx - R * 1.32 - W * 0.06).toFixed(1)}px`;
-    // the bulbs round the rim
-    this.bulbs.forEach((b, i) => {
-      const a = ((i + 0.5) / BULBS) * Math.PI * 2;      // half a step round: none under the flapper
-      b.style.left = `${(R + Math.cos(a) * R * 1.035).toFixed(1)}px`;
-      b.style.top = `${(R + Math.sin(a) * R * 1.035).toFixed(1)}px`;
-    });
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     for (const c of [this.face, this.win]) { c.width = c.height = Math.round(2 * R * dpr); }
+    for (const c of [this.rim, this.bulbCanvas]) { c.width = c.height = Math.round(2 * R * 1.2 * dpr); }
+    this.bulbOn = [];
     this.confetti.width = Math.round(W * dpr);
     this.confetti.height = Math.round(H * dpr);
     this.dpr = dpr;
     this.#drawFace();
     this.#drawWin();
+    this.#drawRim();
+    this.#drawBulbs();
+  }
+
+  /** The brass rim round the wheel, still while the wheel turns inside it: seamless, lit from the upper left. Once a size. */
+  #drawRim() {
+    const ctx = this.rim.getContext("2d");
+    const R = this.R * this.dpr;
+    const c = this.rim.width / 2;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, this.rim.width, this.rim.height);
+    ctx.translate(c, c);
+    const inner = R * 0.965;
+    const outer = R * 1.09;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.8)"; ctx.shadowBlur = R * 0.06;
+    ctx.beginPath(); ctx.arc(0, 0, outer, 0, Math.PI * 2); ctx.arc(0, 0, inner, 0, Math.PI * 2, true);
+    const g = ctx.createConicGradient(-Math.PI / 2, 0, 0);
+    for (const [at, col] of [[0, "#c39443"], [38, "#8f6729"], [72, "#6f4c1d"], [108, "#a07432"], [140, "#e3c27a"], [172, "#a07432"], [212, "#6f4c1d"], [262, "#b0843a"], [298, "#f3d995"], [318, "#fff3cc"], [338, "#e6c272"], [360, "#c39443"]]) g.addColorStop(at / 360, col);
+    ctx.fillStyle = g; ctx.fill("evenodd");
+    ctx.restore();
+    // rounded: darker at both its edges
+    const shade = ctx.createRadialGradient(0, 0, inner, 0, 0, outer);
+    shade.addColorStop(0, "rgba(0,0,0,0.45)"); shade.addColorStop(0.18, "rgba(0,0,0,0)"); shade.addColorStop(0.75, "rgba(0,0,0,0)"); shade.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.beginPath(); ctx.arc(0, 0, outer, 0, Math.PI * 2); ctx.arc(0, 0, inner, 0, Math.PI * 2, true);
+    ctx.fillStyle = shade; ctx.fill("evenodd");
+  }
+
+  /** The bulbs round the rim, lit or not (this.bulbOn), half a step round so none stands over the flapper. */
+  #drawBulbs() {
+    const ctx = this.bulbCanvas.getContext("2d");
+    const R = this.R * this.dpr;
+    const c = this.bulbCanvas.width / 2;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, this.bulbCanvas.width, this.bulbCanvas.height);
+    ctx.translate(c, c);
+    const r = R * 0.025;
+    for (let i = 0; i < BULBS; i++) {
+      const a = ((i + 0.5) / BULBS) * Math.PI * 2;
+      const x = Math.cos(a) * R * 1.035;
+      const y = Math.sin(a) * R * 1.035;
+      const on = !!this.bulbOn[i];
+      if (on) {
+        const halo = ctx.createRadialGradient(x, y, 0, x, y, r * 3.2);
+        halo.addColorStop(0, "rgba(255,236,170,0.85)"); halo.addColorStop(0.35, "rgba(255,190,80,0.45)"); halo.addColorStop(1, "rgba(255,170,60,0)");
+        ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(x, y, r * 3.2, 0, Math.PI * 2); ctx.fill();
+      }
+      const glass = ctx.createRadialGradient(x - r * 0.3, y - r * 0.35, 0, x, y, r);
+      if (on) { glass.addColorStop(0, "#ffffff"); glass.addColorStop(0.4, "#fff1c4"); glass.addColorStop(0.75, "#ffbf4a"); glass.addColorStop(1, "#b66a10"); }
+      else { glass.addColorStop(0, "rgba(255,233,184,0.7)"); glass.addColorStop(0.55, "rgba(138,90,34,0.7)"); glass.addColorStop(1, "rgba(58,36,12,0.8)"); }
+      ctx.fillStyle = glass; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.lineWidth = r * 0.25; ctx.strokeStyle = "#5a3d16"; ctx.stroke();
+    }
   }
 
   /* ---------------------------------------------------------------- the wheel's face, drawn once for each size */
@@ -333,9 +408,14 @@ export class LuckWheel {
       this.held = { from: this.turn, angle: Math.atan2(p.y, p.x), samples: [{ ...p, t: performance.now() / 1000 }], sent: 0 };
       this.heldTurn = this.turn;
       this.root.classList.add("sl-holding");
+      this.#grip(true);
+      this.cb.hand(e.clientX / innerWidth, e.clientY / innerHeight, true);
       this.sound("luck-grab");
     };
     const move = (e) => {
+      this.handTo = { x: e.clientX, y: e.clientY };
+      const t0 = performance.now() / 1000;
+      if (t0 - (this.handSent ?? 0) > 0.05) { this.handSent = t0; this.cb.hand(e.clientX / innerWidth, e.clientY / innerHeight, !!this.held); }
       if (!this.held) return;
       const p = local(e);
       const a = Math.atan2(p.y, p.x);
@@ -356,6 +436,8 @@ export class LuckWheel {
       const omega = throwOf(samples, { radius: this.R });
       const spin = spinOf({ from: this.heldTurn ?? this.turn, omega, n: this.n, nudge: Math.random() - 0.5 });
       this.held = null;
+      this.#grip(false);
+      this.cb.hand(e.clientX / innerWidth, e.clientY / innerHeight, false);
       this.cb.thrown(spin);
     };
     target.addEventListener("pointerdown", down);
@@ -382,14 +464,29 @@ export class LuckWheel {
 
   /* ---------------------------------------------------------------- each picture */
 
+  /**
+   * The shared clock, smoothly: Foundry's serverTime counts whole milliseconds and is set again by each sync, a small jump;
+   * drawn straight from it the spin stepped. This page's own clock carries it, corrected towards it a little each picture.
+   */
+  #clock() {
+    const local = performance.now() / 1000;
+    const target = this.now() - local;
+    if (this.offset === null || Math.abs(target - this.offset) > 0.25) this.offset = target;
+    else this.offset += (target - this.offset) * 0.02;
+    return local + this.offset;
+  }
+
   #tick() {
     this.raf = requestAnimationFrame((t) => this.#tick(t));
-    const now = this.now();
+    const now = this.#clock();
     if (this.start === null) return;
     const c = curtainAt(now, { start: this.start, close: this.closeAt });
     this.black.style.opacity = c.black.toFixed(3);
     this.scene.style.opacity = c.wheel.toFixed(3);
     this.root.classList.toggle("sl-open", c.black > 0.02);
+    // under full black, what lies beneath is not drawn at all: the browser stops putting Foundry's board and windows together
+    // under the curtain at every picture (found in the rig, 2026-11-29)
+    document.body.classList.toggle("stagecraft-luck-covered", c.black > 0.999);
     if (c.wheel > 0.01 && !this.told.has("reveal")) { this.told.add("reveal"); this.sound("luck-reveal"); }
     if (c.black > 0.01 && !this.told.has("curtain")) { this.told.add("curtain"); this.sound("luck-curtain"); }
 
@@ -407,6 +504,7 @@ export class LuckWheel {
       if (after > 0 && after < 0.5) turn -= Math.sign(this.spin.distance) * (0.12 / this.n) * Math.sin(Math.PI * Math.min(1, after / 0.5)) * (1 - after / 0.5);
       if (after >= 0.5 && !this.settled) this.#settle();
     } else if (this.heldTurn !== null) {
+      if (this.heldTarget !== null) this.heldTurn += (this.heldTarget - this.heldTurn) * Math.min(1, dt * 16);
       turn = this.heldTurn;
     } else {
       turn = (this.idleBase ?? (this.idleBase = this.turn)) + 0.006 * Math.sin(now * 1.6);
@@ -422,8 +520,6 @@ export class LuckWheel {
     this.lastTurn = turn;
     this.turn = turn;
     this.face.style.transform = `rotate(${(turn * 360).toFixed(3)}deg)`;
-    const blur = speed > 0.7 ? Math.min(1.8, (speed - 0.7) * 0.9) : 0;
-    this.face.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "";
     this.win.style.transform = this.face.style.transform;
     // the flapper: a spring the pins knock, swinging back to rest
     if (dt > 0) {
@@ -439,16 +535,25 @@ export class LuckWheel {
       }
     }
     this.flapper.style.transform = `rotate(${this.flap.a.toFixed(2)}deg)`;
-    this.rays.style.transform = `rotate(${((now * (6 + 40 * Math.min(1, speed / 2.5))) % 360).toFixed(2)}deg)`;
+    this.rays.style.transform = `rotate(${((now * 6) % 360).toFixed(2)}deg)`;
+    const rays = Math.round((0.55 + 0.45 * Math.min(1, speed / 2.5)) * 20) / 20;
+    if (rays !== this.raysOpacity) { this.raysOpacity = rays; this.rays.style.opacity = String(rays); }
+    // the hand, eased to where it is going: the spinner's pointer on their screen, what was heard on the others
+    if (this.handTo) {
+      if (!this.handAt || this.thrower) this.handAt = { ...this.handTo };
+      else { const k = Math.min(1, dt * 18); this.handAt.x += (this.handTo.x - this.handAt.x) * k; this.handAt.y += (this.handTo.y - this.handAt.y) * k; }
+      this.hand.style.transform = `translate3d(${this.handAt.x.toFixed(1)}px, ${this.handAt.y.toFixed(1)}px, 0)`;
+      if (this.hand.style.visibility) this.hand.style.visibility = "";
+    }
     this.#bulbsAt(now, speed);
     this.#resultAt(now);
     this.#confettiAt(now, dt);
-    if (this.spin) this.root.style.setProperty("--sl-spin", Math.min(1, speed / 2.5).toFixed(3));
   }
 
   /** The bulbs: a slow twinkle while waiting, a chase as fast as the wheel while it spins, flashing together when it stops. */
   #bulbsAt(now, speed) {
     const won = this.settled ? now - this.settledAt : null;
+    let changed = false;
     for (let i = 0; i < BULBS; i++) {
       let on;
       if (won !== null && won < 1.6) on = Math.floor(won / 0.2) % 2 === 0;                  // three flashes, all together
@@ -456,8 +561,9 @@ export class LuckWheel {
       else if (this.spin && now >= this.spinAt) on = (i + Math.floor(now * (6 + speed * 14))) % 3 === 0;
       else if (this.heldTurn !== null) on = i % 2 === Math.floor(now * 5) % 2;
       else on = (i + Math.floor(now * 2.5)) % 5 < 2;
-      this.bulbs[i].classList.toggle("sl-on", on);
+      if (this.bulbOn[i] !== on) { this.bulbOn[i] = on; changed = true; }
     }
+    if (changed) this.#drawBulbs();
   }
 
   /** It has come to rest: the winning wedge lights, and the left of the screen says what was won. */

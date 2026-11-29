@@ -16,6 +16,7 @@
 import { openChannel } from "./socket.mjs";
 import { OUTCOMES, RATING_WORDS, arrange, spinOf, mayAct, makesMacro } from "../core/luck.mjs";
 import { LuckWheel } from "../render/luck-wheel.mjs";
+import { cover } from "./cover.mjs";
 
 const NS = "stagecraft";
 const CUES = `modules/${NS}/assets/luck`;
@@ -93,7 +94,8 @@ function receive(m, sender) {
   if (!mayAct(m.op, { sender, player, senderIsGM: !!user?.isGM })) return;
   if (m.op === "start") { if (validStart(m)) open(m); return; }
   if (!current || m.id !== current.id) return;
-  if (m.op === "hold" && [m.turn, m.x, m.y].every(Number.isFinite)) current.wheel.hold(m.turn, m.x, m.y);
+  if (m.op === "hold" && Number.isFinite(m.turn)) current.wheel.hold(m.turn);
+  else if (m.op === "hand" && [m.x, m.y].every(Number.isFinite)) current.wheel.handAtShare(m.x, m.y, m.grip);
   else if (m.op === "spin" && validSpin(m.spin, current.outcomes.length) && Number.isFinite(m.at)) current.wheel.throw(m.spin, m.at);
   else if (m.op === "close" && Number.isFinite(m.at)) current.wheel.close(m.at);
 }
@@ -116,13 +118,18 @@ async function open(m) {
   const wheel = new LuckWheel({
     outcomes: m.outcomes, player: { id: m.player, name: m.name, colour: m.colour }, ask: m.ask ?? "",
     thrower: game.user.id === m.player, isGM: !!game.user.isGM, now, words: say, sound: play,
-    onHold: (turn, x, y) => send({ type: "wheel", op: "hold", id: m.id, turn, x, y }),
+    onHold: (turn) => send({ type: "wheel", op: "hold", id: m.id, turn }),
+    onHand: (x, y, grip) => send({ type: "wheel", op: "hand", id: m.id, x, y, grip: !!grip }),
     onThrow: (spin) => throwIt(m, wheel, spin),
     onSpinFor: () => { if (game.user.isGM) throwIt(m, wheel, spinOf({ from: wheel.turn, omega: 1.3 + Math.random() * 2.2, n: m.outcomes.length, nudge: Math.random() - 0.5 })); },
     onClose: () => closeLuck(),
     onSettled: (outcome) => settled(m, outcome)
   });
   wheel.begin(m.at);
+  // the stage beneath rests while the wheel is up: drawn unseen, it made the wheel slow and jerky (2026-11-29)
+  const uncover = cover();
+  const dispose = wheel.dispose.bind(wheel);
+  wheel.dispose = () => { uncover(); dispose(); };
   wheel.root.dataset.luck = m.id;          // for checks (tools/stagecraft/luck-rig-check.mjs)
   current = { id: m.id, player: m.player, wheel, outcomes: m.outcomes };
   // tidied away once the curtain has lifted again

@@ -120,6 +120,8 @@ test("only a GM starts or closes the wheel; only the chosen player holds or thro
   assert.equal(mayAct("hold", { sender: "p1", player }), true);
   assert.equal(mayAct("spin", { sender: "p2", player }), false, "another player cannot");
   assert.equal(mayAct("hold", { sender: "p2", player }), false);
+  assert.equal(mayAct("hand", { sender: "p1", player }), true, "the chosen player's hand is shown everywhere");
+  assert.equal(mayAct("hand", { sender: "p2", player }), false, "nobody else's");
   assert.equal(mayAct("spin", { sender: "gm", player, senderIsGM: true }), true, "a GM, for a player who cannot");
   assert.equal(mayAct("spin", { sender: null, player }), false);
   assert.equal(mayAct("anything", { sender: "gm", senderIsGM: true }), false);

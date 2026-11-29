@@ -2509,16 +2509,19 @@
   -webkit-user-select: none;
 }
 #stagecraft-luck.sl-open { pointer-events: auto; }
+/* under full black, the board, the stage and Foundry's windows are not drawn at all */
+body.stagecraft-luck-covered #board,
+body.stagecraft-luck-covered #stagecraft-stage,
+body.stagecraft-luck-covered #interface { visibility: hidden; }
 /* only the chosen player has a pointer while the wheel is out (her word: "the only one with a visible mouse cursor") */
-#stagecraft-luck.sl-watcher.sl-open,
-#stagecraft-luck.sl-watcher.sl-open * { cursor: none; }
+/* the GM keeps their own pointer (her word, 2026-11-29); the spinner's pointer is the gloved hand, drawn on every screen; other
+   players have none while the wheel is out */
+#stagecraft-luck.sl-watcher.sl-open:not(.sl-gm),
+#stagecraft-luck.sl-watcher.sl-open:not(.sl-gm) *,
+#stagecraft-luck.sl-thrower.sl-open,
+#stagecraft-luck.sl-thrower.sl-open * { cursor: none; }
 #stagecraft-luck.sl-gm .sl-gmbar,
 #stagecraft-luck.sl-gm .sl-gmbar * { cursor: pointer; }
-#stagecraft-luck.sl-thrower .sl-stand { cursor: grab; }
-#stagecraft-luck.sl-thrower.sl-holding,
-#stagecraft-luck.sl-thrower.sl-holding * { cursor: grabbing; }
-#stagecraft-luck.sl-thrower.sl-spinning .sl-stand,
-#stagecraft-luck.sl-thrower.sl-settled .sl-stand { cursor: default; }
 
 #stagecraft-luck .sl-black { position: absolute; inset: 0; background: #000; opacity: 0; }
 #stagecraft-luck .sl-scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
@@ -2543,12 +2546,13 @@
   background: repeating-conic-gradient(rgba(255, 214, 140, 0.075) 0deg 5deg, transparent 5deg 15deg);
   -webkit-mask: radial-gradient(circle, #000 18%, transparent 60%);
   mask: radial-gradient(circle, #000 18%, transparent 60%);
-  opacity: calc(0.55 + var(--sl-spin, 0) * 0.45);
+  opacity: 0.55;
+  will-change: transform;
 }
 
 /* ---------------------------------------------------------------- the wheel on its stand */
 
-#stagecraft-luck .sl-stand { position: absolute; touch-action: none; }
+#stagecraft-luck .sl-stand { position: absolute; touch-action: none; z-index: 1; }
 #stagecraft-luck .sl-glow {
   position: absolute;
   inset: -16%;
@@ -2565,37 +2569,18 @@
   border-radius: 50%;
   pointer-events: none;
 }
-#stagecraft-luck .sl-face { box-shadow: 0 0 calc(var(--sl-r) * 0.1) rgba(0, 0, 0, 0.85); }
+#stagecraft-luck .sl-face { box-shadow: 0 0 calc(var(--sl-r) * 0.1) rgba(0, 0, 0, 0.85); will-change: transform; }
+#stagecraft-luck .sl-win { will-change: transform, opacity; }
 #stagecraft-luck .sl-win { opacity: 0; }
 
 /* the brass rim the bulbs stand in: still, while the wheel turns inside it; seamless all round, lit from the upper left */
-#stagecraft-luck .sl-rim {
+#stagecraft-luck .sl-rim,
+#stagecraft-luck .sl-bulbs {
   position: absolute;
-  inset: calc(var(--sl-r) * -0.1);
-  border-radius: 50%;
-  background:
-    radial-gradient(circle, transparent 87.5%, rgba(0, 0, 0, 0.45) 88.4%, transparent 90.5%, transparent 96%, rgba(0, 0, 0, 0.35) 100%),
-    conic-gradient(from 0deg, #c39443 0deg, #8f6729 38deg, #6f4c1d 72deg, #a07432 108deg, #e3c27a 140deg, #a07432 172deg, #6f4c1d 212deg, #b0843a 262deg, #f3d995 298deg, #fff3cc 318deg, #e6c272 338deg, #c39443 360deg);
-  -webkit-mask: radial-gradient(circle, transparent 87.6%, #000 88%);
-  mask: radial-gradient(circle, transparent 87.6%, #000 88%);
-  filter: drop-shadow(0 0 calc(var(--sl-r) * 0.06) rgba(0, 0, 0, 0.8));
+  inset: calc(var(--sl-r) * -0.2);
+  width: calc(100% + var(--sl-r) * 0.4);
+  height: calc(100% + var(--sl-r) * 0.4);
   pointer-events: none;
-}
-#stagecraft-luck .sl-bulbs { position: absolute; inset: 0; pointer-events: none; }
-#stagecraft-luck .sl-bulb {
-  position: absolute;
-  width: calc(var(--sl-r) * 0.05);
-  height: calc(var(--sl-r) * 0.05);
-  margin: calc(var(--sl-r) * -0.025) 0 0 calc(var(--sl-r) * -0.025);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 32%, #ffe9b8, #8a5a22 55%, #3a240c);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), 0 0 0 calc(var(--sl-r) * 0.006) #5a3d16;
-  opacity: 0.55;
-}
-#stagecraft-luck .sl-bulb.sl-on {
-  background: radial-gradient(circle at 38% 34%, #ffffff, #fff1c4 40%, #ffbf4a 75%, #b66a10);
-  box-shadow: 0 0 calc(var(--sl-r) * 0.03) #ffd27a, 0 0 calc(var(--sl-r) * 0.07) rgba(255, 190, 80, 0.75), 0 0 0 calc(var(--sl-r) * 0.006) #5a3d16;
-  opacity: 1;
 }
 #stagecraft-luck .sl-hub {
   position: absolute;
@@ -2627,7 +2612,8 @@
   transform-origin: 13.3% 50%;
   filter: drop-shadow(0 0 calc(var(--sl-r) * 0.03) rgba(0, 0, 0, 0.85));
   pointer-events: none;
-  z-index: 2;
+  z-index: 2;   /* over the wheel; its own pivot knob is drawn over its shaft (her word, 2026-11-29) */
+  will-change: transform;
 }
 #stagecraft-luck .sl-flapper svg { width: 100%; height: 100%; display: block; overflow: visible; }
 
@@ -2636,16 +2622,18 @@
   position: absolute;
   left: 0;
   top: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px 0 0 -17px;
-  border-radius: 50%;
-  border: 3px solid var(--sl-who);
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.5), transparent 70%);
-  box-shadow: 0 0 14px var(--sl-who), 0 0 0 2px rgba(0, 0, 0, 0.6);
+  width: calc(var(--sl-r) * 0.2);
+  height: calc(var(--sl-r) * 0.225);
+  margin: calc(var(--sl-r) * -0.03) 0 0 calc(var(--sl-r) * -0.09);
   pointer-events: none;
-  z-index: 3;
+  z-index: 6;
+  will-change: transform;
+  filter: drop-shadow(calc(var(--sl-r) * 0.03) calc(var(--sl-r) * 0.05) calc(var(--sl-r) * 0.018) rgba(0, 0, 0, 0.5));
 }
+#stagecraft-luck .sl-hand svg { width: 100%; height: 100%; display: block; overflow: visible; }
+#stagecraft-luck .sl-hand .sl-glove { fill: #f6efe0; stroke: #3a2a18; stroke-width: 2.2; stroke-linejoin: round; }
+#stagecraft-luck .sl-hand .sl-knuckle { fill: none; stroke: #b9ab92; stroke-width: 1.6; stroke-linecap: round; }
+#stagecraft-luck .sl-hand .sl-cuff { fill: var(--sl-who); stroke: #3a2a18; stroke-width: 2; stroke-linejoin: round; }
 #stagecraft-luck .sl-confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
 
 /* ---------------------------------------------------------------- the left: what it is, who is at it, what they won */
