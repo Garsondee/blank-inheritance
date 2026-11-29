@@ -10,6 +10,26 @@ writing" for a rift big enough to damage a cathedral and wipe out whole villages
 outside that habit; an agent researches a scene and packages it, the writer drafts, and the agent checks the draft for
 secrets and issues, then fixes it or sends it back for another round.
 
+**The process,** in her words of 29 November 2026: "construct the research required, set the task, read the results and
+then fact check them before entering them as new material." Step by step:
+
+1. **Research.** Read the scene in `DEPTH.md`, the people and places it touches, what it keeps back, and her own words
+   about it (`story/sources/S002.md` and the rants archive, by search). Write the job, `reviews/writer/<name>/job.md`:
+   the plot's sections it needs (`depth:`, `files:`), the facts that must hold, "Never tell the players", her words,
+   the tone, and the current text. "As long as the research pass is good then it should work."
+2. **Set the task.** The blocks, each with its id, and the length to aim for.
+3. **Run it.** `node story/tools/writer.mjs write <job.md>`. The writing guide (`WRITING-GUIDE.md`) and the cold open she
+   kept go with every job unless it names others.
+4. **Read and fact-check.** Every fact against `DEPTH.md`, every secret against the job's list, the ear against
+   `READ-ALOUD.md`'s pass. The notes go in `round-<n>/notes.md`. Small faults are mended by hand in `checked.md`;
+   larger ones go back to the writer for another round.
+5. **Enter it.** The Plot Agent puts it into `DEPTH.md` word for word, and the Book Agent onto the page. Then gate,
+   commit, deploy, probe and, for a live page, re-seal.
+
+The whole-book mode (`whole book:` in a job: all of `DEPTH.md` in the cache) exists and was tested once, on the Mind's
+Eye's Dawn. It came out much the same as the researched package at about nine times the cost, so the researched package
+is the level (her word, 29 November).
+
 How a job runs: `node story/tools/writer.mjs` (its header says how). Everything below the line "## The brief" is sent
 to the writer, word for word, as its system prompt; the job's package follows it. Change the brief here, and every
 later round uses the change. It must stay free of her name and her players' names (the tool replaces the ones a job

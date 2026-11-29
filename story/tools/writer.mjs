@@ -15,8 +15,8 @@
  *   depth:       DEPTH.md headings to include whole, separated by " | " (each must be unique in DEPTH.md)
  *   people:      ids for `plot.mjs brief` (whole histories, secrets included: use sparingly, prefer the job's own notes)
  *   files:       other files to include whole, comma-separated, from the repository's root
- *   guide:       the writing guide's files, comma-separated (story/WRITING-GUIDE.md), sent ahead of the job and cached
- *   exemplar:    passages she kept, comma-separated, sent with the guide as the voice to aim for
+ *   guide:       the writing guide's files, comma-separated; story/WRITING-GUIDE.md when a job names none (her word)
+ *   exemplar:    passages she kept, sent with the guide as the voice to aim for; the kept cold open when a job names none
  *   whole book:  a commit id: DEPTH.md as it stood at that commit is sent whole, ahead of everything, cached for an hour
  *                (Ingram, 29 November 2026: "What if we sent the API the entire DEPTH.md file"). Every job of one
  *                sitting names the same commit, so the bytes match and the second scene reads the first one's cache.
@@ -92,6 +92,10 @@ export function parsePrivate(value, file = "job.md") {
 }
 
 export const SETTINGS = Object.freeze(["title", "target", "depth", "people", "files", "guide", "exemplar", "whole book", "private", "model", "effort", "max tokens"]);
+/** Every job carries the writing guide and the passage she kept, unless it names others (Ingram, 29 November 2026: "make
+ * sure we include the writing guide and the research package"). */
+export const DEFAULT_GUIDE = Object.freeze(["story/WRITING-GUIDE.md"]);
+export const DEFAULT_EXEMPLAR = Object.freeze(["reviews/writer/cold-open/round-1/checked.md"]);
 
 /** A job file: its settings and the agent's research below them. */
 export function parseJob(text, file = "job.md") {
@@ -113,8 +117,8 @@ export function parseJob(text, file = "job.md") {
     depth: splitList(front.depth, " | "),
     people: splitList(front.people, ","),
     files: splitList(front.files, ","),
-    guide: splitList(front.guide, ","),
-    exemplar: splitList(front.exemplar, ","),
+    guide: front.guide ? splitList(front.guide, ",") : [...DEFAULT_GUIDE],
+    exemplar: front.exemplar ? splitList(front.exemplar, ",") : [...DEFAULT_EXEMPLAR],
     wholeBook: front["whole book"] || null,
     private: parsePrivate(front.private, file),
     model: front.model || DEFAULT_MODEL,

@@ -235,7 +235,7 @@ test("the book goes under its warning (facts, not style; nothing later hinted), 
   const guide = buildGuide(job, sources);
   assert.ok(guide.indexOf(GUIDE_HEADER) < guide.indexOf("Write for the ear.") && guide.indexOf(EXEMPLAR_HEADER) < guide.indexOf("It is first light."));
   assert.equal(buildBook(parseJob(JOB), {}), "");
-  assert.equal(buildGuide(parseJob(JOB), {}), "");
+  assert.throws(() => buildGuide(parseJob(JOB), {}), /story\/WRITING-GUIDE.md, which was not read/, "a job that names no guide still carries the default one");
   assert.throws(() => buildBook(job, {}), /whole book at d5c2a6cf, which was not read/);
 });
 
@@ -255,6 +255,14 @@ test("the whole-book request caches the brief, the book and the guide for an hou
   assert.equal(usual.messages[0].content.find((b) => b.cache_control).text, "P", "the usual mode still caches its package, the guide with it");
   assert.equal(requestRecord(p, 1).cache_ttl, "1h");
   assert.equal(requestRecord(usual, 1).cache_ttl, "5m");
+});
+
+test("every job carries the writing guide and the kept cold open unless it names others (her word, 29 Nov 2026)", () => {
+  const job = parseJob(JOB);
+  assert.deepEqual(job.guide, ["story/WRITING-GUIDE.md"]);
+  assert.deepEqual(job.exemplar, ["reviews/writer/cold-open/round-1/checked.md"]);
+  for (const f of [...job.guide, ...job.exemplar]) assert.ok(fs.existsSync(path.join(REPO, f)), `${f} exists in the repository`);
+  assert.deepEqual(parseJob(JOB.replace("title:", "guide: a.md, b.md\ntitle:")).guide, ["a.md", "b.md"]);
 });
 
 test("the brief sent is what follows its heading in story/WRITER.md, and it carries none of her names", () => {
