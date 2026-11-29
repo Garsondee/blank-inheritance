@@ -4,6 +4,7 @@
 // CREDITS.md. Nothing here is synthesised: the tool only cuts, layers, fades, re-pitches slightly and sets loudness.
 //
 //   node tools/audio-sketches/luck-throw.mjs [out dir]     (default module/stagecraft/assets/luck)
+//   node tools/audio-sketches/luck-throw.mjs --music <out dir>   (the music loop, luck-music.ogg, alone)
 //
 // Writes one Ogg Opus file per cue, and with the default out dir, sounds.json ("<cue>": "<file>"). ffmpeg runs on
 // the CPU only. The plan (CUES, cueGraph, gainFor) is pure and tested in test/audio-sketches/luck-throw.test.mjs.
@@ -124,6 +125,46 @@ export function gainFor(cue, { maxMomentaryLufs, peakDb }) {
   return { gainDb, limit: gainDb > free + 0.05 };
 }
 
+/**
+ * The music under the wheel: Ingram's own pick (29 November 2026, "slowly fade in quietly the music I've
+ * downloaded"), Kevin MacLeod's "Winner Winner", CC BY 3.0. A seamless loop of the opening 44 bars: the beat is an
+ * exact 0.6 s grid from 0.03 s (100 bpm, a 2.4 s bar), and bar 44, at 105.63 s, is where the opening comes round
+ * again (its two bars match the first two at 0.986, the best of every bar line). The loop's last `crossfade`
+ * seconds are the track's own continuation past bar 44, faded over its first, so the join is the music itself.
+ * At a music level under the effects (-22 LUFS integrated, against the cues' -14 to -16); the wheel fades it in.
+ */
+export const MUSIC = Object.freeze({
+  file: "Kevin MacLeod - Winner Winner.mp3",
+  out: "luck-music.ogg",
+  title: "Winner Winner",
+  author: "Kevin MacLeod",
+  album: "Oddities",
+  page: "https://freemusicarchive.org/music/Kevin_MacLeod/Oddities/Winner_Winner/",
+  licence: "CC BY 3.0",
+  licenceUrl: "https://creativecommons.org/licenses/by/3.0/",
+  from: 0.03,
+  bar: 2.4,
+  bars: 44,
+  crossfade: 0.05,
+  targetLufs: -22
+});
+
+/** The loop's length in seconds: whole bars. */
+export const musicLength = (m = MUSIC) => m.bars * m.bar;
+
+/** The ffmpeg graph for the music loop, at unity gain: [out] is exactly `bars` bars, its end flowing into its start. */
+export function musicGraph(m = MUSIC, sr = 48000) {
+  const end = m.from + musicLength(m);
+  const f = m.crossfade;
+  return [
+    `[0:a]aresample=${sr},aformat=sample_fmts=flt:channel_layouts=stereo,asplit=2[a][b]`,
+    // The body runs from `f` past the start to `f` past bar 44; its last `f` seconds are the continuation.
+    `[a]atrim=start=${(m.from + f).toFixed(4)}:end=${(end + f).toFixed(4)},asetpts=PTS-STARTPTS[body]`,
+    `[b]atrim=start=${m.from.toFixed(4)}:end=${(m.from + f).toFixed(4)},asetpts=PTS-STARTPTS[head]`,
+    `[body][head]acrossfade=d=${f}:c1=qsin:c2=qsin[out]`
+  ].join(";");
+}
+
 const ffmpegDir = () => process.env.BI_FFMPEG_DIR ?? path.join(process.env.USERPROFILE ?? "", "tools", "ffmpeg-master-latest-win64-gpl", "bin");
 const bin = (name) => path.join(ffmpegDir(), process.platform === "win32" ? `${name}.exe` : name);
 
@@ -132,7 +173,43 @@ function report(file) {
   return spawnSync(bin("ffmpeg"), ["-hide_banner", "-nostats", "-i", file, "-af", "ebur128=peak=sample:framelog=info", "-f", "null", "-"], { encoding: "utf8" }).stderr;
 }
 
-if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+/**
+ * sounds.json after a build: the entries this build wrote, merged over what was there, so that building the cues
+ * keeps the music's entry and building the music keeps the cues'. Its "_" note stays first.
+ */
+export function mergeSounds(prev, entries) {
+  const { _: note, ...rest } = prev ?? {};
+  return { ...(note === undefined ? {} : { _: note }), ...rest, ...entries };
+}
+
+function writeSounds(out, entries) {
+  if (path.resolve(out) !== path.resolve(OUT_DIR)) return;
+  const json = path.join(out, "sounds.json");
+  writeFileSync(json, JSON.stringify(mergeSounds(JSON.parse(readFileSync(json, "utf8")), entries), null, 2) + "\n");
+  console.log(`wrote ${json}`);
+}
+
+/** Writes luck-music.ogg into `out`: the loop, set to its level, Ogg Opus at the house music rate (160k). */
+function buildMusic(out) {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), "bi-luck-music-"));
+  const raw = path.join(tmp, "music.wav");
+  execFileSync(bin("ffmpeg"), ["-v", "error", "-y", "-i", path.join(SOURCE_DIR, MUSIC.file), "-filter_complex", musicGraph(), "-map", "[out]", "-c:a", "pcm_f32le", raw]);
+  const stderr = report(raw);
+  const integrated = Number(stderr.match(/I:\s*(-?[\d.]+)\s*LUFS/g)?.pop()?.match(/-?[\d.]+/)[0]);
+  const peak = Number(stderr.match(/Peak:\s*(-?[\d.]+)\s*dBFS/)?.[1] ?? 0);
+  const gain = Math.round(Math.min(MUSIC.targetLufs - integrated, PEAK_CAP_DB - peak) * 10) / 10;
+  execFileSync(bin("ffmpeg"), ["-v", "error", "-y", "-i", raw, "-af", `volume=${gain}dB`, "-c:a", "libopus", "-b:a", "160k", "-ar", "48000", "-map_metadata", "-1", "-bitexact", path.join(out, MUSIC.out)]);
+  rmSync(tmp, { recursive: true, force: true });
+  console.log(`${MUSIC.out}: ${musicLength().toFixed(2)} s, ${MUSIC.bars} bars, measured ${integrated} LUFS, gain ${gain} dB`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url) && process.argv[2] === "--music") {
+  const out = process.argv[3];
+  if (!out) throw new Error("usage: luck-throw.mjs --music <out dir>");
+  mkdirSync(out, { recursive: true });
+  buildMusic(out);
+  writeSounds(out, { "luck-music": MUSIC.out });
+} else if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const out = process.argv[2] ?? OUT_DIR;
   mkdirSync(out, { recursive: true });
   const tmp = mkdtempSync(path.join(os.tmpdir(), "bi-luck-"));
@@ -153,11 +230,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     console.log(`${file}: ${cueLength(cue).toFixed(2)} s, gain ${gain} dB${limit ? ", limited" : ""}`);
   }
   rmSync(tmp, { recursive: true, force: true });
-  if (path.resolve(out) === path.resolve(OUT_DIR)) {
-    const json = path.join(out, "sounds.json");
-    const prev = JSON.parse(readFileSync(json, "utf8"));
-    writeFileSync(json, JSON.stringify({ _: prev._, ...map }, null, 2) + "\n");
-    console.log(`wrote ${json}`);
-  }
+  writeSounds(out, map);
 }
 

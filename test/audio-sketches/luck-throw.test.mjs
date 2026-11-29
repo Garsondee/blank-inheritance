@@ -65,3 +65,27 @@ test("levels: a cue reaches its target, peaks stay under the cap, and a peaky on
   assert.equal(peaky.limit, true);
   assert.deepEqual(gainFor({ level: "peak", target: -12 }, { maxMomentaryLufs: -70, peakDb: -2 }), { gainDb: -10, limit: false });
 });
+
+test("the music under the wheel: whole bars, folded on its own continuation, quiet, and credited as CC BY asks", async () => {
+  const { MUSIC, musicGraph, musicLength } = await import("../../tools/audio-sketches/luck-throw.mjs");
+  assert.equal(musicLength(), 105.6, "44 bars of 2.4 s");
+  assert.ok(Number.isInteger(musicLength() / MUSIC.bar));
+  const g = musicGraph();
+  assert.match(g, /atrim=start=0\.0800:end=105\.6800/, "the body runs past bar 44 by the crossfade");
+  assert.match(g, /atrim=start=0\.0300:end=0\.0800/, "the head is the opening's first 50 ms");
+  assert.match(g, /acrossfade=d=0\.05/);
+  assert.ok(MUSIC.targetLufs <= -20, "under the cues, which sit at -14 to -16");
+  const credits = readFileSync("CREDITS.md", "utf8");
+  for (const s of [MUSIC.page, MUSIC.licenceUrl, `"${MUSIC.title}" by ${MUSIC.author}`]) assert.ok(credits.includes(s), s);
+});
+
+test("sounds.json is merged, never replaced: building the cues keeps the music's entry, and the music keeps the cues'", async () => {
+  const { mergeSounds } = await import("../../tools/audio-sketches/luck-throw.mjs");
+  const before = { _: "note", "luck-yes": "luck-yes.ogg", "luck-music": "luck-music.ogg" };
+  const cues = mergeSounds(before, { "luck-yes": "luck-yes.ogg", "luck-no": "luck-no.ogg" });
+  assert.equal(cues["luck-music"], "luck-music.ogg");
+  assert.equal(Object.keys(cues)[0], "_", "its note stays first");
+  assert.deepEqual(mergeSounds({ _: "n" }, { "luck-music": "luck-music.ogg" }), { _: "n", "luck-music": "luck-music.ogg" });
+  const live = JSON.parse(readFileSync("module/stagecraft/assets/luck/sounds.json", "utf8"));
+  for (const id of [...Object.keys(CUES), "luck-music"]) assert.equal(live[id], `${id}.ogg`, id);
+});

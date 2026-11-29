@@ -67,4 +67,5 @@ Rejected:
 
 ## Found
 
-Nothing yet.
+- **The Luck Throw wheel**, 29 November 2026: all its cues, from 14 of the recordings above (first picks, with the kazoo fanfare for `luck-reveal`), approved by Ingram and downloaded that day; cut by `tools/audio-sketches/luck-throw.mjs` into `module/stagecraft/assets/luck/`, credited in `CREDITS.md`, live in build 31dbed6a.
+- The intake hall's sounds are still wanted.

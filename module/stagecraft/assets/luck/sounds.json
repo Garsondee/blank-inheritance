@@ -1,5 +1,5 @@
 {
-  "_": "Luck Throw sound cues: \"<cue>\": \"<file in this folder>\". A cue with no file is silent. Cues: luck-curtain, luck-reveal, luck-tick-1 .. luck-tick-4, luck-grab, luck-throw, luck-rattle, luck-stop, luck-jackpot, luck-yes, luck-wild, luck-no, luck-disaster, luck-close (design/stagecraft/luck.md).",
+  "_": "Luck Throw sound cues: \"<cue>\": \"<file in this folder>\". A cue with no file is silent. Cues: luck-curtain, luck-reveal, luck-tick-1 .. luck-tick-4, luck-grab, luck-throw, luck-rattle, luck-stop, luck-jackpot, luck-yes, luck-wild, luck-no, luck-disaster, luck-close; and the music under the wheel, luck-music, looped whole (design/stagecraft/luck.md).",
   "luck-curtain": "luck-curtain.ogg",
   "luck-reveal": "luck-reveal.ogg",
   "luck-tick-1": "luck-tick-1.ogg",
@@ -15,5 +15,6 @@
   "luck-wild": "luck-wild.ogg",
   "luck-no": "luck-no.ogg",
   "luck-disaster": "luck-disaster.ogg",
-  "luck-close": "luck-close.ogg"
+  "luck-close": "luck-close.ogg",
+  "luck-music": "luck-music.ogg"
 }

@@ -165,6 +165,15 @@ Pixabay file is a copy of a CC0 original on Freesound by the author named.
 - "Crash (Pots and Pans)" by Henrythetrain (via freesound_community), https://pixabay.com/sound-effects/household-crash-pots-and-pans-107031/, Pixabay Content License; in `luck-disaster`.
 - "Tent or curtain shower" by Joseph SARDIN, https://bigsoundbank.com/tent-or-curtain-shower-s0399.html, CC0; in `luck-close`.
 
+#### The music under the wheel
+
+"Winner Winner" by Kevin MacLeod (incompetech.com), from *Oddities* (2014),
+https://freemusicarchive.org/music/Kevin_MacLeod/Oddities/Winner_Winner/, licensed under Creative Commons
+Attribution 3.0 (https://creativecommons.org/licenses/by/3.0/). Ingram chose and downloaded it herself on
+2026-11-29; the licence was read on the track's own page that day. Changes made: the opening 44 bars cut into a
+seamless loop and turned down (`tools/audio-sketches/luck-throw.mjs`, `luck-music.ogg`); the original is kept in
+`third-party/audio/luck-throw/`. Wherever the wheel's music is heard, this is its credit.
+
 ### Bells from Freesound, found by Ingram (25 November 2026)
 
 Ten bell recordings Ingram chose and downloaded herself from Freesound on 2026-11-25, after the Audio Technician
