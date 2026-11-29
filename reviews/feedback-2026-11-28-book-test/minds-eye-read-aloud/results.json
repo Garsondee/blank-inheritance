@@ -1,0 +1,50 @@
+[
+  {
+    "id": "b1c1e1s1-morning",
+    "title": "3The Mind's Eye · Morning, the arm",
+    "runtime": "4 min",
+    "reads": 9,
+    "first": "The temples on the hill stand shoulder to shoulder, so close that the ",
+    "last": " open shutter of the loft, something small and pale slips back inside."
+  },
+  {
+    "id": "b1c1e1s1-late-morning",
+    "title": "4The Mind's Eye · Late morning, open for business",
+    "runtime": "4 min",
+    "reads": 17,
+    "first": "The fish market stands at the top of a long flight of stone steps, and",
+    "last": "KUROSE IS OPEN FOR BUSINESS!"
+  },
+  {
+    "id": "b1c1e1s1-afternoon",
+    "title": "5The Mind's Eye · Afternoon, the Day Board",
+    "runtime": "4 min",
+    "reads": 10,
+    "first": "On the waterfront stands a hiring hall, a great old shed of iron girde",
+    "last": "Nobody draws. Nobody ever dies on her floor."
+  },
+  {
+    "id": "b1c1e1s1-evening",
+    "title": "6The Mind's Eye · Evening, the Harbour Gnoll",
+    "runtime": "4 min",
+    "reads": 10,
+    "first": "The harbour square is going gold. The sun has dropped towards the moun",
+    "last": "Across the bay, small and clear, comes the sound of somebody laughing."
+  },
+  {
+    "id": "b1c1e1s1-night",
+    "title": "7The Mind's Eye · Night, the open window",
+    "runtime": "4 min",
+    "reads": 14,
+    "first": "On the Slope, where the lanes give way to steps, a tea house has close",
+    "last": "is only one. He puts the key in the lock, tries the door, and goes on."
+  },
+  {
+    "id": "b1c1e1s1-close",
+    "title": "8The Mind's Eye · The six",
+    "runtime": "5 min",
+    "reads": 4,
+    "first": "The mind's eye rises again, up through the warm dark of early summer, ",
+    "last": "It finds you, all six of you, on the night before you report."
+  }
+]

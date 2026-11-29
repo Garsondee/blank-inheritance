@@ -602,7 +602,7 @@
       "shape": [
         "speech"
       ],
-      "minutes": 3,
+      "minutes": 4,
       "where": "The temple hill, and Sarenrae's temple. Seen, never travelled to.",
       "when": null,
       "clock": {
@@ -625,10 +625,27 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "Up on the hill stand twenty bell towers. No hand rings their bells, and nobody who lives beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every morning.",
-              "In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a one-armed statue of the goddess. Every image of the goddess in the city has only one arm.",
-              "A small boy asks where the other arm went. *It was lost holding something back,* the sister says, *and the goddess can still feel her fingers.*",
-              "Under the eaves a kite is tied off, and something small and pale slips back inside the loft."
+              "The temples on the hill stand shoulder to shoulder, so close that the steps between them run in narrow stone gullies, worn hollow in the middle by centuries of feet. Each temple is built in the manner of the land its faith came from. A hall of red-painted timber leans against a squat dome of whitewashed plaster. A porch of grey columns faces a roof of black tile that curls up at its corners. Moss grows in the joints of the oldest walls, and ferns hang from their gutters.",
+              "Above every temple stands its bell tower. There are twenty of them, crowded one behind another all the way to the top of the hill: brick and timber, plastered and bare, and one of stone so old that its corners have worn round. In each open belfry a bronze bell hangs, gone green with the weather. No hand rings these bells. This morning all twenty hang still, and the loudest sound on the hill is the pigeons walking on the roof ridges.",
+              "Nobody who lives beneath them sleeps much. Halfway up, in the doorway of a narrow house wedged between two temple walls, a man in a dressing gown sits on his step, with his hair pressed flat on one side from the pillow. He counts the towers, as he does every morning, lifting his chin at each one, from the bottom of the hill to the top. When he reaches twenty, he lets out his breath."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 21,
+            "paragraphs": [
+              "Sarenrae's temple stands with its doors to the morning. They are tall doors of old dark wood. A sister draws the bolt and pulls them open. She is a sunflower, as tall as a tall man, in a dark grey habit and veil. Her face is green and round, ringed with yellow petals, and her hands are green and leafy where they leave the sleeves. She stands in the doorway a moment with her face turned to the sun.",
+              "Inside, the light runs across the floor to the statue of the goddess. She is carved in dark wood and gilded, twice the height of a person, and the gold has worn through to the wood along her hem, where people touch it on their way past. Her one arm is raised towards the doors. On the other side, her shoulder ends in wood as smooth and finished as the rest of her. Every image of the goddess in the city has only one arm: this one, the little painted one in the niche by the door, and the brass one stamped on the alms box. The sister climbs a short ladder with a feather duster, and dusts the folds of the robe, the shoulder and the face.",
+              "A small boy has come up the steps behind her. He has a scab on one knee and a rice cracker in his fist, and he watches the duster for a while. Then he asks her where the other arm went.",
+              "The sister answers the way she might tell him the time, without stopping the duster. It was lost holding something back, she says. The goddess can still feel her fingers.",
+              "The boy looks up at the empty shoulder for a long moment, chewing. Then he asks if he can have a go with the duster, and she climbs down and gives it to him."
+            ]
+          },
+          {
+            "id": "read-3",
+            "line": 31,
+            "paragraphs": [
+              "Under the temple eaves, a paper kite is tied off to an iron hook, and its long paper tail stirs against the tiles. Above it, at the open shutter of the loft, something small and pale slips back inside."
             ]
           }
         ],
@@ -637,6 +654,14 @@
           {
             "kind": "read",
             "id": "read-1"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          },
+          {
+            "kind": "read",
+            "id": "read-3"
           }
         ],
         "say": []
@@ -646,15 +671,15 @@
         {
           "id": "marit",
           "name": "Sister Marit",
-          "line": 24,
-          "here": "A sunflower in a sister's habit, with her duster, telling the boy the approved story.",
+          "line": 34,
+          "here": "A sunflower in a sister's habit, with her duster, telling the boy the approved story, and then letting him have a go with the duster.",
           "portrait": "portrait-19d6fd53"
         },
         {
           "id": "small-boy",
           "name": "The small boy",
-          "line": 28,
-          "here": "Asking where the other arm went.",
+          "line": 38,
+          "here": "Asking where the other arm went, with a rice cracker in his fist; then asking for a go with the duster.",
           "portrait": "portrait-26e547a6"
         }
       ],
@@ -667,7 +692,7 @@
         {
           "id": "on",
           "title": "On to the market",
-          "line": 40,
+          "line": 50,
           "looksLike": "The sister has answered the boy, and the loft is still.",
           "becomes": null,
           "effects": [],
@@ -682,14 +707,14 @@
           "id": "pale-at-the-eaves",
           "lever": null,
           "label": "Something pale at the eaves, gone before anyone looks twice.",
-          "line": 37
+          "line": 47
         }
       ],
       "rooms": null,
       "notes": "Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the man counting the towers is told, not a card.",
       "file": "gm-book/b1c1e1/03-morning.md",
-      "source": "---\nid: b1c1e1s1-morning\ntitle: The Mind's Eye · Morning, the arm\nshape: speech\nminutes: 3\nbackdrop: b1c1e1s1-morning\nwhere: The temple hill, and Sarenrae's temple. Seen, never travelled to.\nclock: day 0, morning\ncast: marit, small-boy\n---\n\nThe point: The second glimpse: the twenty towers that nobody rings, the goddess with one arm, and something small and pale at the eaves.\n\n## Open\n> Up on the hill stand twenty bell towers. No hand rings their bells, and nobody who lives beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every morning.\n>\n> In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a one-armed statue of the goddess. Every image of the goddess in the city has only one arm.\n>\n> A small boy asks where the other arm went. *It was lost holding something back,* the sister says, *and the goddess can still feel her fingers.*\n>\n> Under the eaves a kite is tied off, and something small and pale slips back inside the loft.\n\n## People\n### Sister Marit {#marit}\nhere: A sunflower in a sister's habit, with her duster, telling the boy the approved story.\nportrait: portrait-19d6fd53\n\n### The small boy {#small-boy}\nhere: Asking where the other arm went.\nportrait: portrait-26e547a6\n\n## Secrets\n- What the arm was holding back.\n- The pale thing in the loft is Rand, where it lives (D128); the six find it in Book Two. It is a movement in the picture, never a card.\n\n## Stage\n- pale-at-the-eaves: Something pale at the eaves, gone before anyone looks twice.\n\n## Landings\n### On to the market {#on}\nlooks like: The sister has answered the boy, and the loft is still.\ntold: The mind's eye goes down to the fish market.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the man counting the towers is told, not a card.\n",
-      "sourceHash": "06d8f1cb0e46e7f7"
+      "source": "---\nid: b1c1e1s1-morning\ntitle: The Mind's Eye · Morning, the arm\nshape: speech\nminutes: 4\nbackdrop: b1c1e1s1-morning\nwhere: The temple hill, and Sarenrae's temple. Seen, never travelled to.\nclock: day 0, morning\ncast: marit, small-boy\n---\n\nThe point: The second glimpse: the twenty towers that nobody rings, the goddess with one arm, and something small and pale at the eaves.\n\n## Open\n> The temples on the hill stand shoulder to shoulder, so close that the steps between them run in narrow stone gullies, worn hollow in the middle by centuries of feet. Each temple is built in the manner of the land its faith came from. A hall of red-painted timber leans against a squat dome of whitewashed plaster. A porch of grey columns faces a roof of black tile that curls up at its corners. Moss grows in the joints of the oldest walls, and ferns hang from their gutters.\n>\n> Above every temple stands its bell tower. There are twenty of them, crowded one behind another all the way to the top of the hill: brick and timber, plastered and bare, and one of stone so old that its corners have worn round. In each open belfry a bronze bell hangs, gone green with the weather. No hand rings these bells. This morning all twenty hang still, and the loudest sound on the hill is the pigeons walking on the roof ridges.\n>\n> Nobody who lives beneath them sleeps much. Halfway up, in the doorway of a narrow house wedged between two temple walls, a man in a dressing gown sits on his step, with his hair pressed flat on one side from the pillow. He counts the towers, as he does every morning, lifting his chin at each one, from the bottom of the hill to the top. When he reaches twenty, he lets out his breath.\n\n> Sarenrae's temple stands with its doors to the morning. They are tall doors of old dark wood. A sister draws the bolt and pulls them open. She is a sunflower, as tall as a tall man, in a dark grey habit and veil. Her face is green and round, ringed with yellow petals, and her hands are green and leafy where they leave the sleeves. She stands in the doorway a moment with her face turned to the sun.\n>\n> Inside, the light runs across the floor to the statue of the goddess. She is carved in dark wood and gilded, twice the height of a person, and the gold has worn through to the wood along her hem, where people touch it on their way past. Her one arm is raised towards the doors. On the other side, her shoulder ends in wood as smooth and finished as the rest of her. Every image of the goddess in the city has only one arm: this one, the little painted one in the niche by the door, and the brass one stamped on the alms box. The sister climbs a short ladder with a feather duster, and dusts the folds of the robe, the shoulder and the face.\n>\n> A small boy has come up the steps behind her. He has a scab on one knee and a rice cracker in his fist, and he watches the duster for a while. Then he asks her where the other arm went.\n>\n> The sister answers the way she might tell him the time, without stopping the duster. It was lost holding something back, she says. The goddess can still feel her fingers.\n>\n> The boy looks up at the empty shoulder for a long moment, chewing. Then he asks if he can have a go with the duster, and she climbs down and gives it to him.\n\n> Under the temple eaves, a paper kite is tied off to an iron hook, and its long paper tail stirs against the tiles. Above it, at the open shutter of the loft, something small and pale slips back inside.\n\n## People\n### Sister Marit {#marit}\nhere: A sunflower in a sister's habit, with her duster, telling the boy the approved story, and then letting him have a go with the duster.\nportrait: portrait-19d6fd53\n\n### The small boy {#small-boy}\nhere: Asking where the other arm went, with a rice cracker in his fist; then asking for a go with the duster.\nportrait: portrait-26e547a6\n\n## Secrets\n- What the arm was holding back.\n- The pale thing in the loft is Rand, where it lives (D128); the six find it in Book Two. It is a movement in the picture, never a card.\n\n## Stage\n- pale-at-the-eaves: Something pale at the eaves, gone before anyone looks twice.\n\n## Landings\n### On to the market {#on}\nlooks like: The sister has answered the boy, and the loft is still.\ntold: The mind's eye goes down to the fish market.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the man counting the towers is told, not a card.\n",
+      "sourceHash": "5e19a626d0fa6647"
     },
     {
       "id": "b1c1e1s1-late-morning",
@@ -698,7 +723,7 @@
       "shape": [
         "speech"
       ],
-      "minutes": 3,
+      "minutes": 4,
       "where": "The market steps, in the fish market district. Seen, never travelled to.",
       "when": null,
       "clock": {
@@ -723,10 +748,35 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "In the fish market, the mayor of Kurose stands on a fish crate at the top of the market steps. He is a tanuki in a good suit, with a belly like a temple drum and a voice like a foghorn. The porters and fishwives cheer him by name: *O-ka-be!* He promises the market a new roof by summer, and pats his belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book.",
-              "A fishwife asks the kitsune, not the mayor, whether the roof will come: the whole market prices a promise by the kitsune's ears. *It is in the book,* he says, which is true. The mayor, laughing, makes him say *by summer*, and for a breath there is a little blue fire at his ears. The market roars, as it always does.",
-              "A man in grey gloves hands up an envelope from a steelworks, for the roof.",
-              "Then a single bell rings on the hill, and every face in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips over, and eels go everywhere. The mayor laughs: *not mine!* Then he spreads his arms, and the whole market shouts it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*"
+              "The fish market stands at the top of a long flight of stone steps, and late in the morning it is at its loudest. Under its high old roof the stalls run back in rows, with the morning's catch laid out on wet boards and crushed ice: mackerel in silver lines, flatfish laid edge over edge, octopus coiled in tubs, and eels in their buckets. Porters shoulder through with barrows, and with baskets swinging from poles. Fishwives in rubber aprons call their prices over one another, and between the calls their knives knock on the blocks. The last of the morning's shower drips through gaps in the roof into buckets set out to catch it. The whole place smells of salt and ice and the sea.",
+              "At the top of the steps, on an upturned fish crate, stands the mayor of Kurose. He is a tanuki in a good suit, dark blue and pressed, with a belly like a temple drum and a voice like a foghorn. When he lifts one hand, the porters set their barrows down, the fishwives lean out over their stalls, and the whole market cheers him by name.",
+              "*O-ka-be! O-ka-be!*",
+              "He promises them a new roof by summer. He says it so that they hear it at the back of the market and halfway down the steps, and then he pats his belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 23,
+            "paragraphs": [
+              "A fishwife at the front of the crowd, with her sleeves tied back and a scaling knife still in her hand, does not ask the mayor. She asks his secretary, because the whole market prices a promise by the kitsune's ears.",
+              "*Will it come, then? The roof?*",
+              "The kitsune looks up from the black book. *It is in the book,* he says, which is true.",
+              "The mayor laughs, a great booming laugh, and nudges him with an elbow. *Tell her. By summer.*",
+              "*By summer,* says the kitsune, and for a breath there is a little blue fire at his ears.",
+              "The market roars, as it always does. Fishwives bang their knives on their blocks, and somebody at the back beats on a tin bucket. In the middle of the noise, a man in grey gloves comes to the foot of the crate, and hands up an envelope from a steelworks, for the roof."
+            ]
+          },
+          {
+            "id": "read-3",
+            "line": 35,
+            "paragraphs": [
+              "Then a single bell rings on the hill.",
+              "The noise stops. The knives stop on the blocks, the barrows stop on the stones, and every face in the market turns up towards the hill. The note carries out over the roofs and fades, and no second bell follows it.",
+              "A porter by the steps says it, and the stall beside him says it with him: *One. Somebody's bad day.*",
+              "Two streets away, a porter's barrow tips over on the wet cobbles, and eels go everywhere: across the stones, into the gutters, and round the ankles of everybody trying to catch them.",
+              "The mayor laughs. *Not mine!*",
+              "Then he spreads his arms as wide as the good suit will let him, and the whole market shouts it back to him, as it always does.",
+              "*KUROSE IS OPEN FOR BUSINESS!*"
             ]
           }
         ],
@@ -735,6 +785,14 @@
           {
             "kind": "read",
             "id": "read-1"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          },
+          {
+            "kind": "read",
+            "id": "read-3"
           }
         ],
         "say": []
@@ -744,28 +802,28 @@
         {
           "id": "mayor",
           "name": "Mayor Okabe",
-          "line": 24,
+          "line": 50,
           "here": "On his fish crate at the top of the market steps, bluffing about the roof.",
           "portrait": "portrait-4a803072"
         },
         {
           "id": "ibuki",
           "name": "Mr. Ibuki",
-          "line": 28,
+          "line": 54,
           "here": "At the mayor's elbow, writing in the black book.",
           "portrait": "portrait-18a19be8"
         },
         {
           "id": "pell",
           "name": "Mr. Pell",
-          "line": 32,
+          "line": 58,
           "here": "In his grey gloves, handing up the envelope.",
           "portrait": "portrait-db4ed4dd"
         },
         {
           "id": "fishwife",
           "name": "The fishwife",
-          "line": 36,
+          "line": 62,
           "here": "Asking the secretary, and not the mayor, whether the roof will come.",
           "portrait": "portrait-3a155dd1"
         }
@@ -779,7 +837,7 @@
         {
           "id": "on",
           "title": "On to the Day Board",
-          "line": 50,
+          "line": 76,
           "looksLike": "The market has shouted the catchphrase back.",
           "becomes": null,
           "effects": [],
@@ -794,26 +852,26 @@
           "id": "envelope-handed-up",
           "lever": null,
           "label": "The man in grey gloves hands up the envelope, for the roof.",
-          "line": 45
+          "line": 71
         },
         {
           "id": "blue-fire",
           "lever": null,
           "label": "A little blue fire at the secretary's ears, for a breath.",
-          "line": 46
+          "line": 72
         },
         {
           "id": "one-bell",
           "lever": null,
           "label": "One bell on the hill: every face turns up to it, and two streets away the eels go everywhere.",
-          "line": 47
+          "line": 73
         }
       ],
       "rooms": null,
       "notes": "Kept back: names. Nobody in a glimpse is named except the mayor, whom his market names for him, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the market is felt, never painted: its roar, and the shadows of its awnings and crates. The porter and his eels are a moment, not a card. The six hear the catchphrase again at the fish market in Episode Four, and at the reopening rally in Chapter Four.",
       "file": "gm-book/b1c1e1/04-late-morning.md",
-      "source": "---\nid: b1c1e1s1-late-morning\ntitle: The Mind's Eye · Late morning, open for business\nshape: speech\nminutes: 3\nbackdrop: b1c1e1s1-late-morning\nwhere: The market steps, in the fish market district. Seen, never travelled to.\nclock: day 0, morning\ncast: mayor, ibuki, pell, fishwife\n---\n\nThe point: The third glimpse: the mayor at a rally on a fish crate, his secretary who cannot hide a false thing, an envelope for the roof, one bell, and the catchphrase.\n\n## Open\n> In the fish market, the mayor of Kurose stands on a fish crate at the top of the market steps. He is a tanuki in a good suit, with a belly like a temple drum and a voice like a foghorn. The porters and fishwives cheer him by name: *O-ka-be!* He promises the market a new roof by summer, and pats his belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book.\n>\n> A fishwife asks the kitsune, not the mayor, whether the roof will come: the whole market prices a promise by the kitsune's ears. *It is in the book,* he says, which is true. The mayor, laughing, makes him say *by summer*, and for a breath there is a little blue fire at his ears. The market roars, as it always does.\n>\n> A man in grey gloves hands up an envelope from a steelworks, for the roof.\n>\n> Then a single bell rings on the hill, and every face in the market turns up towards it. One: somebody's bad day. Two streets away a porter's barrow tips over, and eels go everywhere. The mayor laughs: *not mine!* Then he spreads his arms, and the whole market shouts it back to him, as it always does: *KUROSE IS OPEN FOR BUSINESS!*\n\n## People\n### Mayor Okabe {#mayor}\nhere: On his fish crate at the top of the market steps, bluffing about the roof.\nportrait: portrait-4a803072\n\n### Mr. Ibuki {#ibuki}\nhere: At the mayor's elbow, writing in the black book.\nportrait: portrait-18a19be8\n\n### Mr. Pell {#pell}\nhere: In his grey gloves, handing up the envelope.\nportrait: portrait-db4ed4dd\n\n### The fishwife {#fishwife}\nhere: Asking the secretary, and not the mayor, whether the roof will come.\nportrait: portrait-3a155dd1\n\n## Secrets\n- The mayor is bluffing about the roof: the belly is his tell. The blue fire is the secretary's: he cannot say a false thing without it showing.\n- The envelope is the landlord's first appearance, and the glimpse keeps back who pays for what.\n\n## Stage\n- envelope-handed-up: The man in grey gloves hands up the envelope, for the roof.\n- blue-fire: A little blue fire at the secretary's ears, for a breath.\n- one-bell: One bell on the hill: every face turns up to it, and two streets away the eels go everywhere.\n\n## Landings\n### On to the Day Board {#on}\nlooks like: The market has shouted the catchphrase back.\ntold: The mind's eye goes down to the waterfront.\n\n## Notes\nKept back: names. Nobody in a glimpse is named except the mayor, whom his market names for him, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the market is felt, never painted: its roar, and the shadows of its awnings and crates. The porter and his eels are a moment, not a card. The six hear the catchphrase again at the fish market in Episode Four, and at the reopening rally in Chapter Four.\n",
-      "sourceHash": "dc68d54504c2c438"
+      "source": "---\nid: b1c1e1s1-late-morning\ntitle: The Mind's Eye · Late morning, open for business\nshape: speech\nminutes: 4\nbackdrop: b1c1e1s1-late-morning\nwhere: The market steps, in the fish market district. Seen, never travelled to.\nclock: day 0, morning\ncast: mayor, ibuki, pell, fishwife\n---\n\nThe point: The third glimpse: the mayor at a rally on a fish crate, his secretary who cannot hide a false thing, an envelope for the roof, one bell, and the catchphrase.\n\n## Open\n> The fish market stands at the top of a long flight of stone steps, and late in the morning it is at its loudest. Under its high old roof the stalls run back in rows, with the morning's catch laid out on wet boards and crushed ice: mackerel in silver lines, flatfish laid edge over edge, octopus coiled in tubs, and eels in their buckets. Porters shoulder through with barrows, and with baskets swinging from poles. Fishwives in rubber aprons call their prices over one another, and between the calls their knives knock on the blocks. The last of the morning's shower drips through gaps in the roof into buckets set out to catch it. The whole place smells of salt and ice and the sea.\n>\n> At the top of the steps, on an upturned fish crate, stands the mayor of Kurose. He is a tanuki in a good suit, dark blue and pressed, with a belly like a temple drum and a voice like a foghorn. When he lifts one hand, the porters set their barrows down, the fishwives lean out over their stalls, and the whole market cheers him by name.\n>\n> *O-ka-be! O-ka-be!*\n>\n> He promises them a new roof by summer. He says it so that they hear it at the back of the market and halfway down the steps, and then he pats his belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book.\n\n> A fishwife at the front of the crowd, with her sleeves tied back and a scaling knife still in her hand, does not ask the mayor. She asks his secretary, because the whole market prices a promise by the kitsune's ears.\n>\n> *Will it come, then? The roof?*\n>\n> The kitsune looks up from the black book. *It is in the book,* he says, which is true.\n>\n> The mayor laughs, a great booming laugh, and nudges him with an elbow. *Tell her. By summer.*\n>\n> *By summer,* says the kitsune, and for a breath there is a little blue fire at his ears.\n>\n> The market roars, as it always does. Fishwives bang their knives on their blocks, and somebody at the back beats on a tin bucket. In the middle of the noise, a man in grey gloves comes to the foot of the crate, and hands up an envelope from a steelworks, for the roof.\n\n> Then a single bell rings on the hill.\n>\n> The noise stops. The knives stop on the blocks, the barrows stop on the stones, and every face in the market turns up towards the hill. The note carries out over the roofs and fades, and no second bell follows it.\n>\n> A porter by the steps says it, and the stall beside him says it with him: *One. Somebody's bad day.*\n>\n> Two streets away, a porter's barrow tips over on the wet cobbles, and eels go everywhere: across the stones, into the gutters, and round the ankles of everybody trying to catch them.\n>\n> The mayor laughs. *Not mine!*\n>\n> Then he spreads his arms as wide as the good suit will let him, and the whole market shouts it back to him, as it always does.\n>\n> *KUROSE IS OPEN FOR BUSINESS!*\n\n## People\n### Mayor Okabe {#mayor}\nhere: On his fish crate at the top of the market steps, bluffing about the roof.\nportrait: portrait-4a803072\n\n### Mr. Ibuki {#ibuki}\nhere: At the mayor's elbow, writing in the black book.\nportrait: portrait-18a19be8\n\n### Mr. Pell {#pell}\nhere: In his grey gloves, handing up the envelope.\nportrait: portrait-db4ed4dd\n\n### The fishwife {#fishwife}\nhere: Asking the secretary, and not the mayor, whether the roof will come.\nportrait: portrait-3a155dd1\n\n## Secrets\n- The mayor is bluffing about the roof: the belly is his tell. The blue fire is the secretary's: he cannot say a false thing without it showing.\n- The envelope is the landlord's first appearance, and the glimpse keeps back who pays for what.\n\n## Stage\n- envelope-handed-up: The man in grey gloves hands up the envelope, for the roof.\n- blue-fire: A little blue fire at the secretary's ears, for a breath.\n- one-bell: One bell on the hill: every face turns up to it, and two streets away the eels go everywhere.\n\n## Landings\n### On to the Day Board {#on}\nlooks like: The market has shouted the catchphrase back.\ntold: The mind's eye goes down to the waterfront.\n\n## Notes\nKept back: names. Nobody in a glimpse is named except the mayor, whom his market names for him, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the market is felt, never painted: its roar, and the shadows of its awnings and crates. The porter and his eels are a moment, not a card. The six hear the catchphrase again at the fish market in Episode Four, and at the reopening rally in Chapter Four.\n",
+      "sourceHash": "c93cd8ce4a82a547"
     },
     {
       "id": "b1c1e1s1-afternoon",
@@ -822,7 +880,7 @@
       "shape": [
         "speech"
       ],
-      "minutes": 3,
+      "minutes": 4,
       "where": "The Day Board, on the waterfront. Seen, never travelled to.",
       "when": null,
       "clock": {
@@ -848,9 +906,22 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "On the waterfront, a goblin with a stick of chalk and a hand bell writes the day's wages up a blackboard twenty feet long. Behind her, the ferry puts ashore twenty more swords for hire, from as far away as the far side of the world. Among them are three brothers in matching armour, a woman with a bow taller than she is, and an automaton, home from a job across the water with a receipt book in its hand, who asks for a receipt for its own luggage.",
-              "A freelance asks the goblin whether the little blue ones are her cousins, and she rings the bell in his face.",
-              "Two companies square up over a warehouse job. She says one word and a number, and both companies take the job together, each at half the pay. Nobody draws. Nobody ever dies on her floor."
+              "On the waterfront stands a hiring hall, a great old shed of iron girders and dusty glass, with its sea doors rolled open to the quay. An hour ago a shower drummed on its roof. Now the sun is out again, the wet stone floor is steaming, and it is full.",
+              "Every hip on it carries a weapon: swords plain and lacquered, axes in leather slings, a spear wrapped in oilcloth. Their owners lean on the pillars and sit on upturned crates, arguing in a dozen languages, and the noise goes up into the rafters and stays there. The hall smells of hot tar from the quay, of sweat, and under both of them, of the sea. These people have come from all over the world to be in Kurose when the end comes, and to fight it. While they wait, they take work by the day.",
+              "Along the back wall runs a blackboard twenty feet long. A goblin stands at the top of a ladder in front of it, with a stick of chalk in one hand and a hand bell hung from her wrist. She writes the day's wages up the board in a quick square hand, and her sleeves are white with chalk to the elbow. When the next line is out of reach, she climbs down, drags the ladder along a yard, and climbs up again. Each time she finishes a line she rings the bell once, and every head on the floor turns to the board.",
+              "Behind her, through the sea doors, the afternoon ferry bumps against the quay and puts down its gangway. Twenty more swords for hire walk off it, stiff from the crossing, looking up at the city. Some of them have come from as far away as the far side of the world, with their packs gone grey with salt. Three brothers come down in step, in matching armour, with the same dent in the same place on every breastplate. A woman with a bow taller than she is tips it sideways to get it under the ferry's awning.",
+              "Last comes an automaton, home from a job across the water, with a receipt book in its hand. At the foot of the gangway it waits for a deckhand to swing its trunk ashore. Then it opens the book at a clean page, holds out a pencil, and asks the deckhand for a receipt for its own luggage."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 25,
+            "paragraphs": [
+              "A freelance pushes through to the foot of the ladder, a big orc in a ragged long coat, with a sword at his hip. He grins up at the goblin, and asks her whether the little blue ones are her cousins.",
+              "She looks down at him. Then she leans off the ladder and rings the bell in his face, once, a hand's breadth from his nose. The whole floor laughs, and he goes back to his crate rubbing one ear.",
+              "By the sea doors, two companies have found the same line on the board, a warehouse job down the waterfront. They square up in the middle of the floor, and hands go to hilts. All round them the talk dies away, and the people nearest step back to give them room.",
+              "The goblin does not come down the ladder. She turns on it, and says one word, and a number. Both companies take the job together, each at half the pay. She rubs out the old figure with the heel of her hand, and chalks the new one in its place.",
+              "Nobody draws. Nobody ever dies on her floor."
             ]
           }
         ],
@@ -859,6 +930,10 @@
           {
             "kind": "read",
             "id": "read-1"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
           }
         ],
         "say": []
@@ -868,35 +943,35 @@
         {
           "id": "chalk",
           "name": "Auntie Chalk",
-          "line": 22,
+          "line": 36,
           "here": "On her ladder, with her chalk and her hand bell.",
           "portrait": "portrait-09224eb9"
         },
         {
           "id": "brother-nine",
           "name": "Brother Nine",
-          "line": 26,
+          "line": 40,
           "here": "Home from a job across the water with a receipt book in his hand, asking for a receipt for his own luggage.",
           "portrait": "portrait-a5f2eee7"
         },
         {
           "id": "the-freelance",
           "name": "The freelance who asks",
-          "line": 30,
+          "line": 44,
           "here": "Asking about her cousins, and getting the bell in his face.",
           "portrait": "portrait-f3101631"
         },
         {
           "id": "the-archer",
           "name": "The woman with the tall bow",
-          "line": 34,
+          "line": 48,
           "here": "Off the ferry, with her bow.",
           "portrait": "portrait-bf445667"
         },
         {
           "id": "three-brothers",
           "name": "The three brothers",
-          "line": 38,
+          "line": 52,
           "here": "Off the ferry, in matching armour, on one card.",
           "portrait": "portrait-a6517eee"
         }
@@ -909,7 +984,7 @@
         {
           "id": "on",
           "title": "On to the harbour",
-          "line": 49,
+          "line": 63,
           "looksLike": "The two companies have taken the job at half the pay.",
           "becomes": null,
           "effects": [],
@@ -924,14 +999,14 @@
           "id": "the-receipt",
           "lever": null,
           "label": "The automaton asks for a receipt for its own luggage.",
-          "line": 46
+          "line": 60
         }
       ],
       "rooms": null,
       "notes": "Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the two companies are told, not cards; the rest of the twenty swords are told.",
       "file": "gm-book/b1c1e1/05-afternoon.md",
-      "source": "---\nid: b1c1e1s1-afternoon\ntitle: The Mind's Eye · Afternoon, the Day Board\nshape: speech\nminutes: 3\nbackdrop: b1c1e1s1-afternoon\nwhere: The Day Board, on the waterfront. Seen, never travelled to.\nclock: day 0, afternoon\ncast: chalk, brother-nine, the-freelance, the-archer, three-brothers\n---\n\nThe point: The fourth glimpse: the goblin who chalks up wages for the freelances who came from all over the world, and keeps the most dangerous room in the city the best run.\n\n## Open\n> On the waterfront, a goblin with a stick of chalk and a hand bell writes the day's wages up a blackboard twenty feet long. Behind her, the ferry puts ashore twenty more swords for hire, from as far away as the far side of the world. Among them are three brothers in matching armour, a woman with a bow taller than she is, and an automaton, home from a job across the water with a receipt book in its hand, who asks for a receipt for its own luggage.\n>\n> A freelance asks the goblin whether the little blue ones are her cousins, and she rings the bell in his face.\n>\n> Two companies square up over a warehouse job. She says one word and a number, and both companies take the job together, each at half the pay. Nobody draws. Nobody ever dies on her floor.\n\n## People\n### Auntie Chalk {#chalk}\nhere: On her ladder, with her chalk and her hand bell.\nportrait: portrait-09224eb9\n\n### Brother Nine {#brother-nine}\nhere: Home from a job across the water with a receipt book in his hand, asking for a receipt for his own luggage.\nportrait: portrait-a5f2eee7\n\n### The freelance who asks {#the-freelance}\nhere: Asking about her cousins, and getting the bell in his face.\nportrait: portrait-f3101631\n\n### The woman with the tall bow {#the-archer}\nhere: Off the ferry, with her bow.\nportrait: portrait-bf445667\n\n### The three brothers {#three-brothers}\nhere: Off the ferry, in matching armour, on one card.\nportrait: portrait-a6517eee\n\n## Secrets\n- The freelances came from all over the world to fight the end of it, and make every scuffle in Kurose dangerous. The six meet the goblin's people in the storm drain on their first night, and her at the Day Board. The glimpse keeps nothing back.\n\n## Stage\n- the-receipt: The automaton asks for a receipt for its own luggage.\n\n## Landings\n### On to the harbour {#on}\nlooks like: The two companies have taken the job at half the pay.\ntold: The mind's eye goes along the water to the harbour square.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the two companies are told, not cards; the rest of the twenty swords are told.\n",
-      "sourceHash": "af003c0e5695b3c5"
+      "source": "---\nid: b1c1e1s1-afternoon\ntitle: The Mind's Eye · Afternoon, the Day Board\nshape: speech\nminutes: 4\nbackdrop: b1c1e1s1-afternoon\nwhere: The Day Board, on the waterfront. Seen, never travelled to.\nclock: day 0, afternoon\ncast: chalk, brother-nine, the-freelance, the-archer, three-brothers\n---\n\nThe point: The fourth glimpse: the goblin who chalks up wages for the freelances who came from all over the world, and keeps the most dangerous room in the city the best run.\n\n## Open\n> On the waterfront stands a hiring hall, a great old shed of iron girders and dusty glass, with its sea doors rolled open to the quay. An hour ago a shower drummed on its roof. Now the sun is out again, the wet stone floor is steaming, and it is full.\n>\n> Every hip on it carries a weapon: swords plain and lacquered, axes in leather slings, a spear wrapped in oilcloth. Their owners lean on the pillars and sit on upturned crates, arguing in a dozen languages, and the noise goes up into the rafters and stays there. The hall smells of hot tar from the quay, of sweat, and under both of them, of the sea. These people have come from all over the world to be in Kurose when the end comes, and to fight it. While they wait, they take work by the day.\n>\n> Along the back wall runs a blackboard twenty feet long. A goblin stands at the top of a ladder in front of it, with a stick of chalk in one hand and a hand bell hung from her wrist. She writes the day's wages up the board in a quick square hand, and her sleeves are white with chalk to the elbow. When the next line is out of reach, she climbs down, drags the ladder along a yard, and climbs up again. Each time she finishes a line she rings the bell once, and every head on the floor turns to the board.\n>\n> Behind her, through the sea doors, the afternoon ferry bumps against the quay and puts down its gangway. Twenty more swords for hire walk off it, stiff from the crossing, looking up at the city. Some of them have come from as far away as the far side of the world, with their packs gone grey with salt. Three brothers come down in step, in matching armour, with the same dent in the same place on every breastplate. A woman with a bow taller than she is tips it sideways to get it under the ferry's awning.\n>\n> Last comes an automaton, home from a job across the water, with a receipt book in its hand. At the foot of the gangway it waits for a deckhand to swing its trunk ashore. Then it opens the book at a clean page, holds out a pencil, and asks the deckhand for a receipt for its own luggage.\n\n> A freelance pushes through to the foot of the ladder, a big orc in a ragged long coat, with a sword at his hip. He grins up at the goblin, and asks her whether the little blue ones are her cousins.\n>\n> She looks down at him. Then she leans off the ladder and rings the bell in his face, once, a hand's breadth from his nose. The whole floor laughs, and he goes back to his crate rubbing one ear.\n>\n> By the sea doors, two companies have found the same line on the board, a warehouse job down the waterfront. They square up in the middle of the floor, and hands go to hilts. All round them the talk dies away, and the people nearest step back to give them room.\n>\n> The goblin does not come down the ladder. She turns on it, and says one word, and a number. Both companies take the job together, each at half the pay. She rubs out the old figure with the heel of her hand, and chalks the new one in its place.\n>\n> Nobody draws. Nobody ever dies on her floor.\n\n## People\n### Auntie Chalk {#chalk}\nhere: On her ladder, with her chalk and her hand bell.\nportrait: portrait-09224eb9\n\n### Brother Nine {#brother-nine}\nhere: Home from a job across the water with a receipt book in his hand, asking for a receipt for his own luggage.\nportrait: portrait-a5f2eee7\n\n### The freelance who asks {#the-freelance}\nhere: Asking about her cousins, and getting the bell in his face.\nportrait: portrait-f3101631\n\n### The woman with the tall bow {#the-archer}\nhere: Off the ferry, with her bow.\nportrait: portrait-bf445667\n\n### The three brothers {#three-brothers}\nhere: Off the ferry, in matching armour, on one card.\nportrait: portrait-a6517eee\n\n## Secrets\n- The freelances came from all over the world to fight the end of it, and make every scuffle in Kurose dangerous. The six meet the goblin's people in the storm drain on their first night, and her at the Day Board. The glimpse keeps nothing back.\n\n## Stage\n- the-receipt: The automaton asks for a receipt for its own luggage.\n\n## Landings\n### On to the harbour {#on}\nlooks like: The two companies have taken the job at half the pay.\ntold: The mind's eye goes along the water to the harbour square.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the two companies are told, not cards; the rest of the twenty swords are told.\n",
+      "sourceHash": "59eb8c1ae085cfae"
     },
     {
       "id": "b1c1e1s1-evening",
@@ -940,7 +1015,7 @@
       "shape": [
         "speech"
       ],
-      "minutes": 3,
+      "minutes": 4,
       "where": "The harbour square, with the island's causeway gate and its range across the water. Seen, never travelled to.",
       "when": null,
       "clock": {
@@ -963,10 +1038,22 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "In the harbour square stands a bronze gnoll in a long coat, twice the size of life. Children on their way home from cram school rub its toe for luck in tomorrow's examination, and the toe shines.",
-              "A man sells black paper whales on sticks, as he does all year round. A hundred and twenty-four years ago, seven bells rang, and something came up out of the bay.",
-              "Across the water the island's lamps come on: a black rock, a fortress and a causeway, and over the causeway gate the founders' promise in iron letters, READY.",
-              "At the far end of the island's firing range, something enormous and badly painted falls over, and somebody very large climbs out on top of it, laughing."
+              "The harbour square is going gold. The sun has dropped towards the mountains behind the city, and its last light comes in long and low between the warehouses, laying the shadow of every lamp-post right across the paving. The stones are still warm from the day. Gulls stand along the bollards on the quay with their feathers puffed out, and a tram grinds round the corner and rings its bell at nobody in particular. The square smells of tar and wet rope, and of the tide on the turn.",
+              "In the middle of the square stands a bronze gnoll in a long coat, twice the size of life. The weather has turned the bronze dark brown, with streaks of green, everywhere except one toe.",
+              "The children come out of the cram schools in twos and threes, with satchels so full of books that they lean sideways to carry them. One girl walks with a card of notes held up to her nose, saying them under her breath. At the plinth each of them climbs the steps, stretches up on tiptoe, and rubs the gnoll's toe for luck in tomorrow's examination. A tall boy tells his friends he is too old for it, and when they have gone on, he comes back and rubs it too. The toe shines like a new coin.",
+              "By the plinth a man sells black paper whales on sticks. He carries them in a bundle over his shoulder, and the breeze off the water sets them all turning and rustling at once. He sells them in summer and in winter, every day of the year. A small boy rides past on his father's shoulders with one held up high, black against the gold.",
+              "A hundred and twenty-four years ago, seven bells rang, and something came up out of the bay."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 25,
+            "paragraphs": [
+              "Across the water, the island's lamps are coming on.",
+              "The black rock stands out in the bay with the last of the sun on its wet sides, so that the marble shines like dark copper. The fortress runs along its top, wall above wall, and its windows light one at a time, small and yellow. The causeway lamps come on last, in one long straight line from the shore to the rock. Over the causeway gate a single lamp lights the founders' promise, in iron letters: READY.",
+              "At the far end of the island's firing range, something enormous and badly painted stands against the sky. Even from the square it is plain that the painting has gone badly. One side of it is a different colour from the other, and neither side is finished. It leans. It leans a little further, and then, very slowly, it falls over.",
+              "A moment later the sound arrives, a long dull boom over the water, and every gull on the quay goes up at once. On the rock a cloud of dust drifts out across the range. From somewhere inside the fallen thing, somebody very large climbs out and up on top of it, a dark shape against the lamplit walls, and stands there with both arms in the air.",
+              "Across the bay, small and clear, comes the sound of somebody laughing."
             ]
           }
         ],
@@ -975,6 +1062,10 @@
           {
             "kind": "read",
             "id": "read-1"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
           }
         ],
         "say": []
@@ -984,14 +1075,14 @@
         {
           "id": "whale-seller",
           "name": "The whale seller",
-          "line": 24,
+          "line": 36,
           "here": "Selling black paper whales on sticks.",
           "portrait": "portrait-5313faa5"
         },
         {
           "id": "gnoll-child",
           "name": "The child at the gnoll",
-          "line": 28,
+          "line": 40,
           "here": "Rubbing the bronze gnoll's toe for luck.",
           "portrait": "portrait-cd7e2d3f"
         }
@@ -1005,7 +1096,7 @@
         {
           "id": "on",
           "title": "On to the night",
-          "line": 40,
+          "line": 52,
           "looksLike": "The lamps are on across the water.",
           "becomes": null,
           "effects": [],
@@ -1020,14 +1111,14 @@
           "id": "lamps-come-on",
           "lever": null,
           "label": "The island's lamps come on, READY over the gate; and far off on the range the machine falls over, and a large shape climbs out, laughing.",
-          "line": 37
+          "line": 49
         }
       ],
       "rooms": null,
       "notes": "Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the bronze gnoll is a statue, in the painting. The shape climbing out of the far machine is a small silhouette in that moment, never a card with a face.",
       "file": "gm-book/b1c1e1/06-evening.md",
-      "source": "---\nid: b1c1e1s1-evening\ntitle: The Mind's Eye · Evening, the Harbour Gnoll\nshape: speech\nminutes: 3\nbackdrop: b1c1e1s1-evening\nwhere: The harbour square, with the island's causeway gate and its range across the water. Seen, never travelled to.\nclock: day 0, evening\ncast: whale-seller, gnoll-child\n---\n\nThe point: The fifth glimpse: the bronze gnoll the city rubs for luck, the paper whales of Whale Night, and the island's lamps coming on, with something enormous falling over far off on its range.\n\n## Open\n> In the harbour square stands a bronze gnoll in a long coat, twice the size of life. Children on their way home from cram school rub its toe for luck in tomorrow's examination, and the toe shines.\n>\n> A man sells black paper whales on sticks, as he does all year round. A hundred and twenty-four years ago, seven bells rang, and something came up out of the bay.\n>\n> Across the water the island's lamps come on: a black rock, a fortress and a causeway, and over the causeway gate the founders' promise in iron letters, READY.\n>\n> At the far end of the island's firing range, something enormous and badly painted falls over, and somebody very large climbs out on top of it, laughing.\n\n## People\n### The whale seller {#whale-seller}\nhere: Selling black paper whales on sticks.\nportrait: portrait-5313faa5\n\n### The child at the gnoll {#gnoll-child}\nhere: Rubbing the bronze gnoll's toe for luck.\nportrait: portrait-cd7e2d3f\n\n## Secrets\n- The Harbour Gnoll is the unknown pilot of Whale Night (D138). The large somebody climbing out of the machine is the Test Pilot, who is the same gnoll in another body, though nobody in the square could know it. The six see him again on their third day.\n- The glimpse keeps back whose fault the seven were, and who the statue is.\n\n## Stage\n- lamps-come-on: The island's lamps come on, READY over the gate; and far off on the range the machine falls over, and a large shape climbs out, laughing.\n\n## Landings\n### On to the night {#on}\nlooks like: The lamps are on across the water.\ntold: The mind's eye climbs the Slope in the dark.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the bronze gnoll is a statue, in the painting. The shape climbing out of the far machine is a small silhouette in that moment, never a card with a face.\n",
-      "sourceHash": "9776b698c6a193cf"
+      "source": "---\nid: b1c1e1s1-evening\ntitle: The Mind's Eye · Evening, the Harbour Gnoll\nshape: speech\nminutes: 4\nbackdrop: b1c1e1s1-evening\nwhere: The harbour square, with the island's causeway gate and its range across the water. Seen, never travelled to.\nclock: day 0, evening\ncast: whale-seller, gnoll-child\n---\n\nThe point: The fifth glimpse: the bronze gnoll the city rubs for luck, the paper whales of Whale Night, and the island's lamps coming on, with something enormous falling over far off on its range.\n\n## Open\n> The harbour square is going gold. The sun has dropped towards the mountains behind the city, and its last light comes in long and low between the warehouses, laying the shadow of every lamp-post right across the paving. The stones are still warm from the day. Gulls stand along the bollards on the quay with their feathers puffed out, and a tram grinds round the corner and rings its bell at nobody in particular. The square smells of tar and wet rope, and of the tide on the turn.\n>\n> In the middle of the square stands a bronze gnoll in a long coat, twice the size of life. The weather has turned the bronze dark brown, with streaks of green, everywhere except one toe.\n>\n> The children come out of the cram schools in twos and threes, with satchels so full of books that they lean sideways to carry them. One girl walks with a card of notes held up to her nose, saying them under her breath. At the plinth each of them climbs the steps, stretches up on tiptoe, and rubs the gnoll's toe for luck in tomorrow's examination. A tall boy tells his friends he is too old for it, and when they have gone on, he comes back and rubs it too. The toe shines like a new coin.\n>\n> By the plinth a man sells black paper whales on sticks. He carries them in a bundle over his shoulder, and the breeze off the water sets them all turning and rustling at once. He sells them in summer and in winter, every day of the year. A small boy rides past on his father's shoulders with one held up high, black against the gold.\n>\n> A hundred and twenty-four years ago, seven bells rang, and something came up out of the bay.\n\n> Across the water, the island's lamps are coming on.\n>\n> The black rock stands out in the bay with the last of the sun on its wet sides, so that the marble shines like dark copper. The fortress runs along its top, wall above wall, and its windows light one at a time, small and yellow. The causeway lamps come on last, in one long straight line from the shore to the rock. Over the causeway gate a single lamp lights the founders' promise, in iron letters: READY.\n>\n> At the far end of the island's firing range, something enormous and badly painted stands against the sky. Even from the square it is plain that the painting has gone badly. One side of it is a different colour from the other, and neither side is finished. It leans. It leans a little further, and then, very slowly, it falls over.\n>\n> A moment later the sound arrives, a long dull boom over the water, and every gull on the quay goes up at once. On the rock a cloud of dust drifts out across the range. From somewhere inside the fallen thing, somebody very large climbs out and up on top of it, a dark shape against the lamplit walls, and stands there with both arms in the air.\n>\n> Across the bay, small and clear, comes the sound of somebody laughing.\n\n## People\n### The whale seller {#whale-seller}\nhere: Selling black paper whales on sticks.\nportrait: portrait-5313faa5\n\n### The child at the gnoll {#gnoll-child}\nhere: Rubbing the bronze gnoll's toe for luck.\nportrait: portrait-cd7e2d3f\n\n## Secrets\n- The Harbour Gnoll is the unknown pilot of Whale Night (D138). The large somebody climbing out of the machine is the Test Pilot, who is the same gnoll in another body, though nobody in the square could know it. The six see him again on their third day.\n- The glimpse keeps back whose fault the seven were, and who the statue is.\n\n## Stage\n- lamps-come-on: The island's lamps come on, READY over the gate; and far off on the range the machine falls over, and a large shape climbs out, laughing.\n\n## Landings\n### On to the night {#on}\nlooks like: The lamps are on across the water.\ntold: The mind's eye climbs the Slope in the dark.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw).\n\nOn the stage: the bronze gnoll is a statue, in the painting. The shape climbing out of the far machine is a small silhouette in that moment, never a card with a face.\n",
+      "sourceHash": "bd1da6fd864578e2"
     },
     {
       "id": "b1c1e1s1-night",
@@ -1036,7 +1127,7 @@
       "shape": [
         "speech"
       ],
-      "minutes": 3,
+      "minutes": 4,
       "where": "A tea house on the Slope, closed for the night, with the tram depot below its window. Seen, never travelled to.",
       "when": null,
       "clock": {
@@ -1059,10 +1150,32 @@
             "id": "read-1",
             "line": 15,
             "paragraphs": [
-              "On the Slope a tea house has closed for the night. An old man sits at a corner table, by a window that faces the hill, and listens. The window is open in all weathers. On the shelf beside it are a photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella.",
-              "Somewhere below, a flute is playing.",
-              "On the kitchen wireless a voice says that next month it will be a year since the false alarm: nineteen bells, for four minutes, and nothing came. The old man reaches over and turns it off.",
-              "Down at the tram depot a night watchman walks his round, and when a bell rings he stops dead. It is only one, and he goes on."
+              "On the Slope, where the lanes give way to steps, a tea house has closed for the night.",
+              "The lanterns over its door are dark, and the cloth that hangs in its doorway by day has been taken in and folded on the counter. The floor is swept. The cups stand upside down in rows on a cloth, drying. One paper lantern is still lit, on the counter by the window, and its light reaches as far as the corner table and no further.",
+              "An old man sits at the corner table, by a window that faces the hill, and listens.",
+              "The window is open in all weathers. A folded towel lies along its sill, and the boards beneath the sill are stained dark where the rain has come in. The night air comes in through the open window, cool and damp. It smells of cedar from the hill, and of somebody's charcoal further down. The hill fills the window, dark against the stars, with its temples among the trees and their lamps lit here and there up its sides.",
+              "The old man does not move. His hands lie flat on the table, and his head is turned a little towards the window.",
+              "On the shelf beside the window are three things. There is a photograph in a plain wooden frame, of a woman laughing, with her head tipped back and one hand half raised. There is a cup of tea on a small iron stand, with a nightlight burning underneath it, and a thread of steam going up from the cup and out into the dark. And there is a paper umbrella, folded and tied with its cord, its oiled paper the colour of persimmons.",
+              "Somewhere below, a flute is playing. The tune is slow, and it comes up from the lanes in pieces, as the night air brings it and lets it go."
+            ]
+          },
+          {
+            "id": "read-2",
+            "line": 29,
+            "paragraphs": [
+              "The kitchen wireless stands on the end of the counter, at his elbow, turned low. Its valves glow orange through the fretwork. Between one piece of music and the next, a voice comes on, calm and careful.",
+              "*Next month it will be a year since the false alarm. Nineteen bells, for four minutes, and nothing came.*",
+              "The voice moves on to the weather. The old man reaches over and turns it off. The orange fades out of the valves, and the flute comes in again through the open window."
+            ]
+          },
+          {
+            "id": "read-3",
+            "line": 35,
+            "paragraphs": [
+              "Down by the water, the tram depot is dark. The trams stand in rows under its long roof, green and silent, with their poles pulled down. A night watchman walks his round between them. He has a lamp in one hand and a ring of keys in the other, and he tries each door as he passes.",
+              "On the hill, a bell rings.",
+              "The watchman stops dead, with a key halfway to a lock. The lamp hangs from his other hand and does not swing. The note goes out across the water, and dies away, and no other bell follows it.",
+              "It is only one. He puts the key in the lock, tries the door, and goes on."
             ]
           }
         ],
@@ -1071,6 +1184,14 @@
           {
             "kind": "read",
             "id": "read-1"
+          },
+          {
+            "kind": "read",
+            "id": "read-2"
+          },
+          {
+            "kind": "read",
+            "id": "read-3"
           }
         ],
         "say": []
@@ -1080,14 +1201,14 @@
         {
           "id": "manako",
           "name": "Manako",
-          "line": 24,
+          "line": 44,
           "here": "At the corner table by the open window, listening; he turns off the wireless.",
           "portrait": "portrait-0ada2bfb"
         },
         {
           "id": "hori",
           "name": "Hori",
-          "line": 28,
+          "line": 48,
           "here": "At the depot, on his round.",
           "portrait": "portrait-235d2ee2"
         }
@@ -1101,7 +1222,7 @@
         {
           "id": "on",
           "title": "On to the six",
-          "line": 40,
+          "line": 60,
           "looksLike": "The wireless is off, and the watchman has gone on.",
           "becomes": null,
           "effects": [],
@@ -1116,14 +1237,14 @@
           "id": "bell-at-night",
           "lever": null,
           "label": "A bell, and the watchman stops dead; it is only one, and he goes on.",
-          "line": 37
+          "line": 57
         }
       ],
       "rooms": null,
       "notes": "Kept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw). What the nineteen were for: a player who asks gets what any child in Kurose would say, nobody knows.",
       "file": "gm-book/b1c1e1/07-night.md",
-      "source": "---\nid: b1c1e1s1-night\ntitle: The Mind's Eye · Night, the open window\nshape: speech\nminutes: 3\nbackdrop: b1c1e1s1-night\nwhere: A tea house on the Slope, closed for the night, with the tram depot below its window. Seen, never travelled to.\nclock: day 0, night\ncast: manako, hori\n---\n\nThe point: The sixth glimpse: an old man by a window that is never shut, the false alarm of nineteen bells a year ago, turned off, and a watchman who stops dead at one bell.\n\n## Open\n> On the Slope a tea house has closed for the night. An old man sits at a corner table, by a window that faces the hill, and listens. The window is open in all weathers. On the shelf beside it are a photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella.\n>\n> Somewhere below, a flute is playing.\n>\n> On the kitchen wireless a voice says that next month it will be a year since the false alarm: nineteen bells, for four minutes, and nothing came. The old man reaches over and turns it off.\n>\n> Down at the tram depot a night watchman walks his round, and when a bell rings he stops dead. It is only one, and he goes on.\n\n## People\n### Manako {#manako}\nhere: At the corner table by the open window, listening; he turns off the wireless.\nportrait: portrait-0ada2bfb\n\n### Hori {#hori}\nhere: At the depot, on his round.\nportrait: portrait-235d2ee2\n\n## Secrets\n- The flute is the elf at his night music (D135), though nobody, the mind's eye included, looks to see who plays it. It is a sound only.\n- The glimpse keeps back what nineteen bells rang for, and why the old man keeps his window open.\n\n## Stage\n- bell-at-night: A bell, and the watchman stops dead; it is only one, and he goes on.\n\n## Landings\n### On to the six {#on}\nlooks like: The wireless is off, and the watchman has gone on.\ntold: Then the mind's eye goes looking for somebody.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw). What the nineteen were for: a player who asks gets what any child in Kurose would say, nobody knows.\n",
-      "sourceHash": "8716564862459fb6"
+      "source": "---\nid: b1c1e1s1-night\ntitle: The Mind's Eye · Night, the open window\nshape: speech\nminutes: 4\nbackdrop: b1c1e1s1-night\nwhere: A tea house on the Slope, closed for the night, with the tram depot below its window. Seen, never travelled to.\nclock: day 0, night\ncast: manako, hori\n---\n\nThe point: The sixth glimpse: an old man by a window that is never shut, the false alarm of nineteen bells a year ago, turned off, and a watchman who stops dead at one bell.\n\n## Open\n> On the Slope, where the lanes give way to steps, a tea house has closed for the night.\n>\n> The lanterns over its door are dark, and the cloth that hangs in its doorway by day has been taken in and folded on the counter. The floor is swept. The cups stand upside down in rows on a cloth, drying. One paper lantern is still lit, on the counter by the window, and its light reaches as far as the corner table and no further.\n>\n> An old man sits at the corner table, by a window that faces the hill, and listens.\n>\n> The window is open in all weathers. A folded towel lies along its sill, and the boards beneath the sill are stained dark where the rain has come in. The night air comes in through the open window, cool and damp. It smells of cedar from the hill, and of somebody's charcoal further down. The hill fills the window, dark against the stars, with its temples among the trees and their lamps lit here and there up its sides.\n>\n> The old man does not move. His hands lie flat on the table, and his head is turned a little towards the window.\n>\n> On the shelf beside the window are three things. There is a photograph in a plain wooden frame, of a woman laughing, with her head tipped back and one hand half raised. There is a cup of tea on a small iron stand, with a nightlight burning underneath it, and a thread of steam going up from the cup and out into the dark. And there is a paper umbrella, folded and tied with its cord, its oiled paper the colour of persimmons.\n>\n> Somewhere below, a flute is playing. The tune is slow, and it comes up from the lanes in pieces, as the night air brings it and lets it go.\n\n> The kitchen wireless stands on the end of the counter, at his elbow, turned low. Its valves glow orange through the fretwork. Between one piece of music and the next, a voice comes on, calm and careful.\n>\n> *Next month it will be a year since the false alarm. Nineteen bells, for four minutes, and nothing came.*\n>\n> The voice moves on to the weather. The old man reaches over and turns it off. The orange fades out of the valves, and the flute comes in again through the open window.\n\n> Down by the water, the tram depot is dark. The trams stand in rows under its long roof, green and silent, with their poles pulled down. A night watchman walks his round between them. He has a lamp in one hand and a ring of keys in the other, and he tries each door as he passes.\n>\n> On the hill, a bell rings.\n>\n> The watchman stops dead, with a key halfway to a lock. The lamp hangs from his other hand and does not swing. The note goes out across the water, and dies away, and no other bell follows it.\n>\n> It is only one. He puts the key in the lock, tries the door, and goes on.\n\n## People\n### Manako {#manako}\nhere: At the corner table by the open window, listening; he turns off the wireless.\nportrait: portrait-0ada2bfb\n\n### Hori {#hori}\nhere: At the depot, on his round.\nportrait: portrait-235d2ee2\n\n## Secrets\n- The flute is the elf at his night music (D135), though nobody, the mind's eye included, looks to see who plays it. It is a sound only.\n- The glimpse keeps back what nineteen bells rang for, and why the old man keeps his window open.\n\n## Stage\n- bell-at-night: A bell, and the watchman stops dead; it is only one, and he goes on.\n\n## Landings\n### On to the six {#on}\nlooks like: The wireless is off, and the watchman has gone on.\ntold: Then the mind's eye goes looking for somebody.\n\n## Notes\nKept back: names. Nobody in a glimpse is named, because a face is a stranger until it is met (Rule · What the table saw). What the nineteen were for: a player who asks gets what any child in Kurose would say, nobody knows.\n",
+      "sourceHash": "4a9704b5561192d5"
     },
     {
       "id": "b1c1e1s1-close",
@@ -1152,17 +1273,20 @@
             "id": "read-1",
             "line": 16,
             "paragraphs": [
+              "The mind's eye rises again, up through the warm dark of early summer, until the whole bay lies below it, as it did at first light.",
+              "The water is black now, and the two arms of land around it are blacker still. Along the shore the harbour lamps burn in a long, unbroken line, and each one lays a short gold stripe across the water beneath it. A late tram runs along the waterfront with its windows lit yellow, and a blue spark jumps at its pole. Above the shore the city climbs the slopes in lights, street above street, until the mountains behind it are only darkness. On the temple hill a lantern hangs at every gate, and the whole hill glows up out of the roofs like a heap of coals in a brazier. Out in the bay the island keeps its own lamps, along its walls and down the long causeway, small and steady across the black water.",
+              "There are more lit windows down there than anybody could count. The mind's eye moves among them, street by street and light by light, as it has moved all day among people who have no idea that anybody is watching.",
               "It finds you, all six of you, on the night before you report."
             ]
           }
         ],
         "notes": [
-          "The mind's eye rises back over the From Up Here painting, by night, and each recruit's card appears on it, small, wherever that player says their recruit is tonight."
+          "On the screen, the From Up Here painting by night: each recruit's card appears on it, small, wherever that player says their recruit is tonight."
         ],
         "flow": [
           {
             "kind": "note",
-            "text": "The mind's eye rises back over the From Up Here painting, by night, and each recruit's card appears on it, small, wherever that player says their recruit is tonight."
+            "text": "On the screen, the From Up Here painting by night: each recruit's card appears on it, small, wherever that player says their recruit is tonight."
           },
           {
             "kind": "read",
@@ -1179,7 +1303,7 @@
           "id": "tonight",
           "kind": "talk",
           "title": "Where they are tonight",
-          "line": 23,
+          "line": 29,
           "text": "Ask each player in turn. Nothing is rolled; the answer is the player's. A player may say their recruit was in one of the glimpses, as one of the crowd (If they, below).",
           "gets": "Each recruit's place tonight, which Scene 2 begins from, what they do with the letter, and any glimpse they were in; their card appears there on the painting.",
           "ask": "Where is your recruit tonight, and what are they doing with the letter?"
@@ -1188,7 +1312,7 @@
           "id": "the-bells",
           "kind": "choice",
           "title": "The bells",
-          "line": 28,
+          "line": 34,
           "text": "Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is \"Somebody told me\", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, \"Nobody told me\" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.",
           "ask": "What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?",
           "each": true,
@@ -1223,7 +1347,7 @@
           "id": "write-it-down",
           "kind": "do",
           "title": "Write it down",
-          "line": 35,
+          "line": 41,
           "text": null,
           "gets": "Where each recruit spent the night, any glimpse they were in, and their answer about the bells, in the record of the six.",
           "tool": "record-of-the-six"
@@ -1249,7 +1373,7 @@
         {
           "id": "found",
           "title": "The six are found",
-          "line": 45,
+          "line": 51,
           "looksLike": "Every player has said where their recruit is tonight, and answered about the bells.",
           "becomes": "Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name.",
           "effects": [],
@@ -1259,7 +1383,7 @@
         {
           "id": "away",
           "title": "Somebody is away",
-          "line": 50,
+          "line": 56,
           "looksLike": "A player is not at the table tonight.",
           "becomes": "Their recruit spent the night wherever their player says next time, and answers about the bells then, with the same two choices.",
           "effects": [],
@@ -1273,8 +1397,8 @@
       "rooms": null,
       "notes": "What the table saw is not what the recruits know: no later card gives a recruit a Knows for something only a glimpse showed. A tell shown in a glimpse is read in play by Perception against the person's Deception DC, unless somebody tells them. Every recruit has their letter from the Induction.",
       "file": "gm-book/b1c1e1/08-close.md",
-      "source": "---\nid: b1c1e1s1-close\ntitle: The Mind's Eye · The six\nshape: talk\nminutes: 5\nbackdrop: b1c1e1s1-close\nwhere: Over the From Up Here painting, at night, with each recruit's card where their player says they are tonight. Seen, never travelled to.\nclock: day 0, night\n---\n\nThe point: The mind's eye finds the six, the night before they report: each player says where their recruit is tonight and what they are doing with the letter, and answers one question about the bells. Nothing is rolled.\n\n## Open\nThe mind's eye rises back over the From Up Here painting, by night, and each recruit's card appears on it, small, wherever that player says their recruit is tonight.\n\n> It finds you, all six of you, on the night before you report.\n\n### Then say\n- Where is your recruit tonight? On a night ferry, in a lodging house, at home, on a bench?\n- You have the letter, with its reporting date ruled through, Moonday next written beside it in pen, and BROUGHT FORWARD in red. What are you doing with it?\n\n## Levers\n### Talk · Where they are tonight {#tonight}\nask: Where is your recruit tonight, and what are they doing with the letter?\ngets: Each recruit's place tonight, which Scene 2 begins from, what they do with the letter, and any glimpse they were in; their card appears there on the painting.\nAsk each player in turn. Nothing is rolled; the answer is the player's. A player may say their recruit was in one of the glimpses, as one of the crowd (If they, below).\n\n### Choice · The bells {#the-bells}\nask: What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?\neach: yes\n- Somebody told me | Say what you were told to do when the bells ring three. | Write their answer in the record of the six. [+bells-answered]\n- Nobody told me | Nobody ever told you. | This recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]\nOnce round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is \"Somebody told me\", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, \"Nobody told me\" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.\n\n### Do · Write it down {#write-it-down}\ntool: record-of-the-six\ngets: Where each recruit spent the night, any glimpse they were in, and their answer about the bells, in the record of the six.\n\n## If they\n- ask about the rift or the nineteen: Nobody knows, which is what any child in Kurose would say.\n- say their recruit was in a glimpse: In the market crowd, on the ferry, at the Day Board: let them, as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and no more. Write it down.\n- ask who somebody in a glimpse is: Only the mayor has a name, because his market shouts it. Anybody else is a stranger until met.\n\n## Landings\n### The six are found {#found}\nlooks like: Every player has said where their recruit is tonight, and answered about the bells.\nbecomes: Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name.\ntold: Then it is morning.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table tonight.\nbecomes: Their recruit spent the night wherever their player says next time, and answers about the bells then, with the same two choices.\ntold: Then it is morning.\n\n## Notes\nWhat the table saw is not what the recruits know: no later card gives a recruit a Knows for something only a glimpse showed. A tell shown in a glimpse is read in play by Perception against the person's Deception DC, unless somebody tells them. Every recruit has their letter from the Induction.\n",
-      "sourceHash": "f78b86a47ed3b14d"
+      "source": "---\nid: b1c1e1s1-close\ntitle: The Mind's Eye · The six\nshape: talk\nminutes: 5\nbackdrop: b1c1e1s1-close\nwhere: Over the From Up Here painting, at night, with each recruit's card where their player says they are tonight. Seen, never travelled to.\nclock: day 0, night\n---\n\nThe point: The mind's eye finds the six, the night before they report: each player says where their recruit is tonight and what they are doing with the letter, and answers one question about the bells. Nothing is rolled.\n\n## Open\nOn the screen, the From Up Here painting by night: each recruit's card appears on it, small, wherever that player says their recruit is tonight.\n\n> The mind's eye rises again, up through the warm dark of early summer, until the whole bay lies below it, as it did at first light.\n>\n> The water is black now, and the two arms of land around it are blacker still. Along the shore the harbour lamps burn in a long, unbroken line, and each one lays a short gold stripe across the water beneath it. A late tram runs along the waterfront with its windows lit yellow, and a blue spark jumps at its pole. Above the shore the city climbs the slopes in lights, street above street, until the mountains behind it are only darkness. On the temple hill a lantern hangs at every gate, and the whole hill glows up out of the roofs like a heap of coals in a brazier. Out in the bay the island keeps its own lamps, along its walls and down the long causeway, small and steady across the black water.\n>\n> There are more lit windows down there than anybody could count. The mind's eye moves among them, street by street and light by light, as it has moved all day among people who have no idea that anybody is watching.\n>\n> It finds you, all six of you, on the night before you report.\n\n### Then say\n- Where is your recruit tonight? On a night ferry, in a lodging house, at home, on a bench?\n- You have the letter, with its reporting date ruled through, Moonday next written beside it in pen, and BROUGHT FORWARD in red. What are you doing with it?\n\n## Levers\n### Talk · Where they are tonight {#tonight}\nask: Where is your recruit tonight, and what are they doing with the letter?\ngets: Each recruit's place tonight, which Scene 2 begins from, what they do with the letter, and any glimpse they were in; their card appears there on the painting.\nAsk each player in turn. Nothing is rolled; the answer is the player's. A player may say their recruit was in one of the glimpses, as one of the crowd (If they, below).\n\n### Choice · The bells {#the-bells}\nask: What did the people who raised you tell you to do when the bells ring three? Or, if you grew up somewhere else, what were you told when you came?\neach: yes\n- Somebody told me | Say what you were told to do when the bells ring three. | Write their answer in the record of the six. [+bells-answered]\n- Nobody told me | Nobody ever told you. | This recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]\nOnce round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is \"Somebody told me\", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, \"Nobody told me\" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.\n\n### Do · Write it down {#write-it-down}\ntool: record-of-the-six\ngets: Where each recruit spent the night, any glimpse they were in, and their answer about the bells, in the record of the six.\n\n## If they\n- ask about the rift or the nineteen: Nobody knows, which is what any child in Kurose would say.\n- say their recruit was in a glimpse: In the market crowd, on the ferry, at the Day Board: let them, as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and no more. Write it down.\n- ask who somebody in a glimpse is: Only the mayor has a name, because his market shouts it. Anybody else is a stranger until met.\n\n## Landings\n### The six are found {#found}\nlooks like: Every player has said where their recruit is tonight, and answered about the bells.\nbecomes: Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name.\ntold: Then it is morning.\n\n### Somebody is away {#away}\nlooks like: A player is not at the table tonight.\nbecomes: Their recruit spent the night wherever their player says next time, and answers about the bells then, with the same two choices.\ntold: Then it is morning.\n\n## Notes\nWhat the table saw is not what the recruits know: no later card gives a recruit a Knows for something only a glimpse showed. A tell shown in a glimpse is read in play by Perception against the person's Deception DC, unless somebody tells them. Every recruit has their letter from the Induction.\n",
+      "sourceHash": "0634d451eacee47a"
     },
     {
       "id": "b1c1e1s2-roads",
