@@ -4681,7 +4681,7 @@ The opening titles come between this and Scene 1, kept, and made new (D165).
 
 ### Scene 1 · The Mind's Eye
 
-*About half an hour · the day before · told by you, with a picture for each glimpse*
+*About thirty-five minutes · the day before · told by you, with a picture for each glimpse*
 
 Before anybody plays a character, the table watches the city for a day, the way a television show begins. The
 mind's eye goes wherever it likes, and shows people who do not know that anybody is looking. Your players are in
@@ -4779,12 +4779,45 @@ telephone; the woman in the lane with the bag by her door, a face in the crowd. 
 small cards at the end of the lane, or only their rhyme. The moment: every kitchen's wireless warming up, and *the
 count is nought*.
 
-**Morning: the arm.** Up on the hill stand twenty bell towers. No hand rings their bells, and nobody who lives
-beneath them sleeps much. A man in a dressing gown sits on his step and counts the towers, as he does every
-morning. In Sarenrae's temple a sister who is also a sunflower opens the doors, and dusts a one-armed statue of
-the goddess. Every image of the goddess in the city has only one arm. A small boy asks where the other arm went.
-It was lost holding something back, the sister says, and the goddess can still feel her fingers. Under the eaves a
-kite is tied off, and something small and pale slips back inside the loft.
+**Morning: the arm.** The temples on the hill stand shoulder to shoulder, so close that the steps between them run
+in narrow stone gullies, worn hollow in the middle by centuries of feet. Each temple is built in the manner of the
+land its faith came from. A hall of red-painted timber leans against a squat dome of whitewashed plaster. A porch
+of grey columns faces a roof of black tile that curls up at its corners. Moss grows in the joints of the oldest
+walls, and ferns hang from their gutters.
+
+Above every temple stands its bell tower. There are twenty of them, crowded one behind another all the way to the
+top of the hill: brick and timber, plastered and bare, and one of stone so old that its corners have worn round.
+In each open belfry a bronze bell hangs, gone green with the weather. No hand rings these bells. This morning all
+twenty hang still, and the loudest sound on the hill is the pigeons walking on the roof ridges.
+
+Nobody who lives beneath them sleeps much. Halfway up, in the doorway of a narrow house wedged between two temple
+walls, a man in a dressing gown sits on his step, with his hair pressed flat on one side from the pillow. He
+counts the towers, as he does every morning, lifting his chin at each one, from the bottom of the hill to the top.
+When he reaches twenty, he lets out his breath.
+
+Sarenrae's temple stands with its doors to the morning. They are tall doors of old dark wood. A sister draws the
+bolt and pulls them open. She is a sunflower, as tall as a tall man, in a dark grey habit and veil. Her face is
+green and round, ringed with yellow petals, and her hands are green and leafy where they leave the sleeves. She
+stands in the doorway a moment with her face turned to the sun.
+
+Inside, the light runs across the floor to the statue of the goddess. She is carved in dark wood and gilded, twice
+the height of a person, and the gold has worn through to the wood along her hem, where people touch it on their
+way past. Her one arm is raised towards the doors. On the other side, her shoulder ends in wood as smooth and
+finished as the rest of her. Every image of the goddess in the city has only one arm: this one, the little painted
+one in the niche by the door, and the brass one stamped on the alms box. The sister climbs a short ladder with a
+feather duster, and dusts the folds of the robe, the shoulder and the face.
+
+A small boy has come up the steps behind her. He has a scab on one knee and a rice cracker in his fist, and he
+watches the duster for a while. Then he asks her where the other arm went.
+
+The sister answers the way she might tell him the time, without stopping the duster. It was lost holding something
+back, she says. The goddess can still feel her fingers.
+
+The boy looks up at the empty shoulder for a long moment, chewing. Then he asks if he can have a go with the
+duster, and she climbs down and gives it to him.
+
+Under the temple eaves, a paper kite is tied off to an iron hook, and its long paper tail stirs against the tiles.
+Above it, at the open shutter of the loft, something small and pale slips back inside.
 
 (Who: Sister Marit, who tells the approved story and believes it, and the hill, which never sleeps. The thing in
 the loft is Rand, where it lives (D128), and the six find it in Book Two. What the glimpse keeps back: what the
@@ -4795,16 +4828,54 @@ counting the towers is a card on his step, or only told. The kite under the eave
 thing in the loft is a movement there, never a card. The moment: something pale at the eaves, gone before anybody
 looks twice.
 
-**Late morning: open for business.** In the fish market, the mayor of Kurose stands on a fish crate at the top of
-the market steps. He is a tanuki in a good suit, with a belly like a temple drum and a voice like a foghorn. The
-porters and fishwives cheer him by name: *O-ka-be!* He promises the market a new roof by summer, and pats his
-belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a black book. A fishwife asks the
-kitsune, and not the mayor, whether the roof will come, because the whole market prices a promise by his ears. *It
-is in the book,* he says, which is true. The mayor, laughing, makes him say *by summer*, and for a breath there is
-a little blue fire at his ears. The market roars, as it always does. A man in grey gloves hands up an envelope
-from a steelworks, for the roof. Then a single bell rings on the hill, and every face in the market turns up
-towards it. One: somebody's bad day. Two streets away a porter's barrow tips over, and eels go everywhere. The
-mayor laughs: *not mine!* Then he spreads his arms, and the whole market shouts it back to him, as it always does:
+**Late morning: open for business.** The fish market stands at the top of a long flight of stone steps, and late
+in the morning it is at its loudest. Under its high old roof the stalls run back in rows, with the morning's catch
+laid out on wet boards and crushed ice: mackerel in silver lines, flatfish laid edge over edge, octopus coiled in
+tubs, and eels in their buckets. Porters shoulder through with barrows, and with baskets swinging from poles.
+Fishwives in rubber aprons call their prices over one another, and between the calls their knives knock on the
+blocks. The last of the morning's shower drips through gaps in the roof into buckets set out to catch it. The
+whole place smells of salt and ice and the sea.
+
+At the top of the steps, on an upturned fish crate, stands the mayor of Kurose. He is a tanuki in a good suit,
+dark blue and pressed, with a belly like a temple drum and a voice like a foghorn. When he lifts one hand, the
+porters set their barrows down, the fishwives lean out over their stalls, and the whole market cheers him by name.
+
+*O-ka-be! O-ka-be!*
+
+He promises them a new roof by summer. He says it so that they hear it at the back of the market and halfway down
+the steps, and then he pats his belly. At his elbow his secretary, a tidy young kitsune, writes the promise into a
+black book.
+
+A fishwife at the front of the crowd, with her sleeves tied back and a scaling knife still in her hand, does not
+ask the mayor. She asks his secretary, because the whole market prices a promise by the kitsune's ears.
+
+*Will it come, then? The roof?*
+
+The kitsune looks up from the black book. *It is in the book,* he says, which is true.
+
+The mayor laughs, a great booming laugh, and nudges him with an elbow. *Tell her. By summer.*
+
+*By summer,* says the kitsune, and for a breath there is a little blue fire at his ears.
+
+The market roars, as it always does. Fishwives bang their knives on their blocks, and somebody at the back beats
+on a tin bucket. In the middle of the noise, a man in grey gloves comes to the foot of the crate, and hands up an
+envelope from a steelworks, for the roof.
+
+Then a single bell rings on the hill.
+
+The noise stops. The knives stop on the blocks, the barrows stop on the stones, and every face in the market turns
+up towards the hill. The note carries out over the roofs and fades, and no second bell follows it.
+
+A porter by the steps says it, and the stall beside him says it with him: *One. Somebody's bad day.*
+
+Two streets away, a porter's barrow tips over on the wet cobbles, and eels go everywhere: across the stones, into
+the gutters, and round the ankles of everybody trying to catch them.
+
+The mayor laughs. *Not mine!*
+
+Then he spreads his arms as wide as the good suit will let him, and the whole market shouts it back to him, as it
+always does.
+
 *KUROSE IS OPEN FOR BUSINESS!*
 
 (Who: Mayor Okabe and Mr. Ibuki (D130), and Mr. Pell of Croglang Works. The belly is the mayor's tell, and he is
@@ -4817,13 +4888,47 @@ glimpse keeps back: who pays for what.)
 asks; Mr. Pell in his grey gloves, with the envelope. The market is felt, never painted: its roar, and the shadows
 of its awnings and crates. The moment: the one bell, every face turning up to the hill, and the eels everywhere.
 
-**Afternoon: the Day Board.** On the waterfront, a goblin with a stick of chalk and a hand bell writes the day's
-wages up a blackboard twenty feet long. Behind her, the ferry puts ashore twenty more swords for hire, from as far
-away as the far side of the world. Among them are three brothers in matching armour, a woman with a bow taller
-than she is, and, home from a job across the water with a receipt book in its hand, an automaton who asks for a
-receipt for its own luggage. A freelance asks the goblin whether the little blue ones are her cousins, and she
-rings the bell in his face. Two companies square up over a warehouse job. She says one word and a number, and both
-companies take the job together, each at half the pay. Nobody draws. Nobody ever dies on her floor.
+**Afternoon: the Day Board.** On the waterfront stands a hiring hall, a great old shed of iron girders and dusty
+glass, with its sea doors rolled open to the quay. An hour ago a shower drummed on its roof. Now the sun is out
+again, the wet stone floor is steaming, and it is full.
+
+Every hip on it carries a weapon: swords plain and lacquered, axes in leather slings, a spear wrapped in oilcloth.
+Their owners lean on the pillars and sit on upturned crates, arguing in a dozen languages, and the noise goes up
+into the rafters and stays there. The hall smells of hot tar from the quay, of sweat, and under both of them, of
+the sea. These people have come from all over the world to be in Kurose when the end comes, and to fight it. While
+they wait, they take work by the day.
+
+Along the back wall runs a blackboard twenty feet long. A goblin stands at the top of a ladder in front of it,
+with a stick of chalk in one hand and a hand bell hung from her wrist. She writes the day's wages up the board in
+a quick square hand, and her sleeves are white with chalk to the elbow. When the next line is out of reach, she
+climbs down, drags the ladder along a yard, and climbs up again. Each time she finishes a line she rings the bell
+once, and every head on the floor turns to the board.
+
+Behind her, through the sea doors, the afternoon ferry bumps against the quay and puts down its gangway. Twenty
+more swords for hire walk off it, stiff from the crossing, looking up at the city. Some of them have come from as
+far away as the far side of the world, with their packs gone grey with salt. Three brothers come down in step, in
+matching armour, with the same dent in the same place on every breastplate. A woman with a bow taller than she is
+tips it sideways to get it under the ferry's awning.
+
+Last comes an automaton, home from a job across the water, with a receipt book in its hand. At the foot of the
+gangway it waits for a deckhand to swing its trunk ashore. Then it opens the book at a clean page, holds out a
+pencil, and asks the deckhand for a receipt for its own luggage.
+
+A freelance pushes through to the foot of the ladder, a big orc in a ragged long coat, with a sword at his hip. He
+grins up at the goblin, and asks her whether the little blue ones are her cousins.
+
+She looks down at him. Then she leans off the ladder and rings the bell in his face, once, a hand's breadth from
+his nose. The whole floor laughs, and he goes back to his crate rubbing one ear.
+
+By the sea doors, two companies have found the same line on the board, a warehouse job down the waterfront. They
+square up in the middle of the floor, and hands go to hilts. All round them the talk dies away, and the people
+nearest step back to give them room.
+
+The goblin does not come down the ladder. She turns on it, and says one word, and a number. Both companies take
+the job together, each at half the pay. She rubs out the old figure with the heel of her hand, and chalks the new
+one in its place.
+
+Nobody draws. Nobody ever dies on her floor.
 
 (Who: Auntie Chalk, and the freelances: the people who came from all over the world to fight the end of it, and
 who make every scuffle in Kurose dangerous. The automaton is Brother Nine, of the Ninth Hour. The six meet her
@@ -4835,13 +4940,44 @@ for his own luggage; the three brothers in matching armour, as one card; the wom
 is; the freelance who asks about her cousins. The two companies are two or three cards a side, or only told. The
 moment: the bell rung in his face.
 
-**Evening: the Harbour Gnoll.** In the harbour square stands a bronze gnoll in a long coat, twice the size of
-life. Children on their way home from cram school rub its toe for luck in tomorrow's examination, and the toe
-shines. A man sells black paper whales on sticks, as he does all year round. A hundred and twenty-four years ago,
-seven bells rang, and something came up out of the bay. Across the water the island's lamps come on: a black rock,
-a fortress and a causeway, and over the causeway gate the founders' promise in iron letters, READY. At the far end
-of the island's firing range, something enormous and badly painted falls over, and somebody very large climbs out
-on top of it, laughing.
+**Evening: the Harbour Gnoll.** The harbour square is going gold. The sun has dropped towards the mountains behind
+the city, and its last light comes in long and low between the warehouses, laying the shadow of every lamp-post
+right across the paving. The stones are still warm from the day. Gulls stand along the bollards on the quay with
+their feathers puffed out, and a tram grinds round the corner and rings its bell at nobody in particular. The
+square smells of tar and wet rope, and of the tide on the turn.
+
+In the middle of the square stands a bronze gnoll in a long coat, twice the size of life. The weather has turned
+the bronze dark brown, with streaks of green, everywhere except one toe.
+
+The children come out of the cram schools in twos and threes, with satchels so full of books that they lean
+sideways to carry them. One girl walks with a card of notes held up to her nose, saying them under her breath. At
+the plinth each of them climbs the steps, stretches up on tiptoe, and rubs the gnoll's toe for luck in tomorrow's
+examination. A tall boy tells his friends he is too old for it, and when they have gone on, he comes back and rubs
+it too. The toe shines like a new coin.
+
+By the plinth a man sells black paper whales on sticks. He carries them in a bundle over his shoulder, and the
+breeze off the water sets them all turning and rustling at once. He sells them in summer and in winter, every day
+of the year. A small boy rides past on his father's shoulders with one held up high, black against the gold.
+
+A hundred and twenty-four years ago, seven bells rang, and something came up out of the bay.
+
+Across the water, the island's lamps are coming on.
+
+The black rock stands out in the bay with the last of the sun on its wet sides, so that the marble shines like
+dark copper. The fortress runs along its top, wall above wall, and its windows light one at a time, small and
+yellow. The causeway lamps come on last, in one long straight line from the shore to the rock. Over the causeway
+gate a single lamp lights the founders' promise, in iron letters: READY.
+
+At the far end of the island's firing range, something enormous and badly painted stands against the sky. Even
+from the square it is plain that the painting has gone badly. One side of it is a different colour from the other,
+and neither side is finished. It leans. It leans a little further, and then, very slowly, it falls over.
+
+A moment later the sound arrives, a long dull boom over the water, and every gull on the quay goes up at once. On
+the rock a cloud of dust drifts out across the range. From somewhere inside the fallen thing, somebody very large
+climbs out and up on top of it, a dark shape against the lamplit walls, and stands there with both arms in the
+air.
+
+Across the bay, small and clear, comes the sound of somebody laughing.
 
 (Who: the Harbour Gnoll, the unknown pilot of Whale Night (D138); the Directorate's island; and the Test Pilot,
 who is the same gnoll in another body, though nobody in the square could know it. The six see him again on their
@@ -4852,12 +4988,47 @@ one small card is a child rubbing his toe. The far machine falling over is a mom
 shape climbing out of it is a small silhouette in that moment, never a card with a face. The moment: the island's
 lamps coming on, READY over the gate, and far off the machine falling over.
 
-**Night: the open window.** On the Slope a tea house has closed for the night. An old man sits at a corner table,
-by a window that faces the hill, and listens. The window is open in all weathers. On the shelf beside it are a
-photograph of a woman laughing, a cup of tea kept warm, and a folded paper umbrella. Somewhere below, a flute is
-playing. On the kitchen wireless a voice says that next month it will be a year since the false alarm: nineteen
-bells, for four minutes, and nothing came. The old man reaches over and turns it off. Down at the tram depot a
-night watchman walks his round, and when a bell rings he stops dead. It is only one, and he goes on.
+**Night: the open window.** On the Slope, where the lanes give way to steps, a tea house has closed for the night.
+
+The lanterns over its door are dark, and the cloth that hangs in its doorway by day has been taken in and folded
+on the counter. The floor is swept. The cups stand upside down in rows on a cloth, drying. One paper lantern is
+still lit, on the counter by the window, and its light reaches as far as the corner table and no further.
+
+An old man sits at the corner table, by a window that faces the hill, and listens.
+
+The window is open in all weathers. A folded towel lies along its sill, and the boards beneath the sill are
+stained dark where the rain has come in. The night air comes in through the open window, cool and damp. It smells
+of cedar from the hill, and of somebody's charcoal further down. The hill fills the window, dark against the
+stars, with its temples among the trees and their lamps lit here and there up its sides.
+
+The old man does not move. His hands lie flat on the table, and his head is turned a little towards the window.
+
+On the shelf beside the window are three things. There is a photograph in a plain wooden frame, of a woman
+laughing, with her head tipped back and one hand half raised. There is a cup of tea on a small iron stand, with a
+nightlight burning underneath it, and a thread of steam going up from the cup and out into the dark. And there is
+a paper umbrella, folded and tied with its cord, its oiled paper the colour of persimmons.
+
+Somewhere below, a flute is playing. The tune is slow, and it comes up from the lanes in pieces, as the night air
+brings it and lets it go.
+
+The kitchen wireless stands on the end of the counter, at his elbow, turned low. Its valves glow orange through
+the fretwork. Between one piece of music and the next, a voice comes on, calm and careful.
+
+*Next month it will be a year since the false alarm. Nineteen bells, for four minutes, and nothing came.*
+
+The voice moves on to the weather. The old man reaches over and turns it off. The orange fades out of the valves,
+and the flute comes in again through the open window.
+
+Down by the water, the tram depot is dark. The trams stand in rows under its long roof, green and silent, with
+their poles pulled down. A night watchman walks his round between them. He has a lamp in one hand and a ring of
+keys in the other, and he tries each door as he passes.
+
+On the hill, a bell rings.
+
+The watchman stops dead, with a key halfway to a lock. The lamp hangs from his other hand and does not swing. The
+note goes out across the water, and dies away, and no other bell follows it.
+
+It is only one. He puts the key in the lock, tries the door, and goes on.
 
 (Who: Manako, whom the six meet tomorrow afternoon, on the Errand, without knowing who he is; Hori, who was the
 constable; and the flute, which is Rupiah at his night music (D135), though nobody, the mind's eye included, looks
@@ -4868,15 +5039,31 @@ window open.)
 sound only. The moment: the old man reaching over to turn off the wireless; then a bell, and the watchman stopping
 dead.
 
-**The six.** Then the mind's eye goes looking for somebody, and it finds the first of your players. Ask each of
-them where their recruit is tonight: on a night ferry, in a lodging house, at home, on a bench. Each has the
-letter, with its reporting date ruled through, *Moonday next* written beside it in pen, and BROUGHT FORWARD in
-red. What are they doing with it? Then go round the table once, and ask: what did the people who raised you tell
-you to do when the bells ring three? Or, if they grew up somewhere else, what were they told when they came?
+**The six.** The mind's eye rises again, up through the warm dark of early summer, until the whole bay lies below
+it, as it did at first light.
 
-(Then the mind's eye rises back over the From Up Here painting, by night (`ART.md`: From Up Here at night), and
-each recruit's card appears on it, small, where that player says the recruit is tonight. The painting is the
-scene's first picture and its last.)
+The water is black now, and the two arms of land around it are blacker still. Along the shore the harbour lamps
+burn in a long, unbroken line, and each one lays a short gold stripe across the water beneath it. A late tram runs
+along the waterfront with its windows lit yellow, and a blue spark jumps at its pole. Above the shore the city
+climbs the slopes in lights, street above street, until the mountains behind it are only darkness. On the temple
+hill a lantern hangs at every gate, and the whole hill glows up out of the roofs like a heap of coals in a
+brazier. Out in the bay the island keeps its own lamps, along its walls and down the long causeway, small and
+steady across the black water.
+
+There are more lit windows down there than anybody could count. The mind's eye moves among them, street by street
+and light by light, as it has moved all day among people who have no idea that anybody is watching.
+
+It finds you, all six of you, on the night before you report.
+
+Ask each of them where their recruit is tonight: on a night ferry, in a lodging house, at home, on a bench. Each
+has the letter, with its reporting date ruled through, *Moonday next* written beside it in pen, and BROUGHT
+FORWARD in red. What are they doing with it? Then go round the table once, and ask: what did the people who raised
+you tell you to do when the bells ring three? Or, if they grew up somewhere else, what were they told when they
+came?
+
+(The picture under the six is the From Up Here painting, by night (`ART.md`: From Up Here at night), and each
+recruit's card appears on it, small, where that player says the recruit is tonight. The painting is the scene's
+first picture and its last.)
 
 Then it is morning, and Scene 2.
 
@@ -4887,9 +5074,9 @@ deliberate: the founders' names, how the rift began, whose fault the seven were,
 what nineteen bells rang for last spring. That last is the first real mystery of the campaign, and it is given to
 them as an old embarrassment that everybody would rather forget.)
 
-(On purpose. Half an hour of watching, with much told and little for the players to do, is chosen. This version of
-Golarion and this city are new to everybody at the table, and a long opening is how they are brought in: every
-surprise after it needs what it shows (C141).)
+(On purpose. Over half an hour of watching, with much told and little for the players to do, is chosen. This
+version of Golarion and this city are new to everybody at the table, and a long opening is how they are brought
+in: every surprise after it needs what it shows (C141).)
 
 (Ways it can go, and what to do.
 - **A player says their recruit was in a glimpse:** in the market crowd, on the ferry, at the Day Board. Let them,
@@ -4901,9 +5088,9 @@ surprise after it needs what it shows (C141).)
   mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the
   world they came from, or for the story they tell. Every answer is a landing, *nobody told me* included.)
 
-**To run it.** About half an hour: the picture from very high up and the first glimpse, the dawn, in about seven
-minutes together, then five more glimpses of two or three minutes each, each a stage with a picture of its own and
-its people as cards (D166), and then the six.
+**To run it.** About thirty to thirty-five minutes: the picture from very high up and the first glimpse, the dawn,
+in about seven minutes together, then five more glimpses of three and a half to four minutes each, each a stage
+with a picture of its own and its people as cards (D166), and then the six.
 
 - **Levers.** None until the last. Then each player says where their recruit is tonight, and answers one question,
   once round the table.
