@@ -238,10 +238,12 @@ export function cardOf(m, { ink = null } = {}) {
   const eq = el("div", "sc-eq");
   for (const t of m.terms ?? []) {
     eq.append(sign(t.sign === "−" ? "minus" : "plus", i++));
-    const chip = el("span", "sc-chip", null, i++);
+    const piece = el("span", "sc-piece", null, i++);
+    const chip = el("span", "sc-chip");
     chip.append(number("sc-chip-v", t.value));
     if (t.label) chip.append(el("span", "sc-chip-l", t.label));
-    eq.append(chip);
+    piece.append(chip);
+    eq.append(piece);
   }
   if (m.total !== null && m.total !== undefined) {
     eq.append(sign("is", i++));

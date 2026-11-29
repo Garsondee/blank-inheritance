@@ -2097,7 +2097,18 @@
   width: calc(var(--die) * 0.24);
   height: calc(var(--die) * 0.24);
   --bar: max(2px, calc(var(--die) * 0.045));
-  filter: drop-shadow(0 1px 0 #000) drop-shadow(0 0 calc(var(--die) * 0.05) rgba(0, 0, 0, 0.9));
+  filter: drop-shadow(0 0 calc(var(--die) * 0.05) rgba(0, 0, 0, 0.9)) drop-shadow(0 0 calc(var(--die) * 0.2) rgba(0, 0, 0, 0.7));
+}
+
+/*
+ * The card's soft shade (Ingram, 2026-11-29: "a large diffuse drop shadow below the dice results boxes ... No offset, we're
+ * just interested in a wide soft darkening under every element which fades in and out"): centred under each piece, wide and
+ * soft, and on the piece itself, so it comes and goes with it. A chip and the ribbon are cut to their shapes, and a shadow is
+ * cut away with them, so theirs is carried by what holds them.
+ */
+.stagecraft-dice-results .sc-piece {
+  display: inline-flex;
+  filter: drop-shadow(0 0 calc(var(--die) * 0.1) rgba(0, 0, 0, 0.75)) drop-shadow(0 0 calc(var(--die) * 0.32) rgba(0, 0, 0, 0.6));
 }
 .stagecraft-dice-results .sc-op::before,
 .stagecraft-dice-results .sc-op::after {
@@ -2127,7 +2138,6 @@
   --c: calc(var(--die) * 0.13);
   clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
   background: linear-gradient(165deg, var(--sc-brass-hi), var(--sc-brass) 38%, var(--sc-brass-lo) 100%);
-  filter: drop-shadow(0 calc(var(--die) * 0.04) calc(var(--die) * 0.06) rgba(0, 0, 0, 0.7));
 }
 
 /* the lacquer inside the brass edge, its own corners cut a little deeper */
@@ -2202,8 +2212,13 @@
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: conic-gradient(from 200deg, #6f4c1d, #f7dfa0 12%, #b98a3c 26%, #fff1c2 40%, #8a6226 55%, #e9c679 72%, #6f4c1d 88%, #c99a4b);
-  box-shadow: 0 calc(var(--die) * 0.05) calc(var(--die) * 0.16) rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.6);
+  /* one colour at 0 and at 360 degrees, so the brass runs on without a seam (2026-11-29: "a sharp cutoff instead of being
+     smooth all the way around"); its brightest streak at the upper left, where the stage's light comes from, a softer one
+     opposite, and a little shade at its outer edge so the ring reads as rounded */
+  background:
+    radial-gradient(circle, transparent 80%, rgba(0, 0, 0, 0.18) 93%, rgba(0, 0, 0, 0.32) 100%),
+    conic-gradient(from 0deg, #c39443 0deg, #8f6729 38deg, #6f4c1d 72deg, #a07432 108deg, #e3c27a 140deg, #a07432 172deg, #6f4c1d 212deg, #b0843a 262deg, #f3d995 298deg, #fff3cc 318deg, #e6c272 338deg, #c39443 360deg);
+  box-shadow: 0 0 calc(var(--die) * 0.1) rgba(0, 0, 0, 0.75), 0 0 calc(var(--die) * 0.34) rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.6);
 }
 
 .stagecraft-dice-results .sc-medal-disc {
@@ -2247,7 +2262,7 @@
   align-items: center;
   align-self: stretch;
   gap: calc(var(--die) * 0.08);
-  filter: drop-shadow(0 calc(var(--die) * 0.03) calc(var(--die) * 0.05) rgba(0, 0, 0, 0.75));
+  filter: drop-shadow(0 0 calc(var(--die) * 0.08) rgba(0, 0, 0, 0.8)) drop-shadow(0 0 calc(var(--die) * 0.3) rgba(0, 0, 0, 0.6));
 }
 
 .stagecraft-dice-results .sc-rule {
@@ -2336,7 +2351,8 @@
   white-space: nowrap;
   padding: calc(var(--die) * 0.08) calc(var(--die) * 0.34);
   background: radial-gradient(closest-side, rgba(8, 5, 3, 0.66), rgba(8, 5, 3, 0.4) 62%, transparent);
-  text-shadow: 0 1px 2px #000, 0 0 calc(var(--die) * 0.1) rgba(0, 0, 0, 0.9);
+  text-shadow: 0 0 2px #000, 0 0 calc(var(--die) * 0.1) rgba(0, 0, 0, 0.9);
+  filter: drop-shadow(0 0 calc(var(--die) * 0.22) rgba(0, 0, 0, 0.7));
 }
 .stagecraft-dice-results .sc-who-name { margin-right: -0.22em; }
 
