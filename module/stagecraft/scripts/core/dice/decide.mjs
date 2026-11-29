@@ -50,6 +50,17 @@ export function whyNot({ dice, sight, player = true, world = true, sceneOff = fa
   return null;
 }
 
+/**
+ * Whether the stage on this screen can throw dice at all: one is running with its dice, and it is the 3D stage (the dice in
+ * its own scene) or the plain stage in a browser with WebGL (the dice over it, render/three/dice-stage.mjs). Only a
+ * browser with no WebGL at all cannot draw them. Was the 3D stage alone, so a screen on the plain stage never saw a roll
+ * (Ingram, 29 November 2026, at the cold open: "no stagecraft scene should prevent dice being thrown").
+ */
+export function stageCanThrow({ running = false, hasDice = false, backend = null, webgl = false } = {}) {
+  if (!running || !hasDice) return false;
+  return backend === "three" || (backend === "flat" && webgl);
+}
+
 /** The dice actually thrown: at most `most`, the kept ones first so a big pool still shows the numbers that count. */
 export function capDice(dice, most = 40) {
   const n = Math.max(1, Math.floor(most));

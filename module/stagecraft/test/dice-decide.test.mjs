@@ -3,7 +3,17 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { whyNot, capDice, needsPlate, reactionsOf, MOODS, MOOD_EMOTES, FRESH_FOR } from "../scripts/core/dice/decide.mjs";
+import { whyNot, capDice, needsPlate, reactionsOf, MOODS, MOOD_EMOTES, FRESH_FOR, stageCanThrow } from "../scripts/core/dice/decide.mjs";
+
+test("every Stagecraft stage throws dice: the 3D stage, and the plain stage wherever the browser has WebGL (regression: the plain stage never threw, and the cold open showed no roll; Ingram, 2026-11-29)", () => {
+  const on = { running: true, hasDice: true };
+  assert.equal(stageCanThrow({ ...on, backend: "three" }), true);
+  assert.equal(stageCanThrow({ ...on, backend: "flat", webgl: true }), true, "the plain stage throws, over a 3D picture of its own");
+  assert.equal(stageCanThrow({ ...on, backend: "flat", webgl: false }), false, "only a browser with no WebGL at all cannot draw them");
+  assert.equal(stageCanThrow({ ...on, running: false, backend: "three" }), false, "no stage running, no throw");
+  assert.equal(stageCanThrow({ ...on, hasDice: false, backend: "three" }), false);
+  assert.equal(stageCanThrow({}), false);
+});
 import { EMOTES } from "../scripts/core/emotes.mjs";
 import { diceOf } from "../scripts/core/dice/read.mjs";
 

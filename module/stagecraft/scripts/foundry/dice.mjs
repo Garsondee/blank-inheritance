@@ -13,9 +13,11 @@
 import { NS } from "./scene-data.mjs";
 import { diceOf, sightOf, naturalOf } from "../core/dice/read.mjs";
 import { planThrow, hashString, DICE, floorOf } from "../core/dice/throw.mjs";
-import { whyNot, capDice, needsPlate, reactionsOf, MOODS } from "../core/dice/decide.mjs";
+import { whyNot, capDice, needsPlate, reactionsOf, MOODS, stageCanThrow } from "../core/dice/decide.mjs";
 import { SHAPES } from "../core/dice/solids.mjs";
 import { DiceLayer, DICE_FONT } from "../render/three/dice.mjs";
+import { DiceOverPlainStage } from "../render/three/dice-stage.mjs";
+import { hasWebGL } from "../render/choose.mjs";
 import { DICE_FONT_DATA } from "../render/three/dice-font.mjs";
 import { diceSettings } from "./dice-settings.mjs";
 import { isCalm } from "./settings.mjs";
@@ -74,7 +76,9 @@ function decide(message, host) {
     gmIds, viewer: game.user.id, viewerIsGM: game.user.isGM, readable: !!message.isContentVisible
   });
   const age = (Date.now() - (message.timestamp ?? Date.now())) / 1000;
-  const stage = !!(host?.running && host.backend?.name === "three" && host.dice);
+  // the 3D stage throws into its own scene; the plain stage over a small 3D picture of its own, wherever the browser has
+  // WebGL at all (Ingram, 2026-11-29: "no stagecraft scene should prevent dice being thrown")
+  const stage = stageCanThrow({ running: !!host?.running, hasDice: !!host?.dice, backend: host?.backend?.name ?? null, webgl: host?.backend?.name === "flat" ? hasWebGL() : true });
   const other = otherDice();
   // a chooser is asked only for a message that could be thrown at all
   const pre = whyNot({ dice, sight, player: s.show, world: s.table, sceneOff: !!host?.scene?.flags?.[NS]?.diceOff, stage, other, age, choice: {} });
@@ -143,18 +147,30 @@ export class DiceDirector {
   /** The layer of the picture on screen now: made afresh when the picture is (a rebuild, a fallback). Null on the flat stage. */
   #layerNow() {
     const b = this.host.backend;
-    if (b !== this.backend) {
+    if (b !== this.backend || (!this.layer && b?.name === "flat" && this.plainWanted)) {
       this.layer?.dispose();
       this.layer = null;
+      this.over?.dispose();
+      this.over = null;
       this.backend = b;
-      if (b?.name === "three" && b.scene && b.camera) {
-        const s = diceSettings();
-        this.layer = new DiceLayer({
-          scene: b.scene, camera: b.camera, size: DICE.size * s.size, finish: s.finish,
-          font: s.numerals === "signika" ? "Signika" : DICE_FONT, onEvent: (e) => this.#event(e)
-        });
-        for (const r of this.rolls.values()) if (r.shown) this.layer.add(r.shown);
+      const s = diceSettings();
+      const make = (scene, camera) => new DiceLayer({
+        scene, camera, size: DICE.size * s.size, finish: s.finish,
+        font: s.numerals === "signika" ? "Signika" : DICE_FONT, onEvent: (e) => this.#event(e)
+      });
+      if (b?.name === "three" && b.scene && b.camera) this.layer = make(b.scene, b.camera);
+      // the plain stage: a 3D picture of its own for the dice, made when the first roll asks for it (render/three/dice-stage.mjs)
+      else if (b?.name === "flat" && this.plainWanted && b.element && hasWebGL()) {
+        try {
+          this.over = new DiceOverPlainStage(b.element);
+          this.layer = make(this.over.scene, this.over.camera);
+        } catch (err) {
+          console.warn(`${NS} | the dice could not be drawn over the plain stage`, err);
+          this.over?.dispose();
+          this.over = null;
+        }
       }
+      if (this.layer) for (const r of this.rolls.values()) if (r.shown) this.layer.add(r.shown);
     }
     return this.layer;
   }
@@ -166,7 +182,10 @@ export class DiceDirector {
   frame() {
     const layer = this.layer;
     if (!layer || this.host.backend !== this.backend) { this.#layerNow(); return; }
-    if (layer.update(this.frozen ?? this.now())) this.host.pace?.poke?.(performance.now());
+    const moving = layer.update(this.frozen ?? this.now());
+    if (moving) this.host.pace?.poke?.(performance.now());
+    // over the plain stage the dice are a picture of their own, drawn here; the 3D stage draws its own with the stage
+    if (this.over) this.over.draw({ rig: this.backend.rig, view: this.backend.view, width: this.backend.width, height: this.backend.height, ratio: this.backend.ratio }, layer.rolls.length > 0);
   }
 
   /**
@@ -237,6 +256,7 @@ export class DiceDirector {
    */
   async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true }) {
     await loadFont();
+    this.plainWanted = true;                 // a roll has come: the plain stage, if that is what this screen shows, makes its dice picture now
     const layer = this.#layerNow();
     if (!layer || !this.host.running) { release(id); return false; }
     const stage = this.host.stage;
@@ -290,6 +310,8 @@ export class DiceDirector {
   dispose() {
     this.layer?.dispose();
     this.layer = null;
+    this.over?.dispose();
+    this.over = null;
     for (const id of this.rolls.keys()) release(id);
     this.rolls.clear();
     this.waiting.clear();
