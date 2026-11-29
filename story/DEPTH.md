@@ -4681,7 +4681,7 @@ The opening titles come between this and Scene 1, kept, and made new (D165).
 
 ### Scene 1 · The Mind's Eye
 
-*About twenty minutes · the day before · told by you, with a picture for each glimpse*
+*About half an hour · the day before · told by you, with a picture for each glimpse*
 
 Before anybody plays a character, the table watches the city for a day, the way a television show begins. The
 mind's eye goes wherever it likes, and shows people who do not know that anybody is looking. Your players are in
@@ -4697,16 +4697,76 @@ to act. Each glimpse below says what it keeps back.)
 picture. So each glimpse ends with its cast: who stands there as a card, what each is doing, and the one moment
 that sells it.)
 
-It begins where the table began: from very high up, over the From Up Here painting, the bay, the city under its
-mountains, and the black island on its causeway. Then it drops.
+Morning comes to Kurose from the sea.
 
-**Dawn: the count.** At the foot of the temple hill there is a narrow office with two clerks and a brass recorder.
-All night its twenty pens, one for each bell, have marked every stroke on a strip of paper. A patient young clerk
-tears the night's strip off, reads it, and lifts the telephone. In every kitchen in Kurose a wireless warms up.
+From very high up, the bay is a wide curve of water held between two arms of green land. It is grey at first, and
+turns blue as the light grows. The city fills the shore inside it. Behind the city the mountains stand close and
+steep, dark with forest, with mist still lying in their folds and the first sun on their peaks. The city climbs
+towards them as far as it can go. Along the water its roofs of grey and black tile are pressed so close together
+that the streets between them show only as thin lines. Further back the roofs rise in steps up the lower slopes,
+street above street and terrace above terrace, until the forest stops them. In the middle of it all one steep hill
+stands up out of the roofs, its sides crowded with temple roofs to the very top, and a bell tower rising from
+every one.
+
+Out in the bay lies an island of black rock, joined to the shore by a long, straight causeway. The rock is black
+marble, polished by wind and spray until it shines like obsidian, and the low sun runs down its wet sides in lines
+of gold. Walls stand along its top, too far below to be more than shapes.
+
+The city is waking. Smoke goes up from its kitchen chimneys in thin blue threads, straight in the still air.
+Further round the shore, the tall stacks of the works send up heavier smoke, brown and slow. Cranes stand over the
+shipyards with their arms raised. Fishing boats come in across the bay, each drawing a pale line behind it, and a
+ferry turns out of the harbour to meet them. Along the waterfront the harbour lamps go out one after another, and
+the first tram of the day moves along under its wire, a small green box with a spark at its pole. From up here,
+none of it makes a sound.
+
+Then the mind's eye drops. It falls through the gulls and the smoke, down past wet roof tiles and washing lines
+and the first shutters going up, to a narrow street at the foot of the temple hill.
+
+**Dawn: the count.** On that street, between a shop that mends paper umbrellas and a noodle stall with its
+shutters still down, there is a narrow office with two clerks and a brass recorder.
+
+The recorder takes up most of the room. It is a long brass case on iron legs, worn bright where hands have rested
+on it for years. Twenty pens stand in a row along it, one for each bell, over a strip of paper that winds slowly
+from one drum to another. All night those twenty pens have marked every stroke on the strip, while the clerks took
+turns at the desk and the kettle.
+
+The older clerk is asleep in his chair, with his coat over him. A patient young clerk tears the night's strip off
+against the brass edge, holds it up to the window, and reads it from one end to the other without hurrying. On the
+wall above her desk, last month's strip is pinned up, gone a little yellow. Beside a two on it, in pencil,
+somebody has written a question mark.
+
+The young clerk sets the night's strip down, and lifts the telephone.
+
+In every kitchen in Kurose a wireless warms up.
+
+Over a chandler's shop, a set in a wooden case clicks on, and its valves glow orange through the fretwork while
+the kettle comes to the boil. By the tram depot a driver eats his rice standing up, already in his cap, under a
+wireless humming on its shelf. A cat sleeps on top of a fishmonger's set, because the set is warm. In big houses
+and in single rooms, up the hillsides and along the water, the same low hum rises, and then the same voice.
+
 *Good morning, Kurose. It is two hundred years since a rift opened on the far side of the world, and four heroes
-closed it. The count is nought. Fair, with showers.* In a lane on the Slope, children skip to the rhyme that every
-child knows: one for a bad day, three and run home, seven's the red count, and twenty's the end. At the end of the
-lane a woman unpacks the bag that stands by her door, and packs it again.
+closed it. The count is nought. Fair, with showers.*
+
+The kettles come off the stoves. The driver finishes his rice and puts the bowl in the sink. In halls and doorways
+all over the city, umbrellas come down from their hooks.
+
+In a lane on the Slope, where the wooden houses lean together over stone steps, two children have a skipping rope
+with one end tied to a drainpipe. The smaller one turns it. The bigger one jumps, in a cardigan too big for her,
+and both of them chant the rhyme that every child knows, while the rope slaps the stones in time:
+
+*one for a bad day, three and run home, seven's the red count, and twenty's the end.*
+
+On the last word the girl jumps clear, and they change places, and the rhyme begins again. A man going down the
+steps to work stands aside for the rope, and his lips move with the words.
+
+Every door in the lane has a bag standing beside it.
+
+At the end of the lane, a woman has hers open on the step. It is canvas, with a leather strap that has been mended
+twice. She takes the things out and lays them in a row on the step: a blanket rolled tight and tied with string, a
+tin of biscuits, two bottles of water, a torch, a packet of batteries, a child's spare shoes, and a flat oilcloth
+packet of papers. She switches the torch on, and off. She counts the batteries.
+
+Then she packs it all again, in the order it came out, buckles the strap, and stands the bag by her door.
 
 (Who the clerk is: Miss Tanuma, of the Bell Office, whom the six can visit. Pinned above her desk is a strip from
 last month with a pencilled question mark beside a two, and that is what she would like somebody to explain. The
@@ -4827,8 +4887,8 @@ deliberate: the founders' names, how the rift began, whose fault the seven were,
 what nineteen bells rang for last spring. That last is the first real mystery of the campaign, and it is given to
 them as an old embarrassment that everybody would rather forget.)
 
-(On purpose. Twenty minutes of watching, with much told and little for the players to do, is chosen. This version
-of Golarion and this city are new to everybody at the table, and a long opening is how they are brought in: every
+(On purpose. Half an hour of watching, with much told and little for the players to do, is chosen. This version of
+Golarion and this city are new to everybody at the table, and a long opening is how they are brought in: every
 surprise after it needs what it shows (C141).)
 
 (Ways it can go, and what to do.
@@ -4841,8 +4901,9 @@ surprise after it needs what it shows (C141).)
   mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the
   world they came from, or for the story they tell. Every answer is a landing, *nobody told me* included.)
 
-**To run it.** About twenty minutes: the picture from very high up, six glimpses of two or three minutes each,
-each a stage with a picture of its own and its people as cards (D166), and then the six.
+**To run it.** About half an hour: the picture from very high up and the first glimpse, the dawn, in about seven
+minutes together, then five more glimpses of two or three minutes each, each a stage with a picture of its own and
+its people as cards (D166), and then the six.
 
 - **Levers.** None until the last. Then each player says where their recruit is tonight, and answers one question,
   once round the table.

@@ -12,4 +12,4 @@ Opus 5.5 at high effort, with the writing guide and the kept cold open: 955 word
   a green tram, walls on the island, the umbrella mender and the noodle stall beside the Bell Office.
 - **The ear:** passes. One plain opening line ("Morning comes to Kurose from the sea."), long sentences that roll, every
   block ending on its strongest thing.
-- **Fixes:** none needed.
+- **Fixed by hand (29 Nov, after the Plot Agent's check):** B1 gave the temple hill "the roof of a temple on its top and a crown of towers around it", which reads as one temple; DEPTH.md has twenty ("Twenty temples on the hill, twenty bells"). It became "its sides crowded with temple roofs to the very top, and a bell tower rising from every one." The towers stay seen only from far above.
