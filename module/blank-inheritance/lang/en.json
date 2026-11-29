@@ -901,6 +901,38 @@
       "LocationsKey": "Locations",
       "LocationsKeyHint": "Location Editor: cut your screen to the Campaign Map (01. The City) and open the editor on it. The players stay where they are."
     },
+    "SoundLevels": {
+      "MenuName": "Your sound levels",
+      "MenuLabel": "Set my sound levels",
+      "MenuHint": "Your own volumes for the music, the ambience and the effects, on this computer: hear the game's quiet and loud music and set them so you can still talk and think.",
+      "Title": "Your sound levels",
+      "FormNumber": "FORM 0 — BEFORE INDUCTION",
+      "Intro": "Before anything else, set the game's sound to suit you. These levels are yours alone, on this computer: nobody else hears them.",
+      "UnlockWhy": "Your browser plays no sound until you press something on the page, so start here.",
+      "Unlock": "Turn the sound on",
+      "Advice": "Play each sound and move its slider while you talk as you would at the table. Set the music so you can just hear it under your own voice. At the loud passage you should still be able to think clearly. Ambience should sit under the music, and the effects should be clear without making you jump.",
+      "Channel": {
+        "music": "Music",
+        "ambience": "Ambience",
+        "effects": "Effects"
+      },
+      "ChannelHint": {
+        "music": "The score under each scene: quiet in a conversation, loud in a fight.",
+        "ambience": "The room, the street, the crowd: a scene's background.",
+        "effects": "Dice, the Luck Throw's wheel, the screens' own sounds."
+      },
+      "Preview": {
+        "quiet": "A quiet passage",
+        "loud": "A loud passage",
+        "ambience": "A crowd",
+        "dice": "Dice",
+        "effect": "A screen",
+        "luck": "The Luck Throw"
+      },
+      "Later": "You can come back to this at any time: Game Settings, Configure Settings, Blank Inheritance, Set my sound levels.",
+      "Done": "These suit me",
+      "Asked": "Every player has been asked to set their sound levels."
+    },
     "Induction": {
       "MacroName": "Blank Inheritance: Begin Induction",
       "Tracker": {

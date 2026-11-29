@@ -67,6 +67,11 @@ export function luckAvailable() {
   return typeof game.modules.get(NS)?.api?.luck?.choose === "function";
 }
 
+/** A Luck Throw cue for the sound-levels dialogue's preview (foundry/sound-levels.mjs), when Stagecraft is there. */
+export function luckCueSrc() {
+  return stagecraftActive() ? `modules/${NS}/assets/luck/luck-jackpot.ogg` : null;
+}
+
 /** Bring out Stagecraft's Luck Throw chooser (who is at the wheel, and what they ask): the Book's key. */
 export async function chooseLuck() {
   const luck = game.modules.get(NS)?.api?.luck;

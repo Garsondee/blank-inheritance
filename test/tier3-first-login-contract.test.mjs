@@ -57,6 +57,9 @@ test("the window is foundry.applications.sheets.UserConfig and does not decide _
 
 test("the adventure's terminal opens for the same player on the same condition, so it stands in for the window it replaces", () => {
   const main = readFileSync(path.join(repoRoot, "module", "blank-inheritance", "scripts", "blank-inheritance.mjs"), "utf8");
-  assert.match(main, /if \(!game\.user\.isGM && !game\.user\.character\) \{\s*try \{\s*openInductionTerminal\(\);/, "the terminal no longer opens on `not a GM and no character`: the guard would leave a new player with neither window");
+  // since 2026-11-29 a player's own sound levels come first (foundry/sound-levels.mjs), and the terminal once they are done,
+  // or at once when they have set them before: either way a player with no character gets it
+  assert.match(main, /if \(!game\.user\.isGM\) \{\s*const induction = \(\) => \{\s*if \(game\.user\.character\) return;\s*try \{\s*openInductionTerminal\(\);/, "the terminal no longer opens on `not a GM and no character`: the guard would leave a new player with neither window");
+  assert.match(main, /asked = arriveAtSoundLevels\(induction\);[\s\S]*?if \(!asked\) induction\(\);/, "the terminal follows the sound levels, or opens at once when they need not be asked");
   assert.match(main, /suppressFirstLoginUserConfig\(\);/, "the guard is no longer switched on in `init`");
 });

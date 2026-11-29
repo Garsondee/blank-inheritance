@@ -783,6 +783,28 @@
 .bi-induction__begin--danger { color: #fffaf0; background: var(--bi-vermilion); border-color: var(--bi-vermilion-dim); }
 .bi-induction__begin--danger:hover { background: var(--bi-vermilion-dim); }
 
+/* ---------------------------------------------------------------------
+   YOUR SOUND LEVELS (foundry/sound-levels.mjs): before the Induction panel, in its paper register (Ingram, 2026-11-29:
+   "Audio level personal calibration dialogue please"). Every word at 14 px or more.
+   --------------------------------------------------------------------- */
+.bi-sound-host { z-index: 61; }
+/* above the Induction panel, which waits behind it; scales with the screen as the panel does (.bi-induction) */
+.bi-sound { position: relative; }
+/* the form number in the corner: the paper form's 11 px typewriter, raised to the 14 px floor here */
+.bi-sound .bi-doc__meta { font-size: 14px; }
+.bi-sound .bi-induction__begin { font-size: 14px; }
+.bi-sound__page { width: min(640px, calc(100vw - 80px)); max-height: calc(100vh - 80px); overflow-y: auto; }
+.bi-sound__channel { margin-top: 6px; }
+.bi-sound__channel h2 { margin-top: 18px; }
+.bi-sound__hint { font-size: 14px; color: var(--bi-paper-ink-2); margin-bottom: 8px; }
+.bi-sound__slider { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.bi-sound__slider input[type="range"] { flex: 1; accent-color: var(--bi-vermilion); height: 22px; }
+.bi-sound__slider output { font-family: var(--bi-font-typewriter); font-size: 14px; min-width: 3.5em; text-align: right; }
+.bi-sound__previews { display: flex; flex-wrap: wrap; gap: 10px; }
+.bi-sound__preview { font-size: 14px; }
+.bi-sound__preview.is-on { background: var(--bi-paper); box-shadow: inset 0 0 0 2px var(--bi-vermilion); }
+.bi-sound__later { margin-top: 22px; font-size: 14px; color: var(--bi-paper-ink-2); }
+
 /* Page 1, when a form was saved: which form it is -- name, what it is, where it stopped, when -- above
    the usual orientation text, with Continue and Start Again in the action bar. */
 .bi-induction__resume {

@@ -181,14 +181,13 @@ export function isEngineInstalled() {
 }
 
 /**
- * Where a dynamic-music stem connects (foundry/music-engine.mjs): the music chain's own duck node, so a GM's music
- * fader, a sting's duck, and the limiter all apply to it exactly as they already do to playlist beds. Falls back to
- * Foundry's own master gain when the chain was never spliced in (the client has the mixer switched off) — the music
- * still plays, just without the GM's layer over it, the same graceful fallback `audioEngine: false` already gives
- * everything else.
+ * Where a dynamic-music stem connects (foundry/music-engine.mjs): Foundry's own music gain, the player's own music
+ * volume, which runs on into the music chain's duck, the GM's fader and the limiter, exactly as a playlist bed does.
+ * Until 2026-11-29 it was the duck node itself, past the player's volume, so a player's music slider never reached the
+ * stems (found building the sound-levels dialogue, foundry/sound-levels.mjs); it also lets a Luck Throw's hush reach them.
  */
 export function musicDestination() {
-  return chains.get("music")?.duck ?? game.audio?.music?.gainNode ?? null;
+  return game.audio?.music?.gainNode ?? chains.get("music")?.duck ?? null;
 }
 
 /** Undo the splice — for tests and for turning the mixer off without a reload. */

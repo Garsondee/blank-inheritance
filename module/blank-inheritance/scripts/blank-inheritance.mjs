@@ -62,6 +62,7 @@ import { registerPawnGuards } from "./foundry/city-pawns.mjs";
 import { repairActorOwnership } from "./foundry/ownership-repair.mjs";
 import { mountCityLayer, onCityPan, onCityTokenMoved, refreshCityLayer } from "./foundry/city-layer.mjs";
 import { openInductionTerminal, createInductionTerminalMacroIfMissing, registerInductionSettings } from "./foundry/induction-terminal.mjs";
+import { arriveAtSoundLevels, registerSoundLevels } from "./foundry/sound-levels.mjs";
 import { registerInductionSocket } from "./foundry/induction-relay.mjs";
 import { suppressFirstLoginUserConfig } from "./foundry/first-login.mjs";
 import { ensureLandingScene } from "./foundry/landing-scene.mjs";
@@ -382,6 +383,8 @@ Hooks.once("init", () => {
   // second page. World-scoped, off by default: the text is drafted and stays
   // hidden from players until Ingram has graded it (design/induction-agreement.md).
   registerInductionSettings();
+  // each player's own sound levels, and the menu that reopens them (foundry/sound-levels.mjs)
+  registerSoundLevels();
 
   // Foundry opens its own User Configuration window over a characterless player's
   // screen at login, the very moment the induction terminal opens for the same
@@ -711,12 +714,25 @@ Hooks.once("ready", async () => {
   // nothing at all told them how to reach it (see induction-terminal.mjs's
   // own header). GM-excluded on purpose -- a GM doing prep work with no
   // character of their own must never have this forced open on every reload.
-  if (!game.user.isGM && !game.user.character) {
+  // Before that, the first time a player comes in on this browser: their own sound levels (foundry/sound-levels.mjs,
+  // Ingram 2026-11-29: "before that we should show them a different dialogue that lets them adjust on a per player basis
+  // their volume levels"), and the terminal once they are done.
+  if (!game.user.isGM) {
+    const induction = () => {
+      if (game.user.character) return;
+      try {
+        openInductionTerminal();
+      } catch (err) {
+        console.error("Blank Inheritance | Could not auto-open the induction terminal:", err);
+      }
+    };
+    let asked = false;
     try {
-      openInductionTerminal();
+      asked = arriveAtSoundLevels(induction);
     } catch (err) {
-      console.error("Blank Inheritance | Could not auto-open the induction terminal:", err);
+      console.error("Blank Inheritance | Could not open the sound levels:", err);
     }
+    if (!asked) induction();
   }
 
   if (!game.user.isGM) return;
