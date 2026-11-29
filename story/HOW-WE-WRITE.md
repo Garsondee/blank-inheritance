@@ -88,9 +88,12 @@ rule is written in full.
 - **Her words go in as she said them** (C17; HOUSE-STYLE rule 12). Never soften her words, or the words of a
   character she voices: "Please don't censor me". Her spelling may be tidied when she is quoted, and a word never
   changed (D94). Check every quotation of hers: `node tools/quotes.mjs <file>`.
-- **Plain words** (PROTOCOL section 5). Short sentences, no sentences that reply to a note, and her own images
-  kept. Explain every mystery to the GM in brackets: what it really is, and why it is there. The subtext stays in
-  the brackets and the secrets, and what the world knows is said simply and openly (HOUSE-STYLE rule 19).
+- **Plain words** (PROTOCOL section 5), in the plan's own telling and the GM's notes: short sentences, no sentences
+  that reply to a note, and her own images kept. Read-aloud and spoken lines are not notes: they follow
+  `WRITING-GUIDE.md` and `READ-ALOUD.md`, at full length and true scale, and a sentence may run long when it
+  carries a journey or a build (C159). Explain every mystery to the GM in brackets: what it really is, and why it
+  is there. The subtext stays in the brackets and the secrets, and what the world knows is said simply and openly
+  (HOUSE-STYLE rule 19).
 
 ## The forms, as they are now (D183)
 

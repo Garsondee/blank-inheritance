@@ -105,7 +105,9 @@ A rant is her saying how she feels when she reads something. A correction is app
   advice". It tells the reason plainly, and a decision's id may stand as a citation. `plot.mjs check` flags each
   mark (`attribution`, `tools/attribution.mjs`). - The six belong to their players. Plan the world and the
   pressure on them, never what they do (D75). - Explain every mystery to the GM in brackets: what it really is,
-  and why it is there. - Plain words, short sentences, no reply-style sentences, and her own images kept. - No
+  and why it is there. - Plain words, short sentences, no reply-style sentences, and her own images kept, in the
+  plan's own telling and the GM's notes; read-aloud and spoken lines follow `WRITING-GUIDE.md` and `READ-ALOUD.md`
+  instead, at full length and true scale (C159). - No
   dialogue for scenes that are a long way off (D87). Say what a person wants and what they threaten with. - A year
   below 1000 is written with the words: "the year 62". The check reads it then, like any other year. - A level
   needs enough to play. Her worry is that the material is "too slim per level" (C9). A level is measured by what
