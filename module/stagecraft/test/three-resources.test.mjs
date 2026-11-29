@@ -92,7 +92,6 @@ function crowd() {
   // the ring of a controlled card and the arrows of an aimed-at one are pictures every card shares
   ctx.ringTexture = () => ctx.shared("ring", () => new THREE.Texture());
   ctx.reticleTexture = (colours, aspect) => ctx.shared(`reticle:${colours.join("|")}:${aspect}`, () => new THREE.Texture());
-  ctx.haloTexture = (w, h) => ctx.shared(`halo:${w}:${h}`, () => new THREE.Texture());
   const make = async (id, colour = "#d44") => { const v = new CardView({ id, name: id, colour }, skin, ctx, 1); await v.build(); return v; };
   return { root, pool, softDot, make };
 }
@@ -182,15 +181,19 @@ test("the grain changes once a frame of film and holds between, and the shader s
   assert.ok(src.indexOf("c.rgb = mix(lo, hi") < src.indexOf("float g = hash13"), "it is added after the output transform, in the light the eye sees");
 });
 
-test("the ring and outline round a card its player controls are brass drawn over the picture, not a glow added to its light", async () => {
-  // 2026-11-21: added to the light, under bloom, the ring read as another of the "neon donuts"
+test("the ring round a card its player controls is brass drawn over the picture; the outline round the card itself is a brass glow", async () => {
+  // 2026-11-21: added to the light, under bloom, the ring on the floor read as another of the "neon donuts"
   const { make } = crowd();
   const card = await make("held", "#44aadd");
-  for (const [name, part] of [["ring", card.ring], ["outline", card.halo]]) {
-    assert.equal(part.material.blending, THREE.NormalBlending, `the ${name} is drawn over the picture`);
-    assert.equal(part.material.color.getHex(), CONTROL_GOLD, `the ${name} is brass`);
-    assert.ok(part.material.opacity < 0.9, `the ${name} is not at full strength`);
-  }
+  assert.equal(card.ring.material.blending, THREE.NormalBlending, "the ring is drawn over the picture");
+  assert.equal(card.ring.material.color.getHex(), CONTROL_GOLD, "the ring is brass");
+  assert.ok(card.ring.material.opacity < 0.9, "the ring is not at full strength");
+  // 2026-11-29, of the outline: "The glow still isn't very bright or attractive ... Maybe we can use a little shader magic to
+  // make it feel more impressive without being distractingly bright": light added, in the same brass, at no more than full
+  // strength (how bright it may get is held in halo.test.mjs)
+  assert.equal(card.halo.material.blending, THREE.AdditiveBlending, "the outline is light added round the card");
+  assert.equal(card.halo.material.uniforms.uColour.value.getHex(), CONTROL_GOLD, "in brass");
+  assert.ok(card.halo.material.uniforms.uStrength.value <= 1);
 });
 
 test("an owner's card is marked by a band of lacquer round its stick in their colour, not by a glowing ring", async () => {

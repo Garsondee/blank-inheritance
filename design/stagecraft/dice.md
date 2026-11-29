@@ -62,7 +62,7 @@ into a plain list, `[{ faces, result, kept }]`, and hands that to the pure dice 
 | d100 | Two d10s, a tens die (00 to 90) and a units die, as at a real table |
 | A die kept and one dropped (fortune, misfortune: "roll twice, take the higher") | Both thrown; the dropped one rises, shows its number, and sinks back dimmed |
 | An exploding or rerolled die | Each result thrown in turn, the later ones a beat after |
-| Flat modifiers (+7, the DC) | Not thrown; the total sits on a small plate beneath the dice once they are up (§7) |
+| Flat modifiers (+7, the DC) | Not thrown; each stands beside the risen dice on the result card, with the total and the DC (§7) |
 | Fate dice, coins, a die with odd faces (d3, d7) | Not thrown in the first build: a plate with Foundry's numbers instead |
 
 **Recommendation.** Throw every roll made while a stage scene is up, of the people on that scene, except the ones the
@@ -176,25 +176,45 @@ Once all the dice of a roll are at rest (the last one stops):
    that its top face looks straight at *this screen's camera*, the number upright. Each screen's view is its own (they
    pan and zoom freely, `API.md`), so the turn is each screen's own; it is the only part of the throw that is not shared.
 3. **The hold** (2.2 s, a d20 2.8 s; a player can lengthen it): the numbers face the table. A dropped die (§1) sinks back
-   after 0.6 s, dimmed. The roll's total, Foundry's `roll.total`, appears on a small brass-edged plate above them when
-   the roll has a modifier, more than one die, or a DC.
-   - **How the total was reached** (her word, 2026-11-29: *"the more information about how we reached the end result of
-     the roll the better … the degrees of success when rolling against a DC too"*). Under the total, the plate shows
-     the sum as SF2E builds it: the die's own number, then each modifier that counts, by name, as its chat card lists
-     them ("13 + 7 Athletics − 2 Frightened"). A roll that is not a check gives its dice and numbers ("8 + 3"; SF2E makes
-     a chat `/roll 2d6 + 3` a damage roll, read through its nesting). Against a DC, the next line gives the DC and the
-     degree of success in that degree's colour ("vs DC 18 · Failure": critical success gold, success green, failure
-     amber, critical failure red). `core/dice/read.mjs`, `storyOf` and `storyLines`.
-   - **What a player is shown follows SF2E's own table settings**: the sum when the roll allows its breakdown, the DC
-     when the table shows check DCs, the degree when it shows check outcomes. The GM sees everything.
-   - **Never under the 14-pixel floor:** a line too long for the plate breaks (between a sum's terms, or the DC and the
-     degree each on a line of their own) before its type is shrunk below about 30 of the plate's 320 (`plateRows`).
-   - **Each roll's row has a place of its own** (her word, 2026-11-29: two rolls *"completely overlap each other in the
-     dice and the result space"*). As its dice rise, a roll takes the free place across the view nearest the middle,
-     clear of the rows still showing and inside the stretch the party's rack leaves; smaller, if it must be, to fit
-     (`core/dice/throw.mjs`, `placeRow`). It keeps that place, as a step from the view's middle, until it is gone, so
-     nothing jumps when another roll comes or goes.
-4. **Away** (0.4 s): they sink to the floor and fade. The next roll can land on top of them while they go.
+   after 0.6 s, dimmed. Round the risen dice comes the roll's **result card** (her word, 2026-11-29: *"what would a sexy
+   elegant UI look like instead?"*), built piece by piece, left to right, so the order the pieces arrive in tells how the
+   total came together:
+   - **The sum, with the dice in it.** The risen dice are its first terms. Beside them come the modifiers, each a brass
+     lozenge with its value in the dice's own numerals and SF2E's own name for it beneath ("+ 7 ATHLETICS − 2
+     FRIGHTENED", as its chat card lists them), then "=" and the total on a brass medallion. A roll that is not a check
+     gives its numbers the same way (SF2E makes a chat `/roll 2d6 + 3` a damage roll, read through its nesting). A total
+     is shown only when it says more than the die: a lone d20 with nothing added shows none.
+   - **The verdict and whose roll it was**, under them all: a brass rule with the DC and the degree of success on a
+     ribbon, and the roller's name beneath, in Foundry's Modesto Condensed (the cards' own nameplates), between two
+     diamonds in their colour. The name is the throwing card's, as the table knows it (the adventure publishes only the
+     revealed, under the name the table uses); else a player's character's; else the GM's own name; someone the table
+     has not met is named only on the GM's screens (`core/dice/reckoning.mjs#whoOf`).
+   - **Each degree its own look:** a critical success's medallion in gold with laurels, rays and glints, its ribbon gold;
+     a success green; a failure rust; a critical failure's medallion cracked, with an ember in the crack, and it
+     shudders as it lands. A roll against nothing has no ribbon: the rule meets at a stud.
+   - **What a player is shown follows SF2E's own table settings**: the breakdown when the roll allows it (else one "?"
+     term, so the dice and the total still agree), the DC when the table shows check DCs, the degree when it shows check
+     outcomes. The GM sees everything (`core/dice/read.mjs#storyOf`, `core/dice/reckoning.mjs#reckoningOf`).
+   - **It is HTML over the picture** (`render/dice-results.mjs`, styled in `styles/stagecraft.css`), not painted into it:
+     its words stay sharp at any size and are never under 14 pixels, and it serves the 3D stage and the plain one alike.
+     Every size follows a risen die's height on screen; the card is fitted to where the dice's corners truly fall, read
+     from their geometry each time the picture is drawn.
+   - **Breathing room and true centring** (her word, 2026-11-29: *"Check for breathing space around things. Check for the
+     alignment of numbers to get them centered properly"*). Every piece keeps at least a seventh of a die from the next,
+     the verdict hangs below whichever is lower, the dice or the medallion, and a critical success's laurels have room
+     of their own. Numbers and capitals are centred by their own ink, measured, not by the font's box: the baseline where
+     the page lays it, the ink where a canvas finds it, and each number moved by its own glyphs (`inkOffset`,
+     `inkSideways`). A gallery of every look is measured for both (no overlap, every number within a pixel or so).
+   - **One at a time** (her word, 2026-11-29: *"a system for revealing results in a queue"*): no roll rises sooner than
+     1.2 s after the last (`core/dice/reckoning.mjs#riseAt`), and each result stands at full size, beside those still
+     showing or a tier above them while the view has room (`core/dice/throw.mjs#placeResult`). When there is no room,
+     the result up longest goes once it has been read (1.6 s), and the next rises as it fades; its dice wait on the floor
+     meanwhile. All of it is worked out once, as a roll comes, from the shared clock, never from how fast a screen
+     draws; only a roll kept waiting six seconds takes the best place there is, smaller. A risen result stands in a soft
+     pool of shade, so the busy stage behind it falls back a little.
+4. **Away** (0.6 s): the dice fade where they stand, drifting up a little, and the card with them (her word, 2026-11-29:
+   *"Instead of the dice shrinking at the end let's make them fade out"*). Each die fades by its own opacity, in a
+   see-through twin of its mesh drawn after the stage, so the dice of other rolls stay solid.
 
 **The chat card waits for the dice** (her answer to §14, question 3): on a screen where a roll is thrown, its chat card is
 held back until the dice are up, then appears, as Dice So Nice does it; never longer than five seconds, so a stalled
@@ -245,9 +265,18 @@ neon, no particles. A player may choose another finish for their own screen (§1
 **The font: Shippori Mincho, bold** (my choice; her answer: "Pick something that will look nice in our Japanese themed
 adventure"). A mincho is the classic Japanese book face, with brush-born thick and thin strokes; Shippori Mincho is a
 modern cut of it, and its numerals keep that stroke contrast while staying wide open and plain to read. Bold, drawn large
-(about half the face), with 6 and 9 underlined, it reads as numbers cut into brass in a lacquer box. It is already in
+(about half the face), it reads as numbers cut into brass in a lacquer box. Each number is centred on its face by its own
+ink, not by the font's box, and a 6 or a 9 has a short, fine bar under it, the two balanced together about the middle (her
+word, 2026-11-29: *"The 9 and 6 are underlined but it's an ugly position on the dice ... balancing the number so it's in
+the middle whilst having a more subtle underline"*; it had been a long, heavy rule hung below a centred digit). It is already in
 this project (SIL Open Font Licence 1.1), and Stagecraft carries its own copy cut down to the ten digits, a few
 kilobytes, with its licence, listed in `CREDITS.md`. The bench pictures show it, with Signika beside it for comparison.
+
+**Relief** (her word, 2026-11-29: *"just to make them look a little bit more 3D, normal mapping perhaps on the fonts to
+dimple them inwards"*). A normal map, worked out once per kind of die at half the atlas's size, cuts every numeral into
+its face with soft walls and rounds every face's edges over in a narrow band, under the lacquer and in it (the clearcoat
+takes the same map), so the stage's lights catch a die's edges as they catch a real one's (`drawRelief`, `RELIEF`). A
+wide band made each face a pillow; it was narrowed to a fine arris on the bench.
 
 **Light and shadow.** The dice are lit by the scene's own lights like the cards, and each casts a small soft contact
 shadow (a blurred disc under it, drawn instanced) rather than going into the shadow map, which keeps a big throw cheap

@@ -11,12 +11,14 @@
  */
 
 import { NS } from "./scene-data.mjs";
-import { diceOf, sightOf, naturalOf, storyOf, storyLines } from "../core/dice/read.mjs";
+import { diceOf, sightOf, naturalOf, storyOf } from "../core/dice/read.mjs";
+import { reckoningOf, whoOf } from "../core/dice/reckoning.mjs";
 import { planThrow, hashString, DICE, floorOf } from "../core/dice/throw.mjs";
-import { whyNot, capDice, needsPlate, reactionsOf, MOODS, stageCanThrow, messageAge } from "../core/dice/decide.mjs";
+import { whyNot, capDice, reactionsOf, MOODS, stageCanThrow, messageAge } from "../core/dice/decide.mjs";
 import { SHAPES } from "../core/dice/solids.mjs";
 import { DiceLayer, DICE_FONT } from "../render/three/dice.mjs";
 import { DiceOverPlainStage } from "../render/three/dice-stage.mjs";
+import { DiceResults } from "../render/dice-results.mjs";
 import { hasWebGL } from "../render/choose.mjs";
 import { DICE_FONT_DATA } from "../render/three/dice-font.mjs";
 import { diceSettings } from "./dice-settings.mjs";
@@ -46,13 +48,30 @@ function choose(message) {
   return null;
 }
 
-/** The dice numerals, loaded once into the page's fonts before the first die is drawn (its faces are painted with it). */
+/**
+ * The dice numerals, loaded once into the page's fonts before the first die is drawn (its faces are painted with it), and the
+ * result card's lettering, Foundry's own Modesto Condensed, before the first card is measured.
+ */
 function loadFont() {
   fontReady ??= (async () => {
     try { document.fonts.add(await new FontFace(DICE_FONT, `url(${DICE_FONT_DATA})`, { weight: "700" }).load()); }
     catch (err) { console.warn(`${NS} | the dice numerals did not load; the dice use a plain font`, err); }
+    try { await document.fonts.load('700 20px "Modesto Condensed"'); } catch { /* the card falls back to a narrow sans */ }
   })();
   return fontReady;
+}
+
+/**
+ * Who made a roll, as its message says (core/dice/reckoning.mjs#whoOf names them): its author, and the name it speaks as,
+ * which is the author themself when it speaks for no actor or token.
+ */
+function rollerOf(message) {
+  const user = message?.author ?? null;
+  const colour = user?.color?.css ?? (typeof user?.color === "string" ? user.color : null);
+  return {
+    author: user ? { isGM: !!user.isGM, name: user.name ?? "", character: user.character?.name ?? null, colour } : null,
+    speaker: { name: message?.alias ?? message?.speaker?.alias ?? null, asSelf: !message?.speaker?.actor && !message?.speaker?.token }
+  };
 }
 
 /** Is Dice So Nice (or another module that throws dice) showing this roll? Then the stage stays out of it. */
@@ -154,11 +173,15 @@ export class DiceDirector {
       this.layer = null;
       this.over?.dispose();
       this.over = null;
+      this.results?.dispose();
+      this.results = null;
       this.backend = b;
       const s = diceSettings();
+      // the result cards, laid over the picture in the stage's own element (render/dice-results.mjs)
+      if (b?.element) this.results = new DiceResults(b.element);
       const make = (scene, camera) => new DiceLayer({
         scene, camera, size: DICE.size * s.size, finish: s.finish,
-        font: s.numerals === "signika" ? "Signika" : DICE_FONT, onEvent: (e) => this.#event(e)
+        font: s.numerals === "signika" ? "Signika" : DICE_FONT, results: this.results, onEvent: (e) => this.#event(e)
       });
       if (b?.name === "three" && b.scene && b.camera) {
         this.layer = make(b.scene, b.camera);
@@ -256,7 +279,7 @@ export class DiceDirector {
   async throwMessage(message, d) {
     await this.throw({
       id: message.id, dice: d.dice, total: d.total, from: d.choice?.from ?? null, mood: d.choice?.mood ?? null,
-      look: d.sight.look, read: d.sight.read, natural: d.natural,
+      look: d.sight.look, read: d.sight.read, natural: d.natural, roller: rollerOf(message),
       // how the total was reached, and against what, as SF2E's table settings let this screen see it
       story: storyOf({ roll: d.rolls?.[0], flags: message.flags ?? {}, viewerIsGM: !!game.user?.isGM, metagame: game.sf2e?.settings?.metagame ?? game.pf2e?.settings?.metagame ?? {} })
     });
@@ -266,7 +289,7 @@ export class DiceDirector {
    * Throw dice whose numbers are known (from a message, or handed in through api.dice.throw):
    * { id, dice: [{ shape, face?, label, result, kept?, show? }], total?, from?, mood?, look?, read? }.
    */
-  async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true, story = null }) {
+  async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true, story = null, roller = null }) {
     await loadFont();
     this.plainWanted = true;                 // a roll has come: the plain stage, if that is what this screen shows, makes its dice picture now
     const layer = this.#layerNow();
@@ -282,17 +305,18 @@ export class DiceDirector {
     const avoid = (this.layer?.rolls ?? []).filter((r) => r.id !== id && r.end !== -1).flatMap((r) => r.plan.dice.map((d) => ({ X: d.path[d.rest * 7], Z: d.path[d.rest * 7 + 2] })));
     const plan = planThrow(dice.map((x) => ({ shape: x.shape, label: x.label })), { limits: floor, cards, avoid, size: DICE.size * s.size }, hashString(id));
     const band = fromCard?.person?.colour ?? null;
-    const lines = read ? storyLines(story ?? {}) : { sum: null, against: null };
-    const plate = read && Number.isFinite(total) && (needsPlate(dice, total) || !!lines.sum || !!lines.against);
+    // the result card: how the total came together, what it was against, and whose roll it was (core/dice/reckoning.mjs)
+    const who = whoOf({ card: fromCard ? { name: fromCard.person?.name, colour: fromCard.person?.colour } : null, ...(roller ?? {}), viewerIsGM: !!game.user?.isGM });
+    const card = reckoningOf({ story: story ?? {}, dice, total, who, read });
     const now = this.now();
     // calm: no tumble and no knocks; the dice are simply there, at rest, and rise (dice.md §11)
     const t0 = calmNow() ? now - plan.settle : now + DICE.lead;
     const w = floor.x[1] - floor.x[0];
     const shown = {
       id, plan, t0, front: floor.z[1], spanX: [floor.x[0] + w * 0.18, floor.x[1] - w * 0.18],
-      dice: dice.map((x, i) => ({ style: x.face ?? "plain", look, read, kept: x.kept !== false, band, modifier: i === 0 && plate })),
-      total: plate ? total : null,
-      lines: plate ? lines : null
+      dice: dice.map((x) => ({ style: x.face ?? "plain", look, read, kept: x.kept !== false, band })),
+      total: read && Number.isFinite(total) ? total : null,
+      card
     };
     into.add(shown);
     const near = [...stage.cards.values()].filter((c) => c.person?.pc && c.id !== fromCard?.id && c.holder === null).map((c) => c.id);
@@ -328,6 +352,8 @@ export class DiceDirector {
     this.layer = null;
     this.over?.dispose();
     this.over = null;
+    this.results?.dispose();
+    this.results = null;
     for (const id of this.rolls.keys()) release(id);
     this.rolls.clear();
     this.waiting.clear();

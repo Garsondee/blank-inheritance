@@ -143,7 +143,8 @@ export function storyOf({ roll, flags = {}, viewerIsGM = false, metagame = {} } 
   const dc = Number.isFinite(dcValue) && (viewerIsGM || metagame.dcs === true) ? dcValue : null;
   const raw = Number.isInteger(r.options?.degreeOfSuccess) ? r.options.degreeOfSuccess : OUTCOME[context?.outcome];
   const degree = Number.isInteger(raw) && raw >= 0 && raw <= 3 && (viewerIsGM || metagame.results === true) ? raw : null;
-  return { parts: showParts && parts.length > 1 ? parts : [], dc, degree };
+  // `hidden`: there was a breakdown, and the table keeps it from this screen (the card then shows one "?" for all of it)
+  return { parts: showParts && parts.length > 1 ? parts : [], dc, degree, hidden: !showParts && parts.length > 1 };
 }
 
 /**
@@ -160,46 +161,4 @@ export function storyLines(story = {}) {
   if (Number.isFinite(story.dc)) bits.push(`vs DC ${story.dc}`);
   if (Number.isInteger(story.degree)) bits.push(DEGREES[story.degree].replace(/\b\w/g, (c) => c.toUpperCase()));
   return { sum, against: bits.length ? bits.join(" · ") : null };
-}
-
-/**
- * The plate's lines laid out to its width: rows of `{ px, weight, parts: [{ text, ink }] }`, `ink` being "plain" or the
- * degree's name ("Critical Failure"), for its colour. Type is shrunk only down to `least` while a line can be broken
- * instead: a long sum breaks between its terms (a term too long alone, between its words), and the DC and the degree go on
- * lines of their own. Found in the rig, 2026-11-29: fitted to one line, "vs DC 18 · Critical Failure" stood about nine
- * pixels high on a small screen, under the 14-pixel floor. `measure(text, px, weight)` is a text's width.
- */
-export function plateRows({ sum = null, against = null } = {}, measure, { width = 292, least = 30, floor = 14 } = {}) {
-  const rows = [];
-  const wide = (parts, px, weight) => parts.reduce((n, p) => n + measure(p.text, px, weight), 0);
-  const oneLine = (parts, most, weight) => { for (let px = most; px >= least; px--) if (wide(parts, px, weight) <= width) return px; return null; };
-  const fitted = (parts, most, weight) => { let px = most; while (px > floor && wide(parts, px, weight) > width) px--; return px; };
-  const row = (parts, most, weight) => ({ px: fitted(parts, most, weight), weight, parts });
-  if (sum) {
-    const plain = (text) => [{ text, ink: "plain" }];
-    const px = oneLine(plain(sum), 36, 600);
-    if (px) rows.push({ px, weight: 600, parts: plain(sum) });
-    else {
-      // "13", "+ 7 Athletics", "− 2 Frightened": a term's sign stays with its number
-      const words = (term) => term.split(" ").reduce((out, w) => (out.length && /^[+−]$/.test(out.at(-1)) ? [...out.slice(0, -1), `${out.at(-1)} ${w}`] : [...out, w]), []);
-      const pieces = sum.split(/ (?=[+−] )/).flatMap((term) => (wide(plain(term), 36, 600) <= width ? [term] : words(term)));
-      let line = "";
-      for (const piece of pieces) {
-        const next = line ? `${line} ${piece}` : piece;
-        if (!line || wide(plain(next), 36, 600) <= width) line = next;
-        else { rows.push(row(plain(line), 36, 600)); line = piece; }
-      }
-      if (line) rows.push(row(plain(line), 36, 600));
-    }
-  }
-  if (against) {
-    const [dc, degree] = against.includes(" · ") ? against.split(" · ") : against.startsWith("vs DC") ? [against, null] : [null, against];
-    if (dc && degree) {
-      const both = [{ text: `${dc} · `, ink: "plain" }, { text: degree, ink: degree }];
-      const px = oneLine(both, 38, 700);
-      if (px) rows.push({ px, weight: 700, parts: both });
-      else rows.push(row([{ text: dc, ink: "plain" }], 38, 700), row([{ text: degree, ink: degree }], 38, 700));
-    } else rows.push(row([{ text: dc ?? degree, ink: degree ?? "plain" }], 38, 700));
-  }
-  return rows;
 }

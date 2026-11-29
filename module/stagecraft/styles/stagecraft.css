@@ -2039,3 +2039,434 @@
 #stagecraft-stage .rooms-svg .rooms-floor.is-folded { opacity: 0.55; }
 #stagecraft-stage .rooms-svg .rooms-room.is-unfound { stroke-dasharray: 3 3; fill-opacity: 0.35; }
 #stagecraft-stage .rooms-svg .rooms-way.is-unfound { opacity: 0.45; }
+
+/*
+ * The result card round a risen roll (render/dice-results.mjs, design/stagecraft/dice.md §7). Every size follows --die, the
+ * height of one risen die on screen, and no word is ever under 14 px. Brass and lacquer, as the stage's cards are, not the
+ * panels' olive: it stands in the scene beside them.
+ */
+.stagecraft-dice-results {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 3;
+  --sc-brass-hi: #f7dfa0;
+  --sc-brass: #d2a752;
+  --sc-brass-lo: #6f4c1d;
+  --sc-lacquer: #150f0a;
+  --sc-ivory: #f2e7cd;
+  --sc-num: "Stagecraft Dice", "Shippori Mincho", "Zen Old Mincho", Georgia, serif;
+  --sc-cap: "Modesto Condensed", "Antonio", "Arial Narrow", sans-serif;
+}
+
+.stagecraft-dice-results .sc-roll {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  --die: 100px;
+  --bw: 0px;
+  --bh: 0px;
+  --beside: 0;
+  --gap: calc(var(--die) * 0.16);
+  --enamel: #4b3a27;
+  --rib-a: #4b3a27;
+  --rib-b: #2a2016;
+  --rib-ink: var(--sc-ivory);
+  will-change: transform, opacity;
+}
+
+/* ---------------------------------------------------------------- beside the dice: the sum */
+
+.stagecraft-dice-results .sc-eq {
+  position: absolute;
+  left: calc(var(--bw) + var(--gap));
+  top: calc(var(--bh) / 2);
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--die) * 0.14);
+  white-space: nowrap;
+}
+
+.stagecraft-dice-results .sc-op {
+  position: relative;
+  flex: none;
+  width: calc(var(--die) * 0.24);
+  height: calc(var(--die) * 0.24);
+  --bar: max(2px, calc(var(--die) * 0.045));
+  filter: drop-shadow(0 1px 0 #000) drop-shadow(0 0 calc(var(--die) * 0.05) rgba(0, 0, 0, 0.9));
+}
+.stagecraft-dice-results .sc-op::before,
+.stagecraft-dice-results .sc-op::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - var(--bar) / 2);
+  height: var(--bar);
+  border-radius: var(--bar);
+  background: linear-gradient(180deg, var(--sc-brass-hi), var(--sc-brass));
+}
+.stagecraft-dice-results .sc-op-minus::after { display: none; }
+.stagecraft-dice-results .sc-op-plus::after { left: calc(50% - var(--bar) / 2); right: auto; top: 0; width: var(--bar); height: 100%; background: linear-gradient(90deg, var(--sc-brass-hi), var(--sc-brass)); }
+.stagecraft-dice-results .sc-op-is::before { top: calc(50% - var(--bar) * 1.6); }
+.stagecraft-dice-results .sc-op-is::after { top: calc(50% + var(--bar) * 0.6); }
+
+.stagecraft-dice-results .sc-chip {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: calc(var(--die) * 0.64);
+  height: calc(var(--die) * 0.8);
+  padding: 0 calc(var(--die) * 0.2);
+  --c: calc(var(--die) * 0.13);
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c));
+  background: linear-gradient(165deg, var(--sc-brass-hi), var(--sc-brass) 38%, var(--sc-brass-lo) 100%);
+  filter: drop-shadow(0 calc(var(--die) * 0.04) calc(var(--die) * 0.06) rgba(0, 0, 0, 0.7));
+}
+
+/* the lacquer inside the brass edge, its own corners cut a little deeper */
+.stagecraft-dice-results .sc-chip::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  --c2: calc(var(--c) - 1px);
+  clip-path: polygon(var(--c2) 0, calc(100% - var(--c2)) 0, 100% var(--c2), 100% calc(100% - var(--c2)), calc(100% - var(--c2)) 100%, var(--c2) 100%, 0 calc(100% - var(--c2)), 0 var(--c2));
+  background:
+    linear-gradient(180deg, rgba(255, 236, 190, 0.1), transparent 34%),
+    radial-gradient(120% 90% at 50% 0%, #2e2318, var(--sc-lacquer) 72%);
+}
+
+.stagecraft-dice-results .sc-chip > * { position: relative; }
+
+.stagecraft-dice-results .sc-chip-v,
+.stagecraft-dice-results .sc-medal-v {
+  font-family: var(--sc-num);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(180deg, #fff3c8 0%, #ecc46c 52%, #a77630 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.stagecraft-dice-results .sc-chip-v {
+  font-size: calc(var(--die) * 0.38);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.9));
+}
+
+/* numbers and capitals centred by their own ink, not their em box (render/dice-results.mjs#inkOffset, measured at the first card) */
+.stagecraft-dice-results .sc-chip-v,
+.stagecraft-dice-results .sc-medal-v { transform: translate(var(--ink-x, 0em), var(--ink-y, var(--sc-num-shift, 0em))); }
+.stagecraft-dice-results .sc-chip-l,
+.stagecraft-dice-results .sc-dc,
+.stagecraft-dice-results .sc-degree,
+.stagecraft-dice-results .sc-who-name { transform: translateY(var(--sc-cap-shift, 0em)); }
+
+.stagecraft-dice-results .sc-chip-l {
+  margin-top: calc(var(--die) * 0.05);
+  max-width: calc(var(--die) * 1.7);
+  /* the spacing after the last letter, matched before the first, so the word is centred */
+  padding-left: 0.08em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font: 700 max(14px, calc(var(--die) * 0.13)) / 1 var(--sc-cap);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(242, 231, 205, 0.82);
+}
+
+/* ---------------------------------------------------------------- the total's medallion */
+
+.stagecraft-dice-results .sc-medal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: calc(var(--die) * 1.06);
+  height: calc(var(--die) * 1.06);
+  margin-left: calc(var(--die) * 0.06);
+}
+/* a critical success's laurels stand out past the medallion: its room keeps them off the equals sign */
+.stagecraft-dice-results .sc-tone-critical-success .sc-medal { margin: 0 calc(var(--die) * 0.36) 0 calc(var(--die) * 0.44); }
+
+.stagecraft-dice-results .sc-medal-face {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #6f4c1d, #f7dfa0 12%, #b98a3c 26%, #fff1c2 40%, #8a6226 55%, #e9c679 72%, #6f4c1d 88%, #c99a4b);
+  box-shadow: 0 calc(var(--die) * 0.05) calc(var(--die) * 0.16) rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(0, 0, 0, 0.6);
+}
+
+.stagecraft-dice-results .sc-medal-disc {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 84%;
+  height: 84%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 28%, rgba(255, 236, 190, 0.16), transparent 42%),
+    radial-gradient(circle at 50% 50%, #2a1f15 0%, var(--sc-lacquer) 70%);
+  box-shadow:
+    inset 0 0 0 calc(var(--die) * 0.04) var(--enamel),
+    inset 0 0 0 calc(var(--die) * 0.05) rgba(0, 0, 0, 0.55),
+    inset 0 calc(var(--die) * 0.04) calc(var(--die) * 0.1) rgba(0, 0, 0, 0.8);
+}
+
+.stagecraft-dice-results .sc-medal-v {
+  position: relative;
+  z-index: 1;
+  font-size: calc(var(--die) * 0.5);
+  filter: drop-shadow(0 calc(var(--die) * 0.015) 0 rgba(0, 0, 0, 0.95));
+}
+
+/* ---------------------------------------------------------------- under them: the verdict and whose it was */
+
+.stagecraft-dice-results .sc-under {
+  position: absolute;
+  left: 0;
+  top: calc(max(var(--bh), var(--bh) / 2 + var(--die) * 0.62) + var(--die) * 0.26);
+  width: calc(var(--bw) + var(--gap) + var(--beside) * var(--die));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--die) * 0.17);
+}
+
+.stagecraft-dice-results .sc-verdict {
+  display: flex;
+  align-items: center;
+  align-self: stretch;
+  gap: calc(var(--die) * 0.08);
+  filter: drop-shadow(0 calc(var(--die) * 0.03) calc(var(--die) * 0.05) rgba(0, 0, 0, 0.75));
+}
+
+.stagecraft-dice-results .sc-rule {
+  position: relative;
+  flex: 1 1 0;
+  min-width: calc(var(--die) * 0.4);
+  height: max(2px, calc(var(--die) * 0.022));
+  background: linear-gradient(180deg, var(--sc-brass-hi), var(--sc-brass-lo));
+}
+
+/* a brass diamond at each outer end of the rule */
+.stagecraft-dice-results .sc-rule::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: calc(var(--die) * 0.1);
+  height: calc(var(--die) * 0.1);
+  background: linear-gradient(135deg, var(--sc-brass-hi), var(--sc-brass) 50%, var(--sc-brass-lo));
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.stagecraft-dice-results .sc-rule-l::before { left: 0; }
+.stagecraft-dice-results .sc-rule-r::before { left: 100%; }
+
+/* a roll against nothing: the rule meets at a stud */
+.stagecraft-dice-results .sc-stud {
+  flex: none;
+  width: calc(var(--die) * 0.16);
+  height: calc(var(--die) * 0.16);
+  margin: 0 calc(var(--die) * 0.04);
+  background: radial-gradient(circle, var(--enamel) 0 28%, transparent 30%), linear-gradient(135deg, var(--sc-brass-hi), var(--sc-brass) 50%, var(--sc-brass-lo));
+  transform: rotate(45deg);
+}
+
+.stagecraft-dice-results .sc-ribbon {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  height: calc(var(--die) * 0.46);
+  --notch: calc(var(--die) * 0.15);
+  padding: 0 calc(var(--notch) + var(--die) * 0.24);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--notch)) 50%, 100% 100%, 0 100%, var(--notch) 50%);
+  background: linear-gradient(180deg, var(--rib-a), var(--rib-b));
+}
+
+/* the ribbon's stitched hems */
+.stagecraft-dice-results .sc-ribbon::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--die) * 0.05) 0;
+  border-top: 1px solid rgba(255, 242, 205, 0.45);
+  border-bottom: 1px solid rgba(255, 242, 205, 0.32);
+  pointer-events: none;
+}
+
+.stagecraft-dice-results .sc-dc {
+  position: relative;
+  /* the spacing after the last letter counted in the room before the rule */
+  padding-right: calc(var(--die) * 0.14 - 0.1em);
+  margin-right: calc(var(--die) * 0.14);
+  border-right: 1px solid color-mix(in srgb, var(--rib-ink) 40%, transparent);
+  font: 700 max(14px, calc(var(--die) * 0.15)) / 1 var(--sc-cap);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rib-ink);
+  opacity: 0.78;
+}
+
+.stagecraft-dice-results .sc-degree {
+  position: relative;
+  font: 700 max(16px, calc(var(--die) * 0.21)) / 1 var(--sc-cap);
+  letter-spacing: 0.2em;
+  margin-right: -0.2em;
+  text-transform: uppercase;
+  color: var(--rib-ink);
+}
+
+.stagecraft-dice-results .sc-who {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--die) * 0.12);
+  font: 700 max(15px, calc(var(--die) * 0.17)) / 1 var(--sc-cap);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--sc-ivory);
+  white-space: nowrap;
+  padding: calc(var(--die) * 0.08) calc(var(--die) * 0.34);
+  background: radial-gradient(closest-side, rgba(8, 5, 3, 0.66), rgba(8, 5, 3, 0.4) 62%, transparent);
+  text-shadow: 0 1px 2px #000, 0 0 calc(var(--die) * 0.1) rgba(0, 0, 0, 0.9);
+}
+.stagecraft-dice-results .sc-who-name { margin-right: -0.22em; }
+
+/* the roller's own colour, on a small diamond each side of their name */
+.stagecraft-dice-results .sc-who::before,
+.stagecraft-dice-results .sc-who::after {
+  content: "";
+  flex: none;
+  width: calc(var(--die) * 0.075);
+  height: calc(var(--die) * 0.075);
+  background: var(--who, var(--sc-brass));
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.65), 0 0 calc(var(--die) * 0.06) var(--who, transparent);
+  transform: rotate(45deg);
+}
+
+/* ---------------------------------------------------------------- the degrees */
+
+.stagecraft-dice-results .sc-tone-success { --enamel: #2f7d53; --rib-a: #3f9162; --rib-b: #1d5636; --rib-ink: #f6eed6; }
+.stagecraft-dice-results .sc-tone-critical-success { --enamel: #d9a23a; --rib-a: #ffe9a8; --rib-b: #c58f2c; --rib-ink: #2a1804; }
+.stagecraft-dice-results .sc-tone-failure { --enamel: #8e5b2c; --rib-a: #8c5c30; --rib-b: #563619; --rib-ink: #f4e1c1; }
+.stagecraft-dice-results .sc-tone-critical-failure { --enamel: #a3271f; --rib-a: #a5281f; --rib-b: #520f0c; --rib-ink: #ffe6dd; }
+
+/* a critical success: rays behind the medallion, laurel either side, glints, and a gleam along the ribbon */
+.stagecraft-dice-results .sc-rays {
+  position: absolute;
+  inset: calc(var(--die) * -0.4);
+  z-index: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(rgba(255, 226, 150, 0.5) 0deg 3.5deg, transparent 3.5deg 18deg);
+  -webkit-mask: radial-gradient(circle, #000 24%, transparent 66%);
+  mask: radial-gradient(circle, #000 24%, transparent 66%);
+  opacity: 0;
+  animation: sc-turn 40s linear infinite;
+}
+
+.stagecraft-dice-results .sc-laurel {
+  position: absolute;
+  z-index: 1;
+  bottom: calc(var(--die) * -0.08);
+  width: calc(var(--die) * 0.5);
+  height: calc(var(--die) * 1.14);
+  overflow: visible;
+}
+.stagecraft-dice-results .sc-laurel-l { left: calc(var(--die) * -0.34); }
+.stagecraft-dice-results .sc-laurel-r { right: calc(var(--die) * -0.34); transform: scaleX(-1); }
+.stagecraft-dice-results .sc-laurel-stem { fill: none; stroke: #8a6226; stroke-width: 1.6; }
+.stagecraft-dice-results .sc-leaf { fill: #e8c066; stroke: #6f4c1d; stroke-width: 0.7; }
+.stagecraft-dice-results .sc-leaf-in { fill: #c99a45; }
+
+.stagecraft-dice-results .sc-spark {
+  position: absolute;
+  z-index: 3;
+  width: calc(var(--die) * 0.2);
+  height: calc(var(--die) * 0.2);
+  fill: #fff7dc;
+  filter: drop-shadow(0 0 calc(var(--die) * 0.05) #ffd977);
+  opacity: 0;
+}
+.stagecraft-dice-results .sc-spark-0 { top: calc(var(--die) * -0.06); right: calc(var(--die) * 0.02); }
+.stagecraft-dice-results .sc-spark-1 { bottom: calc(var(--die) * 0.1); left: calc(var(--die) * -0.12); width: calc(var(--die) * 0.14); height: calc(var(--die) * 0.14); }
+.stagecraft-dice-results .sc-spark-2 { top: calc(var(--die) * 0.3); right: calc(var(--die) * -0.16); width: calc(var(--die) * 0.12); height: calc(var(--die) * 0.12); }
+
+.stagecraft-dice-results .sc-tone-critical-success .sc-ribbon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.75) 50%, transparent 65%);
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  pointer-events: none;
+}
+
+/* a critical failure: the medallion cracked, and it shudders as it lands */
+.stagecraft-dice-results .sc-crack {
+  position: absolute;
+  inset: 6%;
+  z-index: 0;
+  overflow: visible;
+}
+.stagecraft-dice-results .sc-crack-line { fill: none; stroke: #050202; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 160; }
+.stagecraft-dice-results .sc-crack-seam { fill: none; stroke: #ff6a45; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 2px #ff3a1c); stroke-dasharray: 160; stroke-dashoffset: 160; }
+.stagecraft-dice-results .sc-tone-critical-failure .sc-medal-disc { filter: saturate(0.8) brightness(0.88); }
+
+/* ---------------------------------------------------------------- how it comes in, piece by piece, and goes */
+
+.stagecraft-dice-results .sc-eq > *,
+.stagecraft-dice-results .sc-under > * {
+  opacity: 0;
+  transform: translateX(calc(var(--die) * -0.14));
+  transition: opacity 0.3s ease-out, transform 0.42s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+.stagecraft-dice-results .sc-roll.is-up .sc-eq > *,
+.stagecraft-dice-results .sc-roll.is-up .sc-under > * {
+  opacity: 1;
+  transform: none;
+}
+
+.stagecraft-dice-results .sc-eq > .sc-medal { transform: scale(0.55); }
+.stagecraft-dice-results .sc-roll.is-up .sc-eq > .sc-medal {
+  transform: none;
+  transition: opacity 0.25s ease-out, transform 0.55s cubic-bezier(0.18, 1.55, 0.4, 1);
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+
+.stagecraft-dice-results .sc-under > .sc-verdict { transform: scaleX(0.2); }
+.stagecraft-dice-results .sc-roll.is-up .sc-under > .sc-verdict {
+  transform: none;
+  transition: opacity 0.3s ease-out, transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1);
+  transition-delay: calc(var(--i, 0) * 85ms);
+}
+
+.stagecraft-dice-results .sc-roll.is-up .sc-rays { animation: sc-turn 40s linear infinite, sc-in 0.9s ease-out calc(var(--i, 0) * 85ms + 250ms) forwards; }
+.stagecraft-dice-results .sc-roll.is-up .sc-spark-0 { animation: sc-twinkle 2.6s ease-in-out calc(var(--i, 0) * 85ms + 500ms) infinite; }
+.stagecraft-dice-results .sc-roll.is-up .sc-spark-1 { animation: sc-twinkle 2.6s ease-in-out calc(var(--i, 0) * 85ms + 1300ms) infinite; }
+.stagecraft-dice-results .sc-roll.is-up .sc-spark-2 { animation: sc-twinkle 2.6s ease-in-out calc(var(--i, 0) * 85ms + 2000ms) infinite; }
+.stagecraft-dice-results .sc-roll.is-up.sc-tone-critical-success .sc-ribbon::after { animation: sc-gleam 3.6s ease-in-out calc(var(--n, 4) * 85ms + 300ms) infinite; }
+.stagecraft-dice-results .sc-roll.is-up.sc-tone-critical-failure .sc-medal-face { animation: sc-shudder 0.42s ease-in-out calc(var(--n, 4) * 85ms) both; }
+.stagecraft-dice-results .sc-roll.is-up .sc-crack-line,
+.stagecraft-dice-results .sc-roll.is-up .sc-crack-seam { animation: sc-draw 0.32s ease-in calc(var(--n, 4) * 85ms) forwards; }
+
+@keyframes sc-turn { to { transform: rotate(360deg); } }
+@keyframes sc-in { to { opacity: 0.8; } }
+@keyframes sc-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(25deg); } 70% { opacity: 0; transform: scale(0.6) rotate(40deg); } }
+@keyframes sc-gleam { 0% { background-position: 160% 0; } 35%, 100% { background-position: -60% 0; } }
+@keyframes sc-shudder { 0%, 100% { transform: none; } 20% { transform: translateX(-3%) rotate(-3deg); } 45% { transform: translateX(3%) rotate(2deg); } 70% { transform: translateX(-1.5%) rotate(-1deg); } }
+@keyframes sc-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stagecraft-dice-results * { animation: none !important; transition-duration: 0.01s !important; transition-delay: 0s !important; }
+  .stagecraft-dice-results .sc-crack-line, .stagecraft-dice-results .sc-crack-seam { stroke-dashoffset: 0; }
+  .stagecraft-dice-results .sc-rays { opacity: 0.6; }
+}

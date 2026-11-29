@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHAPES, solid, relabel, apply, dot } from "../scripts/core/dice/solids.mjs";
-import { planThrow, poseAt, qrot, hashString, rng, floorOf, DICE, placeRow } from "../scripts/core/dice/throw.mjs";
+import { planThrow, poseAt, qrot, hashString, rng, floorOf, DICE, placeRow, placeResult } from "../scripts/core/dice/throw.mjs";
 import { makeRig } from "../scripts/core/rigspace.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -203,6 +203,25 @@ test("each roll's risen row takes a place of its own, clear of the rows still sh
   assert.ok(within({ x: crowded.x, w: 400 * 0.55 }, [-500, 500]));
   // without a span (no rack): never shrinks
   assert.equal(placeRow(500, [{ x: 0, w: 500 }, { x: 600, w: 500 }], 0, null, 50).k, 1);
+});
+
+test("results stand side by side, then a tier up while the view has room; full size or not at all when asked (2026-11-29)", () => {
+  const span = [88, 1424];
+  const first = { x: 926, w: 600, tier: 0 };
+  // one tier only, and no room beside the first at full size: nothing, so the roll waits its turn
+  assert.equal(placeResult(600, [first, { x: 300, w: 400, tier: 0 }], 926, span, 60, 1, { shrink: false }), null);
+  // a second tier: the result goes up, at full size
+  const up = placeResult(600, [first, { x: 300, w: 400, tier: 0 }], 926, span, 60, 2, { shrink: false });
+  assert.equal(up.tier, 1);
+  assert.equal(up.k, 1);
+  // room beside: the same tier, beside it
+  const beside = placeResult(400, [first], 926, span, 60, 3, { shrink: false });
+  assert.equal(beside.tier, 0);
+  assert.ok(Math.abs(beside.x - first.x) >= (400 + 600) / 2 + 60 - 1e-6);
+  // allowed to shrink at last: the lowest tier, smaller
+  const small = placeResult(600, [first, { x: 300, w: 400, tier: 0 }], 926, span, 60, 1);
+  assert.equal(small.tier, 0);
+  assert.ok(small.k < 1);
 });
 
 test("the dice's floor is the painted floor: never in front of the picture or past its sides", () => {

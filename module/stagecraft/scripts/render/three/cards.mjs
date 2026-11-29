@@ -17,7 +17,8 @@ import { faceOf } from "../badges.mjs";
 import { easeLight } from "../../core/grade.mjs";
 import { EMOTE_PIVOT } from "../../core/emotes.mjs";
 import { STICK, gripRadius } from "../stick.mjs";
-import { HALO_PAD } from "../canvas-art.mjs";
+import { HALO, cornerOf } from "../../core/halo.mjs";
+import { haloMaterial } from "./halo.mjs";
 
 const GAMMA = 1.5;
 
@@ -26,6 +27,25 @@ export const BAND_GLOW = 0.22;
 
 /** The brass of the ring and outline round a card this user controls (Foundry's border round a controlled token). */
 export const CONTROL_GOLD = 0xe9cf8f;
+
+/**
+ * The alpha of a card face's picture near its four corners, read once and only there (a whole face read back is two megabytes),
+ * for core/halo.mjs#cornerOf. Anything further in reads as solid; a picture that cannot be read back reads as square.
+ */
+function cornerAlpha(canvas) {
+  try {
+    const S = Math.min(96, Math.floor(Math.min(canvas.width, canvas.height) / 2));
+    const ctx = canvas.getContext("2d");
+    const parts = [[0, 0], [canvas.width - S, 0], [0, canvas.height - S], [canvas.width - S, canvas.height - S]]
+      .map(([x, y]) => ({ x, y, d: ctx.getImageData(x, y, S, S).data }));
+    return (x, y) => {
+      for (const p of parts) if (x >= p.x && x < p.x + S && y >= p.y && y < p.y + S) return p.d[((y - p.y) * S + (x - p.x)) * 4 + 3];
+      return 255;
+    };
+  } catch {
+    return () => 255;
+  }
+}
 
 export class CardView {
   /**
@@ -128,8 +148,14 @@ export class CardView {
     this.ring.rotation.x = -Math.PI / 2;
     this.ring.renderOrder = 3;
     this.ring.visible = false;
-    // and a gold outline round the card itself, behind it so only the margin shows (Foundry's border round a controlled token); it turns with the card
-    this.halo = T.mesh(new THREE.Mesh(this.#shared(`plane:${W + 2 * HALO_PAD}:${H + 2 * HALO_PAD}`, () => new THREE.PlaneGeometry(W + 2 * HALO_PAD, H + 2 * HALO_PAD)), new THREE.MeshBasicMaterial({ map: ctx.haloTexture(W, H), color: CONTROL_GOLD, transparent: true, opacity: 0.85, depthWrite: false })));
+    // and a glow round the card itself, behind it so only the margin shows (Foundry's border round a controlled token, made
+    // our own); it turns with the card. A shader on the card's own corner, measured off its face, so its rim runs the same way
+    // outside the card all round, corners and all, with a gleam going slowly round it (core/halo.mjs; Ingram, 2026-11-29:
+    // "Notice the gap between the two different radii on the edges ... a little shader magic")
+    const radius = cornerOf(cornerAlpha(faceCanvas), faceCanvas.width, faceCanvas.height, 26) * (W / faceCanvas.width);
+    this.halo = T.mesh(new THREE.Mesh(this.#shared(`plane:${W + 2 * HALO.pad}:${H + 2 * HALO.pad}`, () => new THREE.PlaneGeometry(W + 2 * HALO.pad, H + 2 * HALO.pad)), haloMaterial({ w: W, h: H, radius, colour: CONTROL_GOLD })));
+    // drawn after the painting and the cards' faces, whose depth leaves only its margin to show
+    this.halo.renderOrder = 5;
     // in the face's own plane, just behind the face: set behind the whole card (its back), the outline slid off the card's
     // edge whenever it was turned, lifted or seen from above (Ingram, 2026-11-29: "badly aligned with the card")
     this.halo.position.set(0, H / 2, skin.thickness / 2 + 0.1);
@@ -275,6 +301,8 @@ export class CardView {
   /** The ring of a controlled card and the arrows of an aimed-at one (their token's state, read by the host). */
   #poseMarks(c, grow, s) {
     this.ring.visible = this.halo.visible = c.controlled === true;
+    // its gleam goes round on this screen's own clock: nothing to share, it only has to move
+    if (this.halo.visible) this.halo.material.uniforms.uTime.value = performance.now() / 1000;
     if (this.ring.visible) {
       this.ring.position.set(c.x, 0.9, c.z);
       this.ring.scale.set(this.w * s * 1.75, 190 * grow, 1);

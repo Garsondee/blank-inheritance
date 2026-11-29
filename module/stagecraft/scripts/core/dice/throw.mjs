@@ -178,9 +178,9 @@ export function aimClear(base, limits, avoid = [], rand, size = DICE.size) {
  * inside (clear of the party's rack), or null; `gap` is the space left between two rows.
  * Returns `{ x, k }`: the new row's middle, and the scale (1, or less) it must shrink by to fit anywhere. The free place
  * nearest the middle wins, the right-hand one when two are as near; a row that fits nowhere even at half its size takes the
- * place where it lies least on the others.
+ * place where it lies least on the others. With `shrink: false` it is full size or nothing: null when no place is free.
  */
-export function placeRow(w, taken = [], mid = 0, span = null, gap = 0) {
+export function placeRow(w, taken = [], mid = 0, span = null, gap = 0, { shrink = true } = {}) {
   const lo = span ? span[0] : -Infinity;
   const hi = span ? span[1] : Infinity;
   const over = (x, ww) => taken.reduce((n, t) => n + Math.max(0, (ww + t.w) / 2 + gap - Math.abs(x - t.x)), 0);
@@ -190,11 +190,12 @@ export function placeRow(w, taken = [], mid = 0, span = null, gap = 0) {
     return raw.filter(Number.isFinite).map((x) => (lo + ww / 2 <= hi - ww / 2 ? Math.min(hi - ww / 2, Math.max(lo + ww / 2, x)) : (lo + hi) / 2));
   };
   const nearest = (a, b) => Math.abs(a - mid) - Math.abs(b - mid) || b - a;
-  for (const k of [1, 0.85, 0.7, 0.55]) {
+  for (const k of shrink ? [1, 0.85, 0.7, 0.55] : [1]) {
     const ww = w * k;
     const free = spots(ww).filter((x) => inside(x, ww) && over(x, ww) < 1e-6).sort(nearest);
     if (free.length) return { x: free[0], k };
   }
+  if (!shrink) return null;
   const ww = w * 0.55;
   const [x] = spots(ww).sort((a, b) => over(a, ww) - over(b, ww) || nearest(a, b));
   return { x, k: 0.55 };
@@ -470,4 +471,21 @@ export function poseAt(die, hz, t) {
   const q = qnorm(qa.map((x, k) => x + (qb[k] - x) * u));
   die.symQ ??= die.symmetry ? matToQuat(die.symmetry) : [0, 0, 0, 1];
   return { p, q: qmul(q, die.symQ) };
+}
+
+/**
+ * Where a roll's whole result, its risen dice and its card, stands among the results still showing: side by side, in tiers
+ * one above another. The lowest tier with a free place at full size takes it; when none has, the lowest tier's best place,
+ * shrunk as placeRow shrinks it. Found in the rig, 2026-11-29: three rich results side by side did not fit a player's view,
+ * and the last two lay on each other. `taken`: the results still showing, each `{ x, w, tier }`; `tiers`: how many tiers the
+ * view has room for above the first. Returns `{ x, k, tier }`; with `shrink: false`, null when no tier has room at full
+ * size (the roll then waits its turn: render/three/dice.mjs).
+ */
+export function placeResult(w, taken = [], mid = 0, span = null, gap = 0, tiers = 1, { shrink = true } = {}) {
+  for (let tier = 0; tier < Math.max(1, tiers); tier++) {
+    const at = placeRow(w, taken.filter((t) => (t.tier ?? 0) === tier), mid, span, gap, { shrink: false });
+    if (at) return { ...at, tier };
+  }
+  if (!shrink) return null;
+  return { ...placeRow(w, taken.filter((t) => !t.tier), mid, span, gap), tier: 0 };
 }
