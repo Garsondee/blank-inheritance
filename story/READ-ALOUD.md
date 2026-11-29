@@ -1,6 +1,7 @@
 # Read aloud
 
-*Plot 2.0 · the two lodestones for everything the GM reads or says to the table · kept by the Book Agent*
+*Plot 2.0 · the two lodestones for everything the GM reads or says to the table: the pass and its log · taught in
+`WRITING-GUIDE.md` · kept by the Book Agent*
 
 ---
 
@@ -29,6 +30,11 @@ falls into, and the pass itself. It covers every line the GM speaks to the table
 Handouts are read by the players rather than aloud. They get the prose pass but not the ear pass, and a letter in an
 official voice keeps its voice.
 
+**The teacher is `WRITING-GUIDE.md`** (29 November 2026), written at her request for "a big file which is designed to
+teach it how to write good TTRPG GM dialogue". It is sent with every job of the prose writer, and it explains each rule
+below with its reasons, its examples and its sources. This file is the pass: each rule in a line, with its number and
+the guide's section that teaches it, and the log of what each pass found. A rule lives here; its teaching lives there.
+
 `HOUSE-STYLE.md` says what she responds to in a story, and `PAIZO-CONTENT-COMPLETE.md` asks whether a scene is good
 writing as a narrative. This file is narrower: it asks whether each sentence works in her mouth, at the table, the
 first time it is heard.
@@ -37,128 +43,74 @@ first time it is heard.
 
 ## Lodestone 1 · Good science-fiction and fantasy prose
 
-A listener has one pass. There is no rereading, no glancing back up the page, and no footnote. Each sentence must be
-understood the moment it ends.
+A listener has one pass: no rereading, no glancing back up the page, no footnote. Each sentence must be understood the
+moment it ends. The section of `WRITING-GUIDE.md` that teaches each rule is in brackets.
 
-1. **One thing, the first time.** Every sentence says one thing, and says it so that it can be understood on one
-   hearing. If a sentence needs a second reading to parse, it fails, however good it looks on the page. Steven
-   Pinker calls this fault a garden path: a sentence leads you down one reading, then turns. *A brass recorder has
-   drawn a line through the night for every stroke of every bell: twenty pens over a strip of paper* walks the
-   listener into a puzzle (a line through the night?) and out the far side.
-2. **The curse of knowledge.** The writer knows the plot, and the table does not. A word that means something only
-   to someone who has read `DEPTH.md` is a hole in the sentence: *a different bell* (different from which?),
-   *Medical* (a department nobody has met), *the mile it has leave for* (a rule nobody has heard). Say the thing
-   plainly, or leave it for when the table can know it. Pinker's remedy is to read the draft as somebody who has
-   never seen it.
-3. **Every pronoun has one owner.** In *children rub the toe of a bronze gnoll, and it shines*, "it" could be the
-   gnoll or the toe. In *As they clear the breakwater*, "they" has no owner at all. When two things could be meant,
-   name the thing again.
-4. **One name for one thing.** Synonym cycling is a fault: a person introduced as *a tidy young kitsune* and next
-   called *the secretary* becomes two people to a listener. Use the same words for a person until the table has
-   learned who they are; a new name comes only with its link (*his secretary, a tidy young kitsune*).
-5. **Concrete over abstract.** Fantasy and science fiction live on the particular, seen detail: a dark bead with a
-   violet heart; a sister who is also a sunflower; a boy in a fish-market apron. Le Guin's test is whether a
-   sentence sounds right, and the right detail usually does. One strange, exact detail beats three adjectives. The
-   Turkey City Lexicon, the old science-fiction workshop's word list, calls ornament that hides weak writing
-   *gingerbread*, and calls the one vivid flash that does the work an *eyeball kick*.
-6. **Show the world; never steer the six.** Read-aloud describes what is there and what other people do. It never
-   says what a player character does, feels or decides; the Alexandrian calls that "remote-control" text. The one
-   exception is a beat the player has already agreed to play (Steve's five lines), and even there, leave the last
-   gesture to the player.
-7. **Don't freeze the table.** Where the players could act, the block ends there. A block that runs on through
-   things the players would have answered, the Alexandrian's "freeze-frame", takes their turn away: cut it into
-   pieces at the moments they could react. Where the table is meant to listen (a cold open, a glimpse of the city,
-   an arrival, a long exposition with its breaks), the passage runs its full length, in blocks that end where a
-   listener would breathe.
-8. **Full length, at the scale of the thing.** Ingram, 28 November 2026 (C159): our prose ran at "roughly 35% of the
-   length that it needs to be", and long exposition was "EXTREMELY short and almost devoid of actual serious Prose
-   content". Write the whole of a passage: an opening, a city, a disaster or an arrival gets as many sentences as it
-   needs to be seen, heard and felt. Cut what is weak, never what is alive. The size of the telling follows the size
-   of the thing: a rift that damaged a cathedral and wiped out whole villages is never told as hedges torn up.
-   (Was "Short, then shorter": cut a quarter, four or five sentences a block. That advice is for a dungeon room read
-   in the middle of play, and it cut our prose to the third she saw.)
-9. **No exposition in costume.** No *as you know*, the Lexicon's "As you know, Bob": no character telling another
-   what both already know for the table's benefit. No history lecture inside a description. A fact the table needs
-   comes from somebody who has a reason to say it (the wireless, the deckhand), or it waits.
-10. **Subtext stays under** (the house style's rule, C48). The read-aloud says what the world sees and knows,
-    simply. The why stays in the brackets and the secrets.
-11. **The right word, the plain word.** Machines are piloted, not flown (N025). People in a hurry use short words
-    (C9). No idiom that reads two ways ("hold your hand", C47), and no mysterious phrase where a plain one would do.
-12. **Parallel lists.** The items of a list take the same shape: *captured, rescued, surrendering or pulling back*
-    mixes two shapes and trips the tongue. Write *they are captured or rescued, they surrender, or their side pulls
-    back*, or make all four the same.
+1. **One thing, the first time.** Every sentence says one thing, so that it is understood on one hearing. A garden
+   path fails, however good it looks on the page (1.1).
+2. **The curse of knowledge.** No word that means something only to a reader of `DEPTH.md`. Say the plain thing, or
+   leave it for when the table can know it (1.1).
+3. **Every pronoun has one owner.** When two things could be meant, name the thing again (1.1).
+4. **One name for one thing.** No synonym cycling: a person keeps the same words until the table knows them, and a
+   second name comes only with its link (2.8).
+5. **Concrete over abstract.** The exact, strange detail of this world, not three adjectives; no gingerbread (2.1).
+6. **Show the world; never steer the six.** Read-aloud never says what a player character does, feels, thinks or
+   decides. A beat a player has agreed to play leaves them the last gesture (1.5).
+7. **Don't freeze the table.** Where the players could act, the block ends there. Where the table is meant to listen,
+   the passage runs its full length, in blocks that end where a listener would breathe (1.5). (Was "or cut it down",
+   C159.)
+8. **Full length, at the scale of the thing.** Write the whole of a passage, to the length the moment needs, and let
+   the size of the telling follow the size of the thing. The pass never cuts a passage below its length (1.3, 2.2).
+   (Was "Short, then shorter", C159.)
+9. **No exposition in costume.** No *as you know*, and no history lecture inside a description. A fact comes from
+   somebody who has a reason to say it, or it waits (Part 3).
+10. **Subtext stays under** (the house style's rule, C48). The read-aloud says what the world sees and knows, simply;
+    the why stays in the brackets and the secrets (3.3, 4.3).
+11. **The right word, the plain word.** Machines are piloted, not flown (N025); people in a hurry use short words
+    (C9); no idiom that reads two ways (C47) (2.9, 5.6).
+12. **Parallel lists.** The items of a list take the same shape (5.4).
 
 ## Lodestone 2 · The speechwriter's ear
 
-What reads well can still be hard to say and hard to follow. Broadcast writers and speechwriters solve this
-problem, and their rules agree.
+What reads well can still be hard to say and hard to follow. Broadcast writers and speechwriters solved this problem,
+and their rules agree (the guide's Parts 1 and 5).
 
-1. **Read it aloud, at speed.** This is the first rule of every source: Le Guin, the broadcast guides, Sly
-   Flourish. Every line in the pass is read aloud before it is passed: whether a sentence works is decided by
-   hearing it.
-2. **One idea a sentence.** The broadcast rule: the ear holds one fact at a time. Two ideas joined by *and* can
-   become two sentences.
-3. **Subject, verb, object, early.** The listener waits for the verb, and holds everything until it comes. Put who
-   does it and what they do near the front: *A tanuki in a good suit stands on a fish crate*, not *In the fish
-   market district a tanuki with a belly like a temple drum stands on a fish crate at the top of the market steps,
-   in a good suit*. Keep the subject next to its verb. Avoid dependent clauses before the main one; NPR's training
-   calls them "toxic" to radio writing.
-4. **Length that breathes.** A spoken sentence needs places to breathe, not a word count. Long sentences are welcome
-   when they roll (a journey across a landscape, a build, a list that grows), with their breaths at the commas; what
-   fails is a stack of clauses the listener must hold before the verb. Vary the length: a run of long sentences numbs
-   the ear, and so does a run of short ones. Stylometric studies find a model's sentences narrower in length than a
-   person's, so vary on purpose. (Was "about twenty words or fewer", which helped clip the prose, C159.)
-5. **The strong word last.** The end of a sentence is its loudest place (end-focus; Garner, Roy Peter Clark). Put
-   the word that matters there: *KUROSE IS OPEN FOR BUSINESS!*; *It finds you*; *READY*. Garner's test is to read
-   the sentence with extra stress on its last word: if the ending sounds foolish or trails off, reorder it.
-6. **No brackets, no asides, no symbols.** Nobody can read a parenthesis aloud. What would go in brackets becomes
-   its own sentence, or goes to the GM's notes. No semicolons where a full stop would do; a colon only before a
-   list, or before what it promises.
-7. **Repetition is a tool, used once.** Speech repeats where print would not: *Nobody draws. Nobody ever dies on her
-   floor.* A spoken triple (three items, rising) is strong. But a model reaches for threes and for repeated
-   openings by reflex, so each one must be meant.
-8. **No echo at the seam.** Pages are read one after another. If one page's last line and the next page's first
-   line say the same thing, she says it twice (*Then it is morning.* / *It is morning.*). The pass reads across
-   pages, in play order.
-9. **Big things at their full size.** Plain words, never a small picture. The great moments of this story (the
-   rift, the crater, the bells, the letter) are told in clear words and at their true scale, with the sight, the
-   sound and the cost that let the table feel how big they were. (Was "Big things in small words", Peggy Noonan's line
-   for speeches, which shrank the rift to hedges torn up, C159.)
-10. **Speakable.** No run of hissing sounds or stacked consonants the tongue trips on; no string of numbers or
-    proper nouns in one breath. Write a name she must say as she would say it (*O-ka-be!*).
-11. **Questions she can ask as herself.** A question to the table sounds like a person asking: short, direct, one
-    question at a time, with an offer of examples when the answer is open (*On a night ferry, in a lodging house, at
-    home, on a bench?*).
-12. **Dialogue that sounds like the speaker.** A line a person says aloud sounds like that person: their job, their
-    age, their mood. A wireless announcer talks like a wireless; a deckhand doesn't.
+1. **Read it aloud, at speed.** Whether a sentence works is decided by hearing it, so every line is read aloud before
+   it is passed (1.2).
+2. **One idea a sentence** (5.1).
+3. **Subject, verb, object, early.** No stack of clauses before the main one. A few words of place at the start of a
+   sentence are a camera move, not this fault (5.1, 2.4).
+4. **Length that breathes.** Long sentences are welcome when they roll, with places to breathe; vary the length on
+   purpose (2.5, 2.7). (Was "about twenty words or fewer", C159.)
+5. **The strong word last.** Read the sentence with extra stress on its last word; if the ending sounds foolish or
+   trails off, reorder it (2.6).
+6. **No brackets, no asides, no symbols.** No dashes or semicolons for drama; a colon only before a list, or before
+   what it promises (1.2).
+7. **Repetition is a tool, used once.** Each triple and each repeated opening must be meant (5.3, 5.4).
+8. **No echo at the seam.** Pages are read one after another, so the pass reads across them, in play order (6.1).
+9. **Big things at their full size.** Plain words, and never a small picture (2.2, 5.6). (Was "Big things in small
+   words", C159.)
+10. **Speakable.** No run of hissing sounds or stacked consonants, and no string of numbers or proper nouns in one
+    breath. A name she must say is written as she would say it (1.2).
+11. **Questions she can ask as herself.** Short, direct, one at a time, with examples when the answer is open (4.8).
+12. **Dialogue that sounds like the speaker:** their job, their age, their mood (Part 4).
 
 ## The faults a model makes
 
-These are the patterns a model falls into, mine included. They come from the catalogues of model prose (tropes.fyi
-lists forty-nine) and from what I have caught in our own pages. The pass looks for each one.
+The patterns a model falls into, mine included, which the pass looks for (M). The guide teaches each one, and more
+(6.3).
 
-- **Surface-fine, meaning-blurred.** A sentence that sounds finished and means two things, or nothing: *Every image
-  of her in the city has only the one* (one what?). The test: say what the sentence means in other words. If you
-  can't, it is blurred.
-- **The clever closer.** A last line that sounds wise and says nothing (tropes.fyi's "quotable one-liner"). In our
-  pages a closer must state a thing that happens.
-- **Negation for a reveal.** *Not X, but Y*; *It isn't X. It's Y.* This is the most common model tic. Say Y.
-- **Manufactured fragments.** One-word sentences and fragment paragraphs used for weight. A fragment is fine when a
-  person would say it; never as a drumbeat.
-- **The reflex triple, the reflex anaphora.** Three adjectives, three clauses, three sentences that start the same
-  way, by habit rather than choice.
-- **Magic adverbs and grand nouns.** *Quietly, deeply, somehow, almost; tapestry, testament, echo, weight.* Cut them
-  or replace them with the seen thing.
-- **Trailing significance.** A sentence that ends on a comma and an *-ing* phrase that adds a vague meaning (*...,
-  reminding everyone of what was lost*). Cut it.
-- **Comma-clipped afterthoughts.** A phrase hung on the end that belongs at the front (*a tanuki stands on a crate
-  ..., in a good suit*). Move it beside what it describes.
-- **Em dashes and semicolons for drama.** On the page they suggest a pause; spoken, they are a stumble. Use full
-  stops.
-- **Stakes inflation.** Every bell solemn, every look meaningful. Let the ordinary be ordinary, so the strange
-  stands out.
-- **The wink.** A pause, a look or a line written to mean two things that the story does not mean (house style,
-  C48).
+- **Surface-fine, meaning-blurred.** The test: say what the sentence means in other words. If you can't, it is blurred.
+- **The clever closer.** In our pages a closer must state a thing that happens.
+- **Negation for a reveal.** *Not X, but Y.* Say Y.
+- **Manufactured fragments,** used as a drumbeat for weight.
+- **The reflex triple, the reflex anaphora.**
+- **Magic adverbs and grand nouns.**
+- **Trailing significance:** a comma and an *-ing* phrase that hangs a vague meaning on a finished sentence.
+- **Comma-clipped afterthoughts:** a phrase hung on the end that belongs beside what it describes.
+- **Em dashes and semicolons for drama.**
+- **Stakes inflation.** Let the ordinary be ordinary.
+- **The wink:** a line written to mean two things that the story does not mean.
 
 ## The pass
 
@@ -187,6 +139,16 @@ and every larger one is either settled with her or listed as open in the pass lo
 ## The pass log
 
 Newest first. Each entry gives the page, what was found by rule, and what changed.
+
+### 29 November 2026 · the teacher is written, and this file becomes its checklist (`WRITING-GUIDE.md`)
+
+The GM asked for "a big file which is designed to teach it how to write good TTRPG GM dialogue so that it knows what to
+do and what to avoid, good speechwriting guide stuff too", and pressed "Yes, build and compare". The Book Agent wrote
+`WRITING-GUIDE.md`, the teacher, sent with every job of the prose writer. So that each rule has one home, the two
+lodestones and the model's faults above became the checklist: each rule in a line, with its number and the guide's
+section, while their examples, reasons and sources moved to the guide (its 8.3 keeps the best before-and-afters of this
+log as lessons, and its Part 9 the sources). No rule changed in substance. E3 now says plainly what the pages already
+did: a few words of place at the start of a sentence are a camera move, not a stack of clauses. No spoken line moved.
 
 ### 28 November 2026 · the rules that cut the prose short are changed (C159, the Boss Agent)
 
@@ -330,20 +292,4 @@ and lands; and the letter's official voice.
 
 ## Sources
 
-- Ursula K. Le Guin, *Steering the Craft*, ch. 1, "The Sound of Your Writing" (sound first; read aloud; rhythm), via
-  [Lit Hub](https://lithub.com/a-writing-lesson-from-ursula-k-leguin/).
-- Steven Pinker, *The Sense of Style* (the curse of knowledge; garden paths), via the
-  [APS Observer](https://www.psychologicalscience.org/observer/the-curse-of-knowledge-pinker-describes-a-key-cause-of-bad-writing)
-  and [Scientific American](https://www.scientificamerican.com/article/steven-pinker-s-sense-of-style/).
-- The Turkey City Lexicon, ed. Lewis Shiner and Bruce Sterling ([critters.org](https://www.critters.org/turkeycity.html)).
-- Sly Flourish, [Writing awesome read-aloud text](https://slyflourish.com/writing_awesome_readaloud_text.html).
-- The Alexandrian, [GM Don't List: boxed text pitfalls](https://thealexandrian.net/?p=48312).
-- D&D Beyond, [Let's design an adventure: boxed text](https://www.dndbeyond.com/posts/625-lets-design-an-adventure-boxed-text).
-- Broadcast writing: [UF/IFAS, writing for the ear](https://edis.ifas.ufl.edu/publication/WC193);
-  [UBC, writing for the ear](https://wiki.ubc.ca/Course:LFS400/Workshops/Writing_For_the_Ear);
-  [NPR Training, from print to radio](https://www.npr.org/sections/npr-training/2025/05/30/g-s1-65814/the-journey-from-print-to-radio-storytelling-a-guide-for-navigating-a-new-landscape).
-- Peggy Noonan, *Simply Speaking* and *On Speaking Well* (small words for big things), via
-  [Ragan](https://ragan.com/?p=295949).
-- End-focus: Bryan Garner, [ABA Journal](https://www.abajournal.com/magazine/article/end_weight_sentence_emphasis_garner);
-  Roy Peter Clark, [Poynter](https://www.poynter.org/reporting-editing/2021/how-lawyers-in-the-chauvin-trial-used-power-words-in-their-closing-arguments).
-- Model prose: [tropes.fyi](https://tropes.fyi/tropes-md); [Decrypt](https://decrypt.co/348923/5-biggest-tells-something-written-ai).
+The sources behind these rules are listed, with the guide's own, in `WRITING-GUIDE.md`, Part 9.
