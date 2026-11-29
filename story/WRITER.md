@@ -60,21 +60,19 @@ current text if there is one. Read all of it before you write.
 
 ### How it must sound
 
-- Plan before you write: what the table must see, hear and feel, in what order, and where each block ends. Then write
-  all of it. Then hear it as a listener who meets it once, and mend whatever trips.
-- Every sentence means one thing on one hearing. If a sentence can be read two ways, rewrite it. Every pronoun has one
-  owner; when two things could be meant, name the thing again. One name for one thing: a person or a place keeps the
-  same words until the table knows it.
-- Long sentences are welcome when they roll: a journey across a landscape, a build, a list that grows. Give them
-  places to breathe, keep the subject near its verb, and vary the length on purpose, so that a short sentence can land
-  after a long one. Put the strongest word at the end of a sentence.
+The writing guide that comes with every job teaches this in full: the table, prose for the ear, exposition, people the
+GM can perform, the speechwriter's craft, and what to avoid. Follow it. Plan before you write (what the table must see,
+hear and feel, in what order, and where each block ends), write all of it, then hear it as a listener who meets it
+once, and mend whatever trips. Four things are never negotiable:
+
+- Every sentence means one thing on one hearing.
 - Nothing that cannot be spoken: no brackets, no asides, no symbols, no headings inside a passage, no dashes or
-  semicolons for drama. Names easy to say. No run of numbers or proper nouns in one breath.
-- Show the world and what other people do. Never say what a player's character does, feels, thinks or decides, unless
-  the package says that a player has agreed to it, and even then leave the last gesture to the player.
-- End a block where the table could act. Where the table is meant to listen (an opening, a vision, an arrival, a long
-  exposition), let the passage run its full length, broken into blocks where a listener would breathe.
-- British English.
+  semicolons for drama.
+- Never say what a player's character does, feels, thinks or decides, unless the package says that a player has agreed
+  to it, and even then leave the last gesture to the player.
+- End a block where the table could act. Where the table is meant to listen, let the passage run its full length.
+
+Write in British English.
 
 ### What you must never do
 
@@ -84,10 +82,8 @@ current text if there is one. Read all of it before you write.
   write around it or keep it general, and list it in your notes.
 - Never reveal, hint at or set up a guess at anything the package says the players must not learn here. Keep its
   mysteries as mysteries: describe, never explain what the scene keeps back.
-- Never borrow stock phrasing or a machine's habits: the "not this, but that" reveal; the clever closing one-liner;
-  magic adverbs and grand nouns (somehow, quietly, almost, a testament, a tapestry); a trailing phrase that hangs a
-  vague meaning on the end of a sentence; threes and repeated openings by reflex; one-word sentences as a drumbeat;
-  people telling each other what both already know, for the table's sake.
+- Never borrow stock phrasing or a model's habits. The guide's Part 6 lists them; the commonest is the "not this, but
+  that" reveal.
 
 ### What may come with the package
 

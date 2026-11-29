@@ -167,4 +167,9 @@ agents).
   holes, the playtest rig, and commits.
 - `SCENE-MECHANICS.md` and `PAIZO-CONTENT-COMPLETE.md`: how a scene's mechanics are written, and the checklist
   every scene is run against.
-- `READ-ALOUD.md`: what she reads aloud at the table, kept by the Book Agent.
+- `READ-ALOUD.md`: what she reads aloud at the table, kept by the Book Agent: the pass's checklist, and its log.
+- `WRITING-GUIDE.md`: how read-aloud and the table's dialogue are written, what to do and what to avoid; the teacher
+  for every spoken line, kept by the Book Agent (29 November 2026).
+- `WRITER.md`: the prose writer, which drafts long read-aloud through her API credits, and her process for it:
+  "construct the research required, set the task, read the results and then fact check them before entering them as
+  new material" (29 November 2026).
