@@ -149,3 +149,5 @@
 - 2026-11-28 · C144 step 7: D193, the Soldier's word · added D193 · changed none · removed none
 
 - 2026-11-28 · C156 round 1a: D192, the Lance's one watching machine at Bell Street · added none · changed D192 · removed none
+
+- 2026-11-29 · C161: the playability pass's inventions for Intake Medicals, Assembly and First Period, under her leave to invent for play · added D195 · changed none · removed none

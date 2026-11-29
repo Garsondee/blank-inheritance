@@ -1658,3 +1658,11 @@ summary: She asked for the writer's rewrites across the whole of Episode One, by
 words: 2026-11-29 · "Could you go across the whole of Episode 1 and do these rewrites please."
 status: open
 did: The Book Agent researches and runs each scene's job and checks each draft; the Boss checks each batch again; the Plot Agent enters it into DEPTH.md; the Book Agent mirrors the pages that exist and proves them in the rig. The cold open and Dawn are done (f7c6c498, 202a3101).
+
+## C161 · The playability pass across Episode One, with leave to invent for play
+when: 29 Nov 2026
+where: her answers in the Boss's session, to "Shall I run a playability pass on Episode One before the writer goes further?", and a second message added to it; both filed word for word in the rants archive
+summary: She asked for a playability pass on Episode One before the writer goes further, with leave to invent new aspects of scenes where that adds new chances for play, drawing on the whole SF2E ruleset so that there is variety and each thing fits the feel of its task; and she named Kingmaker and Murder in Metal City as the measure of what a scene should look like.
+words: 2026-11-29 · "Yes, run it and if need be you have permission to invent new aspects to scenes in order to find ways to add new opportunities for gameplay. Ideally we'd find appropriate things from across the whole SF2E ruleset so that it's a variety and it fits the feel of the task." And: "Also, if you want to know what it SHOULD look like be sure to look at the Kingmaker and Murder in Metal City reference documents."
+status: open
+did: The Paizo Rules and Mechanics Agent writes a file a scene (reviews/playability/E1/), measured against KINGMAKER.md and SF2E-ADVENTURE-COMPARISON.md; the Boss checks each batch; the Plot Agent enters it into DEPTH.md, its inventions under a D record. Batch one, Intake Medicals, Assembly and First Period, is in (D195).

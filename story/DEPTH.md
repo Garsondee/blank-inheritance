@@ -5418,6 +5418,19 @@ Ren, writing on something; and Lark. The staff are whispering about a pilot who 
 down what each says, and keep it: a lie on an Intake form is something the island can find out later, and
 something you can pay off.)
 
+(The hall, while they wait. The queue is the scene's clock: one recruit is behind the screen each round, and the
+other five are in the hall, each with one thing to try that round, so nobody sits out. At the counter, Mr. Seki
+reads each form as he stamps it, and his stamps are a language that every clerk in Kurose knows. A line he doubts
+gets the small blue *query* stamp: nothing happens today, and it is the first thing the island finds when it
+looks. A recruit who is kind to him gets the stamp with the little sun on it, and he remembers them. On the
+benches, Thunderclap Mitsu dares whoever sits nearest to take the needle without blinking, and stands on the bench
+to watch over the screen. Ren hides what he is writing, and shows one line of it to whoever asks kindly. It is
+terrible. Lark asks each of the six in turn whether they have ever met a Lance pilot, and writes down whoever says
+yes, true or not, as the first name in her book. The staff's whisper can be overheard, or asked about. And the six
+choose among themselves the order their forms go in, or let Mitsu's dare settle it, and Mr. Seki calls the names
+in that order. So they choose who goes last, and whoever goes last is behind the screen when the doctor writes the
+note.)
+
 A skeleton in a white coat takes their blood, one at a time, and tells each of them alone that the screen came
 back irregular, nothing to worry about. His badge says MORDANT. He does everything left-handed. His right cuff is
 buttoned over nothing, and if anybody asks, he says that it went its own way a long time ago, and that he does not
@@ -5483,7 +5496,8 @@ Four (What irregular means).)
 (Ways it can go, and what to do.
 - **A recruit pockets the note.** The doctor notices, as he notices everything, and asks for it back: it is his,
   and he cannot talk about it. If they keep it anyway, he writes it again when they have gone, and that is the one
-  Rand reads tonight. Write down who has the first one.
+  Rand reads tonight. Write down who has the first one. Whether Section Eight sees it is a roll: Mitsu is the
+  first of them called, and comes round the screen just then (Check · Pocketing the note).
 - **An old player knows him.** The four old players will know a skeleton with a doctor's hands at once. The player
   knows; the recruit does not (Rule · What the table saw). If the recruit asks him who he is, he answers as he
   answers everything he may not say: that he is not allowed to say.
@@ -5504,18 +5518,28 @@ of the hall, as the scene's picture shows it, and the doctor's desk is beyond it
 
 **To run it.** About fifteen minutes.
 
-- **Levers.** Ask about the cuff. Read the note on the desk. Ask what irregular means. Compare what each of them
-  was told.
+- **Levers.** Write the form true, or lie on it, and charm Mr. Seki at his counter. Take Mitsu's dare. Ask Ren
+  what he is writing, and answer Lark. Listen to the whisper, or ask about it. Choose who goes last. Behind the
+  screen, ask about the cuff, ask what irregular means, and watch the doctor as he answers. Read the note on the
+  desk, or pocket it. Compare what each of them was told.
 - **Landings.** *Who read the note.* They know, before anybody has told them, that somebody wants the six kept
   together. *Who took it,* if anybody did. *Who asked about the hand.* Rand hears of it, and takes it as a
   compliment. From now on that player sees the green ink first. *Who heard clean.* If one of the six was made, and
   the six compare their words, one heard a different word; nobody can say why, and it is a road to what irregular
   means. *Who was told privately.* A hidden recruit has the doctor for a friend, and he keeps their secret always.
   *Who refused.* The doctor writes *deferred*, and asks once more at the second queue. *Who lied on the form,* and
-  what: kept, to be paid later.
+  what, and whether Mr. Seki queried it: kept, to be paid later. A query is the first thing the archive beside the
+  registry shows in Chapter Four, where anything taken goes in Mr. Seki's book. *Who got the sun stamp:* Mr. Seki
+  likes them, and in the second queue, grey with worry, he comes to them first. *Who took Mitsu's dare,* and
+  whether they blinked: at Assembly her dare is aimed at whoever did not. *Who Ren showed a line to:* he is
+  friendly to them, and at Assembly his napkin comes to them first. *Who told Lark they had met a Lance pilot:*
+  the first name in her book, read again when she becomes Section Nine's admirer, the week after the third day.
+  *Who heard of Section Four:* at Assembly the gap in Section Four's row means something to them at once. *Who
+  went last,* and saw the note written. *Who Mitsu saw at the desk,* if anybody: she says so when it suits her.
 - **Kept back.** Each recruit's word, and who is hiding: nobody hears another recruit's word unless that recruit
   tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their
-  player chooses (D161).
+  player chooses (D161). The pilot who walked out: the whisper never gives her name, or why she went, which are
+  Taka's to tell at the Canteen.
 
 **The mechanics.** A talk · level 1 · six players
 
@@ -5523,6 +5547,10 @@ of the hall, as the scene's picture shows it, and the doctor's desk is beyond it
   to worry about. A made recruit hears *clean* (D160). Nobody hears another's word unless they are told it.
 - **Knows · The form.** It asks for a mother's maiden name twice. A made recruit leaves it blank, or writes their
   maker's, and the doctor reads that line first.
+- **Knows · Mr. Seki.** At his grilled counter, he wants every form right, and hums while he stamps them. Asked
+  what a line on the form means, he explains it, kindly and at length; what a stamp means is a registry matter. He
+  stops humming when a line is wrong. He has no statblock yet, so his Perception DC and his Will DC stand at
+  standard (15) until he has one.
 - **Person · Doctor Mordant.** Behind his screen, he wants each recruit's blood, and to say no more than he is
   allowed.
   - **Asked.** The cuff: it went its own way a long time ago. The word: irregular, and he is not allowed to say
@@ -5530,6 +5558,11 @@ of the hall, as the scene's picture shows it, and the doctor's desk is beyond it
   - **Opens.** To a hidden recruit he says, plainly and once, that he has seen what they hide and that it stays
     with him (D161); he is friendly to that recruit from then on.
   - **Tell.** He does everything left-handed.
+  - **Read.** Sense Motive is not rolled on him: his Deception DC is far beyond a recruit's reach, so a roll could
+    only fail, and he hides nothing about the cuff or about the rule. Whoever watches him closely, and says so, is
+    told what they see (good RP is the roll). On the cuff: he is telling the truth, it amuses him, and he would
+    like to be asked more often. On *irregular*: he is not allowed to say, and the not being allowed annoys him
+    far more than the word worries him. Nothing in it is bad news for the recruit.
 - **Handout · The note on the desk.** On the doctor's desk, face up, for whoever looks.
   - **What it does.** A mystery: who T. and S. are, and what its count (six of six, or another) means.
 - **Clue · What irregular means.** The word itself, and the count on the note.
@@ -5546,17 +5579,77 @@ of the hall, as the scene's picture shows it, and the doctor's desk is beyond it
     ordinary panel.
   - **Failure.** A needle and a screen, as at any intake.
   - **Critical failure.** A false lead: it is the ordinary blood test that every intake has.
+- **Check · The form's lie.** Deception, standard (15) · whoever writes something untrue on the form · in secret.
+  The DC is Mr. Seki's Perception DC, which stands at 15 until his statblock is made. A written lie is ruled by
+  the nearest action, Lie (Player Core pg. 198; GM Core pg. 15). Another recruit may Aid, helping to word it: the
+  helper rolls Deception against 15 first, for +1 on a success, or +2 on a critical success (Player Core pg. 408).
+  - **Critical success.** Stamped *passed* without a glance, and the lie is in the registry as fact.
+  - **Success.** Stamped. The lie stands, and is kept, to be paid later.
+  - **Failure.** He stops humming, reads the line twice, and stamps it with the small blue *query* stamp. Nothing
+    happens today. The query is in the registry, and it is what the island finds first when it looks.
+  - **Critical failure.** As a failure, and he asks about the line aloud, kindly, across the counter, and the
+    benches hear the answer.
+- **Check · Mr. Seki's stamps.** Diplomacy, standard (15) · whoever talks with him for a minute at the counter
+  while their form is stamped · in the open. It is Make an Impression, against his Will DC, which stands at 15
+  until his statblock is made (Player Core pg. 199).
+  - **Critical success.** As a success, and he tells them which stamp is which, so that they read the registry's
+    stamps from now on with no roll.
+  - **Success.** He is a step warmer, and changes stamps in the middle of the form, to the one with the little sun
+    on it.
+  - **Failure.** He hums on, and the form gets the stamp it would have had.
+  - **Critical failure.** He is a step colder, and stamps the form *noted*.
+- **Check · Reading the stamps.** Society, easy (13), or Kurose Lore, very easy (10) · whoever watches the counter
+  · in the open. The registry's stamps are a language every clerk in Kurose knows.
+  - **Critical success.** As a success, and what a *query* means: that line will be looked at again one day.
+  - **Success.** Which mood each form got: the sun for a kindness, *noted* for a rudeness, *query* for a line he
+    doubts.
+  - **Failure.** A stamp is a stamp.
+  - **Critical failure.** As a failure; nothing false is learned.
+- **Check · The needle dare.** Fortitude, standard (15) · whoever takes Mitsu's dare, when their turn behind the
+  screen comes · in the open. A needle is a body's test. A player who plays it well is given the success (good RP
+  is the roll).
+  - **Critical success.** As a success, and Mitsu says so to the whole hall, loudly: a recruit of Nine who did not
+    blink.
+  - **Success.** They do not blink. Mitsu is a step warmer, and at Assembly her dare is aimed at that recruit.
+  - **Failure.** They blink, and Mitsu laughs. It costs nothing else.
+  - **Critical failure.** As a failure.
+- **Check · The whisper.** Perception, standard (15), to overhear it, or Diplomacy, standard (15), to Gather
+  Information from a staffer outright · whoever listens, or asks · in secret (Player Core pg. 199). One may ask
+  while another listens, and Aid them: the helper rolls against 15 first, for +1 on a success, or +2 on a critical
+  success (Player Core pg. 408).
+  - **Critical success.** As a success, and when: a week or two ago, just before the letters were brought forward.
+  - **Success.** The pilot was of Section Four, the best section on the island. Nobody says her name.
+  - **Failure.** A pilot walked out, and the staff go quiet when they see a recruit listening.
+  - **Critical failure.** A false lead: a pilot was *walked out*, dismissed for something, and the island hushed
+    it up. It is not true, and Taka puts it right at the Canteen.
+- **Check · Pocketing the note.** Thievery, standard (15) · whoever pockets the note on the doctor's desk · in
+  secret. It is Palm an Object, against Mitsu's Perception DC, 15 (Player Core pg. 209). The doctor always sees
+  it, with no roll, and asks for it back. The roll is whether Section Eight sees: Mitsu, the first of them called
+  behind the screen, comes round it just then.
+  - **Critical success.** Mitsu sees nothing, and the doctor asks for it back so quietly that nobody on the
+    benches knows he asked.
+  - **Success.** Mitsu sees nothing. The doctor asks for it back, as he always does.
+  - **Failure.** Mitsu saw a recruit of Nine take a paper off the doctor's desk, and she will say so when it suits
+    her.
+  - **Critical failure.** As a failure, and she says so at once, to the whole hall.
+- **Knows · Section Eight.** On the benches. Society, easy (13), on any of the three, gives what the island says
+  of them: Thunderclap Mitsu, Section Eight's loudest recruit; Ren, its mathematician; Lark, Kage's little cousin,
+  who collects the Lance's cigarette cards.
 - **Place · Medical.** One floor and three rooms; a round is one turn of the queue, a few minutes, with one
   recruit called behind the screen each round. Medical stands on the Rock, which drinks magic, so no room has a
   Magic part: a Detector is told once that there is none, and why.
-  - **The intake hall.** Nothing to find: the form and the whisper are everybody's, with no roll.
+  - **The intake hall.** The form is everybody's, with no roll, and so is the fact of the whisper.
+    - **Investigate.** Check · The whisper.
   - **Behind the screen.**
     - **Investigate.** Check · The screen.
     - **Notice.** Doctor Mordant (he sees whoever passes to his desk, and a pocketed note, with no roll: the
       scene's rule).
   - **The doctor's desk.** Nothing to find: the note is read by whoever looks, with no roll, from the round after
     the sixth needle.
-- **Pays.** Nothing in the rules. The scene pays knowledge, and, to a hidden recruit, an ally.
+- **Pays.** Nothing in the rules. The scene pays knowledge, and, to a hidden recruit, an ally. A hero point may
+  also be offered for something in the scene (the page for the players, Hero points): a nurse in the queue staff
+  from the recruit's own home town, who lets slip one thing (the whisper's success, with no roll), or holds the
+  queue so that their recruit goes last.
 
 ### Scene 4 · Assembly
 
@@ -5713,10 +5806,11 @@ he can, and no further.
   laughs out loud, and Vetch writes the name.
 - **A recruit throws the gauge back.** Brack catches it, and grins for the first time this morning. That recruit is
   a name to her, more than a catch would make them, and Chief Marrow says *gremlins* anyway.
-- **A recruit walks over to the fitter's crate.** She answers, brisk and exact: *Back to your row. Your left boot is
-  laced for a parade, and you will be in a machine.* It is one true thing about their kit, and it is her first word
-  to them. Vetch writes the name.
-- **A recruit speaks to the elf.** He inclines his head, and does not speak. Vetch writes the name.
+- **A recruit walks over to the fitter's crate.** She answers, brisk and exact: *Back to your row. Your left boot
+  is laced for a parade, and you will be in a machine.* It is one true thing about their kit, and it is her first
+  word to them. Vetch writes the name, unless they slip along the wall unseen (Check · The walk along the wall).
+- **A recruit speaks to the elf.** He inclines his head, and does not speak. Vetch writes the name, unless they
+  slip along the wall unseen (Check · The walk along the wall).
 - **A recruit walks out.** Vetch says: *Sit down. That is an order.* A recruit who still walks has disobeyed a direct
   order, the serious kind, on their first morning, and answers for it at the Hearing (Rule · The two offences).
   Takamine lets them go without a word, and the hall watches the door close.)
@@ -5733,25 +5827,39 @@ he can, and no further.
 
 **To run it.** About thirty minutes: a few paragraphs from each speaker, and a break wherever a speech would sag.
 
-- **Levers.** Which face each player watches. The five breaks: the crests, Mitsu's dare, the radio check, Brack's
-  catch, and the one question. Good RP is the roll at every one of them.
+- **Levers.** Which face each player watches, and what they read of it. The five breaks: the crests, Mitsu's dare,
+  the radio check, Brack's catch (or throwing it back), and the one question. Slipping along the wall to the
+  fitter's crate, or to the elf. Good RP is the roll at every one of them.
 - **Landings.** *Each player's face.* That person knows them by sight from today, and is the one who speaks to
-  them first whenever that part of the base comes up: the doctor, Brack, Wren, Vetch, the elf, or the fitter. *The
-  first name in Vetch's book,* from the dare, a heckle, a walk to the crate or the elf, or a handset nobody took:
-  read again at the Hearing. *A recruit who walked out:* answered for at the Hearing, as the serious kind.
-  *Mitsu,* paid or collecting: the six's first rival, met again at the Canteen. *Wren's ear* and *Brack's eye,*
-  from the radio check and the catch. *The question that was asked,* and its answer. *The three plates* and *the
-  gap,* if anybody saw them.
+  them first whenever that part of the base comes up: the doctor, Brack, Wren, Vetch, the elf, or the fitter. The
+  player keeps the fact they read of that face. *The first name in Vetch's book,* from the dare, a heckle, a walk
+  to the crate or the elf that he saw, or a handset nobody took: read again at the Hearing. *A recruit who walked
+  out:* answered for at the Hearing, as the serious kind. *Mitsu,* paid or collecting: the six's first rival, met
+  again at the Canteen. *Wren's ear* and *Brack's eye,* from the radio check and the catch. *The question that was
+  asked,* and its answer. *The three plates* and *the gap,* if anybody saw them.
 - **Kept back.** What the nine crests are: nobody on the platform explains them, and a check reads only who gave
   which, because the Nine Gifts wait for Flashback 5 (S-gifts). The four, and what the rift left behind: nobody on
   the platform names the founders or says what the rift really left (S-founders, S-bead), and nobody teaches what
-  First Period teaches, which is the next scene's.
+  First Period teaches, which is the next scene's. Who the elf is: a check on him reads only what the island says,
+  that he is its administrator (S-founders).
 
 **The mechanics.** An arrival, and the island's welcome, broken five times · level 1 · six players
 
 - **Knows · The face each player watches.** Whoever a player watches knows them by sight from today, and speaks to
   them first whenever that part of the base comes up (the scene's landing): the doctor, Brack, Wren, Vetch, the
   elf, or the fitter.
+- **Check · The face.** Each face's own Known by, easy (13): the doctor by Medicine or Society; Brack and the
+  fitter by Crafting or Society; Wren and Vetch by Society; the elf by Society, hard (17) · whoever watches that
+  face, once · in the open.
+  - **Critical success.** As a success, and the face notices being watched, and does not mind.
+  - **Success.** What the island says of them. The doctor: head of Medical, plain-spoken, who does everything
+    left-handed. Brack: the machine shop, Whale Night's nineteen burst guns, the plate. Wren: the voice on the
+    net, who calls herself Wren. Vetch: a section officer of long standing, who knows every form on the island.
+    The fitter: the Certifying Fitter, whose plate is on every machine. The elf: the island's administrator, who
+    sees that it is paid for, and never speaks at assemblies.
+  - **Failure.** A face, and a name the hall is not sure of.
+  - **Critical failure.** As a failure; nothing false is learned, except of the elf: a false lead, that he is the
+    Council's auditor from Absalom.
 - **Check · B1, the crests.** Society or Religion, standard (15), or Perception to look at the brass rather than
   the arms · whoever looks up while the Deputy Director speaks of the Compact · in the open
   - **Critical success.** As a success, and the brass: three of the nine plates sit a hair proud of the others, as
@@ -5774,6 +5882,8 @@ he can, and no further.
   - **Critical failure.** He never looks, and Vetch does: the first entry in his book, and Mitsu collects.
   - **Ren's poem.** No roll. Reading it aloud makes an enemy of Ren for a day, and a friend of Mitsu (one step
     warmer).
+  - **Whose seat.** Mitsu whispers her bet to the nearest of the six, or, if one of them did not blink at the
+    needle at Intake Medicals, to that recruit.
 - **Check · B3, the radio check.** Society or Diplomacy, easy (13) · whoever takes the handset · in the open.
   Society for the net's own words, Diplomacy for a voice that carries. *Section Nine, Wren. Radio check.*
   - **Critical success.** As a success, and Wren remembers that voice. Once in Book One, on the net, she repeats
@@ -5783,6 +5893,8 @@ he can, and no further.
   - **Failure.** The hall laughs, kindly, and Wren says it again, slower. A second try needs no roll.
   - **Critical failure.** As a failure, with a squeal of feedback through every speaker in the hall. Nothing else
     follows.
+  - **Aid.** The recruit beside the handset can whisper the net's words: Society against 15 first, for +1 on a
+    success, or +2 on a critical success (Player Core pg. 408).
 - **Check · B4, Brack's catch.** Reflex, standard (15) · the least attentive recruit, by the GM's choice, or the
   player who asks for it · in the open. A heavy gauge, thrown without warning in the middle of her part. A player
   who has said their recruit is watching her hands is given the success (good RP is the roll).
@@ -5791,6 +5903,9 @@ he can, and no further.
   - **Success.** Caught. She nods and goes on, and that recruit is a name to her.
   - **Failure.** Dropped. Chief Marrow, at the end of the platform, says *gremlins*, and the hall laughs.
   - **Critical failure.** As a failure, and it lands on a boot: no damage, and the recruit limps to First Period.
+  - **Throwing it back.** Athletics, standard (15), for a recruit who catches it and throws it back. A success
+    lands it in her hand: Brack grins for the first time this morning, and that recruit is a name to her, as on a
+    critical success. A failure lands it short, and Chief Marrow says *gremlins* anyway.
 - **Check · B5, the read of the room.** Perception, standard (15) · whoever watches the platform while Takamine
   answers the one question · in the open. It is Sense Motive (Player Core pg. 409). Asking the question needs no
   roll: he answers whatever is asked as plainly as he can, and why the date was brought forward is *operational
@@ -5799,6 +5914,15 @@ he can, and no further.
   - **Success.** Kanbara's wings tighten, and the elf looks once at the gap in Section Four's row.
   - **Failure.** Kanbara's wings tighten; the recruit does not see why.
   - **Critical failure.** Nothing on the platform moves that the recruit can see; nothing false is learned.
+- **Check · The walk along the wall.** Stealth, DC 25 · whoever walks to the fitter's crate or to the elf while
+  the hall watches the lectern · in secret. It is Sneak, against Vetch's Perception DC while he watches the rows
+  with his book (Player Core pg. 207; his statblock: +12, and +15 to Seek). It is hard on purpose: Vetch is the
+  one person in the hall whose job is to see it. Mitsu sees it whatever the roll. What the fitter says is the same
+  either way.
+  - **Critical success.** As a success, and nobody on the platform turns a head; only Mitsu saw, and she grins.
+  - **Success.** They reach the crate, or the elf, and back, and are not in Vetch's book.
+  - **Failure.** Vetch writes the name, as the scene has it.
+  - **Critical failure.** As a failure, and he says it aloud as well: *Recruit, your row.*
 - **Person · Deputy Director Takamine.** At the lectern, he wants an intake that trusts the island, and an answer
   he can file without lying.
   - **Asked.** The one question, as above: whatever is asked, as plainly as he can, and no further.
@@ -5817,12 +5941,15 @@ he can, and no further.
     rather than the arms, for whom B1 by Perception sees it on a success.
   - **Points to.** What is behind the brass, later.
 - **Clue · The gap in Section Four's row.** A space at the end of the row that nobody has closed up.
-  - **Roads.** Three: seeing it with no roll, as the scene's picture of Section Four gives it; B5, which ties it
-    to the brought-forward date; and asking Takamine who sat there.
+  - **Roads.** Four: seeing it with no roll, as the scene's picture of Section Four gives it; B5, which ties it to
+    the brought-forward date; asking Takamine who sat there; and the whisper at Intake Medicals, for whoever heard
+    of Section Four, to whom it means something at once.
   - **Points to.** The pilot the staff were whispering about at Intake Medicals.
 - **Pays.** Nothing in the rules beyond each break's results; the scene pays first impressions and two roads. The
   GM may give a hero point for the table's best break (Player Core pg. 405), since a good morning in front of the
-  whole base is the kind of play it rewards.
+  whole base is the kind of play it rewards. A hero point may also be offered for something in the scene (the page
+  for the players, Hero points): the face a player watches catches their eye across the hall, and nods, and that
+  person's first word to them, whenever it comes, is a step warmer.
 
 ### Scene 5 · First Period
 
@@ -5844,6 +5971,14 @@ twelve dead. We still have the parade. Nobody is sure what else to do with it.
 (Why a game. Your players have to know the count in their bones by the third day, or the silence will mean
 nothing. And they have to have laughed at the Dawnflower themselves, with the rest of the class, or the end of
 this Book will not land.)
+
+(The game, against Section Eight. Section Eight are in the same lesson, being the same year, and Ota plays the two
+sections against each other for three rounds, scored in Bells. Mitsu means to beat Section Nine at everything, so
+it is her first real contest with them, a scene before the Canteen. Whoever answers best learns the count well
+enough never to need a roll for it again.)
+
+(The wall map. Ota teaches the city so that your players can cross it this afternoon, and they can plan the walk
+on his map: which tram, and the short way back. It is read again at The Errand's clock.)
 
 (The picture shows four humans. The truth is a gnoll, an elf, a skeleton and a mitflit, and nobody in the room
 knows it. It is four courtesies agreed in 4726, and Part One, section 9, says what each was. The mitflit's was her
@@ -5877,11 +6012,83 @@ not counted, in a room that is groaning at it.
 
 **To run it.** About fifteen minutes.
 
-- **Levers.** Name the founders. Play the count. Ask about Whale Night. Ask why the Dawnflower is not counted.
+- **Levers.** Plan the afternoon's walk on the wall map. Name the founders, and get the room laughing at the tail.
+  Play the count, against Section Eight. Ask about Whale Night. Ask why the Dawnflower is not counted.
 - **Landings.** *Who groaned.* If the whole table groaned at the Dawnflower, the end of this Book is ready. *Who
   asked why.* Ota gives that player the year the rule was made, and nothing more. They are the first to wonder.
+  *Who won the count game:* read at the Canteen, where Mitsu pays or collects. *Who knows the count cold:* every
+  player who scored a critical success in the game; from now on they never roll to read a count, and on the third
+  morning they know, before the Plot Room's pause is over, that a nought with one bell ringing is only the
+  Dawnflower, so that by the island's own rule this cannot be the Event. *Who planned the route:* read at The
+  Errand's clock.
 - **Kept back.** What the founders really are: Ota does not know it, so nothing he says leads there; the six learn
   it in Book Three (S-founders).
+
+**The mechanics.** A lesson, and a game · level 1 · six players
+
+- **Check · The route.** Society, standard (15), or Kurose Lore or Tramway Lore, easy (13) · whoever studies the
+  wall map · in the open. It is Recall Knowledge of a place they are about to go.
+  - **Critical success.** As a success, and the short way back down from Bell Street to the causeway, which saves
+    the time of a whole stop.
+  - **Success.** The way up from the causeway to Bell Street, by tram, without asking.
+  - **Failure.** They know where it is, and not how to get there.
+  - **Critical failure.** A false lead: a tram that does not go there. They find out at the stop.
+- **Check · The founders.** Society, easy (13) · whoever Ota asks to name the four · in the open. It is Recall
+  Knowledge of what everybody knows, so it is easy.
+  - **Critical success.** As a success, and the year of the charter, 4726.
+  - **Success.** All four, by the names history keeps.
+  - **Failure.** Two of them, and the class helps with the rest.
+  - **Critical failure.** As a failure. Nothing true about the four is learned either way: the picture is the
+    Absalom picture, and nobody painted them from life.
+- **Check · The tail.** Performance, standard (15), to Perform · whoever wants the room laughing at the tail on
+  the picture · in the open (Player Core pg. 203).
+  - **Critical success.** As a success, and Ota laughs too, and leaves the tail on.
+  - **Success.** The class laughs.
+  - **Failure.** A few laugh.
+  - **Critical failure.** Nobody laughs, and Ota moves on, mildly.
+- **Check · The count game.** Perception, Religion or Society, standard (15), or Temple Hill Lore, very easy (10)
+  · each player, in each of three rounds, answering one of Ota's three questions by their choice · in the open. A
+  contest of Bells, Section Nine against Section Eight (GM Core's Victory Points, pg. 206).
+  - **How many.** Perception: a listening test.
+  - **Which.** Religion, or Temple Hill Lore: each bell is a temple's, and each temple is a god's.
+  - **What do you do.** Society: the drill for each count, as the island teaches it.
+  - **Critical success.** 2 Bells.
+  - **Success.** 1 Bell.
+  - **Failure.** No Bell.
+  - **Critical failure.** A wrong answer shouted out loud, and 1 Bell taken away.
+  - **A single roll.** A player who would rather not answer Ota's questions makes one flat check a round instead,
+    DC 11, and scores 1 Bell on a success.
+  - **Section Eight.** They score 4 Bells a round: Mitsu shouts, Ren counts, and Lark gets the god of every bell
+    wrong.
+  - **The Dawnflower.** Rung last in round three, and the class groans. A player who answers *which* on it rightly
+    scores the Bell, and the groan.
+  - **Section Nine wins,** on 13 Bells or more against Section Eight's 12. Ota gives them the last round of the
+    next lesson to ring themselves, and Mitsu is a step warmer to whoever scored most: she respects being beaten
+    fairly.
+  - **A tie,** at 12. Ota calls it a draw, and Mitsu demands a rematch, which is the Canteen's to give.
+  - **Section Eight wins.** Mitsu crows, and the Canteen opens with her collecting on it.
+  - **Why 12.** Six recruits at level 1, most of them +4 to +7, against 15, succeed a little over half the time,
+    so they come to about 11 or 12 Bells over three rounds. It is a close race by design, and Aid, a Lore or a
+    critical success tips it.
+  - **Knows the count cold.** Every player who scored a critical success in the game. They never roll to read a
+    count again, and on the third morning they know at once that a nought with one bell ringing is only the
+    Dawnflower, so that by the island's own rule this cannot be the Event.
+  - **Aid.** On *which*, from a Temple-Hill Child or anybody with Temple Hill Lore: the helper rolls against 15
+    first, for +1 on a success, or +2 on a critical success (Player Core pg. 408).
+- **Check · Whale Night.** Society, easy (13) · whoever knows it before Ota tells it · in the open. It is Recall
+  Knowledge of what every child in Kurose is told.
+  - **Critical success.** As a success, and that the beast was a sham, eleven years later. Ota is delighted, and
+    lets them tell the rest.
+  - **Success.** The beast in the bay, seven bells, and the Nine fired for the only time.
+  - **Failure.** A parade, and a half day.
+  - **Critical failure.** As a failure. Whatever is rolled, four of your players hear *Baldwin* said aloud as a
+    dead man.
+- **Knows · Why the Dawnflower is not counted.** No roll: it is a question, and a roll would only make it harder
+  to ask. Whoever asks it gets the year the rule was made, and the little hand bell.
+- **Pays.** The little hand bell, and the postcard. A hero point, if you give one, is for whoever asks why the
+  Dawnflower is not counted. One may also be offered for something in the scene (the page for the players, Hero
+  points): Ota rings that recruit's own temple's bell in round two, and they know it at once, so their *which*
+  that round is a critical success, and the bell is theirs to ask him about after.
 
 ### Scene 6 · Kit Issue
 
@@ -6186,8 +6393,9 @@ her.
   **a friend** (by talk, or by a fair bout, won or lost), **rank pulled**, or **bad blood** (she was shamed in
   front of the people who pay her). It is read tonight in the drain, on the third day, at the fish market and in
   Bell Street, and it is the Day Board's first standing. *The tea house:* **who has his number**, and **who asked
-  about the shrine** and was given a name. *The clock:* **back by seven**, or **late**. Late, Vetch has them on a
-  charge before their boots are unlaced.
+  about the shrine** and was given a name. *The clock:* **back by seven**, or **late**. Whoever planned the route
+  on Ota's wall map at First Period has the time of one more stop, and a false lead there costs one. Late, Vetch
+  has them on a charge before their boots are unlaced.
 - **Kept back.** Whose flowers those are: nobody tells them, and a sharp table joins the Thursdays up later
   (S-manako). The knight's life: she cannot be killed or crippled here, because she is the freelances' face for
   the whole Book.
