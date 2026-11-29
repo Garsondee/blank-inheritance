@@ -18,9 +18,10 @@ then fact check them before entering them as new material." Step by step:
    the plot's sections it needs (`depth:`, `files:`), the facts that must hold, "Never tell the players", her words,
    the tone, and the current text. "As long as the research pass is good then it should work." Then look at the
    scene's backdrop and each person's card yourself, and describe them under **What is on the screen** (her ask of
-   29 November: "And send your descriptions of images please if you can make that part of the process"). Where a
-   picture and the plot disagree, the plot wins: the job says so, and the picture is carded to change (bi-vgv, the
-   Night glimpse's umbrella, was the first).
+   29 November: "And send your descriptions of images please if you can make that part of the process");
+   `node story/tools/screen.mjs <page id>` lays the backdrop and cards out on one sheet, with each card where the stage
+   stands it. Where a picture and the plot disagree, the plot wins: the job says so, and the picture is carded to
+   change (bi-vgv, the Night glimpse's umbrella, was the first).
 2. **Set the task.** The blocks, each with its id, and the length to aim for.
 3. **Run it.** `node story/tools/writer.mjs write <job.md>`. The writing guide (`WRITING-GUIDE.md`) and the cold open she
    kept go with every job unless it names others.

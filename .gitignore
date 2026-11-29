@@ -208,6 +208,8 @@ harvest/timeline/.merge.lock
 
 # Stagecraft lab screenshots: they show Ingram's portrait and place art, which is never committed.
 /design/stagecraft/lab/shots/
+# The prose writer's contact sheets (story/tools/screen.mjs): the same art at full size, and drawn again on demand.
+/reviews/writer/screens/
 
 # Stagecraft: the dev build's source map is for working only; the shipped bundle (dist/stagecraft.js) is committed
 /module/stagecraft/dist/*.map
