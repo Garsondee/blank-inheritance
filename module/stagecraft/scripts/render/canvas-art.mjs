@@ -423,7 +423,14 @@ export function reticleCanvas(colours = ["#e8493c"], aspect = 1) {
  * The outline of a chosen card: a soft gold border round a rounded rectangle, the size of the card plus `pad` on every side, as
  * Foundry draws round a controlled token. Laid behind the card, so only the margin shows.
  */
-export function haloCanvas(w, h, pad = 12) {
+/**
+ * The gold outline round a controlled card: a line just outside the card's edge and a soft glow round it. `pad` is the room
+ * round the card on every side, and the glow's blur fades out well inside it, so the glow never ends in a hard, square cut
+ * at the picture's edge (Ingram, 2026-11-29: "cut off hard edges on the blurs"; the room was 12 px for an 11 px blur).
+ */
+export const HALO_PAD = 40;
+
+export function haloCanvas(w, h, pad = HALO_PAD) {
   const c = makeCanvas(Math.round(w + pad * 2), Math.round(h + pad * 2));
   const ctx = c.getContext("2d");
   const r = 10;
@@ -441,7 +448,7 @@ export function haloCanvas(w, h, pad = 12) {
     ctx.closePath();
   };
   ctx.shadowColor = "rgba(255,255,255,0.95)";
-  ctx.shadowBlur = pad * 0.9;
+  ctx.shadowBlur = 16;
   ctx.strokeStyle = "#fff";
   ctx.lineWidth = 5;
   path();

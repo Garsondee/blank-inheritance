@@ -3,7 +3,18 @@
 
 import test from "node:test";
 import assert from "node:assert/strict";
-import { whyNot, capDice, needsPlate, reactionsOf, MOODS, MOOD_EMOTES, FRESH_FOR, stageCanThrow } from "../scripts/core/dice/decide.mjs";
+import { whyNot, capDice, needsPlate, reactionsOf, MOODS, MOOD_EMOTES, FRESH_FOR, stageCanThrow, messageAge } from "../scripts/core/dice/decide.mjs";
+
+test("a roll's age is read by the server's clock, so a computer whose own clock runs fast still throws it (regression: Ingram's PC was 12.4 s ahead of the live server, and no roll was ever thrown)", () => {
+  const server = 1_764_400_000_000;                   // the server's time now, as Foundry syncs it
+  const sent = server - 300;                          // a roll the server stamped a moment ago
+  const herClock = server + 12_400;                   // her PC's own clock, 12.4 seconds fast
+  assert.ok((herClock - sent) / 1000 > FRESH_FOR, "by her own clock the roll looked old: this was the fault");
+  assert.ok(messageAge(sent, server) <= FRESH_FOR, "by the server's clock it is fresh");
+  assert.equal(whyNot({ dice: [{}], sight: { look: "solid" }, choice: {}, age: messageAge(sent, server) }), null, "and it is thrown");
+  assert.equal(whyNot({ dice: [{}], sight: { look: "solid" }, choice: {}, age: messageAge(server - 60_000, server) }), "an old message", "a roll a minute old (a reload) is still not thrown again");
+  assert.equal(messageAge(undefined, server), 0, "no timestamp: new");
+});
 
 test("every Stagecraft stage throws dice: the 3D stage, and the plain stage wherever the browser has WebGL (regression: the plain stage never threw, and the cold open showed no roll; Ingram, 2026-11-29)", () => {
   const on = { running: true, hasDice: true };

@@ -84,7 +84,7 @@ export function frameCameraOn(scene, points, { durationMs = 1000 } = {}) {
  * scene-space animateTokenAlongHops itself animates in.
  */
 export async function announceJourney(scene, legs) {
-  await scene.setFlag(MODULE_ID, JOURNEY_FLAG, { startedAt: Date.now(), legs });
+  await scene.setFlag(MODULE_ID, JOURNEY_FLAG, { startedAt: game.time?.serverTime ?? Date.now(), legs });
 }
 
 /** The legs THIS viewer should watch: a GM gets every leg in the journey; a player gets only the ones whose token they own, falling back to all of them if they own none yet (true of every viewer today, since the six real PCs don't exist yet) — same rule the old per-marker design used, applied to legs instead of live tokens. */
@@ -139,7 +139,7 @@ function runJourneyAnimation(scene, journey) {
   let stopped = false;
   const tick = () => {
     if (stopped) return;
-    const t = Math.min(1, (Date.now() - journey.startedAt) / durationMs);
+    const t = Math.min(1, ((game.time?.serverTime ?? Date.now()) - journey.startedAt) / durationMs);
     if (canvas?.ready && canvas.scene?.id === scene.id) canvas.pan(cameraAtProgress(keyframes, t));
     if (t < 1) setTimeout(tick, TICK_MS);
     else running.delete(scene.id);

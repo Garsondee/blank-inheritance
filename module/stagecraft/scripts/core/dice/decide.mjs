@@ -61,6 +61,17 @@ export function stageCanThrow({ running = false, hasDice = false, backend = null
   return backend === "three" || (backend === "flat" && webgl);
 }
 
+/**
+ * How old a roll's message is, in seconds, by the server's own clock: its timestamp is the server's, so its age is read
+ * against Foundry's synced server time (`game.time.serverTime`), never this computer's clock. Ingram's PC ran 12.4 s
+ * ahead of the live server (measured 29 November 2026), so by her own clock every roll arrived "old" and was never thrown,
+ * on the full 3D stage as anywhere. A message with no timestamp is new.
+ */
+export function messageAge(timestamp, serverNow) {
+  if (!Number.isFinite(timestamp) || !Number.isFinite(serverNow)) return 0;
+  return (serverNow - timestamp) / 1000;
+}
+
 /** The dice actually thrown: at most `most`, the kept ones first so a big pool still shows the numbers that count. */
 export function capDice(dice, most = 40) {
   const n = Math.max(1, Math.floor(most));

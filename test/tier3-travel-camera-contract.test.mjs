@@ -55,7 +55,8 @@ test("the hook only reacts to an actual journey announcement, RE-READS the canon
 test("announceJourney writes one flag on the hub Scene itself, stamping when the journey started and every leg's own start/end/duration — every client computes the same curve off this one replicated write", () => {
   const fn = cam.match(/export async function announceJourney\([\s\S]*?\n\}/);
   assert.ok(fn, "announceJourney is missing");
-  assert.match(fn[0], /await scene\.setFlag\(MODULE_ID, JOURNEY_FLAG, \{ startedAt: Date\.now\(\), legs \}\);/);
+  // stamped by the server's clock, which every screen shares (test/tier3-shared-clock-contract.test.mjs; 2026-11-29)
+  assert.match(fn[0], /await scene\.setFlag\(MODULE_ID, JOURNEY_FLAG, \{ startedAt: game\.time\?\.serverTime \?\? Date\.now\(\), legs \}\);/);
 });
 
 test("runJourneyAnimation drives ONE ticking loop per journey, computing progress from elapsed wall-clock time against the announced start, not from any per-hop event", () => {
@@ -63,7 +64,7 @@ test("runJourneyAnimation drives ONE ticking loop per journey, computing progres
   assert.ok(fn, "runJourneyAnimation is missing");
   assert.match(fn[0], /stopJourneyAnimation\(scene\.id\);/, "no longer cancels a previous journey's own loop before starting a new one -- two would fight over the same camera");
   assert.match(fn[0], /buildCameraKeyframes\(/, "no longer builds the smooth curve's own keyframes from core/travel-camera-path.mjs");
-  assert.match(fn[0], /\(Date\.now\(\) - journey\.startedAt\) \/ durationMs/, "no longer computes progress from real elapsed time against the announced start");
+  assert.match(fn[0], /\(\(game\.time\?\.serverTime \?\? Date\.now\(\)\) - journey\.startedAt\) \/ durationMs/, "no longer computes progress from real elapsed time (by the server's clock) against the announced start");
   assert.match(fn[0], /canvas\.pan\(cameraAtProgress\(keyframes, t\)\)/, "no longer drives the canvas directly off the pure curve every frame");
 });
 

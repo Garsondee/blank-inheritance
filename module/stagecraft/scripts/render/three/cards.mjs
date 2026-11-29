@@ -17,6 +17,7 @@ import { faceOf } from "../badges.mjs";
 import { easeLight } from "../../core/grade.mjs";
 import { EMOTE_PIVOT } from "../../core/emotes.mjs";
 import { STICK, gripRadius } from "../stick.mjs";
+import { HALO_PAD } from "../canvas-art.mjs";
 
 const GAMMA = 1.5;
 
@@ -128,8 +129,10 @@ export class CardView {
     this.ring.renderOrder = 3;
     this.ring.visible = false;
     // and a gold outline round the card itself, behind it so only the margin shows (Foundry's border round a controlled token); it turns with the card
-    this.halo = T.mesh(new THREE.Mesh(this.#shared(`plane:${W + 24}:${H + 24}`, () => new THREE.PlaneGeometry(W + 24, H + 24)), new THREE.MeshBasicMaterial({ map: ctx.haloTexture(W, H), color: CONTROL_GOLD, transparent: true, opacity: 0.85, depthWrite: false })));
-    this.halo.position.set(0, H / 2, -(skin.thickness / 2 + 1.5));
+    this.halo = T.mesh(new THREE.Mesh(this.#shared(`plane:${W + 2 * HALO_PAD}:${H + 2 * HALO_PAD}`, () => new THREE.PlaneGeometry(W + 2 * HALO_PAD, H + 2 * HALO_PAD)), new THREE.MeshBasicMaterial({ map: ctx.haloTexture(W, H), color: CONTROL_GOLD, transparent: true, opacity: 0.85, depthWrite: false })));
+    // in the face's own plane, just behind the face: set behind the whole card (its back), the outline slid off the card's
+    // edge whenever it was turned, lifted or seen from above (Ingram, 2026-11-29: "badly aligned with the card")
+    this.halo.position.set(0, H / 2, skin.thickness / 2 + 0.1);
     this.halo.visible = false;
     this.card.add(this.halo);
     // and someone is aiming at it: Foundry's four arrows round it, in the aimer's colour, with a pip for each aimer

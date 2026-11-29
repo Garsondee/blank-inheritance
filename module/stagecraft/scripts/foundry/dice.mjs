@@ -13,7 +13,7 @@
 import { NS } from "./scene-data.mjs";
 import { diceOf, sightOf, naturalOf } from "../core/dice/read.mjs";
 import { planThrow, hashString, DICE, floorOf } from "../core/dice/throw.mjs";
-import { whyNot, capDice, needsPlate, reactionsOf, MOODS, stageCanThrow } from "../core/dice/decide.mjs";
+import { whyNot, capDice, needsPlate, reactionsOf, MOODS, stageCanThrow, messageAge } from "../core/dice/decide.mjs";
 import { SHAPES } from "../core/dice/solids.mjs";
 import { DiceLayer, DICE_FONT } from "../render/three/dice.mjs";
 import { DiceOverPlainStage } from "../render/three/dice-stage.mjs";
@@ -75,7 +75,9 @@ function decide(message, host) {
     author: author?.id ?? null, authorIsGM: !!author?.isGM, whisper: [...(message.whisper ?? [])], blind: !!message.blind,
     gmIds, viewer: game.user.id, viewerIsGM: game.user.isGM, readable: !!message.isContentVisible
   });
-  const age = (Date.now() - (message.timestamp ?? Date.now())) / 1000;
+  // by the server's clock, which Foundry keeps in step on every screen: a computer whose own clock runs fast (hers, 12.4 s
+  // ahead of the live server) would otherwise read every roll as old and never throw it
+  const age = messageAge(message.timestamp, game.time?.serverTime ?? Date.now());
   // the 3D stage throws into its own scene; the plain stage over a small 3D picture of its own, wherever the browser has
   // WebGL at all (Ingram, 2026-11-29: "no stagecraft scene should prevent dice being thrown")
   const stage = stageCanThrow({ running: !!host?.running, hasDice: !!host?.dice, backend: host?.backend?.name ?? null, webgl: host?.backend?.name === "flat" ? hasWebGL() : true });
