@@ -168,6 +168,16 @@ means; the corpus test fails a flag that is set and never read, read and never s
 choice cannot land in a void and a plant cannot be forgotten. A flag that only exists to be remembered is declared
 `log` and is shown in the episode's record instead.
 
+**A check line** names its ways and a DC, then its words: `check: Society or Diplomacy DC 15, blind`. Every player
+picks one of the ways and rolls it in the check console, each result kept, so a check is how the whole group is asked
+(her word, 29 November 2026: "SF2E has no group throws but I will often ask the whole group to choose from a list of
+skill options"). Ways at other DCs follow a semicolon, each group with its own DC:
+`check: Crafting or Survival DC 15; Old Kurose Lore DC 13, blind`. A Lore is named as on the sheet; the Book makes it
+sf2e's own slug for that Lore (`old-kurose-lore`, `core/book/parse.mjs#loreSlug`), and a player whose character lacks
+that Lore rolls it untrained, as the rules allow for Recall Knowledge (`foundry/check-console.mjs#statisticFor`). Each
+way's DC goes onto its roll, so the dice cards show the DC and the degree. The words: `blind` (or `secret`), and
+`texture` or `matters`.
+
 A choice made by each player (`each: yes`) records who picked what, so a later Because names them: "Because Aiko and
 Ren went to the workshop: +2 on the panels."
 

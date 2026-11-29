@@ -190,10 +190,11 @@ test("each attribute's skills are the ones Player Core lists, and Constitution h
   assert.deepEqual(of("cha"), ["deception", "diplomacy", "intimidation", "performance"]);
 });
 
-test("Perception and the saves add an attribute too; a lore or anything unknown adds none", () => {
+test("Perception and the saves add an attribute too; a Lore adds Intelligence (Player Core p. 200); anything unknown adds none", () => {
   assert.equal(attributeOf(PERCEPTION_SLUG), "wis");
   assert.deepEqual(SAVE_SLUGS.map(attributeOf), ["con", "dex", "wis"]);
   assert.equal(attributeOf("medicine"), "wis");
-  assert.equal(attributeOf("underworld-lore"), null);
+  assert.equal(attributeOf("underworld-lore"), "int");
+  assert.equal(attributeOf("folklore"), null);
   assert.equal(attributeOf(undefined), null);
 });

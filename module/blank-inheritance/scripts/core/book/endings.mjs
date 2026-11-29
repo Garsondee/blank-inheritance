@@ -21,8 +21,8 @@ export const DEGREE_LABELS = Object.freeze({ crit: "Critical success", success: 
 
 const leverOf = (scene, key) => (String(key).startsWith("lever:") ? (scene?.levers ?? []).find((l) => `lever:${l.id}` === key) ?? null : null);
 
-/** A per-player question: a choice or fight asked of each player, or a check every recruit rolls. */
-const perPlayer = (lever) => lever.each === true || lever.check?.each === true;
+/** A per-player question: a choice or fight asked of each player. (A check is always each player's own roll.) */
+const perPlayer = (lever) => lever.each === true;
 
 /**
  * The endings a section's page names, in the page's order and words: [{ id, label }]. Empty for anything but a lever's

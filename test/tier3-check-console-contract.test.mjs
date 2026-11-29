@@ -65,8 +65,12 @@ test("only the active GM records a roll, and only for the check that is open", (
 
 test("a roll goes through the character's own statistic, exactly as the sheet rolls it", () => {
   const roll = fnBody("rollForCheck");
-  assert.match(roll, /const statistic = actor\.getStatistic\?\.\(slug\);/);
-  assert.match(roll, /return statistic\.roll\(\{\s*\n\s*\.\.\.params,\s*\n\s*dc: Number\.isFinite\(dcFor\(session, slug\)\) \? \{ value: dcFor\(session, slug\) \} : null,\s*\n\s*extraRollOptions\s*\n\s*\}\);/);
+  assert.match(roll, /const statistic = statisticFor\(actor, slug\);/);
+  // sf2e's own statistic first; a Lore the character lacks is built untrained, the way sf2e builds a Lore (2026-11-29)
+  const own = fnBody("statisticFor");
+  assert.match(own, /const known = actor\?\.getStatistic\?\.\(slug\) \?\? null;\s*\n\s*if \(known \|\| !actor \|\| !isLoreWay\(slug\)\) return known;/);
+  assert.match(own, /rank: 0,\s*\n\s*attribute: "int",\s*\n\s*domains: \[slug, "skill-check", "lore-skill-check", "int-skill-check", "all"\],\s*\n\s*lore: true,/);
+  assert.match(roll, /const dc = dcForRoller\(session, slug, \{ hasLore: !!actor\.getStatistic\?\.\(slug\) \}\);\s*\n\s*return statistic\.roll\(\{\s*\n\s*\.\.\.params,\s*\n\s*dc: Number\.isFinite\(dc\) \? \{ value: dc \} : null,\s*\n\s*extraRollOptions\s*\n\s*\}\);/);
   assert.match(roll, /rollParamsFromEvent\(event, \{ showCheckDialogs: false, isGM: game\.user\?\.isGM \?\? false \}\)/, "a plain press skips sf2e's dialog, shift shows it");
   assert.match(roll, /if \(!session \|\| !session\.skills\.includes\(slug\)\) return null;/, "only a way the check offers can be rolled");
 });
@@ -215,7 +219,7 @@ test("the deck's Ask keys and the Palette ask the table through it, and the admi
   assert.match(ask, /return openCheckConsole\(\{ briefId: null, key: null, source: \{ kind: "adhoc" \}, skills: \[slug\], dc: Number\.isFinite\(dc\) \? dc : standardDc\(\) \}\);/);
   assert.match(src, /export const standardDc = \(\) => levelDc\(partyLevel\(\)\) \?\? STANDARD_DC;/);
   assert.match(read("scripts", "foundry", "director-bar.mjs"), /import \{ askForWay \} from "\.\/check-console\.mjs";/);
-  assert.match(palette, /import \{ askForWay \} from "\.\/check-console\.mjs";/);
+  assert.match(palette, /import \{ askForWay, rosterLores \} from "\.\/check-console\.mjs";/);
   assert.match(palette, /case "ask": return askTheTable\(intent\.slug, intent\.dc\);/);
   assert.match(palette, /run: \(\) => askTheTable\(slug\)/);
   assert.match(palette, /return askForWay\(slug, \{ dc: Number\.isFinite\(dc\) \? dc : null \}\);/);

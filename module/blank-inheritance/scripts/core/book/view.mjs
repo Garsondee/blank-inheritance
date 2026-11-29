@@ -268,7 +268,7 @@ function leverView(scene, lever, state, idx, partyNames, because = []) {
     icon: style.icon,
     available,
     who: who.length ? who.join(", ") : null,
-    check: lever.check ? { ...lever.check, ways: lever.check.ways, waysLabel: lever.check.label } : null,
+    check: lever.check ? { ...lever.check, ways: lever.check.ways, waysLabel: lever.check.label, parts: (lever.check.groups ?? [{ label: lever.check.label, dc: lever.check.dc }]).map((g, i) => ({ label: g.label, dc: g.dc, first: i === 0 })) } : null,
     weight: lever.check || lever.options?.length ? weight : null,
     outcomes,
     results: results.map((r) => ({ ...r, label: DEGREE_SHORT[r.degree] })),

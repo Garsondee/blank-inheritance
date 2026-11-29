@@ -47,9 +47,9 @@ A Saucer Family recruit knows, without being told, that you leave something on a
 
 ### Look · Who keeps the panel {#who-keeps-the-panel}
 room: the panel
-check: Crafting or Survival DC 15, blind
+check: Crafting or Survival DC 15; Old Kurose Lore DC 13, blind
 gets: Who has been keeping the panel alive, as far as the six can tell. In secret.
-Old Kurose Lore: DC 13. Whoever was in the machine shop this afternoon can read the old panel with no roll.
+Whoever was in the machine shop this afternoon can read the old panel with no roll.
 crit: As a success, and the tools on the ledge are a working set, each worn to the same small grip: whoever uses them has kept this panel a long time.
 success: The fuses were made by hand, and lately, by somebody who knows this panel better than the Directorate does; and the footprint is today's.
 fail: An old panel that somebody has patched.

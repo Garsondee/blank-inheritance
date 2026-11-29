@@ -109,7 +109,7 @@ test("a talk lever keeps its check, outcomes, points and free text apart", () =>
   const talk = parseScene(SCENE).levers[1];
   assert.equal(talk.id, "ask-him");
   assert.deepEqual(talk.who, ["vetch"]);
-  assert.deepEqual(talk.check, { ways: ["diplomacy", "society"], label: "Diplomacy or Society", dc: 15, blind: true, weight: null, each: null });
+  assert.deepEqual(talk.check, { ways: ["diplomacy", "society"], label: "Diplomacy or Society", dc: 15, blind: true, weight: null });
   assert.equal(talk.gets, "Something he knows.");
   assert.equal(talk.text, "Free text about the lever.");
   assert.deepEqual(talk.points, ['"A question he asks?"']);
@@ -141,7 +141,7 @@ test("every mistake names its file and line", () => {
 });
 
 test("checks, conditions and effects read their small grammars", () => {
-  assert.deepEqual(parseCheck("Any skill DC 15, texture, each"), { ways: ["any-skill"], label: "Any skill", dc: 15, blind: false, weight: "texture", each: true });
+  assert.deepEqual(parseCheck("Any skill DC 15, texture"), { ways: ["any-skill"], label: "Any skill", dc: 15, blind: false, weight: "texture" });
   assert.throws(() => parseCheck("Society 15"), /needs ways and a DC/);
   assert.deepEqual(parseCondition("a and not b"), [{ flag: "a", is: true }, { flag: "b", is: false }]);
   assert.throws(() => parseCondition("vetch >= grumpy"), /not an attitude/);
@@ -159,8 +159,7 @@ test("the Open keeps the order it was written in: a direction between two read-a
 });
 
 test("a check's ways may be listed the way people write lists", () => {
-  assert.deepEqual(parseCheck("Society, Survival or Perception DC 13, each").ways, ["society", "survival", "perception"]);
-  assert.deepEqual(parseCheck("Society, Survival or Perception DC 13, each").each, true);
+  assert.deepEqual(parseCheck("Society, Survival or Perception DC 13").ways, ["society", "survival", "perception"]);
 });
 
 test("a lever may carry its own read-aloud, a Because may be pinned to a card, and a mark is an outcome with no roll", () => {
@@ -186,4 +185,37 @@ test("the cast page is every person once", () => {
   const cast = parseCast(`---\ntitle: c\n---\nIntro.\n\n## Vetch {#vetch}\nnpc: section-officer\nstart: indifferent\n\n## Wren {#wren}\nstart: friendly\n`);
   assert.deepEqual(cast.map((p) => [p.id, p.start, p.npc ?? null]), [["vetch", "indifferent", "section-officer"], ["wren", "friendly", null]]);
   assert.throws(() => parseCast("## A {#a}\n\n## B {#a}\n"), /share the id/);
+});
+
+// Her word, 2026-11-29: "There are special ways to integrate with the SF2E Lore system" and "SF2E has no group throws but I
+// will often ask the whole group to choose from a list of skill options". A check is a list of ways, each at its DC, and
+// a Lore is named as on the sheet and becomes the slug sf2e gives that Lore (sf2e.mjs#sluggifyLoreName).
+test("a check can hold several groups of ways at their own DCs, and a Lore by its sheet name", () => {
+  const c = parseCheck("Crafting or Survival DC 15; Old Kurose Lore DC 13, blind");
+  assert.deepEqual(c.ways, ["crafting", "survival", "old-kurose-lore"]);
+  assert.equal(c.dc, 15);
+  assert.deepEqual(c.wayDcs, { "old-kurose-lore": 13 });
+  assert.equal(c.blind, true);
+  assert.deepEqual(c.groups.map((g) => [g.label, g.dc]), [["Crafting or Survival", 15], ["Old Kurose Lore", 13]]);
+  assert.equal(c.label, "Crafting or Survival; Old Kurose Lore");
+  // two Lores in one group, at one DC
+  assert.deepEqual(parseCheck("Society DC 16; Stage Magic Lore or Kurose Lore DC 14").wayDcs, { "stage-magic-lore": 14, "kurose-lore": 14 });
+  // a check of one group is as it was
+  assert.equal(parseCheck("Society DC 16").wayDcs, undefined);
+  // a way named twice keeps the first group's DC, the check's own
+  assert.deepEqual(parseCheck("Society DC 15; Society or Sailing Lore DC 14").wayDcs, { "sailing-lore": 14 });
+  assert.throws(() => parseCheck("Society DC 15; Sailing Lore"), /needs ways and a DC/);
+  assert.throws(() => parseCheck("Society DC 15; Sailing Lore; Kurose Lore DC 14"), /each part of a check needs ways and a DC/);
+  assert.throws(() => parseCheck("Society DC 15, each"), /every player already picks one way/);
+  assert.throws(() => parseCheck("Society DC 15, group"), /every player already picks one way/);
+});
+
+test("a Lore's slug is sf2e's own: the name slugged, with -lore added when the word is not in it", async () => {
+  const { loreSlug, isLoreWay } = await import("../../module/blank-inheritance/scripts/core/book/parse.mjs");
+  assert.equal(loreSlug("Old Kurose Lore"), "old-kurose-lore");
+  assert.equal(loreSlug("Old Kurose"), "old-kurose-lore");
+  assert.equal(loreSlug("Sailor’s Lore"), "sailors-lore");
+  assert.equal(isLoreWay("kurose-lore"), true);
+  assert.equal(isLoreWay("explorer"), false);
+  assert.equal(isLoreWay("folklore"), false);
 });

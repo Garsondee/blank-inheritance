@@ -2556,8 +2556,7 @@
             "label": "Medicine or Society",
             "dc": 13,
             "blind": false,
-            "weight": null,
-            "each": null
+            "weight": null
           },
           "outcomes": {
             "crit": {

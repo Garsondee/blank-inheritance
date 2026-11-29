@@ -1622,6 +1622,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       source: { kind: "book", sceneId: scene.id, leverId: lever.id },
       skills,
       dc: lever.check.dc,
+      wayDcs: lever.check.wayDcs ?? null,
       blind: lever.check.blind
     });
     this.render();

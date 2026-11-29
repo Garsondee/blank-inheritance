@@ -92,25 +92,56 @@ export function parseCondition(raw, where = { file: "?", line: 0 }) {
 }
 
 /**
+ * A Lore's slug, as sf2e makes it (sf2e.mjs#sluggifyLoreName, and its GM check prompt's #formatLoreType): the name
+ * slugged, with "-lore" added if the word is not in it. "Old Kurose Lore" and "Old Kurose" are both `old-kurose-lore`, the
+ * slug of that Lore item on any character who has it, and the `@Check[old-kurose-lore|dc:13]` sf2e itself would post.
+ */
+export const loreSlug = (name) => {
+  const s = slugify(name);
+  return /(^|-)lore($|-)/.test(s) ? s : `${s}-lore`;
+};
+
+/** Is this way a Lore? sf2e's own test of a slug (`/\blore\b/`). */
+export const isLoreWay = (slug) => /(^|-)lore($|-)/.test(String(slug ?? ""));
+
+const CHECK_WORDS = ["blind", "texture", "matters", "secret"];
+
+/**
  * `Society, Survival or Perception DC 15, blind, texture`: the ways (sf2e slugs) before the DC, separated by commas or
- * "or", and the words after it.
+ * "or", and the words after it. A check may hold several groups of ways, each at its own DC, separated by semicolons:
+ * `Crafting or Survival DC 15; Old Kurose Lore DC 13, blind`. The first group's DC is the check's; a way in a later
+ * group at another DC carries its own (`wayDcs`, which the check console already takes). Every player picks one way and
+ * rolls it, so a list of skills with their DCs is how the whole group is asked (her word, 2026-11-29: "SF2E has no group
+ * throws but I will often ask the whole group to choose from a list of skill options"). A Lore is named as on the sheet,
+ * "Old Kurose Lore", and becomes sf2e's own slug for it.
  */
 export function parseCheck(raw, where = { file: "?", line: 0 }) {
-  const m = String(raw).trim().match(/^(.*?)\s+DC\s+(\d+)\s*(?:,(.*))?$/i);
-  if (!m) throw new BookParseError(where.file, where.line, `a check needs ways and a DC, like "Society or Diplomacy DC 15" (got "${raw}")`);
-  const ways = m[1].split(/\s*,\s*|\s+or\s+|\s*\/\s*/i).map((s) => slugify(s)).filter(Boolean);
-  if (!ways.length) throw new BookParseError(where.file, where.line, "a check names no way to make it");
-  const words = new Set((m[3] ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
+  const text = String(raw).trim();
+  const tail = text.match(/^(.*\bDC\s+\d+)\s*(?:,(.*))?$/i);
+  if (!tail) throw new BookParseError(where.file, where.line, `a check needs ways and a DC, like "Society or Diplomacy DC 15" (got "${raw}")`);
+  const groups = tail[1].split(/\s*;\s*/).map((part) => {
+    const m = part.match(/^(.*?)\s+DC\s+(\d+)$/i);
+    if (!m) throw new BookParseError(where.file, where.line, `each part of a check needs ways and a DC, like "Society DC 15; Old Kurose Lore DC 13" (got "${part}")`);
+    const ways = m[1].split(/\s*,\s*|\s+or\s+|\s*\/\s*/i).map((s) => (/\blore\b/i.test(s) ? loreSlug(s) : slugify(s))).filter(Boolean);
+    if (!ways.length) throw new BookParseError(where.file, where.line, "a check names no way to make it");
+    return { label: m[1].trim(), ways, dc: Number(m[2]) };
+  });
+  const words = new Set((tail[2] ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
   for (const w of words) {
-    if (!["blind", "texture", "matters", "secret", "each", "group"].includes(w)) throw new BookParseError(where.file, where.line, `"${w}" is not a check word (blind, texture, matters, each, group)`);
+    if (w === "each" || w === "group") throw new BookParseError(where.file, where.line, `"${w}" is not needed: every player already picks one way and rolls it; for several ways at their own DCs, write "Society DC 15; Old Kurose Lore DC 13"`);
+    if (!CHECK_WORDS.includes(w)) throw new BookParseError(where.file, where.line, `"${w}" is not a check word (blind, texture, matters)`);
   }
+  const dc = groups[0].dc;
+  const ways = [...new Set(groups.flatMap((g) => g.ways))];
+  const wayDcs = {};
+  for (const g of groups.slice(1)) for (const w of g.ways) if (g.dc !== dc && !groups[0].ways.includes(w)) wayDcs[w] = g.dc;
   return {
     ways,
-    label: m[1].trim(),
-    dc: Number(m[2]),
+    label: groups.map((g) => g.label).join("; "),
+    dc,
+    ...(groups.length > 1 ? { groups, wayDcs } : {}),
     blind: words.has("blind") || words.has("secret"),
-    weight: words.has("matters") ? "matters" : words.has("texture") ? "texture" : null,
-    each: words.has("each") ? true : words.has("group") ? false : null
+    weight: words.has("matters") ? "matters" : words.has("texture") ? "texture" : null
   };
 }
 

@@ -43,11 +43,6 @@ each: yes
 gets: Only one way.
 mark: It happened. [+it-happened]
 
-### Look · Everyone rolls {#all-roll}
-check: Perception DC 15, each
-success: Seen.
-fail: Missed.
-
 ## People
 ### Somebody {#somebody}
 is: A person.
@@ -68,7 +63,7 @@ test("which sections ask: a check's outcomes and a choice's options, two or more
 });
 
 test("which never ask: read-aloud, say, people, landings, one ending, per-player questions", () => {
-  for (const key of ["open:read-1", "open:say", "person:somebody", "landing:done", "lever:one", "lever:each-own", "lever:all-roll", "lever:nope"]) {
+  for (const key of ["open:read-1", "open:say", "person:somebody", "landing:done", "lever:one", "lever:each-own", "lever:nope"]) {
     assert.equal(asksForEnding(scene, fresh(), key), false, key);
   }
 });

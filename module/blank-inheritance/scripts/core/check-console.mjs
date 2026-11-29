@@ -91,6 +91,22 @@ export function dcFor(session, slug = null) {
   return Number.isFinite(own) ? own : (session?.dc ?? null);
 }
 
+const isLore = (slug) => /(^|-)lore($|-)/.test(String(slug ?? ""));
+
+/**
+ * The DC one roller meets this way at. A Lore's easier DC is for a character who has that Lore; one who lacks it rolls
+ * the Lore untrained at the check's base DC, the lowest DC among its ways that are not Lores, or, on a check that offers
+ * only Lores, at the DC the check gives. The Paizo Rules and Mechanics Agent's ruling of 2026-11-29: GM Core p. 52's
+ * easier DC for a Lore ("If a character in your group had Physical Science Lore ... easy or very easy") is earned by
+ * having it; otherwise everybody would pick the Lore at a free -2.
+ */
+export function dcForRoller(session, slug, { hasLore = true } = {}) {
+  const dc = dcFor(session, slug);
+  if (!isLore(slug) || hasLore) return dc;
+  const base = (session?.skills ?? []).filter((s) => !isLore(s)).map((s) => dcFor(session, s)).filter(Number.isFinite);
+  return base.length ? Math.min(...base) : dc;
+}
+
 /** Does any way have a DC that differs from the check's? Then the console names each way's DC. */
 export function hasWayDcs(session) {
   return (session?.skills ?? []).some((slug) => Number.isFinite(session?.wayDcs?.[slug]) && session.wayDcs[slug] !== session.dc);

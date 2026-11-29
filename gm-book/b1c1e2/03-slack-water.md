@@ -34,11 +34,10 @@ mark: The section did the job well. [+wall-done-well]
 
 ### Look · The violet stencil {#violet-stencil}
 room: the wall
-check: Society DC 16, blind
+check: Society DC 16; Stage Magic Lore or Kurose Lore DC 14, blind
 gets: Under the old growth, a violet stencil: found with no roll by whoever scrapes that stretch, or by a Searcher before the weed is off. What it is, in secret.
 > Under the old growth, where the scraper bites, there is a stencil in violet paint.
 
-Stage Magic Lore or Kurose Lore: DC 14.
 crit: As a success, and the violet marks are a showman's: each marks a place where a crowd will gather.
 success: It is one of the violet marks that somebody has been leaving on walls where people wait: a tram stop in the city has one.
 fail: Old paint, under the weed.
@@ -46,11 +45,11 @@ critfail: A false lead: it is the wall gang's own mark, for a stretch already do
 
 ### Look · The split crate {#split-crate}
 room: the rocks
-check: Society DC 16, blind
+check: Society DC 16; Sailing Lore DC 14, blind
 gets: In the rocks, a split crate, empty but for a grey stain in its seams that smells of nothing. What it is, in secret.
 > In the rocks at the foot of the wall lies a split crate.
 
-Sailing Lore: DC 14. A Tug-Yard Hand knows the crate's make, and the Salt Dogs' chalk on it, with no roll. Opened, it goes to the stores with the job sheet, and nobody there knows what it was. Whoever keeps a stave of it, with the Salt Dogs' chalk mark on it, has evidence of a small kind, for the tug yard.
+A Tug-Yard Hand knows the crate's make, and the Salt Dogs' chalk on it, with no roll. Opened, it goes to the stores with the job sheet, and nobody there knows what it was. Whoever keeps a stave of it, with the Salt Dogs' chalk mark on it, has evidence of a small kind, for the tug yard.
 crit: As a success, and it is a tug's deck crate, of the kind lashed down and lost: it came off a boat, not over the wall.
 success: The chalk on its stave is the Salt Dogs' mark.
 fail: A smuggler's crate, washed up empty.
@@ -59,11 +58,11 @@ mark: A recruit kept a stave. [+kept-the-stave]
 
 ### Look · The sheen {#the-sheen}
 room: the waterline
-check: Nature DC 16, blind
+check: Nature DC 16; Fishing Lore DC 14, blind
 gets: On the water, a grey sheen that the gulls will not land on. What it is, in secret.
 > On the water lies a grey sheen. The gulls will not land on it.
 
-Fishing Lore: DC 14. Analyze Environment finds nothing wrong with the water or the air that anybody can measure.
+Analyze Environment finds nothing wrong with the water or the air that anybody can measure.
 crit: As a success, and the gulls keep off the air above it too, as they keep off the air under a hawk.
 success: It is not oil: gulls land on oil, and they will not land on this.
 fail: A sheen on the water, from a tug.
@@ -71,11 +70,11 @@ critfail: A false lead: it is fuel oil, and gulls hate the smell.
 
 ### Look · The survey marks {#survey-marks}
 room: the end pier
-check: Nature or Society DC 16, blind
+check: Nature or Society DC 16; Sailing Lore DC 14, blind
 gets: A column of survey marks cut into the end pier. What they mean, in secret.
 > Cut into the end pier is a column of survey marks. Each has a year beside it, and each is a hand's breadth lower than the last. The oldest is above your heads.
 
-Sailing Lore: DC 14. Whoever takes a rubbing of the marks has it to keep.
+Whoever takes a rubbing of the marks has it to keep.
 crit: As a success, and the sea round Kurose has not fallen in living memory: it is the pier that has risen, and the steps are even, so whatever lifts it has not stopped.
 success: Each mark was cut at the height of the sea in its year, and each is lower than the last.
 fail: Old marks, a hand's breadth apart.

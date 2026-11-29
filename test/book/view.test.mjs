@@ -148,3 +148,15 @@ test("closing can take the table to the next page, and the GM has a way back fro
   const hbs = readFileSync("module/blank-inheritance/templates/book/book.hbs", "utf8");
   assert.match(hbs, /\{\{#if awayFrom\}\}<button[^>]*data-action="backToScene"/);
 });
+
+// A check of several groups of ways, each at its own DC (her word, 2026-11-29: the whole group "choose from a list of skill
+// options"): the card names each group with its DC; a check of one group shows as it always did.
+test("a card names each group of a check's ways with its own DC", async () => {
+  const { parseCheck } = await import("../../module/blank-inheritance/scripts/core/book/parse.mjs");
+  const many = structuredClone(book);
+  many.scenes[1].levers[0].check = parseCheck("Crafting or Survival DC 15; Old Kurose Lore DC 13, blind");
+  const card = bookView(many, S.setReading(S.emptyBookState(), "b")).levers[0];
+  assert.deepEqual(card.check.parts, [{ label: "Crafting or Survival", dc: 15, first: true }, { label: "Old Kurose Lore", dc: 13, first: false }]);
+  const one = bookView(book, S.setReading(S.emptyBookState(), "b")).levers[0];
+  assert.deepEqual(one.check.parts, [{ label: "Perception", dc: 15, first: true }]);
+});

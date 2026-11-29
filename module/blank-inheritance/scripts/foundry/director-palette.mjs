@@ -34,7 +34,7 @@ import { cueScene, openDirectorPanel, pullEveryoneHere } from "./director-panel.
 import { openCharacterCard } from "./character-card.mjs";
 import { recordLogEntry } from "./session-log.mjs";
 import { postInlineCheck, rollCheck, rollInitiative, runSystemAction } from "./rolls.mjs";
-import { askForWay } from "./check-console.mjs";
+import { askForWay, rosterLores } from "./check-console.mjs";
 import { removeFromStage, summonToStage } from "./stage.mjs";
 import { openSceneCloseDialogue } from "./scene-close.mjs";
 import { toggleSoundDesk } from "./sound-desk.mjs";
@@ -239,8 +239,11 @@ function audioCommands() {
  */
 const ASKABLE_CHECKS = Object.freeze([PERCEPTION_SLUG, ...FALLBACK_SKILL_SLUGS, ...SAVE_SLUGS].map((slug) => ({ slug, label: labelForSlug(slug) })));
 
+/** The askable checks, and the Lores the players' own sheets carry (asked untrained of anyone without one). */
+const askableWithLores = () => [...ASKABLE_CHECKS, ...rosterLores().map((slug) => ({ slug, label: labelForSlug(slug) }))];
+
 function checkCommands() {
-  return ASKABLE_CHECKS.map(({ slug, label }, i) => ({
+  return askableWithLores().map(({ slug, label }, i) => ({
     id: `check.${slug}`,
     group: "check",
     order: i,
@@ -456,7 +459,7 @@ function logCommands() {
  */
 function quickCommands(query) {
   const picked = selection();
-  return parseQuickIntent(query, { skills: ASKABLE_CHECKS, hasSelection: picked.length > 0 }).map((intent) => ({
+  return parseQuickIntent(query, { skills: askableWithLores(), hasSelection: picked.length > 0 }).map((intent) => ({
     ...intent,
     run: async () => {
       switch (intent.kind) {

@@ -52,9 +52,9 @@ export const SKILL_ATTRIBUTES = Object.freeze({
 /** Perception and the three saves add an attribute too (Player Core): the check console's keys are tinted by them. */
 const DEFENCE_ATTRIBUTES = Object.freeze({ perception: "wis", fortitude: "con", reflex: "dex", will: "wis" });
 
-/** The attribute a skill, Perception or a save adds; null for anything else (a lore, which has its own selector). */
+/** The attribute a skill, Perception, a save or a Lore adds (every Lore is Intelligence, Player Core p. 200); null otherwise. */
 export function attributeOf(slug) {
-  return SKILL_ATTRIBUTES[slug] ?? DEFENCE_ATTRIBUTES[slug] ?? null;
+  return SKILL_ATTRIBUTES[slug] ?? DEFENCE_ATTRIBUTES[slug] ?? (/(^|-)lore($|-)/.test(String(slug ?? "")) ? "int" : null);
 }
 
 /** Slugs safe to interpolate into an `@Check[...]` enricher string. */

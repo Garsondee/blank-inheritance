@@ -539,6 +539,7 @@
       "GroupPerception": "Perception",
       "GroupSkills": "Skills",
       "GroupSaves": "Saves",
+      "GroupLore": "Lore",
       "LevelShort": "Lv",
       "DifficultyHint": "How hard this DC is for a party of this level: GM Core's DC for the level (15 at level 1) is standard; 2 under is easy, 5 under very easy, 10 under incredibly easy; 2 over is hard, 5 over very hard, 10 over incredibly hard.",
       "SameForEvery": "(the same for every way)",

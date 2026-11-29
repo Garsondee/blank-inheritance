@@ -419,7 +419,7 @@
               {{#if showTitle}}{{#if gets}}<p class="bi-lever__gets">{{{biProse gets}}}</p>{{/if}}{{/if}}
               <p class="bi-lever__line">
                 {{#if who}}<span class="bi-lever__with"><i class="fa-solid fa-user" aria-hidden="true"></i> {{who}}</span>{{/if}}
-                {{#if check}}<span class="bi-lever__checkmini"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{check.waysLabel}} <strong>DC {{check.dc}}</strong></span>{{/if}}
+                {{#if check}}<span class="bi-lever__checkmini"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{#each check.parts}}{{#unless first}}; {{/unless}}{{label}} <strong>DC {{dc}}</strong>{{/each}}</span>{{/if}}
                 {{#if options.length}}<span class="bi-lever__optmini"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> {{#if askEach}}Each answers{{else}}The group decides{{/if}}</span>{{/if}}
                 {{#if encounter}}<span class="bi-lever__checkmini"><i class="fa-solid fa-burst" aria-hidden="true"></i> One-way: makes the combat</span>{{/if}}
                 {{#if clockView}}<span class="bi-lever__checkmini"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> {{clockView.name}} {{clockView.current}} of {{clockView.limit}}</span>{{/if}}
@@ -477,7 +477,7 @@
 
             {{#if check}}
             <div class="bi-lever__check">
-              <span class="bi-lever__checkline"><span class="bi-lever__ways">{{check.waysLabel}}</span><span class="bi-lever__dc">DC {{check.dc}}</span></span>
+              {{#each check.parts}}<span class="bi-lever__checkline"><span class="bi-lever__ways">{{label}}</span><span class="bi-lever__dc">DC {{dc}}</span></span>{{/each}}
               {{#if checkOpen}}
                 <span class="bi-lever__status"><span class="bi-book__live-lamp" aria-hidden="true"></span> Check open on every screen</span>
               {{else}}

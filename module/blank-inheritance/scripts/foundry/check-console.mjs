@@ -34,6 +34,7 @@ import {
   consoleTagFrom,
   dcBandArcs,
   dcFor,
+  dcForRoller,
   dcDial,
   difficultyOf,
   emptyConsoleState,
@@ -58,6 +59,7 @@ import {
 } from "../core/check-console.mjs";
 import { waysInWords } from "../core/check-pill.mjs";
 import { FALLBACK_SKILL_SLUGS, PERCEPTION_SLUG, SAVE_SLUGS, attributeOf, labelForSlug } from "../core/skills.mjs";
+import { isLoreWay } from "../core/book/parse.mjs";
 import { anySkillCard, enricherFor, rollParamsFromEvent } from "../core/roll-intent.mjs";
 import { runnerRollOption } from "../core/runner-view.mjs";
 import { recordLogEntry } from "./session-log.mjs";
@@ -77,6 +79,45 @@ const WAY_GROUPS = Object.freeze([
   { key: "BLANKINHERITANCE.CheckConsole.GroupSkills", slugs: [...FALLBACK_SKILL_SLUGS] },
   { key: "BLANKINHERITANCE.CheckConsole.GroupSaves", slugs: [...SAVE_SLUGS] }
 ]);
+
+/**
+ * What `actor` rolls for a way: sf2e's own statistic, or, for a Lore they have not got, that Lore untrained. sf2e has no
+ * such fallback: its getStatistic finds a Lore only on a character who has the Lore item, and its inline @Check skips
+ * anyone else ("Skip rolling unknown statistic", sf2e.mjs). But anyone may Recall Knowledge with a Lore untrained (Player
+ * Core p. 200; GM Core: "use an appropriate Lore skill (usually at an untrained proficiency rank)"), so the console builds
+ * it exactly as sf2e builds a Lore (sf2e.mjs, CharacterPF2e's skills: Intelligence, the same domains), at rank 0. Her
+ * word, 2026-11-29: "There are special ways to integrate with the SF2E Lore system".
+ */
+export function statisticFor(actor, slug) {
+  const known = actor?.getStatistic?.(slug) ?? null;
+  if (known || !actor || !isLoreWay(slug)) return known;
+  const Statistic = Object.values(actor.skills ?? {}).find((s) => s?.constructor)?.constructor;
+  if (!Statistic) return null;
+  try {
+    return new Statistic(actor, {
+      slug,
+      label: wayLabel(slug),
+      rank: 0,
+      attribute: "int",
+      domains: [slug, "skill-check", "lore-skill-check", "int-skill-check", "all"],
+      lore: true,
+      check: { type: "skill-check" }
+    });
+  } catch (err) {
+    console.warn(`Blank Inheritance | Could not make ${slug} untrained for ${actor.name}:`, err);
+    return null;
+  }
+}
+
+/** The Lores the players' characters have, from their own sheets, for the GM's add-a-way list. */
+export function rosterLores() {
+  const slugs = new Set();
+  for (const id of checkRoster()) {
+    const actor = game.users.get(id)?.character;
+    for (const [slug, s] of Object.entries(actor?.skills ?? {})) if (s?.lore || isLoreWay(slug)) slugs.add(slug);
+  }
+  return [...slugs].sort();
+}
 
 /** More ways than this are posted to chat as one compact card (an any-skill check offers eighteen). */
 const CARD_FROM = 6;
@@ -425,7 +466,7 @@ export async function rollForCheck(session, slug, { actor = game.user?.character
     ui.notifications?.warn(game.i18n.localize("BLANKINHERITANCE.CheckConsole.NoCharacter"));
     return null;
   }
-  const statistic = actor.getStatistic?.(slug);
+  const statistic = statisticFor(actor, slug);
   if (!statistic) {
     ui.notifications?.warn(game.i18n.format("BLANKINHERITANCE.CheckConsole.NoSuchSkill", { skill: wayLabel(slug) }));
     return null;
@@ -433,9 +474,11 @@ export async function rollForCheck(session, slug, { actor = game.user?.character
   const params = rollParamsFromEvent(event, { showCheckDialogs: false, isGM: game.user?.isGM ?? false });
   const extraRollOptions = checkRollOptions(session, slug);
   if (session.blind) extraRollOptions.push("secret");
+  // a Lore's own DC only for a character who has it (core/check-console.mjs#dcForRoller, the Rules Agent's ruling)
+  const dc = dcForRoller(session, slug, { hasLore: !!actor.getStatistic?.(slug) });
   return statistic.roll({
     ...params,
-    dc: Number.isFinite(dcFor(session, slug)) ? { value: dcFor(session, slug) } : null,
+    dc: Number.isFinite(dc) ? { value: dc } : null,
     extraRollOptions
   });
 }
@@ -848,7 +891,8 @@ class CheckConsoleWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const note = byWay && shownWay ? resultFor(ctx, shownWay, "success").note : null;
 
     // The add-a-way dropdown: every way not yet offered, in its group.
-    const addGroups = WAY_GROUPS.map((group) => ({
+    // and the Lores the players' own sheets carry, so a Lore can be asked for by hand too
+    const addGroups = [...WAY_GROUPS, { key: "BLANKINHERITANCE.CheckConsole.GroupLore", slugs: rosterLores() }].map((group) => ({
       label: game.i18n.localize(group.key),
       options: group.slugs.filter((slug) => !session.skills.includes(slug)).map((slug) => ({ slug, label: wayLabel(slug) }))
     })).filter((group) => group.options.length);
@@ -1062,7 +1106,7 @@ class CheckPlayerWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const dcShown = session.showDc && !session.blind;
     const showsWayDcs = dcShown && hasWayDcs(session);
     const ways = session.skills.map((slug) => {
-      const statistic = actor?.getStatistic?.(slug) ?? null;
+      const statistic = statisticFor(actor, slug);
       const mod = Number(statistic?.mod ?? statistic?.check?.mod);
       const rank = Number(statistic?.rank) || 0;
       return {
@@ -1074,7 +1118,7 @@ class CheckPlayerWindow extends HandlebarsApplicationMixin(ApplicationV2) {
         // Tinted by the attribute it adds, as the deck's keys are (D063).
         attribute: attributeOf(slug),
         // Its own DC, said only when the check says its DC at all and the ways differ.
-        dc: showsWayDcs && Number.isFinite(dcFor(session, slug)) ? dcFor(session, slug) : null,
+        dc: showsWayDcs && Number.isFinite(dcForRoller(session, slug, { hasLore: !!actor?.getStatistic?.(slug) })) ? dcForRoller(session, slug, { hasLore: !!actor?.getStatistic?.(slug) }) : null,
         disabled: !asked || !statistic || Boolean(mine)
       };
     });

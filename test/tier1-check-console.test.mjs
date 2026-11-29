@@ -379,3 +379,19 @@ test("arriving no longer opens a player window on whatever check stands in the w
   assert.ok(body.includes("arriveAtCheckConsole();"), "the conversation's start goes through the arrival rules");
   assert.ok(!/\n  syncCheckConsoleWindows\(\);\n\}/.test(body), "not straight to the player's window");
 });
+
+// The Paizo Rules and Mechanics Agent's ruling, 2026-11-29: a Lore's easier DC is for a character who has that Lore; one
+// who lacks it rolls the Lore untrained at the check's base DC (GM Core p. 52).
+test("a Lore's own DC is for whoever has the Lore; without it, the untrained Lore meets the check's base DC", async () => {
+  const { dcForRoller, newSession } = await import("../module/blank-inheritance/scripts/core/check-console.mjs");
+  const s = newSession({ id: "h", skills: ["medicine", "hospital-lore"], dc: 15, wayDcs: { "hospital-lore": 13 } });
+  assert.equal(dcForRoller(s, "hospital-lore", { hasLore: true }), 13, "with Hospital Lore: its own DC");
+  assert.equal(dcForRoller(s, "hospital-lore", { hasLore: false }), 15, "without it: Medicine's DC, no free -2");
+  assert.equal(dcForRoller(s, "medicine", { hasLore: false }), 15);
+  // several non-Lore ways at different DCs: the lowest of them
+  const two = newSession({ id: "t", skills: ["society", "crafting", "kurose-lore"], dc: 16, wayDcs: { crafting: 15, "kurose-lore": 13 } });
+  assert.equal(dcForRoller(two, "kurose-lore", { hasLore: false }), 15);
+  // a check that offers only a Lore: its own DC, untrained or not (GM Core p. 15)
+  const only = newSession({ id: "o", skills: ["sailing-lore"], dc: 14 });
+  assert.equal(dcForRoller(only, "sailing-lore", { hasLore: false }), 14);
+});
