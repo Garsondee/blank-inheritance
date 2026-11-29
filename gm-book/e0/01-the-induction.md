@@ -8,7 +8,7 @@ where: Out of character, over the landing scene, From Up Here.
 backdrop: lobby
 ---
 
-The point: Session 0, out of character, with nothing rolled: the six players hear the terms of the game, make their recruits in the terminal, answer four questions about them, and each goes home with a letter.
+The point: Session 0, out of character, with nothing rolled: the six players hear the terms of the game, make their recruits by filling in the intake forms, answer four questions about them, and each goes home with a letter.
 
 ## Open
 Read the page for the players to the whole table first, before anybody makes a recruit. Each player keeps a copy. About twenty minutes.
@@ -29,24 +29,24 @@ Read the page for the players to the whole table first, before anybody makes a r
 
 Take any questions on the terms, then read on: the rest is about their recruits. The page says nothing of gear or the machines, which are told when they arrive; the players hear what liberty gets them, with the kit money and promotion, just before their first liberty, on the first night (the Liberty handout, in Episode One).
 
-> Who you can be. Any people in the books, the made peoples too, like the android, and the mitflits of Kurose's hills. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do seven Lore skills of the city's own.
+> Who you can be. Any people in the books, the made peoples too, like the android, and the mitflits of Kurose's hills. Ten backgrounds are Kurose's own, marked on the forms, and each pays off in the story. So do seven Lore skills of the city's own.
 >
 > A secret, if yours has one. If your recruit is hiding who they are, you choose their tell, and no roll by another player will ever reveal it. When the others find out, if ever, is yours to decide.
 >
 > Your recruit's hope and fear. The GM will ask what your recruit hopes for here and what they fear, and will ask again at each new level.
 
-Then the evening runs: the recruits made in the terminal (ninety minutes to two hours), the four questions round the table (twenty minutes), and the letters (ten minutes).
+Then the evening runs: the recruits made on the forms (ninety minutes to two hours), the four questions round the table (twenty minutes), and the letters (ten minutes).
 
 ### Then say
-- Now each of you makes a recruit, in the terminal. Ten backgrounds are the city's own, and they are marked.
+- Now each of you makes a recruit, by filling in the forms. Ten backgrounds are the city's own, and they are marked.
 - Ask me about anything on the page while you build.
 - When everyone has a recruit, I will ask each of you four things about them.
 - At the end of the evening, each of you gets a letter.
 
 ## Levers
 ### Do · Make the recruits {#make-the-recruits}
-gets: A recruit each, made in the terminal: their people, their background, its Lore and feat, and 150 credits of their own things.
-Ninety minutes to two hours. Your two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books', or a mitflit, which the terminal offers like any other people (D182): built from the adventure's own mitflit ancestry (MITFLIT-ANCESTRY.md), and the scenes that carry one in the intake bend for them (the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone). A mitflit is no people of the Pathfinder books, yet one of Golarion's own, whom the city knows and treats as vermin: a mitflit recruit walks as themselves and hides nothing, so the terms for a hidden recruit are not theirs. A mitflit recruit was never sent for, because the call-up has never sent for a mitflit: they walked into the Intake Office and asked to be called, and their letter came like everybody else's. The island answers to the Council's law, under which a mitflit is a person, so it could not refuse them. It turns Nozomi's question round for them: not why they stayed, but why they came. A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The terminal does not yet give the ten backgrounds below as working sf2e items: until it does, put a recruit's background on their sheet by hand, its two boosts, its skill and Lore, and its feat.
+gets: A recruit each, made on the forms: their people, their background, its Lore and feat, and 150 credits of their own things.
+Ninety minutes to two hours. Your two new players have your help with the forms, and nobody needs to know the rules to finish a recruit. Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books', or a mitflit, which the forms offer like any other people (D182): built from the adventure's own mitflit ancestry (MITFLIT-ANCESTRY.md), and the scenes that carry one in the intake bend for them (the marker in full, the city's treatment, Evangeline and Pip seeing one of their own, and the Starstone). A mitflit is no people of the Pathfinder books, yet one of Golarion's own, whom the city knows and treats as vermin: a mitflit recruit walks as themselves and hides nothing, so the terms for a hidden recruit are not theirs. A mitflit recruit was never sent for, because the call-up has never sent for a mitflit: they walked into the Intake Office and asked to be called, and their letter came like everybody else's. The island answers to the Council's law, under which a mitflit is a person, so it could not refuse them. It turns Nozomi's question round for them: not why they stayed, but why they came. A Fish-Market Family recruit starts with 170 credits, from Bargain Hunter. The forms do not yet give the ten backgrounds below as working sf2e items: until it does, put a recruit's background on their sheet by hand, its two boosts, its skill and Lore, and its feat.
 
 ### Look · The ten backgrounds {#the-backgrounds}
 gets: What each of Kurose's own backgrounds pays, which its recruit knows with no roll, wherever it falls in Book One.
@@ -109,8 +109,8 @@ Give it once you have read it out, at the start of the evening.
 
 ## If they
 - ask why the date moved: The Intake Office's counter in the city says "operational requirements", and nothing else. A family with a cousin on the island has heard that a pilot walked out, never who. Nobody official says why the date was brought forward.
-- ask about anything the page leaves out: Nothing on the page or in the terminal says anything of the marker, the screen or the machines under the tarpaulin: each is met in its own scene. Gear, kit money, promotion and liberty are told just before their first liberty, on the first night.
-- want a people the terminal does not have: An automaton or a poppet can be built for Foundry, faithful to Pathfinder's own, if the player asked a week before Session 0; otherwise, any of sf2e's 51.
+- ask about anything the page leaves out: Nothing on the page or on the forms says anything of the marker, the screen or the machines under the tarpaulin: each is met in its own scene. Gear, kit money, promotion and liberty are told just before their first liberty, on the first night.
+- want a people the forms do not offer: An automaton or a poppet can be built for Foundry, faithful to Pathfinder's own, if the player asked a week before Session 0; otherwise, any of sf2e's 51.
 - name somebody their recruit knows: The recruit knows that person's public face, and nothing the person keeps behind it: a glamour, a second trade, a name used on the island. If it is one of the people of Book One, that person knows the recruit back at their first meeting, and greets them as an acquaintance would. Write it in the record of the six.
 - tie two recruits together: Siblings, neighbours, a debt, an old quarrel: let them. It goes in the record, and the two arrive by the same road.
 - say their recruit nearly ran: That is a good answer. Ask what stopped them, and write that down instead.
@@ -134,7 +134,7 @@ becomes: That recruit is finished with you before Episode One, with the same fou
 told: Those of you with a letter report on Moonday next; the rest will have theirs before then.
 
 ## Notes
-Kept back: the marker, the screen and the machines under the tarpaulin. Nothing on the page or in the terminal says anything of them, since each is met in its own scene, and the marker is told only in Book Two.
+Kept back: the marker, the screen and the machines under the tarpaulin. Nothing on the page or on the forms says anything of them, since each is met in its own scene, and the marker is told only in Book Two.
 
 Nothing is rolled tonight. Hero points start at one each on the first evening of play; standing, attitudes and liberty begin in Episode One.
 

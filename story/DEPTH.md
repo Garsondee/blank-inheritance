@@ -3202,7 +3202,7 @@ Pathfinder books walk as themselves. A recruit of a people of the Starfinder boo
 glamour in the city, and on the island, where a glamour wears thin, by plainer means, with a scarf, gloves, or a
 story told often enough. Like every hidden person in Kurose they have a tell, and the player chooses it. When the
 others find out, if they ever do, is that player's choice alone (Rule · A hidden recruit's tell). A recruit may
-also be of a made people (Rule · A made recruit), or a mitflit, which the terminal offers like any other people
+also be of a made people (Rule · A made recruit), or a mitflit, which the intake forms offer like any other people
 (D182). A mitflit is the one exception to that line between the books: no Pathfinder book makes it a people a
 player can choose, yet it is one of Golarion's own peoples, whom the city knows and treats as vermin, so a mitflit
 recruit walks as themselves, and hides nothing (D191).
@@ -3222,7 +3222,7 @@ mother's line it was born with. A mitflit recruit is built from the ancestry in 
 scenes that carry one in the intake bend for them: the marker in full, the city's treatment, Evangeline and Pip
 seeing one of their own, and the Starstone (D182).)
 
-**The backgrounds.** Ten backgrounds are Kurose's own. The terminal offers them first and marks them as the
+**The backgrounds.** Ten backgrounds are Kurose's own. The intake forms offer them first and mark them as the
 adventure's own, and each pays off somewhere in Book One (Rule · The adventure's own backgrounds). The rest of
 SF2E's backgrounds are there too, except those that belong to Paizo's own stories, and the everyday ones are
 reskinned to Kurose.
@@ -3240,7 +3240,7 @@ reskinned to Kurose.
 | **Behind the Curtain** | Grew up around the Paper Lantern, where the glamours come off | O-Riku's curtain; the hidden neighbours, and their tells |
 | **Back-Street Showman** | Worked the illusion shows that nobody admits to going to | A back-street show; Kiri's card, and her show |
 
-(Each of the ten, and each of the adventure's own Lore skills, is explained in the terminal, with a payoff in the
+(Each of the ten, and each of the adventure's own Lore skills, is explained on the forms, with a payoff in the
 plot that is worth having (D150).)
 
 **Round the table.** Once the recruits are made, ask each player four things, and write the answers down.
@@ -3298,9 +3298,9 @@ Nobody chose them: the letters went out before anybody had their blood. They dre
 luck (D96). What the marker is good for comes at the end of this Book. What it means comes in Book Two, when a
 crowd of mitflits greets them as family, and greets a good many of their neighbours the same way.)
 
-**To run it.** One evening, about three hours: the page (twenty minutes), the recruits made in the terminal
+**To run it.** One evening, about three hours: the page (twenty minutes), the recruits made on the intake forms
 (ninety minutes to two hours), the questions round the table (twenty minutes), and the letters (ten minutes). Your
-two new players have your help at the terminal, and nobody needs to know the rules to finish a recruit.
+two new players have your help with the forms, and nobody needs to know the rules to finish a recruit.
 
 (The week after. The Induction comes a week before the first evening of play (C113). In that week you read the
 record of the six, and bend the opening scenes to the six who were made: their backgrounds' payoffs, the people
@@ -3313,9 +3313,8 @@ week is spent choosing, and not writing.)
   with their tell, or made), their background, their road in, who is home, their hope and fear, why they report,
   whom they already know, and any tie between two of them. And for you alone, afterwards: the six classes read
   against each other (support that stacks, jobs that two players both do, what a telepath does to an intrigue).
-- **Kept back.** The marker, the screen and the machines under the tarpaulin: nothing on the page or in the
-  terminal says anything of them, since each is met in its own scene and the marker is told only in Book Two
-  (S-marker).
+- **Kept back.** The marker, the screen and the machines under the tarpaulin: nothing on the page or on the forms
+  says anything of them, since each is met in its own scene and the marker is told only in Book Two (S-marker).
 
 **The mechanics.** An arrival · level 1 · six players
 
@@ -4027,7 +4026,7 @@ words:
   scene that helps you: a rope where you need one, say, or a door that happens to be open. What it buys is always
   worked out between you and the GM.
 - **Who you can be.** Any people in the books, the made peoples too, like the android, and the mitflits of
-  Kurose's hills. Ten backgrounds are Kurose's own, marked in the terminal, and each pays off in the story. So do
+  Kurose's hills. Ten backgrounds are Kurose's own, marked on the forms, and each pays off in the story. So do
   seven Lore skills of the city's own.
 - **A secret, if yours has one.** If your recruit is hiding who they are, you choose their tell, and no roll by
   another player will ever reveal it. When the others find out, if ever, is yours to decide.
@@ -4071,8 +4070,8 @@ anybody chooses where to go, with a copy for each player. Its words:
 
 **Rule · Promotion.** D149 and D156, in credits, from GM Core's treasure and starting wealth by level.
 
-- **At the Induction.** Each recruit has 150 credits, GM Core's starting wealth for level 1, spent in the terminal
-  on what they bring from home. A Fish-Market Family recruit has 170, from Bargain Hunter.
+- **At the Induction.** Each recruit has 150 credits, GM Core's starting wealth for level 1, spent, as they fill
+  in the intake forms, on what they bring from home. A Fish-Market Family recruit has 170, from Bargain Hunter.
 - **At Kit Issue.** The Directorate issues each recruit about 440 credits of kit: one player's share of GM Core's
   treasure for level 1 (1,750 credits for four). Section Nine is last in the queue, so each player picks from what
   is left on the docket: commercial grade and second-hand, every kind of thing still there, never the best of it.
@@ -4136,11 +4135,11 @@ anybody chooses where to go, with a copy for each player. Its words:
 - **Which peoples are made.** The android, the leshy, and an automaton or a poppet if one is built: any people the
   books say was built or grown rather than born. A people that was born and changed afterwards keeps the mother's
   line it was born with.
-- **In the terminal.** Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder
-  books'. The automaton and the poppet are not among them (both are Pathfinder's); either can be built for Foundry
-  on request, faithful to Pathfinder's own published ancestry, if the player asks the GM a week before the
-  Induction. The android, sf2e's own made people, has SF2E's Constructed feature (a +1 circumstance bonus to saves
-  against disease, poison and radiation), and otherwise plays as anybody does.
+- **On the forms.** Any of the 51 peoples that sf2e has, the Pathfinder books' as well as the Starfinder books'.
+  The automaton and the poppet are not among them (both are Pathfinder's); either can be built for Foundry on
+  request, faithful to Pathfinder's own published ancestry, if the player asks the GM a week before the Induction.
+  The android, sf2e's own made people, has SF2E's Constructed feature (a +1 circumstance bonus to saves against
+  disease, poison and radiation), and otherwise plays as anybody does.
 - **The marker screen.** At Intake Medicals it is not a check: a made recruit tests clean (D160), and the doctor's
   result is the story's.
 - **The machines.** Through Book One a made recruit picks a Frame or a vehicle at the live-fire exercise and plays
@@ -4187,11 +4186,11 @@ in at least one background's pair.
 | Behind the Curtain | Dexterity or Charisma, and one free | Deception | Glamour Lore | Favored Disguise | Knows a hidden neighbour's tell when they see it, without a roll, but never another recruit's (Rule · A hidden recruit's tell); the Paper Lantern's people meet them one step warmer |
 | Back-Street Showman | Charisma or Intelligence, and one free | Performance | Stage Magic Lore | Fascinating Performance | Knows the back-street shows and their people: gets in, and backstage, with no roll; Kiri's card and her show mean to them what those scenes say they mean |
 
-**Rule · Kurose's own Lore.** D150. Seven Lore skills are this adventure's own, offered on the page and in the
-terminal: Kurose Lore (the city as a whole, and the one to take where an sf2e background offers the Lore of one
-city), Tramway Lore, Temple Hill Lore, Hospital Lore, Old Kurose Lore, Glamour Lore and Stage Magic Lore. Each is
-as narrow as GM Core asks a Lore to be (pg. 52). The others the backgrounds use (Mercenary, Fishing, Sailing and
-Legal Lore) are ordinary ones.
+**Rule · Kurose's own Lore.** D150. Seven Lore skills are this adventure's own, offered on the page and on the
+intake forms: Kurose Lore (the city as a whole, and the one to take where an sf2e background offers the Lore of
+one city), Tramway Lore, Temple Hill Lore, Hospital Lore, Old Kurose Lore, Glamour Lore and Stage Magic Lore. Each
+is as narrow as GM Core asks a Lore to be (pg. 52). The others the backgrounds use (Mercenary, Fishing, Sailing
+and Legal Lore) are ordinary ones.
 
 - **What a Lore pays.** A Recall Knowledge check on its own subject is easy or very easy for the recruit who has
   it (GM Core pg. 52), and a later scene's card may give it a Knows.
