@@ -11,7 +11,7 @@
  */
 
 import { NS } from "./scene-data.mjs";
-import { diceOf, sightOf, naturalOf } from "../core/dice/read.mjs";
+import { diceOf, sightOf, naturalOf, storyOf, storyLines } from "../core/dice/read.mjs";
 import { planThrow, hashString, DICE, floorOf } from "../core/dice/throw.mjs";
 import { whyNot, capDice, needsPlate, reactionsOf, MOODS, stageCanThrow, messageAge } from "../core/dice/decide.mjs";
 import { SHAPES } from "../core/dice/solids.mjs";
@@ -160,7 +160,15 @@ export class DiceDirector {
         scene, camera, size: DICE.size * s.size, finish: s.finish,
         font: s.numerals === "signika" ? "Signika" : DICE_FONT, onEvent: (e) => this.#event(e)
       });
-      if (b?.name === "three" && b.scene && b.camera) this.layer = make(b.scene, b.camera);
+      if (b?.name === "three" && b.scene && b.camera) {
+        this.layer = make(b.scene, b.camera);
+        // the dice's shaders compiled ahead, while the stage is idle, never in the frame the first dice appear (the flicker)
+        const layer = this.layer;
+        setTimeout(() => {
+          if (this.layer !== layer || !b.renderer) return;
+          try { Promise.resolve(b.renderer.compileAsync?.(layer.warm(), b.camera, b.scene)).catch(() => {}); } catch { /* built at the first throw instead */ }
+        }, 1500);
+      }
       // the plain stage: a 3D picture of its own for the dice, made when the first roll asks for it (render/three/dice-stage.mjs)
       else if (b?.name === "flat" && this.plainWanted && b.element && hasWebGL()) {
         try {
@@ -248,7 +256,9 @@ export class DiceDirector {
   async throwMessage(message, d) {
     await this.throw({
       id: message.id, dice: d.dice, total: d.total, from: d.choice?.from ?? null, mood: d.choice?.mood ?? null,
-      look: d.sight.look, read: d.sight.read, natural: d.natural
+      look: d.sight.look, read: d.sight.read, natural: d.natural,
+      // how the total was reached, and against what, as SF2E's table settings let this screen see it
+      story: storyOf({ roll: d.rolls?.[0], flags: message.flags ?? {}, viewerIsGM: !!game.user?.isGM, metagame: game.sf2e?.settings?.metagame ?? game.pf2e?.settings?.metagame ?? {} })
     });
   }
 
@@ -256,7 +266,7 @@ export class DiceDirector {
    * Throw dice whose numbers are known (from a message, or handed in through api.dice.throw):
    * { id, dice: [{ shape, face?, label, result, kept?, show? }], total?, from?, mood?, look?, read? }.
    */
-  async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true }) {
+  async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true, story = null }) {
     await loadFont();
     this.plainWanted = true;                 // a roll has come: the plain stage, if that is what this screen shows, makes its dice picture now
     const layer = this.#layerNow();
@@ -268,9 +278,12 @@ export class DiceDirector {
     const floor = floorOf(stage.rig, stage.opts.limits);
     const fromCard = this.#fromCard({ from });
     const s = diceSettings();
-    const plan = planThrow(dice.map((x) => ({ shape: x.shape, label: x.label })), { limits: floor, cards, fromX: fromCard?.puppet.restX, size: DICE.size * s.size }, hashString(id));
+    // where the dice of the rolls still out lie, so this one lands clear of them (its dice and its numbers never on theirs)
+    const avoid = (this.layer?.rolls ?? []).filter((r) => r.id !== id && r.end !== -1).flatMap((r) => r.plan.dice.map((d) => ({ X: d.path[d.rest * 7], Z: d.path[d.rest * 7 + 2] })));
+    const plan = planThrow(dice.map((x) => ({ shape: x.shape, label: x.label })), { limits: floor, cards, avoid, size: DICE.size * s.size }, hashString(id));
     const band = fromCard?.person?.colour ?? null;
-    const plate = read && needsPlate(dice, total);
+    const lines = read ? storyLines(story ?? {}) : { sum: null, against: null };
+    const plate = read && Number.isFinite(total) && (needsPlate(dice, total) || !!lines.sum || !!lines.against);
     const now = this.now();
     // calm: no tumble and no knocks; the dice are simply there, at rest, and rise (dice.md §11)
     const t0 = calmNow() ? now - plan.settle : now + DICE.lead;
@@ -278,7 +291,8 @@ export class DiceDirector {
     const shown = {
       id, plan, t0, front: floor.z[1], spanX: [floor.x[0] + w * 0.18, floor.x[1] - w * 0.18],
       dice: dice.map((x, i) => ({ style: x.face ?? "plain", look, read, kept: x.kept !== false, band, modifier: i === 0 && plate })),
-      total: plate ? total : null
+      total: plate ? total : null,
+      lines: plate ? lines : null
     };
     into.add(shown);
     const near = [...stage.cards.values()].filter((c) => c.person?.pc && c.id !== fromCard?.id && c.holder === null).map((c) => c.id);

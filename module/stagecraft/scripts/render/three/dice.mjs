@@ -10,8 +10,9 @@
  */
 
 import * as THREE from "three";
-import { solid, cross, dot, sub, unit, scale } from "../../core/dice/solids.mjs";
-import { poseAt } from "../../core/dice/throw.mjs";
+import { solid, cross, dot, sub, unit, scale, SHAPES } from "../../core/dice/solids.mjs";
+import { poseAt, placeRow } from "../../core/dice/throw.mjs";
+import { plateRows } from "../../core/dice/read.mjs";
 
 export const DICE_FONT = "Stagecraft Dice";
 const CELL = 256;
@@ -224,17 +225,42 @@ function shadowTexture() {
   return new THREE.CanvasTexture(c);
 }
 
-function plateTexture(text) {
-  const c = document.createElement("canvas"); c.width = 320; c.height = 128;
+/** The colour each degree of success is written in: critical success gold, success green, failure amber, critical failure red. */
+const DEGREE_INK = Object.freeze({ "Critical Success": "#ffd76a", Success: "#a6e886", Failure: "#efa864", "Critical Failure": "#ff7a6b" });
+
+/**
+ * The total's plate: the total large, and under it how it was reached (`lines.sum`) and what it was against, with its degree
+ * of success in that degree's colour (`lines.against`). Ingram, 2026-11-29: "the more information about how we reached the
+ * end result of the roll the better".
+ */
+function plateTexture(text, lines = null) {
+  // the lines first, to know how tall the plate is: broken onto more lines rather than shrunk under the floor (read.mjs)
+  const probe = document.createElement("canvas").getContext("2d");
+  const rows = plateRows(lines ?? {}, (str, px, weight) => { probe.font = `${weight} ${px}px "Signika", sans-serif`; return probe.measureText(str).width; });
+  const heights = rows.map((row) => Math.round(row.px * 1.42));
+  const c = document.createElement("canvas"); c.width = 320; c.height = 128 + heights.reduce((a, b) => a + b, 0);
   const x = c.getContext("2d");
   const r = 22;
-  x.beginPath(); x.roundRect(6, 10, 308, 108, r);
+  x.beginPath(); x.roundRect(6, 10, 308, c.height - 20, r);
   const g = x.createLinearGradient(0, 10, 0, 118); g.addColorStop(0, "#1d1610"); g.addColorStop(1, "#0d0906");
   x.fillStyle = g; x.fill();
   x.lineWidth = 4; x.strokeStyle = "#c99a45"; x.stroke();
   x.font = `700 76px "${DICE_FONT}", serif`; x.textAlign = "center"; x.textBaseline = "middle";
   const ink = x.createLinearGradient(0, 30, 0, 100); ink.addColorStop(0, "#fbe3a0"); ink.addColorStop(1, "#b8862f");
   x.fillStyle = ink; x.fillText(text, 160, 68);
+  // each row centred, its parts side by side: the degree of success in its own colour
+  x.textAlign = "left";
+  let top = 128;
+  rows.forEach((row, i) => {
+    x.font = `${row.weight} ${row.px}px "Signika", sans-serif`;
+    let left = 160 - row.parts.reduce((n, p) => n + x.measureText(p.text).width, 0) / 2;
+    for (const p of row.parts) {
+      x.fillStyle = p.ink === "plain" ? "#e9dcc0" : DEGREE_INK[p.ink] ?? "#e9dcc0";
+      x.fillText(p.text, left, top + heights[i] / 2 - 14);
+      left += x.measureText(p.text).width;
+    }
+    top += heights[i];
+  });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
   return t;
 }
@@ -309,21 +335,33 @@ export class DiceLayer {
   }
 
   /**
+   * Build the dice a table throws most (every shape, read, in the solid and the GM's ethereal look) before any is thrown, so
+   * their shaders can be compiled while the stage is idle. Built at the first throw instead, they were compiled in the very
+   * frame the dice appeared, and on a graphics card the cards flickered for a few frames (Ingram, 2026-11-29: "as soon as
+   * the dice appear and are only a few frames"). Returns the group to compile.
+   */
+  warm() {
+    for (const shape of SHAPES) for (const look of ["solid", "ethereal"]) this.#mesh(shape, "plain", look, true);
+    return this.group;
+  }
+
+  /**
    * A roll to show. `plan` is core/dice/throw.mjs#planThrow's; `t0` the shared clock's seconds when the throw starts;
    * `dice[i]` says, for plan.dice[i]: `{ style, look: "solid" | "ethereal", read, kept, band: "#rrggbb" | null }`.
    */
-  add({ id, plan, t0, dice, total = null, front = null, spanX = null }) {
+  add({ id, plan, t0, dice, total = null, lines = null, front = null, spanX = null }) {
     this.rolls = this.rolls.filter((r) => r.id !== id);
     const hasD20 = plan.dice.some((d) => d.shape === "d20");
     const rise = plan.settle + REVEAL.beat;
     const roll = {
-      id, plan, t0, dice, total, front, spanX,
+      id, plan, t0, dice, total, lines, front, spanX,
       rise, upAt: rise + REVEAL.rise, awayAt: rise + REVEAL.rise + (hasD20 ? REVEAL.holdD20 : REVEAL.hold),
       hitsDone: plan.dice.map(() => 0), told: new Set(), plate: null
     };
     roll.end = roll.awayAt + REVEAL.away;
     if (total !== null && (plan.dice.length > 1 || dice.some((d) => d.modifier))) {
-      roll.plate = new THREE.Sprite(new THREE.SpriteMaterial({ map: plateTexture(String(total)), transparent: true, depthWrite: false }));
+      roll.plate = new THREE.Sprite(new THREE.SpriteMaterial({ map: plateTexture(String(total), lines), transparent: true, depthWrite: false }));
+      roll.plateAspect = roll.plate.material.map.image.height / roll.plate.material.map.image.width;
       roll.plate.visible = false;
       roll.plate.renderOrder = 46;
       this.group.add(roll.plate);
@@ -374,16 +412,33 @@ export class DiceLayer {
       const perUnit = Math.abs(tmpA.set(centre[0], this.size * 3 + 100, centre[2]).project(cam).y - tmpB.set(centre[0], this.size * 3, centre[2]).project(cam).y) / 200;
       const want = n <= 6 ? 0.12 : n <= 12 ? 0.085 : 0.055;
       const spanW = Number.isFinite(r.spanX?.[0]) ? r.spanX[1] - r.spanX[0] : Infinity;
-      const grow = Math.max(1.35, Math.min(perUnit > 0 ? want / (perUnit * this.size) : 2.1, 7, spanW / (perRow * this.size * 1.12)));
-      const gap = this.size * 1.12 * grow;
-      const rowY = Math.max(this.size * 3.2, this.size * grow * 0.75 + this.size);
+      const fitted = Math.max(1.35, Math.min(perUnit > 0 ? want / (perUnit * this.size) : 2.1, 7, spanW / (perRow * this.size * 1.12)));
       // across the middle of this screen's own view, which the party's rack at the sides leaves clear (found in Foundry,
       // 2026-11-21: risen over where they had come to rest, on a player's wide view they stood behind the rack's cards)
-      const n0 = tmpA.set(0, rowY, centre[2]).project(cam).x;
-      const n1 = tmpB.set(100, rowY, centre[2]).project(cam).x;
-      if (Math.abs(n1 - n0) > 1e-6) centre[0] = (-n0 * 100) / (n1 - n0);
-      const half = (n <= 10 ? n : 10) * gap * 0.5;
-      if (Number.isFinite(r.spanX?.[0])) centre[0] = Math.min(r.spanX[1] - half, Math.max(r.spanX[0] + half, centre[0]));
+      const rowY0 = Math.max(this.size * 3.2, this.size * fitted * 0.75 + this.size);
+      const n0 = tmpA.set(0, rowY0, centre[2]).project(cam).x;
+      const n1 = tmpB.set(100, rowY0, centre[2]).project(cam).x;
+      const mid = Math.abs(n1 - n0) > 1e-6 ? (-n0 * 100) / (n1 - n0) : centre[0];
+      // a row is as wide as the wider of its dice and its plate (for one or two dice, the plate)
+      const widthAt = (g) => Math.max(perRow * this.size * 1.12 * g, r.plate ? this.size * 2.6 * Math.max(1, g / 2.1) : 0);
+      const span = Number.isFinite(r.spanX?.[0]) ? r.spanX : null;
+      // each roll's row has a place of its own across the view, clear of the rows still showing, so two rolls' dice and numbers
+      // never lie on each other (Ingram, 2026-11-29: "they completely overlap each other in the dice and the result space"):
+      // chosen as its dice rise and kept as a step from the view's middle, so it moves with the view but never onto another
+      // (a row stacked above ran off the top of the view; one pushed aside by a lane's width was pulled back onto the first by
+      // the rack's margin, both found in the rig)
+      if (!r.place && t > r.rise) {
+        const taken = this.rolls
+          .filter((x) => x !== r && x.place && now - x.t0 < x.awayAt + REVEAL.away)
+          .map((x) => ({ x: mid + x.place.dx, w: x.place.w }));
+        const at = placeRow(widthAt(fitted), taken, mid, span, this.size * fitted * 0.25);
+        r.place = { dx: at.x - mid, k: at.k, w: widthAt(Math.max(1.35, fitted * at.k)) };
+      }
+      const grow = Math.max(1.35, fitted * (r.place?.k ?? 1));
+      const gap = this.size * 1.12 * grow;
+      const rowY = Math.max(this.size * 3.2, this.size * grow * 0.75 + this.size);
+      centre[0] = mid + (r.place?.dx ?? 0);
+      if (span) { const hw = widthAt(grow) / 2; centre[0] = Math.min(span[1] - hw, Math.max(span[0] + hw, centre[0])); }
       let slot = 0;
       for (let i = 0; i < P.dice.length; i++) {
         const d = P.dice[i];
@@ -437,8 +492,11 @@ export class DiceLayer {
         if (shown) {
           const fade = t > r.awayAt ? 1 - ease((t - r.awayAt) / REVEAL.away) : ease((t - r.upAt) / 0.3);
           const pk = Math.max(1, grow / 2.1);
-          r.plate.position.set(centre[0], rowY + (rows - 1) * gap + this.size * grow * 0.6 + this.size * 0.6 * pk, centre[2]);
-          r.plate.scale.set(this.size * 2.6 * pk, this.size * 1.04 * pk, 1);
+          // its foot where the old plate's was, so its added lines rise above the dice rather than hang over them
+          const extra = (this.size * 2.6 * pk * (r.plateAspect ?? 0.4) - this.size * 1.04 * pk) / 2;
+          r.plate.position.set(centre[0], rowY + (rows - 1) * gap + this.size * grow * 0.6 + this.size * 0.6 * pk + extra, centre[2]);
+          // as wide as before; taller by the lines under the total (how it was reached, the DC and the degree)
+          r.plate.scale.set(this.size * 2.6 * pk, this.size * 2.6 * pk * (r.plateAspect ?? 0.4), 1);
           r.plate.material.opacity = fade;
         }
       }

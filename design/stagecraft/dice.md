@@ -77,8 +77,14 @@ they are in the scene, that's the important bit."* So there is no zone to stage 
 - **Onto the stage's own floor, among the cards.** A throw aims at the middle of where the cards on the stage are
   standing (the spread of their places on the floor), and lands on the floor round them; a stage with nobody on it aims
   at the middle of the floor, a little in from the front.
-- **Thrown in from the roller's side**: from the front edge, nearer the left when the roller's card stands left, so the
-  throw itself says who rolled. A roll with no card behind it comes in from the middle.
+- **Thrown as a group from above, from a point of its own** (her word, 2026-11-29: *"thrown as a group from a random
+  point into the scene from above"*). Every roll used to come in from the same place at the front. Now each roll's dice
+  start together, a die's width or so apart, high above the floor and behind its front edge, at a point across the
+  stage drawn from the message's seed: different for each roll, and the same on every screen (`core/dice/throw.mjs`,
+  `entryOf`). The roller's side no longer picks the point.
+- **Clear of the dice still lying** (her word, the same day: a second roll *"completely overlap[ped]"* the first). The
+  throw aims at the clearest of nine spots across the stage, the one farthest from the dice of rolls still showing
+  (`aimClear`), so a roll thrown straight after another comes to rest beside it, not on it.
 - **It stays on the floor.** The fence of §6 is the floor's own limits, the same limits a card is kept within. A die
   that would come to rest off them is thrown again in the simulation, with the next seed, until it rests on them (§5);
   nobody ever sees the misses.
@@ -170,8 +176,24 @@ Once all the dice of a roll are at rest (the last one stops):
    that its top face looks straight at *this screen's camera*, the number upright. Each screen's view is its own (they
    pan and zoom freely, `API.md`), so the turn is each screen's own; it is the only part of the throw that is not shared.
 3. **The hold** (2.2 s, a d20 2.8 s; a player can lengthen it): the numbers face the table. A dropped die (§1) sinks back
-   after 0.6 s, dimmed. The roll's total, Foundry's `roll.total`, appears on a small brass-edged plate beneath them when
-   the roll has a modifier or more than one die.
+   after 0.6 s, dimmed. The roll's total, Foundry's `roll.total`, appears on a small brass-edged plate above them when
+   the roll has a modifier, more than one die, or a DC.
+   - **How the total was reached** (her word, 2026-11-29: *"the more information about how we reached the end result of
+     the roll the better … the degrees of success when rolling against a DC too"*). Under the total, the plate shows
+     the sum as SF2E builds it: the die's own number, then each modifier that counts, by name, as its chat card lists
+     them ("13 + 7 Athletics − 2 Frightened"). A roll that is not a check gives its dice and numbers ("8 + 3"; SF2E makes
+     a chat `/roll 2d6 + 3` a damage roll, read through its nesting). Against a DC, the next line gives the DC and the
+     degree of success in that degree's colour ("vs DC 18 · Failure": critical success gold, success green, failure
+     amber, critical failure red). `core/dice/read.mjs`, `storyOf` and `storyLines`.
+   - **What a player is shown follows SF2E's own table settings**: the sum when the roll allows its breakdown, the DC
+     when the table shows check DCs, the degree when it shows check outcomes. The GM sees everything.
+   - **Never under the 14-pixel floor:** a line too long for the plate breaks (between a sum's terms, or the DC and the
+     degree each on a line of their own) before its type is shrunk below about 30 of the plate's 320 (`plateRows`).
+   - **Each roll's row has a place of its own** (her word, 2026-11-29: two rolls *"completely overlap each other in the
+     dice and the result space"*). As its dice rise, a roll takes the free place across the view nearest the middle,
+     clear of the rows still showing and inside the stretch the party's rack leaves; smaller, if it must be, to fit
+     (`core/dice/throw.mjs`, `placeRow`). It keeps that place, as a step from the view's middle, until it is gone, so
+     nothing jumps when another roll comes or goes.
 4. **Away** (0.4 s): they sink to the floor and fade. The next roll can land on top of them while they go.
 
 **The chat card waits for the dice** (her answer to §14, question 3): on a screen where a roll is thrown, its chat card is
@@ -238,6 +260,11 @@ and the shadows as soft as the rest of the stage since §41.
   machine): about 27 ms for 40 dice once warm, 50 to 60 ms the first time, roughly in proportion to the number of dice;
   so in the build it is worked out in a worker, off the drawing, inside the quarter second the throw waits anyway (§5),
   and no picture ever waits for it. Every drawn picture after that only looks the path up.
+- **The dice's materials are made ready before the first throw.** Her report (2026-11-29): cards *"flicker"*, for the
+  briefest moment, *"as soon as the dice appear"*. The likeliest cause is the graphics card compiling the dice's shaders
+  in the middle of the first throw. A second and a half after a 3D stage is up, every kind of die in both looks is built
+  hidden and compiled ahead (`DiceLayer#warm`, then `compileAsync`). This is not proven: the playtest rig draws in
+  software, which cannot show a stall that only a graphics card has.
 - **One draw call per kind of die**: an `InstancedMesh` each for the d4, d6, d8, d10, d12 and d20, sized for the cap, one
   for the contact shadows, one for the plates. A throw of 30 d6s is one draw call. Ethereal dice are a second material on
   the same shapes.

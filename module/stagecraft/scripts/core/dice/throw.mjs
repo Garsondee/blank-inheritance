@@ -132,6 +132,74 @@ export function aimOf(cards, limits) {
   return { X: clampX(X / standing.length), Z: clampZ(Math.min(front + 160, limits.z[1] - 220)) };
 }
 
+/**
+ * Where a roll's dice come from (Ingram, 2026-11-29: "it would be better if they were thrown as a group from a random point
+ * into the scene from above"): one point, picked from the roll's own seed so every screen picks the same, anywhere across
+ * the floor's width a little in from its sides, high above the floor, just in front of it. Was the thrower's card or a
+ * fixed spot, low, so every roll came from the same place.
+ */
+export function entryOf(limits, rand, aim = null) {
+  const w = limits.x[1] - limits.x[0];
+  // within reach of where it lands (a throw across the whole stage slammed its dice into the cards), else anywhere across
+  const X = aim ? aim.X + (rand() - 0.5) * w * 0.7 : limits.x[0] + w * (0.12 + rand() * 0.76);
+  return { X: Math.min(limits.x[1] - w * 0.08, Math.max(limits.x[0] + w * 0.08, X)), Y: 420 + rand() * 160, Z: limits.z[1] + 300 + rand() * 140 };
+}
+
+/**
+ * Where a roll's dice aim to land, clear of the dice still lying from the rolls before it (`avoid`, their resting places):
+ * of a row of spots across the open floor in front of the cast (`base`, aimOf's), the one farthest from all of them, with
+ * a little of the seed's own jitter. With nothing lying, the base spot, moved a little by the seed. Ingram, 2026-11-29: "if
+ * I throw one dice and then another dice immediately afterwards they completely overlap each other".
+ */
+export function aimClear(base, limits, avoid = [], rand, size = DICE.size) {
+  const x0 = limits.x[0] + 300;
+  const x1 = limits.x[1] - 300;
+  const jitter = (rand() - 0.5) * size * 2;
+  if (!avoid.length || !(x1 > x0)) return { X: Math.min(x1, Math.max(x0, base.X + jitter * 2)), Z: base.Z };
+  let best = null;
+  for (let i = 0; i <= 8; i++) {
+    const X = x0 + ((x1 - x0) * i) / 8;
+    const clear = Math.min(...avoid.map((a) => Math.hypot(a.X - X, (a.Z - base.Z) * 0.6)));
+    // the farthest from what lies there, and, between two as clear, the nearer the cast's middle
+    const score = clear - Math.abs(X - base.X) * 0.05;
+    if (!best || score > best.score) best = { X, score };
+  }
+  return { X: Math.min(x1, Math.max(x0, best.X + jitter)), Z: base.Z };
+}
+
+/**
+ * Where a roll's risen row (its dice and its plate) stands across the view, clear of the rows still showing. Every roll used
+ * to rise into the same place at the middle of the screen, so a second roll's numbers lay on the first's (Ingram, 2026-11-29:
+ * "they completely overlap each other in the dice and the result space"). Chosen once, as the roll rises, and kept until it
+ * is gone, so nothing jumps when another roll comes or goes.
+ *
+ * One axis: the view's width at the rows' depth. `w` is how wide the new row is (the wider of its dice and its plate);
+ * `taken` are the rows still showing, each `{ x, w }`; `mid` is the view's middle; `span` is the stretch every row keeps
+ * inside (clear of the party's rack), or null; `gap` is the space left between two rows.
+ * Returns `{ x, k }`: the new row's middle, and the scale (1, or less) it must shrink by to fit anywhere. The free place
+ * nearest the middle wins, the right-hand one when two are as near; a row that fits nowhere even at half its size takes the
+ * place where it lies least on the others.
+ */
+export function placeRow(w, taken = [], mid = 0, span = null, gap = 0) {
+  const lo = span ? span[0] : -Infinity;
+  const hi = span ? span[1] : Infinity;
+  const over = (x, ww) => taken.reduce((n, t) => n + Math.max(0, (ww + t.w) / 2 + gap - Math.abs(x - t.x)), 0);
+  const inside = (x, ww) => x - ww / 2 >= lo - 1e-6 && x + ww / 2 <= hi + 1e-6;
+  const spots = (ww) => {
+    const raw = [mid, lo + ww / 2, hi - ww / 2, ...taken.flatMap((t) => [t.x + (t.w + ww) / 2 + gap, t.x - (t.w + ww) / 2 - gap])];
+    return raw.filter(Number.isFinite).map((x) => (lo + ww / 2 <= hi - ww / 2 ? Math.min(hi - ww / 2, Math.max(lo + ww / 2, x)) : (lo + hi) / 2));
+  };
+  const nearest = (a, b) => Math.abs(a - mid) - Math.abs(b - mid) || b - a;
+  for (const k of [1, 0.85, 0.7, 0.55]) {
+    const ww = w * k;
+    const free = spots(ww).filter((x) => inside(x, ww) && over(x, ww) < 1e-6).sort(nearest);
+    if (free.length) return { x: free[0], k };
+  }
+  const ww = w * 0.55;
+  const [x] = spots(ww).sort((a, b) => over(a, ww) - over(b, ww) || nearest(a, b));
+  return { x, k: 0.55 };
+}
+
 /* ------------------------------------------------------------------ one simulation */
 
 export function simulate(dice, { limits, slabs, aim, from, seed, size }) {
@@ -144,9 +212,10 @@ export function simulate(dice, { limits, slabs, aim, from, seed, size }) {
   const N = dice.length;
   const bodies = dice.map((d, i) => {
     const s = solid(d.shape);
+    // the dice leave together, a loose handful from one point above the floor (entryOf), and fall into the scene
     const spread = (i - (N - 1) / 2) * size * 1.25;
-    const p = [from.X + spread + (rand() - 0.5) * size, 260 + rand() * 140, limits.z[1] + 380 + rand() * 120];
-    const T = 0.5 + rand() * 0.12;
+    const p = [from.X + spread + (rand() - 0.5) * size, (from.Y ?? 330) + rand() * 90, (from.Z ?? limits.z[1] + 440) + (rand() - 0.5) * size];
+    const T = 0.62 + rand() * 0.12;
     const tx = aim.X + spread * 0.6 + (rand() - 0.5) * 260;
     const tz = aim.Z + (rand() - 0.5) * 220;
     const v = [((tx - p[0]) / T) * 0.85, (G * T * T * 0.5 - p[1]) / T, ((tz - p[2]) / T) * 0.85];
@@ -322,8 +391,13 @@ export function simulate(dice, { limits, slabs, aim, from, seed, size }) {
     }
     if (bodies.every((b) => b.rest >= 0)) {
       const ended = step;
-      const ok = bodies.every((b) => inside(b.p, limits));
-      return { bodies, steps: ended + 1, ok, why: ok ? null : "outside" };
+      // every die inside the floor, and none left tilted, propped on another die or wedged against a card (about one throw
+      // in six hundred): thrown again, as one outside the floor is, so every die always rests with its number up
+      const tilted = (b) => qrot(b.q, b.s.dirs[featureToward(b.s, qrot(qconj(b.q), [0, 1, 0]))])[1] < (b.s.byCorner ? 0.92 : 0.97);
+      const outside = !bodies.every((b) => inside(b.p, limits));
+      const propped = bodies.some(tilted);
+      const ok = !outside && !propped;
+      return { bodies, steps: ended + 1, ok, why: ok ? null : outside ? "outside" : "propped" };
     }
   }
   return { bodies, steps: steps + 1, ok: false, why: "slow" };
@@ -350,12 +424,15 @@ export const FENCE_BEHIND = 700;
 export function planThrow(dice, world, seed) {
   const size = world.size ?? DICE.size;
   const slabs = (world.cards ?? []).filter((c) => Number.isFinite(c.X) && Number.isFinite(c.Z)).map((c) => slabOf(c, size));
-  const aim = aimOf(world.cards ?? [], world.limits);
+  // the roll's own choices, from its seed, so every screen makes the same ones: where it lands, clear of the dice still
+  // lying from earlier rolls (world.avoid), and the point above it comes from
+  const pick = rng((seed ^ 0x5bd1e995) >>> 0);
+  const aim = aimClear(aimOf(world.cards ?? [], world.limits), world.limits, world.avoid ?? [], pick, size);
   // a back fence a little behind the aim: the dice play out on the open floor in front of the cast, where they are seen, and
   // never roll on behind a counter or a bar the painting draws in front of them (found in Foundry, 2026-11-21: with nobody
   // standing on the floor, a throw went to the middle of a long room, behind The Paper Lantern's counter)
   const limits = { x: world.limits.x, z: [Math.max(world.limits.z[0], aim.Z - FENCE_BEHIND), world.limits.z[1]] };
-  const from = { X: Number.isFinite(world.fromX) ? Math.max(limits.x[0] + 300, Math.min(limits.x[1] - 300, world.fromX)) : aim.X * 0.5 };
+  const from = entryOf(limits, pick, aim);
   let run = null;
   let tries = 0;
   const whys = [];

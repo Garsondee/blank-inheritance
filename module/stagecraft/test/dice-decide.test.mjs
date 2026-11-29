@@ -74,3 +74,82 @@ test("the roller reacts by mood, only where the number may be read, with a small
   assert.equal(crit.filter((x) => x.card !== "a").length, 3, "at most three of the party echo it");
   assert.ok(crit.every((x) => x.at > 0));
 });
+
+/* ------------------------------------------------------------------ how the total was reached (Ingram, 2026-11-29) */
+
+import { storyOf, storyLines, plateRows, DEGREES } from "../scripts/core/dice/read.mjs";
+
+// the shape of a real SF2E check, read in the rig (an Athletics check against DC 18), with two modifiers added
+const CHECK_ROLL = { class: "CheckRoll", formula: "1d20 + 5", total: 18, options: { totalModifier: 5, showBreakdown: true, degreeOfSuccess: 2 },
+  terms: [{ class: "Die", number: 1, faces: 20, results: [{ result: 13, active: true }] }, { class: "OperatorTerm", operator: "+" }, { class: "NumericTerm", number: 5 }] };
+const CHECK_FLAGS = { sf2e: { context: { type: "skill-check", dc: { value: 18 }, outcome: "success" },
+  modifiers: [{ label: "Athletics", modifier: 7, enabled: true }, { label: "Frightened", modifier: -2, enabled: true }, { label: "Off", modifier: 3, enabled: false }, { label: "Nothing", modifier: 0, enabled: true }] } };
+
+test("an SF2E check shows how its total was reached: the die, then each modifier that counts by its name, the DC and the degree", () => {
+  const s = storyOf({ roll: CHECK_ROLL, flags: CHECK_FLAGS, viewerIsGM: true });
+  assert.deepEqual(s.parts, [{ label: "d20", value: 13 }, { label: "Athletics", value: 7 }, { label: "Frightened", value: -2 }], "disabled and zero modifiers are left out, as SF2E's own card leaves them");
+  assert.equal(s.dc, 18);
+  assert.equal(DEGREES[s.degree], "success");
+  assert.deepEqual(storyLines(s), { sum: "13 + 7 Athletics − 2 Frightened", against: "vs DC 18 · Success" });
+});
+
+test("a player sees what SF2E's table settings let them: the breakdown as the roll allows, the DC and the degree only where the table shows them", () => {
+  const hidden = storyOf({ roll: { ...CHECK_ROLL, options: { ...CHECK_ROLL.options, showBreakdown: false } }, flags: CHECK_FLAGS, viewerIsGM: false, metagame: { dcs: false, results: false } });
+  assert.deepEqual(hidden, { parts: [], dc: null, degree: null }, "an NPC's breakdown, the DC and the outcome all kept from the player");
+  const shown = storyOf({ roll: CHECK_ROLL, flags: CHECK_FLAGS, viewerIsGM: false, metagame: { dcs: true, results: true } });
+  assert.equal(shown.parts.length, 3);
+  assert.equal(shown.dc, 18);
+  assert.equal(shown.degree, 2);
+  const outcomeOnly = storyOf({ roll: CHECK_ROLL, flags: CHECK_FLAGS, viewerIsGM: false, metagame: { dcs: false, results: true } });
+  assert.deepEqual(storyLines(outcomeOnly).against, "Success", "the degree without the DC, when the table shows outcomes but not DCs");
+});
+
+test("a plain /roll shows its dice and numbers; one die alone needs no sum", () => {
+  const plain = { class: "Roll", formula: "1d20 + 5", total: 9, terms: [{ class: "Die", number: 1, faces: 20, results: [{ result: 4, active: true }] }, { class: "OperatorTerm", operator: "+" }, { class: "NumericTerm", number: 5 }] };
+  assert.deepEqual(storyLines(storyOf({ roll: plain, flags: { core: {} } })), { sum: "4 + 5", against: null });
+  const minus = { ...plain, terms: [plain.terms[0], { class: "OperatorTerm", operator: "-" }, { class: "NumericTerm", number: 2 }] };
+  assert.equal(storyLines(storyOf({ roll: minus })).sum, "4 − 2");
+  const alone = { class: "Roll", formula: "4d20", total: 40, terms: [{ class: "Die", number: 4, faces: 20, results: [10, 10, 10, 10].map((result) => ({ result, active: true })) }] };
+  assert.deepEqual(storyOf({ roll: alone }).parts, [], "4d20: the dice and the total say it all");
+});
+
+test("a chat /roll that SF2E turns into a damage roll shows its sum too: its dice and numbers read from inside the pool (found in the rig, 2026-11-29)", () => {
+  // SF2E makes "/roll 2d6 + 3" a DamageRoll: {2d6 + 3}, its terms nested in an InstancePool and an ArithmeticExpression
+  const damage = { class: "DamageRoll", formula: "{2d6 + 3}", total: 10, options: { showBreakdown: true }, terms: [{ class: "InstancePool", rolls: [{ class: "DamageInstance", terms: [
+    { class: "ArithmeticExpression", operator: "+", operands: [{ class: "Die", number: 2, faces: 6, results: [{ result: 3, active: true }, { result: 4, active: true }] }, { class: "NumericTerm", number: 3 }] }] }] }] };
+  assert.deepEqual(storyLines(storyOf({ roll: damage, flags: { sf2e: {} }, viewerIsGM: true })), { sum: "7 + 3", against: null });
+  const minus = structuredClone(damage);
+  minus.terms[0].rolls[0].terms[0].operator = "-";
+  assert.equal(storyLines(storyOf({ roll: minus, flags: { sf2e: {} } })).sum, "7 − 3");
+});
+
+test("the plate's lines break rather than shrink under the floor (found in the rig, 2026-11-29: a one-line DC and degree stood about nine pixels high)", () => {
+  const measure = (text, px) => text.length * px * 0.5;          // half an em a letter, near enough Signika's
+  const text = (row) => row.parts.map((p) => p.text).join("");
+  // short: one line each, at full size
+  const short = plateRows({ sum: "7 + 3", against: null }, measure);
+  assert.deepEqual(short.map(text), ["7 + 3"]);
+  assert.equal(short[0].px, 36);
+  // the rig's check: DC and degree too long together, so each has a line, the degree in its own colour
+  const check = plateRows({ sum: null, against: "vs DC 18 · Critical Failure" }, measure);
+  assert.deepEqual(check.map(text), ["vs DC 18", "Critical Failure"]);
+  assert.deepEqual(check[1].parts, [{ text: "Critical Failure", ink: "Critical Failure" }]);
+  // together when they fit at the least size or more
+  const fits = plateRows({ against: "vs DC 9 · Success" }, measure);
+  assert.equal(fits.length, 1);
+  assert.deepEqual(fits[0].parts.map((p) => p.ink), ["plain", "Success"]);
+  // a long sum breaks between its terms, each sign with its number
+  const long = plateRows({ sum: "13 + 7 Athletics − 2 Frightened + 1 Bless" }, measure);
+  assert.ok(long.length > 1);
+  assert.equal(long.map(text).join(" "), "13 + 7 Athletics − 2 Frightened + 1 Bless", "nothing lost or reordered");
+  for (const row of long) assert.ok(!/[+−]$/.test(text(row)), `no line ends on a sign: "${text(row)}"`);
+  // nothing anywhere under the least size while it could break instead, and no line wider than the plate
+  for (const rows of [short, check, fits, long]) for (const row of rows) {
+    assert.ok(row.px >= 30, `"${text(row)}" at ${row.px} px`);
+    assert.ok(row.parts.reduce((n, p) => n + measure(p.text, row.px), 0) <= 292);
+  }
+  // one word too long for any line: smaller, never cut
+  const word = plateRows({ sum: "4 + 2 Extraordinarilylongmodifiername" }, measure);
+  assert.ok(word.every((row) => row.parts.reduce((n, p) => n + measure(p.text, row.px), 0) <= 292 || row.px === 14));
+  assert.deepEqual(plateRows({}, measure), []);
+});

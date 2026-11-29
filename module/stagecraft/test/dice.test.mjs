@@ -8,7 +8,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SHAPES, solid, relabel, apply, dot } from "../scripts/core/dice/solids.mjs";
-import { planThrow, poseAt, qrot, hashString, rng, floorOf } from "../scripts/core/dice/throw.mjs";
+import { planThrow, poseAt, qrot, hashString, rng, floorOf, DICE, placeRow } from "../scripts/core/dice/throw.mjs";
 import { makeRig } from "../scripts/core/rigspace.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -146,6 +146,63 @@ test("who sees what, as Ingram answered (dice.md §3)", () => {
   // a roll to oneself only
   assert.deepEqual(see({ author: "p1", whisper: ["p1"] }, "p1", true), { look: "solid", read: true });
   assert.deepEqual(see({ author: "p1", whisper: ["p1"] }, "p2", false), { look: "none", read: false });
+});
+
+test("a roll's dice come as a group from a point of its own, above the floor, the same on every screen (Ingram, 2026-11-29)", () => {
+  const dice = [{ shape: "d20", label: 7 }, { shape: "d6", label: 2 }, { shape: "d8", label: 4 }];
+  const starts = [];
+  for (let seed = 1; seed <= 30; seed++) {
+    const plan = planThrow(dice, { limits: LIMITS, cards: CARDS }, hashString(`message-${seed}`));
+    const first = plan.dice.map((d) => [d.path[0], d.path[1], d.path[2]]);
+    for (const p of first) assert.ok(p[1] >= 400, `seed ${seed}: thrown in from above the floor (${p[1].toFixed(0)})`);
+    const xs = first.map((p) => p[0]);
+    assert.ok(Math.max(...xs) - Math.min(...xs) < 6 * DICE.size, `seed ${seed}: the dice leave together, as one handful`);
+    starts.push(xs.reduce((a, b) => a + b, 0) / xs.length);
+    const again = planThrow(dice, { limits: LIMITS, cards: CARDS }, hashString(`message-${seed}`));
+    assert.deepEqual([...again.dice[0].path.slice(0, 3)], [...plan.dice[0].path.slice(0, 3)], "the same roll starts at the same point on every screen");
+  }
+  const w = LIMITS.x[1] - LIMITS.x[0];
+  assert.ok(Math.max(...starts) - Math.min(...starts) > w * 0.3, "from a different point roll to roll, not always the same place");
+});
+
+test("a roll thrown while another's dice still lie lands clear of them: its dice and its numbers never on theirs (Ingram, 2026-11-29)", () => {
+  const dice = [{ shape: "d20", label: 11 }, { shape: "d20", label: 5 }];
+  for (let seed = 1; seed <= 20; seed++) {
+    const first = planThrow(dice, { limits: LIMITS, cards: CARDS }, hashString(`first-${seed}`));
+    const lying = first.dice.map((d) => ({ X: d.path[d.rest * 7], Z: d.path[d.rest * 7 + 2] }));
+    const second = planThrow(dice, { limits: LIMITS, cards: CARDS, avoid: lying }, hashString(`second-${seed}`));
+    const near = Math.min(...second.dice.flatMap((d) => lying.map((a) => Math.hypot(d.path[d.rest * 7] - a.X, d.path[d.rest * 7 + 2] - a.Z))));
+    assert.ok(near > DICE.size * 2, `seed ${seed}: the second roll's dice lie clear of the first's (nearest ${near.toFixed(0)}, a die is ${DICE.size})`);
+  }
+});
+
+test("each roll's risen row takes a place of its own, clear of the rows still showing and inside the span (Ingram, 2026-11-29)", () => {
+  const clear = (a, b, gap) => Math.abs(a.x - b.x) >= (a.w + b.w) / 2 + gap - 1e-6;
+  const within = (r, span) => r.x - r.w / 2 >= span[0] - 1e-6 && r.x + r.w / 2 <= span[1] + 1e-6;
+  // alone: the view's middle
+  assert.deepEqual(placeRow(331, [], 926, [88, 1424], 67), { x: 926, k: 1 });
+  // the rig's own numbers (Dawn, 2026-11-29): the view's middle right of the span's, a check's plate there, then 2d6 + 3,
+  // whose row is wider. Pushed right by a lane's width, the rack's margin pulled it back onto the first; now it goes left
+  const span = [87.7, 1424.1];
+  const first = { x: 926, w: 331 };
+  const second = placeRow(598, [first], 926, span, 67);
+  assert.equal(second.k, 1, "both fit at full size");
+  assert.ok(second.x < first.x, `the free side is the left (got ${second.x.toFixed(0)})`);
+  assert.ok(clear({ ...second, w: 598 }, first, 67) && within({ ...second, w: 598 }, span));
+  // a third while both show: wherever is free, smaller if it must be, never on either
+  const third = placeRow(331, [first, { x: second.x, w: 598 }], 926, span, 67);
+  const t3 = { x: third.x, w: 331 * third.k };
+  assert.ok(third.k < 1 && third.k >= 0.55, `shrunk to fit (k ${third.k})`);
+  assert.ok(clear(t3, first, 67) && clear(t3, { x: second.x, w: 598 }, 67) && within(t3, span));
+  // with room on both sides, the nearer to the middle, and the right when they are as near
+  assert.ok(placeRow(200, [{ x: 0, w: 200 }], 0, [-1000, 1000], 20).x > 0);
+  assert.equal(placeRow(200, [{ x: -300, w: 200 }], 0, [-1000, 1000], 20).x, 0, "the first one gone from the middle: the middle again");
+  // no room anywhere: half size, where it lies least on the others, still inside the span
+  const crowded = placeRow(400, [{ x: -300, w: 400 }, { x: 300, w: 400 }], 0, [-500, 500], 20);
+  assert.equal(crowded.k, 0.55);
+  assert.ok(within({ x: crowded.x, w: 400 * 0.55 }, [-500, 500]));
+  // without a span (no rack): never shrinks
+  assert.equal(placeRow(500, [{ x: 0, w: 500 }, { x: 600, w: 500 }], 0, null, 50).k, 1);
 });
 
 test("the dice's floor is the painted floor: never in front of the picture or past its sides", () => {
