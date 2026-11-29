@@ -90,7 +90,10 @@ Fade to black and slowly fade in quietly the music I've downloaded"*; the track,
 CREDITS.md). On each screen, as the curtain falls, Foundry's music and ambience channels fade to silence by their own
 master gains, and the hook `stagecraft.luckHush` (`{ hushed, seconds }`) asks a module with sound of its own to do the
 same (the adventure's mixer answers it, foundry/stagecraft-bridge.mjs). Once the wheel shows, the music, **luck-music** in `sounds.json` (not one of the cut cues above), fades
-in over four seconds on the interface channel, looping, at under a third of the effects' level (`core/luck.mjs#MUSIC`);
+in over four seconds on the interface channel, looping, at the effects' own setting, the track itself mixed 6 to 8 dB under
+them (`core/luck.mjs#MUSIC`; raised 29 November: "the music is too quiet currently"); a screen whose sound is still locked
+when the curtain falls (no click since it loaded) is hushed the moment it unlocks, or the player's grab started the
+ambience at full mid-spin ("The background ambience was actually louder during the wheel spin");
 on close it fades out, and as the curtain lifts the scene comes back to each player's own volume
 (`foundry/luck-music.mjs`).
 

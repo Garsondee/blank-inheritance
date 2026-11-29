@@ -158,6 +158,9 @@ export async function installAudioEngine() {
   }
   installed = chains.size > 0;
   applyMix(currentMix());
+  // a Luck Throw's hush already standing (asked while this screen's sound was still locked, so there were no chains to
+  // fade): the new chains start silent, or the scene's ambience comes up at full under the wheel (her word, 2026-11-29)
+  if (hushed) hushEngine(true, 0.05);
 
   // Keep the sting path's copy of the player's own volume honest.
   for (const [hook, context] of [

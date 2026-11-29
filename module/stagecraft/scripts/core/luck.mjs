@@ -196,7 +196,9 @@ export const CURTAIN = Object.freeze({ down: 0.8, hold: 0.7, up: 1.0 });
  * seconds as it lifts.
  */
 export const CUE_LEVEL = 0.8;
-export const MUSIC = Object.freeze({ level: 0.3, fadeIn: 4, fadeOut: 1.2, back: 2.5 });
+// level 1 since 2026-11-29 (her word: "the music is too quiet currently"): the track is mixed 6 to 8 dB under the cues, so at
+// the cues' own setting it still sits under them
+export const MUSIC = Object.freeze({ level: 1, fadeIn: 4, fadeOut: 1.2, back: 2.5 });
 
 const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 

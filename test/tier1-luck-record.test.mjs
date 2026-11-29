@@ -45,3 +45,9 @@ test("the Book's Main tab has the Luck Throw key, shown only when Stagecraft's w
   const bridge = readFileSync(path.join(here, "../module/blank-inheritance/scripts/foundry/stagecraft-bridge.mjs"), "utf8");
   assert.ok(bridge.includes('return typeof game.modules.get(NS)?.api?.luck?.choose === "function";'));
 });
+
+test("the adventure's mixer, built when a screen's sound unlocks, starts hushed if a Luck Throw's hush is standing", () => {
+  const src = readFileSync(path.join(here, "../module/blank-inheritance/scripts/foundry/audio-engine.mjs"), "utf8");
+  const install = src.slice(src.indexOf("export async function installAudioEngine"), src.indexOf("export function isEngineInstalled"));
+  assert.match(install, /applyMix\(currentMix\(\)\);[\s\S]*?if \(hushed\) hushEngine\(true, 0\.05\);/);
+});

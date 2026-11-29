@@ -143,8 +143,10 @@ test("the macro is made only on a full Gamemaster's screen, the designated one: 
 
 test("the music under the wheel is quiet, slow to come in, and the effects stay on top", () => {
   // her word, 2026-11-29: "slowly fade in quietly"
-  assert.ok(MUSIC.level > 0 && MUSIC.level < 0.5, "under half the effects' level");
-  assert.ok(MUSIC.level * CUE_LEVEL < CUE_LEVEL);
+  // her word, 2026-11-29: "the music is too quiet currently": at the cues' own setting, the track itself mixed 6 to 8 dB
+  // under them (CREDITS.md, the Audio Technician's -22 LUFS against the cues' -14 to -16), so the effects stay on top
+  assert.ok(MUSIC.level > 0.5 && MUSIC.level <= 1, "near the effects' own setting");
+  assert.ok(MUSIC.level * CUE_LEVEL <= CUE_LEVEL);
   assert.ok(MUSIC.fadeIn >= 3, "slowly");
   assert.ok(MUSIC.fadeOut > 0 && MUSIC.back > 0);
 });
@@ -206,4 +208,11 @@ test("Close warns while a landed wheel is not yet recorded, and stops warning on
   assert.ok(css.includes("#stagecraft-luck.sl-settled:not(.sl-accepted) .sl-gm-unrecorded { display: inline; }"));
   const lang = JSON.parse(readFileSync(new URL("../lang/en.json", import.meta.url), "utf8"));
   assert.match(JSON.stringify(lang), /"NotRecorded":" · not recorded"/);
+});
+
+test("a hush that comes while the screen's sound is still locked is applied when it unlocks", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../scripts/foundry/luck-music.mjs", import.meta.url), "utf8");
+  assert.ok(src.includes("if (on && globalThis.game?.audio?.locked) {"));
+  assert.ok(src.includes("Promise.resolve(game.audio.unlock).then(() => { if (hushed) fadeChannels(true, 0.05); })"));
 });

@@ -21,6 +21,18 @@ export function hush(on, seconds) {
   on = !!on;
   if (on === hushed) return;
   hushed = on;
+  fadeChannels(on, seconds);
+  // a screen whose sound is still locked (no click or key since it loaded) has no channels yet: the hush waits for them,
+  // or the first gesture there (a player's grab of the wheel) starts the scene's ambience at full, mid-spin (her word,
+  // 2026-11-29: "The background ambience was actually louder during the wheel spin")
+  if (on && globalThis.game?.audio?.locked) {
+    Promise.resolve(game.audio.unlock).then(() => { if (hushed) fadeChannels(true, 0.05); }).catch(() => {});
+  }
+  try { Hooks.callAll("stagecraft.luckHush", { hushed: on, seconds }); } catch { /* nobody listening */ }
+}
+
+/** Foundry's music and ambience channels, faded to silence or back to the player's own volume. */
+function fadeChannels(on, seconds) {
   for (const [name, setting] of HUSHED) {
     const ctx = globalThis.game?.audio?.[name];
     const gain = ctx?.gainNode?.gain;
@@ -34,7 +46,6 @@ export function hush(on, seconds) {
       gain.linearRampToValueAtTime(to, t + Math.max(0.05, seconds));
     } catch { /* a channel that will not fade is left as it is */ }
   }
-  try { Hooks.callAll("stagecraft.luckHush", { hushed: on, seconds }); } catch { /* nobody listening */ }
 }
 
 /** Start the wheel's loop, faded in slowly from silence. `src` is its file; none, no music. */
