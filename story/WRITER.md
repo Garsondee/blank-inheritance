@@ -16,7 +16,11 @@ then fact check them before entering them as new material." Step by step:
 1. **Research.** Read the scene in `DEPTH.md`, the people and places it touches, what it keeps back, and her own words
    about it (`story/sources/S002.md` and the rants archive, by search). Write the job, `reviews/writer/<name>/job.md`:
    the plot's sections it needs (`depth:`, `files:`), the facts that must hold, "Never tell the players", her words,
-   the tone, and the current text. "As long as the research pass is good then it should work."
+   the tone, and the current text. "As long as the research pass is good then it should work." Then look at the
+   scene's backdrop and each person's card yourself, and describe them under **What is on the screen** (her ask of
+   29 November: "And send your descriptions of images please if you can make that part of the process"). Where a
+   picture and the plot disagree, the plot wins: the job says so, and the picture is carded to change (bi-vgv, the
+   Night glimpse's umbrella, was the first).
 2. **Set the task.** The blocks, each with its id, and the length to aim for.
 3. **Run it.** `node story/tools/writer.mjs write <job.md>`. The writing guide (`WRITING-GUIDE.md`) and the cold open she
    kept go with every job unless it names others.
@@ -93,6 +97,9 @@ Write in British English.
   have shown them.
 - **The writing guide, and passages the GM kept.** The guide is how prose is written for this table; follow it. The
   passages she kept show the quality and care to match. Do not copy their words or their subjects.
+- **What is on the screen.** While the GM reads, the table looks at the scene's painting and at the cards of its
+  people, and the package describes them. Write to those descriptions and never contradict them (the guide's 1.7),
+  except where the package says that a picture and the plot disagree: then follow the plot.
 
 ### What you send back
 

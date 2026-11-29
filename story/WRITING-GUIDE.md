@@ -34,7 +34,7 @@ A reader short of time should read Part 1 and Part 8 first: the table, and the w
 
 ## Contents
 
-1. **The table:** who listens, who speaks, how long, where a block ends, listening and acting.
+1. **The table:** who listens, who speaks, how long, where a block ends, listening and acting, what is on the screen.
 2. **Prose for the ear:** the exact detail, true scale, the senses, the camera, rhythm, the strong word last.
 3. **Exposition that holds a table:** a reason for every fact, and the long speech with its breaks.
 4. **People a GM can perform:** voice, subtext, lies, accents, Kurose's manners, her questions.
@@ -155,6 +155,24 @@ violet heart, the size of a plum stone, and warm. What it does not say is what t
 in the glass* keeps nothing; it only gives the table less to look at. When a detail is there for a reason the table
 must not hear yet, the reason goes in the note, or in the writer's notes for the checker, and never into the prose as a
 hint (6.5).
+
+### 1.7 What is on the screen
+
+While the GM reads, the table is looking at the scene's painting and at the cards of the people in it. The prose and
+the pictures must agree, or the table hears one thing and sees another. Since 29 November every package describes
+them, under **What is on the screen**: the backdrop, its light and what stands in it, and each person's card. Write to
+those descriptions. A face, a coat, a door, the light and the weather come from the pictures, and the prose may add
+what a picture cannot show (a sound, a smell, a movement, a history) but never contradict what it does. Where the
+package says that a picture and the plot disagree, the plot wins: write the plot's version, and the picture is changed
+to match it. (The first case: the old man's paper umbrella is folded on his shelf in the plot, and the painting
+showed it open; the painting is being changed.) Where the package describes
+nothing, keep a visible detail plain enough that no picture can contradict it, and list it in your notes for the
+checker.
+
+The lesson came from the Mind's Eye's first batch, which was written without the descriptions. The writer gave the
+sunflower sister *a broad brown disc of seeds* for a face, where her card shows a green face ringed with petals, and the
+temple *tall doors, painted yellow, with a brass sunburst*, where the backdrop shows plain dark wood. Both were mended by
+hand; with the descriptions in the package, neither would have happened.
 
 ---
 
