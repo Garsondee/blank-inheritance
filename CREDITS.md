@@ -141,6 +141,30 @@ itself, unchanged. Kept as she downloaded it, with a 48 kHz WAV decoded from it 
 which is our own work built from it. The song comes into the audio library as the made sound `kamo-ya-quack-song`
 (`audio/in-tray/made/`, recorded in `data/audio/review.json`), held until Ingram confirms it by ear.
 
+### The Luck Throw wheel (29 November 2026)
+
+Fourteen real recordings, approved by Ingram file by file on 2026-11-29 ("Yes, all 14"), cut into the wheel's sound
+cues in `module/stagecraft/assets/luck/` by `tools/audio-sketches/luck-throw.mjs`. The originals are kept as
+downloaded in `third-party/audio/luck-throw/` (gitignored). BigSoundBank's sounds are CC0. Pixabay's are under
+the Pixabay Content License (https://pixabay.com/service/license-summary/): free to use and modify in our own work,
+with no attribution required (credited here all the same), never sold or redistributed alone and unchanged. Each
+Pixabay file is a copy of a CC0 original on Freesound by the author named.
+
+- "Snare roll" by lucianodato (via freesound_community), https://pixabay.com/sound-effects/musical-snare-roll-84943/, Pixabay Content License; in `luck-curtain`.
+- "075667_Two Kazoo Fanfare" by pel2na (via freesound_community), https://pixabay.com/sound-effects/film-special-effects-075667-two-kazoo-fanfarewav-83382/, Pixabay Content License; in `luck-reveal`.
+- "Fishing reel, fast" by Joseph SARDIN, https://bigsoundbank.com/fishing-reel-fast-s1435.html, CC0; in `luck-tick-1`, `luck-tick-2`, `luck-tick-3`, `luck-tick-4`.
+- "Handbrake, activated #1" by Joseph SARDIN & Axeline T., https://bigsoundbank.com/handbrake-activated-1-s3100.html, CC0; in `luck-grab`.
+- "Whoosh #3" by Joseph SARDIN, https://bigsoundbank.com/whoosh-3-s1795.html, CC0; in `luck-throw`.
+- "038801_Steel Balls Dropping Into Cardboard Box" by Ted_Erski (via freesound_community), https://pixabay.com/sound-effects/film-special-effects-038801-steel-balls-dropping-into-cardboard-boxwav-64207/, Pixabay Content License; in `luck-rattle`.
+- "Drumsticks #2" by Joseph SARDIN, https://bigsoundbank.com/drumsticks-2-s1489.html, CC0; in `luck-stop`.
+- "slot machine payout" by jack126guy (via freesound_community), https://pixabay.com/sound-effects/film-special-effects-slot-machine-payout-81725/, Pixabay Content License; in `luck-jackpot`.
+- "Counter bell #1" by Joseph SARDIN, https://bigsoundbank.com/counter-bell-s0479.html, CC0; in `luck-jackpot`, `luck-yes`.
+- "Boing Spring Mouth harp 04-20-13 4" by pan14 (via freesound_community), https://pixabay.com/sound-effects/film-special-effects-boing-spring-mouth-harp-04-20-13-4-103346/, Pixabay Content License; in `luck-wild`.
+- "wah wah sad trombone" by kirbydx (via freesound_community), https://pixabay.com/sound-effects/film-special-effects-wah-wah-sad-trombone-6347/, Pixabay Content License; in `luck-no`.
+- "FX swanee whistle down" by v0idation (via freesound_community), https://pixabay.com/sound-effects/film-special-effects-fx-swanee-whistle-down-42035/, Pixabay Content License; in `luck-disaster`.
+- "Crash (Pots and Pans)" by Henrythetrain (via freesound_community), https://pixabay.com/sound-effects/household-crash-pots-and-pans-107031/, Pixabay Content License; in `luck-disaster`.
+- "Tent or curtain shower" by Joseph SARDIN, https://bigsoundbank.com/tent-or-curtain-shower-s0399.html, CC0; in `luck-close`.
+
 ### Bells from Freesound, found by Ingram (25 November 2026)
 
 Ten bell recordings Ingram chose and downloaded herself from Freesound on 2026-11-25, after the Audio Technician
