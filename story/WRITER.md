@@ -69,6 +69,15 @@ current text if there is one. Read all of it before you write.
   vague meaning on the end of a sentence; threes and repeated openings by reflex; one-word sentences as a drumbeat;
   people telling each other what both already know, for the table's sake.
 
+### What may come with the package
+
+- **The whole plot document.** Sometimes the campaign's whole plan comes first, so that you know every person's story and
+  everything the scenes before and after this one hold. Take its facts and never its plain planning voice, and never
+  let it tempt you into hinting at what it keeps for later: the players know only what the scenes before this one
+  have shown them.
+- **The writing guide, and passages the GM kept.** The guide is how prose is written for this table; follow it. The
+  passages she kept show the quality and care to match. Do not copy their words or their subjects.
+
 ### What you send back
 
 For each block the package asks for, a heading with its id exactly as the package gives it (for example

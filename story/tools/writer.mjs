@@ -15,6 +15,11 @@
  *   depth:       DEPTH.md headings to include whole, separated by " | " (each must be unique in DEPTH.md)
  *   people:      ids for `plot.mjs brief` (whole histories, secrets included: use sparingly, prefer the job's own notes)
  *   files:       other files to include whole, comma-separated, from the repository's root
+ *   guide:       the writing guide's files, comma-separated (story/WRITING-GUIDE.md), sent ahead of the job and cached
+ *   exemplar:    passages she kept, comma-separated, sent with the guide as the voice to aim for
+ *   whole book:  a commit id: DEPTH.md as it stood at that commit is sent whole, ahead of everything, cached for an hour
+ *                (Ingram, 29 November 2026: "What if we sent the API the entire DEPTH.md file"). Every job of one
+ *                sitting names the same commit, so the bytes match and the second scene reads the first one's cache.
  *   private:     names never sent, with what replaces them: "Steve = the gnoll's player; ..." (her own name always is)
  *   model, effort, max tokens: the defaults below unless a job sets them
  * Round n lives in round-<n>/: package.md, request.json (no texts, no key), draft.md, thinking.md, response.json.
@@ -36,7 +41,7 @@ export const REPO = path.resolve(HERE, "..", "..");
 export const BRIEF_FILE = "story/WRITER.md";
 export const BRIEF_HEADING = "## The brief";
 
-/** Dollars per million tokens (the claude-api reference, cached 2026-11-03). A cache write costs 1.25x input. */
+/** Dollars per million tokens (the claude-api reference, cached 2026-11-03). Cache writes: 1.25x input for 5 minutes, 2x for an hour. */
 export const MODELS = Object.freeze({
   "claude-opus-5-5": { input: 4, output: 20, cacheRead: 0.2 },
   "claude-fable-5-2": { input: 8, output: 40, cacheRead: 0.2 },
@@ -53,6 +58,16 @@ export const KEY_FILE = path.join(".blank-inheritance", "anthropic-api-key.txt")
 /** Names that never leave this machine, whatever a job says (the privacy rule: no personal details to outside services). */
 export const ALWAYS_PRIVATE = Object.freeze([["Ingram Blakelock", "the GM"], ["Blakelock", "the GM"], ["Ingram", "the GM"]]);
 export const NOTES_HEADING = "Notes for the checker";
+export const WRITE_MULTIPLIER = Object.freeze({ "5m": 1.25, "1h": 2 });
+
+export const BOOK_HEADER = [
+  "## The whole plot document",
+  "",
+  "This is the campaign's whole plan, as it stood when this sitting began. It is a source of facts and nothing else. It is written in a plain planning voice, with the GM's notes in brackets: that is NOT the voice of the prose you write, so take its facts and never its style.",
+  "The players know only what the scenes before this one have shown them. Never hint at anything the plan keeps for later, however tempting the foreshadowing; the package after the guide says what this scene must keep back.",
+].join("\n");
+export const GUIDE_HEADER = "## The writing guide\n\nHow the prose for this table is written: what to do and what to avoid.";
+export const EXEMPLAR_HEADER = "## The voice to aim for\n\nPassages the GM read and kept at their full length. Match their quality and their care, not their words or their subjects.";
 
 const lf = (s) => String(s).replace(/\r\n?/g, "\n");
 const splitList = (v, sep) => (v ? v.split(sep).map((s) => s.trim()).filter(Boolean) : []);
@@ -76,6 +91,8 @@ export function parsePrivate(value, file = "job.md") {
   });
 }
 
+export const SETTINGS = Object.freeze(["title", "target", "depth", "people", "files", "guide", "exemplar", "whole book", "private", "model", "effort", "max tokens"]);
+
 /** A job file: its settings and the agent's research below them. */
 export function parseJob(text, file = "job.md") {
   const m = lf(text).match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
@@ -89,14 +106,16 @@ export function parseJob(text, file = "job.md") {
     if (key in front) throw new Error(`${file}: "${key}" is set twice`);
     front[key] = line.slice(i + 1).trim();
   }
-  const known = new Set(["title", "target", "depth", "people", "files", "private", "model", "effort", "max tokens"]);
-  for (const key of Object.keys(front)) if (!known.has(key)) throw new Error(`${file}: unknown setting "${key}" (${[...known].join(", ")})`);
+  for (const key of Object.keys(front)) if (!SETTINGS.includes(key)) throw new Error(`${file}: unknown setting "${key}" (${SETTINGS.join(", ")})`);
   const job = {
     title: front.title || null,
     target: front.target || null,
     depth: splitList(front.depth, " | "),
     people: splitList(front.people, ","),
     files: splitList(front.files, ","),
+    guide: splitList(front.guide, ","),
+    exemplar: splitList(front.exemplar, ","),
+    wholeBook: front["whole book"] || null,
     private: parsePrivate(front.private, file),
     model: front.model || DEFAULT_MODEL,
     effort: front.effort || DEFAULT_EFFORT,
@@ -106,6 +125,9 @@ export function parseJob(text, file = "job.md") {
   if (!job.title) throw new Error(`${file}: a job needs a title`);
   if (!job.target) throw new Error(`${file}: a job needs a target (how long, in words and blocks)`);
   if (!job.body) throw new Error(`${file}: below the settings goes the research: the task, the blocks, what must never be told`);
+  if (job.wholeBook && !/^[0-9a-f]{7,40}$/.test(job.wholeBook)) {
+    throw new Error(`${file}: whole book must be a commit id (7 to 40 hex characters), so that every scene of a sitting sends the same bytes (got "${job.wholeBook}")`);
+  }
   checkSettings(job, file);
   return job;
 }
@@ -147,7 +169,7 @@ export function redact(text, pairs = []) {
   return out;
 }
 
-/** The names a package still holds after redaction (should be none): a last check before anything is sent. */
+/** The names a text still holds after redaction (should be none): a last check before anything is sent. */
 export function leftoverNames(text, pairs = []) {
   return [...pairs, ...ALWAYS_PRIVATE].map(([name]) => name).filter((name) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`, "u").test(text));
 }
@@ -167,14 +189,45 @@ export function buildPackage(job, sources) {
   return redact(parts.join("\n\n"), job.private) + "\n";
 }
 
+/** The guide block: the writing guide's files, then the passages she kept. Empty when the job names neither. */
+export function buildGuide(job, sources) {
+  const parts = [];
+  if (job.guide.length) parts.push(GUIDE_HEADER, ...job.guide.map((f) => lf(read(sources.guide, f)).trim()));
+  if (job.exemplar.length) parts.push(EXEMPLAR_HEADER, ...job.exemplar.map((f) => lf(read(sources.exemplar, f)).trim()));
+  return parts.length ? redact(parts.join("\n\n"), job.private) + "\n" : "";
+}
+
+/** The whole plot document, as it stood at the job's commit, under its warning. Empty in the usual mode. */
+export function buildBook(job, sources) {
+  if (!job.wholeBook) return "";
+  if (!sources.book) throw new Error(`the job asks for the whole book at ${job.wholeBook}, which was not read`);
+  return redact(`${BOOK_HEADER}\n\n${lf(sources.book).trim()}`, job.private) + "\n";
+}
+
+function read(map, f) {
+  if (map?.[f] === undefined) throw new Error(`the job names ${f}, which was not read`);
+  return map[f];
+}
+
 export const ROUND_ONE = "Write the passages this package asks for, at full length, each under its own heading, then your notes for the checker, as your brief says.";
 export const roundAgain = (n) => `This is round ${n}. Above are your draft from round ${n - 1} and the checker's notes on it. Write every passage again, whole: keep what was good, change what the notes ask, and keep to the length. Then your notes for the checker, saying what you did about each of theirs.`;
 
-/** The request body for one round (the SDK's beta messages.create: server-side fallback on a refusal). */
-export function buildRequest({ model = DEFAULT_MODEL, effort = DEFAULT_EFFORT, maxTokens = DEFAULT_MAX_TOKENS, brief, packageText, round = 1, previousDraft = null, checkerNotes = null }) {
+/**
+ * The request body for one round (the SDK's beta messages.create: server-side fallback on a refusal).
+ * The usual mode caches the brief and the package (five minutes, for a quick second round). The whole-book mode caches
+ * the brief, the book and the guide for an hour, with the breakpoint at the end of what every scene of a sitting shares;
+ * the package comes after it, so each new scene pays only for its own job.
+ */
+export function buildRequest({ model = DEFAULT_MODEL, effort = DEFAULT_EFFORT, maxTokens = DEFAULT_MAX_TOKENS, brief, packageText, bookText = "", guideText = "", round = 1, previousDraft = null, checkerNotes = null }) {
   if (!brief) throw new Error("no brief");
   if (!packageText) throw new Error("no package");
-  const content = [{ type: "text", text: packageText, cache_control: { type: "ephemeral" } }];
+  const whole = Boolean(bookText);
+  const cache = whole ? { type: "ephemeral", ttl: "1h" } : { type: "ephemeral" };
+  const content = [];
+  if (whole) content.push({ type: "text", text: bookText });
+  if (guideText) content.push({ type: "text", text: guideText });
+  if (whole) content[content.length - 1].cache_control = cache;
+  content.push(whole ? { type: "text", text: packageText } : { type: "text", text: packageText, cache_control: cache });
   if (round > 1) {
     if (!previousDraft) throw new Error(`round ${round} needs round ${round - 1}'s draft.md`);
     content.push({ type: "text", text: `## Your draft from round ${round - 1}\n\n${previousDraft.trim()}` });
@@ -184,7 +237,7 @@ export function buildRequest({ model = DEFAULT_MODEL, effort = DEFAULT_EFFORT, m
   return {
     model,
     max_tokens: maxTokens,
-    system: [{ type: "text", text: brief, cache_control: { type: "ephemeral" } }],
+    system: [{ type: "text", text: brief, cache_control: cache }],
     thinking: { type: "adaptive", display: "summarized" },
     output_config: { effort },
     betas: [FALLBACK_BETA],
@@ -193,32 +246,48 @@ export function buildRequest({ model = DEFAULT_MODEL, effort = DEFAULT_EFFORT, m
   };
 }
 
-/** What request.json keeps: the settings and the sizes, never the texts (they are in package.md and WRITER.md). */
-export function requestRecord(params, round) {
+const ttlOf = (params) => params.system[0].cache_control?.ttl ?? "5m";
+
+/** What request.json keeps: the settings and the sizes, never the texts (they are in package.md, the book and WRITER.md). */
+export function requestRecord(params, round, extra = {}) {
   const chars = params.messages[0].content.reduce((n, b) => n + b.text.length, 0) + params.system[0].text.length;
-  return { round, model: params.model, max_tokens: params.max_tokens, effort: params.output_config.effort, betas: params.betas, fallbacks: params.fallbacks, chars, estimated_input_tokens: estimateTokens(chars) };
+  return { round, model: params.model, max_tokens: params.max_tokens, effort: params.output_config.effort, betas: params.betas, fallbacks: params.fallbacks, cache_ttl: ttlOf(params), chars, estimated_input_tokens: estimateTokens(chars), ...extra };
 }
 
-export const estimateTokens = (chars) => Math.ceil(Number(chars) / 4);
+/** Characters per token, measured on the cold open's round 1 (39,856 characters, 13,210 tokens, 29 Nov 2026). */
+export const CHARS_PER_TOKEN = 3.0;
+export const estimateTokens = (chars) => Math.ceil(Number(chars) / CHARS_PER_TOKEN);
 
-/** Dollars for a usage block, at the model's prices. */
-export function costOf(usage = {}, model = DEFAULT_MODEL) {
+/** Dollars for a usage block, at the model's prices. A cache write costs by its life: the usage's own split when it has one. */
+export function costOf(usage = {}, model = DEFAULT_MODEL, { ttl = "5m" } = {}) {
   const p = MODELS[model] ?? MODELS[DEFAULT_MODEL];
   const per = (n, price) => ((n ?? 0) * price) / 1e6;
-  return per(usage.input_tokens, p.input) + per(usage.cache_creation_input_tokens, p.input * 1.25) + per(usage.cache_read_input_tokens, p.cacheRead) + per(usage.output_tokens, p.output);
+  const split = usage.cache_creation;
+  const writes = split && (split.ephemeral_5m_input_tokens != null || split.ephemeral_1h_input_tokens != null)
+    ? per(split.ephemeral_5m_input_tokens, p.input * WRITE_MULTIPLIER["5m"]) + per(split.ephemeral_1h_input_tokens, p.input * WRITE_MULTIPLIER["1h"])
+    : per(usage.cache_creation_input_tokens, p.input * (WRITE_MULTIPLIER[ttl] ?? WRITE_MULTIPLIER["5m"]));
+  return per(usage.input_tokens, p.input) + writes + per(usage.cache_read_input_tokens, p.cacheRead) + per(usage.output_tokens, p.output);
 }
 
-/** What one round will cost, roughly: the input at full price and a guess at the output (thinking included). */
-export function estimateRound(chars, model = DEFAULT_MODEL, outputTokens = 12000) {
-  return costOf({ input_tokens: estimateTokens(chars), output_tokens: outputTokens }, model);
+/**
+ * What a round will cost, roughly: `first` writes the whole cached prefix; `later` reads it back (another scene of the
+ * same sitting, inside the cache's life). Output is a guess, thinking included (round 1 of the cold open: 8,738).
+ */
+export function estimateRound({ cachedChars = 0, freshChars = 0, model = DEFAULT_MODEL, ttl = "5m", outputTokens = 12000 }) {
+  const cached = estimateTokens(cachedChars);
+  const fresh = estimateTokens(freshChars);
+  return {
+    first: costOf({ input_tokens: fresh, cache_creation_input_tokens: cached, output_tokens: outputTokens }, model, { ttl }),
+    later: costOf({ input_tokens: fresh, cache_read_input_tokens: cached, output_tokens: outputTokens }, model, { ttl }),
+  };
 }
 
 /** Where the key comes from, in order; null when none is set (the SDK then tries its own). Never logged. */
-export function resolveApiKey({ env = process.env, home = os.homedir(), read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null) } = {}) {
+export function resolveApiKey({ env = process.env, home = os.homedir(), read: readKey = (p) => (fs.existsSync(p) ? fs.readFileSync(p, "utf8") : null) } = {}) {
   const fromEnv = env[KEY_ENV]?.trim();
   if (fromEnv) return { key: fromEnv, from: `the ${KEY_ENV} environment variable` };
   const file = path.join(home, KEY_FILE);
-  const fromFile = read(file)?.trim();
+  const fromFile = readKey(file)?.trim();
   if (fromFile) return { key: fromFile, from: file };
   return { key: null, from: null };
 }
@@ -265,7 +334,12 @@ function sourcesFor(job) {
     ? execFileSync(process.execPath, [path.join(REPO, "story/tools/plot.mjs"), "brief", ...job.people], { cwd: path.join(REPO, "story"), encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
     : "";
   const files = Object.fromEntries(job.files.map((f) => [f, readRepo(f)]));
-  return { depth, people, files };
+  const guide = Object.fromEntries(job.guide.map((f) => [f, readRepo(f)]));
+  const exemplar = Object.fromEntries(job.exemplar.map((f) => [f, readRepo(f)]));
+  const book = job.wholeBook
+    ? execFileSync("git", ["-C", REPO, "show", `${job.wholeBook}:story/DEPTH.md`], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 })
+    : "";
+  return { depth, people, files, guide, exemplar, book };
 }
 
 function loadJob(jobPath) {
@@ -290,6 +364,8 @@ async function send(params, keyInfo) {
   return client.beta.messages.create(params);
 }
 
+const dollars = (n) => `$${n.toFixed(2)}`;
+
 async function main(argv) {
   const [command, jobPath, ...rest] = argv;
   if (!command || !jobPath || !["pack", "write", "status"].includes(command)) {
@@ -306,25 +382,38 @@ async function main(argv) {
       const resp = fs.existsSync(path.join(r.dir, "response.json")) ? JSON.parse(fs.readFileSync(path.join(r.dir, "response.json"), "utf8")) : null;
       const words = r.hasDraft ? blockWords(fs.readFileSync(path.join(r.dir, "draft.md"), "utf8")) : [];
       const notes = fs.existsSync(path.join(r.dir, "notes.md")) ? "checked" : "not checked";
-      console.log(`  round ${r.n}: ${r.hasDraft ? `${words.reduce((n, b) => n + b.words, 0)} words in ${words.length} blocks, ${notes}` : "no draft"}${resp ? `; ${resp.served_by}, stop ${resp.stop_reason}, $${resp.cost_usd.toFixed(2)}` : ""}`);
+      console.log(`  round ${r.n}: ${r.hasDraft ? `${words.reduce((n, b) => n + b.words, 0)} words in ${words.length} blocks, ${notes}` : "no draft"}${resp ? `; ${resp.served_by}, stop ${resp.stop_reason}, ${dollars(resp.cost_usd)}` : ""}`);
       for (const b of words) console.log(`      ${b.id}: ${b.words}`);
     }
     return 0;
   }
 
   const brief = briefFrom(readRepo(BRIEF_FILE));
-  const packageText = buildPackage(job, sourcesFor(job));
-  const leftover = leftoverNames(packageText, job.private);
-  if (leftover.length) throw new Error(`the package still holds private names (${leftover.join(", ")}): nothing was sent`);
+  const sources = sourcesFor(job);
+  const packageText = buildPackage(job, sources);
+  const guideText = buildGuide(job, sources);
+  const bookText = buildBook(job, sources);
+  const everything = [brief, bookText, guideText, packageText].join("\n");
+  const leftover = leftoverNames(everything, job.private);
+  if (leftover.length) throw new Error(`what would be sent still holds private names (${leftover.join(", ")}): nothing was sent`);
+  const ttl = bookText ? "1h" : "5m";
+  const cachedChars = brief.length + bookText.length + guideText.length + (bookText ? 0 : packageText.length);
+  const freshChars = bookText ? packageText.length : 0;
+  const estimate = (model) => estimateRound({ cachedChars, freshChars, model, ttl });
+  const describe = (model) => {
+    const e = estimate(model);
+    return bookText
+      ? `the sitting's first scene costs roughly ${dollars(e.first)} on ${model}, and each later scene inside the hour about ${dollars(e.later)}`
+      : `a round costs roughly ${dollars(e.first)} on ${model}`;
+  };
 
   if (command === "pack") {
     const n = nextRound(rounds);
     const out = path.join(dir, `round-${n}`);
     fs.mkdirSync(out, { recursive: true });
     fs.writeFileSync(path.join(out, "package.md"), packageText);
-    const chars = packageText.length + brief.length;
-    console.log(`Packed round ${n}: ${path.relative(REPO, path.join(out, "package.md"))}`);
-    console.log(`  about ${estimateTokens(chars).toLocaleString("en-GB")} tokens in; a round costs roughly $${estimateRound(chars, job.model).toFixed(2)} on ${job.model}.`);
+    console.log(`Packed round ${n}: ${path.relative(REPO, path.join(out, "package.md"))}${bookText ? ` (with the whole book at ${job.wholeBook})` : ""}`);
+    console.log(`  about ${estimateTokens(everything.length).toLocaleString("en-GB")} tokens in; ${describe(job.model)}.`);
     return 0;
   }
 
@@ -336,21 +425,21 @@ async function main(argv) {
   const n = nextRound(rounds);
   const prev = n > 1 ? path.join(dir, `round-${n - 1}`) : null;
   const params = buildRequest({
-    model, effort, maxTokens, brief, packageText, round: n,
+    model, effort, maxTokens, brief, packageText, bookText, guideText, round: n,
     previousDraft: prev ? fs.readFileSync(path.join(prev, "draft.md"), "utf8") : null,
     checkerNotes: prev && fs.existsSync(path.join(prev, "notes.md")) ? fs.readFileSync(path.join(prev, "notes.md"), "utf8") : null,
   });
   const out = path.join(dir, `round-${n}`);
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, "package.md"), packageText);
-  const record = requestRecord(params, n);
+  const record = requestRecord(params, n, { whole_book: job.wholeBook, guide: job.guide, exemplar: job.exemplar });
   fs.writeFileSync(path.join(out, "request.json"), JSON.stringify(record, null, 2) + "\n");
   if (rest.includes("--dry-run")) {
-    console.log(`Dry run, round ${n}: nothing sent. ${record.estimated_input_tokens.toLocaleString("en-GB")} tokens in, roughly $${estimateRound(record.chars, model).toFixed(2)} on ${model}.`);
+    console.log(`Dry run, round ${n}: nothing sent. ${record.estimated_input_tokens.toLocaleString("en-GB")} tokens in; ${describe(model)}.`);
     return 0;
   }
   const keyInfo = resolveApiKey();
-  console.log(`Round ${n}: sending to ${model} at ${effort} effort (key from ${keyInfo.from ?? "the SDK's own settings"}). A round can take a few minutes.`);
+  console.log(`Round ${n}: sending to ${model} at ${effort} effort${bookText ? `, with the whole book at ${job.wholeBook}` : ""} (key from ${keyInfo.from ?? "the SDK's own settings"}). A round can take a few minutes.`);
   const response = await send(params, keyInfo);
   const draft = textOf(response.content);
   fs.writeFileSync(path.join(out, "draft.md"), draft + "\n");
@@ -359,11 +448,12 @@ async function main(argv) {
   const served = response.model ?? model;
   const summary = {
     id: response.id, served_by: served, stop_reason: response.stop_reason, stop_details: response.stop_details ?? null,
-    usage: response.usage, cost_usd: costOf(response.usage, served), at: new Date().toISOString(),
+    usage: response.usage, cost_usd: costOf(response.usage, served, { ttl }), at: new Date().toISOString(),
   };
   fs.writeFileSync(path.join(out, "response.json"), JSON.stringify(summary, null, 2) + "\n");
   const words = blockWords(draft);
-  console.log(`  ${summary.stop_reason}; ${words.reduce((s, b) => s + b.words, 0)} words in ${words.length} blocks; $${summary.cost_usd.toFixed(2)}. Draft: ${path.relative(REPO, path.join(out, "draft.md"))}`);
+  const u = response.usage ?? {};
+  console.log(`  ${summary.stop_reason}; ${words.reduce((s, b) => s + b.words, 0)} words in ${words.length} blocks; ${dollars(summary.cost_usd)} (cache: wrote ${u.cache_creation_input_tokens ?? 0}, read ${u.cache_read_input_tokens ?? 0}). Draft: ${path.relative(REPO, path.join(out, "draft.md"))}`);
   if (response.stop_reason === "max_tokens") console.log("  It ran out of room before it finished: raise max tokens (up to 20000) or lower the effort, and write again.");
   if (response.stop_reason === "refusal") console.log(`  The writer declined (${response.stop_details?.category ?? "no category"}); the fallback declined too. Read the package for what tripped it.`);
   console.log(`  Next: read it against the package (facts, secrets, the ear), write round-${n}/notes.md, then fix it yourself or run write again.`);

@@ -5,8 +5,9 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   REPO, BRIEF_FILE, DEFAULT_MODEL, DEFAULT_EFFORT, DEFAULT_MAX_TOKENS, FALLBACK_BETA, KEY_ENV, KEY_FILE, NOTES_HEADING,
-  briefFrom, parseJob, parsePrivate, extractSection, redact, leftoverNames, buildPackage, buildRequest, requestRecord,
-  costOf, estimateRound, resolveApiKey, textOf, thinkingOf, blockWords, roundsIn, nextRound,
+  BOOK_HEADER, GUIDE_HEADER, EXEMPLAR_HEADER,
+  briefFrom, parseJob, parsePrivate, extractSection, redact, leftoverNames, buildPackage, buildGuide, buildBook, buildRequest,
+  requestRecord, costOf, estimateRound, resolveApiKey, textOf, thinkingOf, blockWords, roundsIn, nextRound,
 } from "./writer.mjs";
 
 const JOB = `---
@@ -164,7 +165,20 @@ test("costs follow each model's prices, cache writes at 1.25x and reads at the c
   near(costOf(usage, "claude-opus-5-5"), 29.2);
   near(costOf(usage, "claude-fable-5-2"), 58.2);
   assert.equal(costOf({}, "claude-opus-5-5"), 0);
-  assert.ok(estimateRound(200_000, "claude-opus-5-5") < 1, "a 50k-token package costs well under a dollar a round on Opus");
+  assert.ok(estimateRound({ cachedChars: 150_000 }).first < 1, "a 50k-token package costs well under a dollar a round on Opus");
+});
+
+test("an hour's cache write costs twice the input price, and the usage's own split wins when it has one", () => {
+  const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-9, `${a} is not ${b}`);
+  near(costOf({ cache_creation_input_tokens: 1_000_000 }, "claude-opus-5-5", { ttl: "1h" }), 8);
+  near(costOf({ cache_creation_input_tokens: 1_000_000 }, "claude-opus-5-5"), 5);
+  near(costOf({ cache_creation_input_tokens: 2_000_000, cache_creation: { ephemeral_5m_input_tokens: 1_000_000, ephemeral_1h_input_tokens: 1_000_000 } }, "claude-opus-5-5", { ttl: "1h" }), 5 + 8);
+});
+
+test("the whole book: about $3.70 for a sitting's first scene on Opus, then about a tenth of that while the cache lives", () => {
+  const e = estimateRound({ cachedChars: 1_300_000, freshChars: 15_000, ttl: "1h" });
+  assert.ok(e.first > 3.4 && e.first < 4.0, `first ${e.first}`);
+  assert.ok(e.later > 0.25 && e.later < 0.45, `later ${e.later}`);
 });
 
 test("the key comes from the tool's own variable, then its file, and is otherwise left to the SDK", () => {
@@ -193,6 +207,54 @@ test("rounds are numbered from the folders, and the next is one past the last wi
   assert.deepEqual(rounds.map((r) => [r.n, r.hasDraft]), [[1, true], [2, true], [10, false]]);
   assert.equal(nextRound(rounds), 3);
   assert.equal(nextRound([]), 1);
+});
+
+const WHOLE = JOB.replace("title:", "whole book: d5c2a6cf\nguide: story/WRITING-GUIDE.md\nexemplar: reviews/writer/cold-open/round-1/checked.md\ntitle:");
+
+test("a whole-book job names a commit, a guide and an exemplar; a branch name or HEAD is refused, so a sitting's bytes cannot drift", () => {
+  const job = parseJob(WHOLE);
+  assert.equal(job.wholeBook, "d5c2a6cf");
+  assert.deepEqual(job.guide, ["story/WRITING-GUIDE.md"]);
+  assert.deepEqual(job.exemplar, ["reviews/writer/cold-open/round-1/checked.md"]);
+  assert.throws(() => parseJob(JOB.replace("title:", "whole book: HEAD\ntitle:")), /must be a commit id/);
+  assert.equal(parseJob(JOB).wholeBook, null);
+});
+
+test("the book goes under its warning (facts, not style; nothing later hinted), redacted; the guide and the kept passages under theirs", () => {
+  const job = parseJob(WHOLE);
+  const sources = {
+    book: "# The whole story\n\nSteve plays the gnoll. Ingram's note.",
+    guide: { "story/WRITING-GUIDE.md": "Write for the ear." },
+    exemplar: { "reviews/writer/cold-open/round-1/checked.md": "## B1\n\nIt is first light." },
+  };
+  const book = buildBook(job, sources);
+  assert.ok(book.startsWith(BOOK_HEADER));
+  assert.match(book, /NOT the voice of the prose you write/);
+  assert.match(book, /Never hint at anything the plan keeps for later/);
+  assert.match(book, /the gnoll's player plays the gnoll\. the GM's note\./);
+  const guide = buildGuide(job, sources);
+  assert.ok(guide.indexOf(GUIDE_HEADER) < guide.indexOf("Write for the ear.") && guide.indexOf(EXEMPLAR_HEADER) < guide.indexOf("It is first light."));
+  assert.equal(buildBook(parseJob(JOB), {}), "");
+  assert.equal(buildGuide(parseJob(JOB), {}), "");
+  assert.throws(() => buildBook(job, {}), /whole book at d5c2a6cf, which was not read/);
+});
+
+test("the whole-book request caches the brief, the book and the guide for an hour, and puts the scene's package after the breakpoint", () => {
+  const p = buildRequest({ brief: "B", packageText: "P", bookText: "BOOK", guideText: "GUIDE" });
+  assert.deepEqual(p.system[0].cache_control, { type: "ephemeral", ttl: "1h" });
+  const texts = p.messages[0].content.map((b) => b.text);
+  assert.deepEqual(texts.slice(0, 3), ["BOOK", "GUIDE", "P"]);
+  const marked = p.messages[0].content.filter((b) => b.cache_control);
+  assert.equal(marked.length, 1);
+  assert.equal(marked[0].text, "GUIDE");
+  assert.deepEqual(marked[0].cache_control, { type: "ephemeral", ttl: "1h" });
+  const noGuide = buildRequest({ brief: "B", packageText: "P", bookText: "BOOK" });
+  assert.equal(noGuide.messages[0].content.find((b) => b.cache_control).text, "BOOK");
+  const usual = buildRequest({ brief: "B", packageText: "P", guideText: "GUIDE" });
+  assert.deepEqual(usual.messages[0].content.map((b) => b.text).slice(0, 2), ["GUIDE", "P"]);
+  assert.equal(usual.messages[0].content.find((b) => b.cache_control).text, "P", "the usual mode still caches its package, the guide with it");
+  assert.equal(requestRecord(p, 1).cache_ttl, "1h");
+  assert.equal(requestRecord(usual, 1).cache_ttl, "5m");
 });
 
 test("the brief sent is what follows its heading in story/WRITER.md, and it carries none of her names", () => {
