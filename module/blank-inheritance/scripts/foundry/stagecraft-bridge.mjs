@@ -36,6 +36,9 @@ import { isDiagnosticName } from "../core/diagnostic-content.mjs";
 import { WAY_IDS, cardActionIds, castPlaced, cueChanges, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
 import { brass } from "./stagecraft-brass-skin.mjs";
 import { hushEngine } from "./audio-engine.mjs";
+import { recordLogEntry } from "./session-log.mjs";
+import { recordEvent } from "../core/book/state.mjs";
+import { luckLine } from "../core/luck-record.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
@@ -49,6 +52,35 @@ Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
 Hooks.on("stagecraft.luckHush", ({ hushed, seconds } = {}) => {
   try { hushEngine(hushed, seconds); } catch (err) { console.warn("Blank Inheritance | Could not hush the mixer for the Luck Throw:", err); }
 });
+
+// A Luck Throw that lands goes on the record as every press of the Book does (the UI/UX audit of 2026-11-29, §2.1; her go
+// the same day): a line in the session log and on the live page, written once, by the acting GM's screen alone.
+const luckKept = new Set();
+Hooks.on("stagecraft.luckThrow", (detail) => {
+  if (!game.users?.activeGM?.isSelf || !detail?.id || luckKept.has(detail.id)) return;
+  luckKept.add(detail.id);
+  keepLuckThrow(detail).catch((err) => console.warn("Blank Inheritance | Could not keep the Luck Throw on the record:", err));
+});
+
+/** Is Stagecraft's Luck Throw there to throw? (The Book's key shows only then.) */
+export function luckAvailable() {
+  return typeof game.modules.get(NS)?.api?.luck?.choose === "function";
+}
+
+/** Bring out Stagecraft's Luck Throw chooser (who is at the wheel, and what they ask): the Book's key. */
+export async function chooseLuck() {
+  const luck = game.modules.get(NS)?.api?.luck;
+  if (typeof luck?.choose === "function") await luck.choose();
+}
+
+async function keepLuckThrow(detail) {
+  const text = luckLine(detail);
+  if (!text) return;
+  const { updateBook, bookState } = await import("./book.mjs");
+  const scene = bookState()?.live ?? null;
+  await recordLogEntry({ text, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `luck:${detail.id}` }).catch(() => {});
+  await updateBook((s) => recordEvent(s, { at: Date.now(), scene, text }));
+}
 
 // The scene's authored moments become buttons on the GM's blocking strip (stage.md §7), and the deck along the bottom of
 // every screen, with the orb rising out of its middle, is what the adventure's interface covers of a stage: formations keep

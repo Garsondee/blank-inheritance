@@ -837,6 +837,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       closeQuestion: GMBook.#onCloseQuestion,
       pickByHand: GMBook.#onPickByHand,
       askRoll: GMBook.#onAskRoll,
+      luckThrow: GMBook.#onLuckThrow,
       markResult: GMBook.#onMarkResult,
       undoResult: GMBook.#onUndoResult,
       give: GMBook.#onGive,
@@ -1040,6 +1041,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       trackers: this.#drawer === "trackers" ? this.#trackersContext() : null,
       showTabs: !this.#editing && !this.#improvising,
       view,
+      // the Luck Throw, when Stagecraft's wheel is there to throw (the UI/UX audit of 2026-11-29, §2.1)
+      luck: (await import("./stagecraft-bridge.mjs")).luckAvailable(),
       tab: this.#tab,
       // Intro, Main and Outro, with no numbers or counts (C158, Ingram 28 November 2026)
       tabs: TABS.map((id) => ({ id, label: tabLabel(id, Boolean(view.haunt)), on: id === this.#tab })),
@@ -1238,6 +1241,13 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   // Not "tab": ApplicationV2 keeps that action name for its own tab groups.
+  /** Show one of the page's parts (TABS: open, play, land), as its tab would. */
+  showPart(part) {
+    if (!TABS.includes(part)) return;
+    this.#tab = part;
+    this.render();
+  }
+
   static #onPart(event, target) {
     if (this.#blockedByEdit()) return;
     if (TABS.includes(target.dataset.part)) this.#tab = target.dataset.part;
@@ -1609,6 +1619,15 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     if (picks.table === optionId) delete picks.table;
     else picks.table = optionId;
     await updateBook((s) => recordPicks(s, scene, lever, picks, { names: { ...partyNames(), table: "The table" }, at: Date.now(), cast: castIndex(book) }));
+  }
+
+  /**
+   * A player pushing their luck outside the rules: Stagecraft's prize wheel, through its own chooser (who, and what they
+   * ask). Its result comes back on the hook `stagecraft.luckThrow` and goes on the record (foundry/stagecraft-bridge.mjs).
+   * Before 2026-11-29 the wheel had no door but a world macro (the UI/UX audit, §2.1; her go the same day).
+   */
+  static async #onLuckThrow() {
+    await (await import("./stagecraft-bridge.mjs")).chooseLuck();
   }
 
   static async #onAskRoll(event, target) {
@@ -2510,6 +2529,39 @@ export function toggleBook() {
   const book = active ?? mountBook();
   book?.setOpen(!book.isOpen);
   return book;
+}
+
+/**
+ * Change the table's scene through the Book, as its Go live does: the page that scene belongs to goes live, through black
+ * on every screen, with the journey and the goers' pawns. For the GM's other doors to a scene (the palette's Cut to, the
+ * Director's Panel). The UI/UX audit of 2026-11-29 (§2.5, §2.6; her go the same day): three ways changed the table's scene and two closed
+ * one, and only the Book's did the whole of it. Returns false, doing nothing, for a scene no page owns (a battlemap of her own, the landing):
+ * the caller cuts to it as before.
+ */
+export async function cutToThroughBook(doc) {
+  if (!game.user?.isGM || !doc) return false;
+  const found = await pageForScene(doc);
+  if (!found) return false;
+  await updateBook((s) => setReading(setEpisode(s, found.episodeId), found.scene.id));
+  await goLiveTo(found.scene);
+  return true;
+}
+
+/**
+ * Close the scene through the Book: the Book opens on the live page's Outro, where its landing is stamped and Close files
+ * it into the Story So Far and moves the Book on. For the GM's other doors to a close (the palette, the console's hub, the
+ * Director's Panel). The UI/UX audit of 2026-11-29 (§2.5, §2.6; her go the same day): three ways changed the table's scene and two closed
+ * one, and only the Book's did the whole of it. Returns false when no page is live: the caller opens its own close, as before.
+ */
+export async function closeThroughBook() {
+  if (!game.user?.isGM) return false;
+  const live = bookState().live;
+  if (!live) return false;
+  const found = (await allScenes()).find(({ scene }) => scene.id === live);
+  if (!found) return false;
+  const book = await openBook(found.episodeId, found.scene.id);
+  book?.showPart("land");
+  return true;
 }
 
 /** Open the Book on an episode (and a scene of it). The once-per-session action. */

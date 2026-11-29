@@ -151,7 +151,9 @@ export class DirectorPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     const gate = await checkCueGate(sceneId);
     if (!gate.allowed && !(await confirmDraftedSceneCue(gate.status))) return;
 
-    await cueScene(sceneId, { transitionType: this.#transitionType || undefined });
+    // a scene a Book page owns goes live through the Book (curtain, journey, pawns, the record); any other is cued here
+    const { cutToThroughBook } = await import("./book.mjs");
+    if (!(await cutToThroughBook(game.scenes.get(sceneId)))) await cueScene(sceneId, { transitionType: this.#transitionType || undefined });
     this.render();
   }
 
@@ -171,8 +173,10 @@ export class DirectorPanel extends HandlebarsApplicationMixin(ApplicationV2) {
    * means closing is a real, separate decision from moving on, not a gate
    * in front of it.
    */
-  static #onCloseScene() {
-    openSceneCloseDialogue();
+  static async #onCloseScene() {
+    // the Book's own close (its Outro) while a page is live; the old dialogue otherwise
+    const { closeThroughBook } = await import("./book.mjs");
+    if (!(await closeThroughBook())) openSceneCloseDialogue();
   }
 
   /** design/foundry-module-design.md §7's own "persistent Home button" -- the landing scene is idle home base between beats, cued the same way as any other scene. */

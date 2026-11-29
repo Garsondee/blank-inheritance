@@ -100,6 +100,9 @@ function sceneCommands() {
       icon: "fa-solid fa-clapperboard",
       keywords: ["scene", "cut", "go", scene.folder?.name ?? "", sceneKind(scene) ?? ""],
       run: async () => {
+        // a scene a Book page owns goes live through the Book (curtain, journey, pawns, the record); any other is cut to
+        const { cutToThroughBook } = await import("./book.mjs");
+        if (await cutToThroughBook(scene)) return;
         await cueScene(scene.id);
         await recordLogEntry({ text: `Cut to ${scene.name}.`, nowIso: new Date().toISOString(), scene: scene.name }).catch(() => {});
       }
@@ -560,7 +563,8 @@ function offScriptCommands() {
       hint: "what happened, what it cost",
       icon: "fa-solid fa-flag-checkered",
       keywords: ["close", "end", "finish", "scene close", "outcome", ...IMPROVISED_OUTCOMES],
-      run: () => openSceneCloseDialogue()
+      // the Book's own close (its Outro) while a page is live; the old dialogue otherwise
+      run: async () => { const { closeThroughBook } = await import("./book.mjs"); if (!(await closeThroughBook())) openSceneCloseDialogue(); }
     },
     {
       id: "off.pull",

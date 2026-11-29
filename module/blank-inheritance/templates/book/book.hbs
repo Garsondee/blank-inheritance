@@ -781,6 +781,13 @@
         </section>
         {{/if}}
 
+        {{#if luck}}
+        <div class="bi-book__luck">
+          <button type="button" class="bi-book__button" data-action="luckThrow"><i class="fa-solid fa-dharmachakra" aria-hidden="true"></i> Luck Throw</button>
+          <span>A player pushing their luck outside the rules: the prize wheel. Its result goes on this page and in the log.</span>
+        </div>
+        {{/if}}
+
         {{#if view.ifThey.length}}
         <h2 class="bi-book__heading">If they…</h2>
         <dl class="bi-book__ifthey">

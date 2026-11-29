@@ -91,7 +91,7 @@ const HUB_TILES = [
   { id: "director-panel", labelKey: "BLANKINHERITANCE.Console.Window.Hub.DirectorPanel", faIcon: "fa-solid fa-clapperboard", open: () => openDirectorPanel() },
   { id: "gm-book", labelKey: "BLANKINHERITANCE.Console.Window.Hub.Book", faIcon: "fa-solid fa-book-open", open: () => openBook() },
   { id: "equipment", labelKey: "BLANKINHERITANCE.Console.Window.Hub.Equipment", faIcon: "fa-solid fa-toolbox", open: () => openEquipmentPanel() },
-  { id: "scene-close", labelKey: "BLANKINHERITANCE.Console.Window.Hub.SceneClose", faIcon: "fa-solid fa-clapperboard", open: () => openSceneCloseDialogue() },
+  { id: "scene-close", labelKey: "BLANKINHERITANCE.Console.Window.Hub.SceneClose", faIcon: "fa-solid fa-clapperboard", open: async () => { const { closeThroughBook } = await import("./book.mjs"); if (!(await closeThroughBook())) openSceneCloseDialogue(); } },
   { id: "induction", labelKey: "BLANKINHERITANCE.Console.Window.Hub.Induction", faIcon: "fa-solid fa-id-card", open: () => openInductionTerminal() },
   { id: "admin", labelKey: "BLANKINHERITANCE.Console.Window.Hub.Admin", faIcon: "fa-solid fa-screwdriver-wrench", open: () => openAdminPanel() }
 ];
