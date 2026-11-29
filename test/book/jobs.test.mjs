@@ -37,7 +37,7 @@ clock: c1e1-compactor-cycle
 stakes: Whoever is on the floor.
 
 ### Give · The docket {#the-docket}
-handout: x/y
+handout: y
 
 ## Landings
 

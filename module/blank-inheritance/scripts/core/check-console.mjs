@@ -240,6 +240,22 @@ export function onArrival(session, { now, isGM = false, isActiveGM = false, gmPr
   return !stale && gmPresent ? "open" : "none";
 }
 
+const DEGREE_WORDS = Object.freeze({ criticalSuccess: "critical success", success: "success", failure: "failure", criticalFailure: "critical failure" });
+
+/**
+ * The line a live page keeps for a check asked off the page (the director bar, the palette), when it closes with rolls:
+ * "Off the page: Athletics or Acrobatics, DC 15. Aiko: success; Ren: critical failure." (the UI/UX audit of 2026-11-29,
+ * §2.7: such a check reached the log but never the page, which the debrief wants). `labels` are the ways in words;
+ * `results` are [{ name, degree }]. Null when nobody rolled.
+ */
+export function offPageLine({ labels = [], dc = null, results = [], or = "or", title = null } = {}) {
+  const rolled = results.filter((r) => r && (r.degree || r.rolled));
+  if (!rolled.length) return null;
+  const ways = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} ${or} ${labels.at(-1)}` : (labels[0] ?? "a check");
+  const who = rolled.map((r) => `${r.name ?? "?"}: ${DEGREE_WORDS[r.degree] ?? "rolled"}`).join("; ");
+  return `${title ?? "Off the page"}: ${ways}${Number.isFinite(dc) ? `, DC ${dc}` : ""}. ${who}.`;
+}
+
 /** Did everyone asked roll? */
 export function allIn(session) {
   if (!session?.asked?.length) return false;

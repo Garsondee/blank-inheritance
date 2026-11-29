@@ -395,3 +395,26 @@ test("a Lore's own DC is for whoever has the Lore; without it, the untrained Lor
   const only = newSession({ id: "o", skills: ["sailing-lore"], dc: 14 });
   assert.equal(dcForRoller(only, "sailing-lore", { hasLore: false }), 14);
 });
+
+// The UI/UX audit of 2026-11-29 (proposal 4, §2.7; her go the same day): the lights on the Book card while its check is
+// open, and a check asked off the page kept on the live page when it closes.
+test("a check asked off the page is one line on the live page: its ways, its DC, and each roller's degree", async () => {
+  const { offPageLine } = await import("../module/blank-inheritance/scripts/core/check-console.mjs");
+  assert.equal(offPageLine({ labels: ["Athletics", "Acrobatics"], dc: 15, results: [{ name: "Aiko", degree: "success" }, { name: "Ren", degree: "criticalFailure" }] }),
+    "Off the page: Athletics or Acrobatics, DC 15. Aiko: success; Ren: critical failure.");
+  assert.equal(offPageLine({ labels: ["Stealth", "Thievery", "Deception"], dc: null, results: [{ name: "Aiko", degree: null, rolled: true }] }),
+    "Off the page: Stealth, Thievery or Deception. Aiko: rolled.", "a blind roll's degree is not said");
+  assert.equal(offPageLine({ labels: ["Stealth"], dc: 15, results: [] }), null, "nobody rolled: no line");
+});
+
+test("the Book card draws the console's own six lights while its check is open, and writes the off-page line once", () => {
+  const book = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../module/blank-inheritance/scripts/foundry/book.mjs"), "utf8");
+  assert.ok(book.includes("l.lights = l.checkOpen ? cardLights(check) : null;"));
+  assert.ok(book.includes('if ((was?.source?.kind === "adhoc" || against) && (!now || now.id !== was.id) && game.users?.activeGM?.isSelf && bookState().live) {'), "off the page, or against a person: once, by the acting GM");
+  const hbs = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../module/blank-inheritance/templates/book/book.hbs"), "utf8");
+  assert.match(hbs, /\{\{#if lights\.length\}\}\s*<div class="bi-check__lights bi-lever__lights">/);
+  const con = readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), "../module/blank-inheritance/scripts/foundry/check-console.mjs"), "utf8");
+  const lights = con.slice(con.indexOf("export function cardLights"), con.indexOf("/*  Opening and closing"));
+  assert.ok(lights.includes("return bankSlots(seats)"), "six slots, the bank's own");
+  assert.ok(lights.includes("ledState(seat.entry, { gm: true, known: result?.degree ?? null })"), "the GM's view: a blind degree shows to the GM");
+});

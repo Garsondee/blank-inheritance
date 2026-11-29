@@ -47,7 +47,7 @@ import { needsTravel } from "../core/travel-trigger.mjs";
 import { offMapLabel } from "../core/siting.mjs";
 import { departureFromPages, goerChips, goersFor, isEveryone, isSplit, toggleGoer, whereEveryoneIs } from "../core/book/party.mjs";
 import { fetchModuleJson, writeStorageJson } from "./io.mjs";
-import { checkConsoleProvider, currentCheck, openCheckConsole, partyLevel, sessionResults, setCheckConsoleProvider, standardDc } from "./check-console.mjs";
+import { cardLights, checkConsoleProvider, currentCheck, openCheckConsole, partyLevel, sessionResults, setCheckConsoleProvider, standardDc, wayLabel } from "./check-console.mjs";
 import { closeChoicePrompt, currentChoicePrompt, openChoicePrompt } from "./choice-prompt.mjs";
 import { setUpFight } from "./fight-setup.mjs";
 import { fileHandout, pickHandoutPlayer } from "./handouts.mjs";
@@ -84,7 +84,8 @@ import {
 import { sectionsOf } from "../core/book/sections.mjs";
 import { SOMETHING_ELSE, asksForEnding, endingLogLine, endingsOf, recordEnding } from "../core/book/endings.mjs";
 import { endSession, registerSessionNotesSettings, saveNotesText, sessionNotes } from "./session-notes.mjs";
-import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, setClockAuto } from "../core/book/state.mjs";
+import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, recordEvent, setClockAuto } from "../core/book/state.mjs";
+import { offPageLine } from "../core/check-console.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
 import { ringMoveFor } from "../core/day-ring.mjs";
@@ -702,6 +703,10 @@ function wrapCheckConsole() {
         for (const [d, c] of Object.entries(DEGREE_TO_CONSOLE)) if (event?.outcomes?.[d]?.text) outcomes[c] = event.outcomes[d].text;
         return { title: event?.title ?? found.page.title, outcomes, bySkill: null, recordedDegree: null, tally: null, canMark: true };
       }
+      if (kind === "book-person") {
+        const { name, against } = session.source;
+        return { title: name && against ? `Against ${name}'s ${against}` : null, outcomes: {}, bySkill: null, recordedDegree: null, tally: null, canMark: false };
+      }
       if (kind !== "book") return before.context ? before.context(session) : null;
       const found = await leverOf(session);
       if (!found) return null;
@@ -798,6 +803,15 @@ Hooks.on("updateSetting", async (setting) => {
       }
       recordedHands.delete(was.id);
     }
+    // a check asked off the page while a page is live goes on that page's record when it closes (the UI/UX audit of
+    // 2026-11-29, §2.7), written by the acting GM alone
+    // and a check against a person's DC, the same way, said as against them
+    const against = was?.source?.kind === "book-person" ? `Against ${was.source.name}'s ${was.source.against}` : null;
+    if ((was?.source?.kind === "adhoc" || against) && (!now || now.id !== was.id) && game.users?.activeGM?.isSelf && bookState().live) {
+      const text = offPageLine({ title: against, labels: was.skills.map(wayLabel), dc: was.dc, results: sessionResults(was).map((r) => ({ name: r.name, degree: r.degree, rolled: true })) });
+      const scene = bookState().live;
+      if (text) await updateBook((s) => recordEvent(s, { at: Date.now(), scene, text }));
+    }
     refreshBook();
   }
   if (key.endsWith(".choicePrompt")) refreshBook();
@@ -838,11 +852,11 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       pickByHand: GMBook.#onPickByHand,
       askRoll: GMBook.#onAskRoll,
       luckThrow: GMBook.#onLuckThrow,
+      askAgainst: GMBook.#onAskAgainst,
       markResult: GMBook.#onMarkResult,
       undoResult: GMBook.#onUndoResult,
       give: GMBook.#onGive,
       fight: GMBook.#onFight,
-      departure: GMBook.#onDeparture,
       tool: GMBook.#onTool,
       stage: GMBook.#onStage,
       attitude: GMBook.#onAttitude,
@@ -1021,6 +1035,8 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
         l.promptOpen = prompt?.briefId === `book:${view.scene.id}` && prompt?.beatId === l.id;
         l.promptCount = l.promptOpen ? Object.keys(prompt.picks ?? {}).length : 0;
         l.checkOpen = check?.source?.kind === "book" && check?.source?.sceneId === view.scene.id && check?.source?.leverId === l.id;
+        // the six lights on the card itself while its check is open, as the console's bank shows them
+        l.lights = l.checkOpen ? cardLights(check) : null;
         l.armed = this.#armed === `lever:${l.id}`;
         // A paper for one player alone says so on its card (QA C2, bi-a67.10): the GM picks whose it is after the second press.
         l.handoutToOne = Boolean(l.handout && !l.handout.briefRef && (book?.handouts ?? []).some((h) => h.id === l.handout.handoutId && h.to === "one"));
@@ -1597,7 +1613,9 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     await openChoicePrompt({
       briefId: `book:${scene.id}`,
       beatId: lever.id,
-      choicePoint: { label: lever.ask ?? lever.title, options: lever.options.map((o) => ({ id: o.id, label: o.label, blurb: o.blurb })) }
+      choicePoint: { label: lever.ask ?? lever.title, options: lever.options.map((o) => ({ id: o.id, label: o.label, blurb: o.blurb })) },
+      // only the players in the scene, when the party is split (bookState().here; null is everyone)
+      asked: bookState().here ?? null
     });
     this.render();
   }
@@ -1630,6 +1648,28 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     await (await import("./stagecraft-bridge.mjs")).chooseLuck();
   }
 
+  /**
+   * A person's DC pressed: the check console opens against it, with the ways a player meets it (core/book/person-dc.mjs)
+   * and the DC set, for the players in the scene. Its rolls go on the page when it closes. The UI/UX audit of 2026-11-29
+   * (proposal 7; her go the same day).
+   */
+  static async #onAskAgainst(event, target) {
+    const { scene } = await this.#current();
+    const dc = Number(target.dataset.dc);
+    const ways = String(target.dataset.ways ?? "").split(",").filter(Boolean);
+    if (!scene || !Number.isFinite(dc) || !ways.length) return;
+    wrapCheckConsole();
+    await openCheckConsole({
+      briefId: `book:${scene.id}`,
+      key: `person:${target.dataset.personId}:${target.dataset.against}`,
+      source: { kind: "book-person", sceneId: scene.id, personId: target.dataset.personId, name: target.dataset.personName ?? null, against: target.dataset.against ?? null },
+      skills: ways,
+      dc,
+      asked: bookState().here ?? null
+    });
+    this.render();
+  }
+
   static async #onAskRoll(event, target) {
     const { scene, lever } = await this.#lever(target);
     if (!lever?.check) return;
@@ -1642,7 +1682,9 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       skills,
       dc: lever.check.dc,
       wayDcs: lever.check.wayDcs ?? null,
-      blind: lever.check.blind
+      blind: lever.check.blind,
+      // only the players in the scene, when the party is split (bookState().here; null is everyone)
+      asked: bookState().here ?? null
     });
     this.render();
   }
@@ -1661,17 +1703,13 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onGive(event, target) {
     const { scene, lever } = await this.#lever(target);
     if (!lever?.handout || !this.#arm(`lever:${lever.id}`)) return;
-    // The Book's own handout (bi-a67.19), in the compiled episodes; else an old brief's.
+    // The Book's own handout (bi-a67.19), in the compiled episodes. (An old brief's went with the old plot: the build
+    // refuses one, the UI/UX audit of 2026-11-29, §2.9.)
     let handout = null;
-    if (!lever.handout.briefRef) {
-      const index = await loadIndex();
-      for (const e of index.episodes ?? []) {
-        handout = (await loadEpisode(e.id))?.handouts?.find((h) => h.id === lever.handout.handoutId) ?? null;
-        if (handout) break;
-      }
-    } else {
-      const brief = await fetchModuleJson(`data/campaign/scene-briefs/${lever.handout.briefRef}.json`).catch(() => null);
-      handout = brief?.handouts?.find((h) => h.id === lever.handout.handoutId);
+    const index = await loadIndex();
+    for (const e of index.episodes ?? []) {
+      handout = (await loadEpisode(e.id))?.handouts?.find((h) => h.id === lever.handout.handoutId) ?? null;
+      if (handout) break;
     }
     if (!handout) return ui.notifications.warn(`The handout ${lever.handout.handoutId} could not be found.`);
     // A paper for one player alone (`to: one player`, bi-a67.10) asks the GM whose it is; any other goes to the table.
@@ -1816,16 +1854,6 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     for (const combat of game.combats?.filter((c) => c.getFlag(MODULE_ID, "fight")?.beatId === lever.id && c.getFlag(MODULE_ID, "fight")?.briefId === scene.backdrop) ?? []) {
       await combat.setFlag(MODULE_ID, "fight", { ...combat.getFlag(MODULE_ID, "fight"), clockAuto: auto });
     }
-  }
-
-  static async #onDeparture(event, target) {
-    const { scene, lever } = await this.#lever(target);
-    if (!lever?.departure) return;
-    const brief = await fetchModuleJson(`data/campaign/scene-briefs/${lever.departure}.json`).catch(() => null);
-    if (!brief?.outro?.departure) return ui.notifications.warn("That departure could not be found.");
-    const { openCityDeparture } = await import("./city-state.mjs");
-    await openCityDeparture(brief.outro.departure, { sourceBriefId: lever.departure });
-    this.render();
   }
 
   /** A lever's GM tool, by name: an unknown name opens nothing (the build refuses it first). */

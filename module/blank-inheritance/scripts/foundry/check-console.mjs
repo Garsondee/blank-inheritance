@@ -335,6 +335,27 @@ export function gmLights(session) {
     });
 }
 
+/**
+ * The bank of six lights as the GM's window shows it, for a Book card while its check is open (the UI/UX audit of
+ * 2026-11-29, proposal 4; her go the same day), so the GM need not watch a second window: each seat's light in its
+ * degree (the GM sees a blind one too), waiting, or off for a player not asked; empty slots fill the row.
+ */
+export function cardLights(session) {
+  if (!session) return [];
+  const seats = bankOrder(seatsFor(session)).map((seat) => {
+    const result = gmResult(session, seat.userId);
+    const state = seat.entry ? ledState(seat.entry, { gm: true, known: result?.degree ?? null }) : "waiting";
+    return {
+      userId: seat.userId,
+      name: seat.name,
+      asked: seat.asked,
+      state,
+      degreeLabel: degreeLabel(result?.degree) ?? (seat.entry ? game.i18n.localize("BLANKINHERITANCE.CheckConsole.Rolled") : null)
+    };
+  });
+  return bankSlots(seats).map((seat) => (seat ? { ...seat, empty: false } : { empty: true }));
+}
+
 /* ------------------------------------------------------------------ */
 /*  Opening and closing                                                */
 /* ------------------------------------------------------------------ */
@@ -373,7 +394,8 @@ export async function openCheckConsole(spec = {}) {
     wayDcs: spec.wayDcs ?? null,
     blind: spec.blind === true,
     showDc: spec.showDc ?? spec.blind !== true,
-    asked: checkRoster(),
+    // the players in the scene, when the Book says only some of the party are there; everyone otherwise (the UI/UX audit of 2026-11-29, §2.4, and her go the same day: on the Road In pages the six take different roads, and the players on another road got the window too)
+    asked: Array.isArray(spec.asked) && spec.asked.length ? spec.asked : checkRoster(),
     now: Date.now()
   });
   await serially(() => writeSession(session));
@@ -630,6 +652,13 @@ export function syncCheckConsoleWindows() {
   if (!session) {
     dismissed = null;
     playerWindow?.closeFromSync();
+    return;
+  }
+  // a check asked only of the players in the scene opens nowhere else; the GM's tick on a player's name opens it for them
+  // (the UI/UX audit of 2026-11-29, §2.4: on the Road In pages the players on another road got the window too)
+  if (Array.isArray(session.asked) && !session.asked.includes(game.user?.id) && !session.rolls?.[game.user?.id]) {
+    playerWindow?.closeFromSync();
+    playerWindow = null;
     return;
   }
   const mark = `${session.id}:${session.ring ?? 0}`;

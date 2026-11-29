@@ -53,11 +53,13 @@ export function promptOptions(choicePoint, { elseLabel = "Something else", elseB
  * player may see: id, label, blurb. The GM-facing `consequence` stays in the
  * scene brief, where the Runner reads it from.
  */
-export function openPrompt({ id, briefId, beatId, choicePoint, openedAt, elseLabel, elseBlurb } = {}) {
+export function openPrompt({ id, briefId, beatId, choicePoint, openedAt, elseLabel, elseBlurb, asked = null } = {}) {
   return {
     id,
     briefId: briefId ?? null,
     beatId: beatId ?? null,
+    // who it is put to, by user id, when only some of the party are in the scene; null is everyone (the UI/UX audit of 2026-11-29, §2.4, and her go the same day: on the Road In pages the six take different roads, and the players on another road got the window too)
+    asked: Array.isArray(asked) && asked.length ? [...new Set(asked.filter((u) => typeof u === "string" && u))] : null,
     question: text(choicePoint?.label),
     options: promptOptions(choicePoint, { elseLabel, elseBlurb }).map(({ id: optionId, label, blurb, isElse }) => ({ id: optionId, label, blurb, isElse })),
     openedAt: openedAt ?? null,
@@ -74,6 +76,7 @@ export function openPrompt({ id, briefId, beatId, choicePoint, openedAt, elseLab
 export function applyPromptPick(prompt, { userId, optionId = null } = {}) {
   if (!prompt) return { ok: false, reason: "nothing-to-pick" };
   if (!userId) return { ok: false, reason: "no-user" };
+  if (Array.isArray(prompt.asked) && !prompt.asked.includes(userId)) return { ok: false, reason: "not-asked" };
   const picks = { ...prompt.picks };
   delete picks[userId];
   if (optionId != null) {
@@ -89,6 +92,12 @@ export function applyPromptPick(prompt, { userId, optionId = null } = {}) {
  * by someone not on the roster still counts (a player whose character was
  * unassigned a moment ago has not stopped being at the table).
  */
+/** Is the question put to this player? Everyone, unless it names who is in the scene. */
+export const promptAsks = (prompt, userId) => !Array.isArray(prompt?.asked) || prompt.asked.includes(userId);
+
+/** The roster a question waits on: the players it is put to. */
+export const askedRoster = (prompt, roster = []) => roster.filter((m) => promptAsks(prompt, m.userId));
+
 export function promptTally(prompt, roster = []) {
   const options = prompt?.options ?? [];
   const label = new Map(options.map((o) => [o.id, o.label]));

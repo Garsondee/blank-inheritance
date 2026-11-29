@@ -25,7 +25,7 @@
  * and records who went where.
  */
 
-import { applyPromptPick, emptyPromptState, openPrompt, promptTally } from "../core/choice-prompt.mjs";
+import { applyPromptPick, emptyPromptState, openPrompt, promptAsks, promptTally } from "../core/choice-prompt.mjs";
 import { ROOMS_CORNERS } from "../core/rooms/live.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -58,9 +58,11 @@ async function writePrompt(prompt) {
 }
 
 /** Everyone a question waits on: players with a character, and anyone else who is actually here. */
-export function choiceRoster() {
+export function choiceRoster(prompt = currentChoicePrompt()) {
   return game.users
     .filter((u) => !u.isGM && (u.character || u.active))
+    // only those the question is put to, when it names who is in the scene (core/choice-prompt.mjs#promptAsks)
+    .filter((u) => promptAsks(prompt, u.id))
     .map((u) => ({
       userId: u.id,
       name: u.name,
@@ -143,13 +145,14 @@ export function registerPromptKind(kind, { judge } = {}) {
 /* ------------------------------------------------------------------ */
 
 /** Open a question for the table. Replaces any question already open: there is only ever one. */
-export async function openChoicePrompt({ briefId, beatId, choicePoint }) {
+export async function openChoicePrompt({ briefId, beatId, choicePoint, asked = null }) {
   if (!game.user?.isGM) return null;
   const prompt = openPrompt({
     id: foundry.utils.randomID(),
     briefId,
     beatId,
     choicePoint,
+    asked,
     openedAt: Date.now(),
     elseLabel: game.i18n.localize("BLANKINHERITANCE.ChoicePrompt.ElseLabel"),
     elseBlurb: game.i18n.localize("BLANKINHERITANCE.ChoicePrompt.ElseBlurb")
@@ -200,6 +203,8 @@ export function syncChoicePromptWindow() {
     windowApp.closeFromSync();
   }
   if (dismissedId === prompt.id) return;
+  // a question put only to the players in the scene opens nowhere else (the UI/UX audit of 2026-11-29, §2.4, and her go the same day: on the Road In pages the six take different roads, and the players on another road got the window too)
+  if (!promptAsks(prompt, game.user?.id)) return;
   // a rooms round is picked on the plan: its window is small, in the player's corner, which the plan keeps clear of
   // (rooms.md §4.3; core/rooms/live.mjs#roomsObstacles)
   const corner = ROOMS_CORNERS.player;

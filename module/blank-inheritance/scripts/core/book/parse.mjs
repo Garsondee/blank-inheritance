@@ -337,15 +337,17 @@ function parseLever(block, file) {
   // of the fight set up from this card ends.
   if (f.values.clock) lever.clock = f.values.clock;
   if (f.values.stakes) lever.stakes = f.values.stakes;
-  if (f.values.departure) lever.departure = f.values.departure;
+  // the old plot's departure cards read a scene brief that left with it (D154); the UI/UX audit of 2026-11-29, §2.9
+  if (f.values.departure) throw new BookParseError(file, f.lines.departure, `"departure:" read an old scene brief, which went with the old plot: put the scenes on offer to The City with the Book's Let them choose`);
   if (f.values.tool) lever.tool = f.values.tool;
   // the room it belongs to, on a page with ## Rooms (design/stagecraft/rooms.md §8.3)
   if (f.values.room) lever.room = f.values.room;
   if (f.values.handout) {
-    // `<handout id>`: one of the Book's own (gm-book/<episode>/handouts/, bi-a67.19); `<brief>/<handout id>`: an old brief's.
+    // `<handout id>`: one of the Book's own (gm-book/<episode>/handouts/, bi-a67.19). An old brief's (`<brief>/<handout id>`)
+    // went with the old plot (D154; the UI/UX audit of 2026-11-29, §2.9).
     const parts = f.values.handout.split("/").map((s) => s.trim());
-    if (parts.length > 2 || parts.some((p) => !p)) throw new BookParseError(file, f.lines.handout, `a handout is "<handout id>", or "<old brief id>/<handout id>" (got "${f.values.handout}")`);
-    lever.handout = parts.length === 1 ? { briefRef: null, handoutId: parts[0] } : { briefRef: parts[0], handoutId: parts[1] };
+    if (parts.length !== 1 || !parts[0]) throw new BookParseError(file, f.lines.handout, `a handout is "<handout id>", one of the Book's own in gm-book/<episode>/handouts/ (got "${f.values.handout}"); an old brief's handout went with the old plot`);
+    lever.handout = { briefRef: null, handoutId: parts[0] };
   }
   // A choice's (or a fight's ending's) list is its options; anywhere else a list is just points for the GM, such as the
   // questions a person asks.

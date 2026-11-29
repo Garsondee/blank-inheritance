@@ -109,7 +109,11 @@ test("a broken paper stops the build, and a Give card must name one that exists"
   }
 });
 
-test("the Book gives its own paper from the compiled episodes, and an old brief's only by brief", () => {
+test("the Book gives its own paper from the compiled episodes; an old brief's went with the old plot (the UI/UX audit of 2026-11-29, §2.9)", async () => {
   const src = readFileSync(path.join(REPO, "module", "blank-inheritance", "scripts", "foundry", "book.mjs"), "utf8");
-  assert.match(src, /if \(!lever\.handout\.briefRef\) \{[\s\S]*?loadEpisode\(e\.id\)\)\?\.handouts\?\.find/);
+  assert.ok(src.includes("handout = (await loadEpisode(e.id))?.handouts?.find((h) => h.id === lever.handout.handoutId) ?? null;"));
+  assert.ok(!src.includes("data/campaign/scene-briefs/"), "no old brief is read any more");
+  const { parseScene } = await import("../../module/blank-inheritance/scripts/core/book/parse.mjs");
+  assert.throws(() => parseScene("---\nid: x\ntitle: X\n---\nThe point: p.\n\n## Levers\n### Give · A paper {#p}\nhandout: old-brief/paper\n"), /an old brief's handout went with the old plot/);
+  assert.throws(() => parseScene("---\nid: x\ntitle: X\n---\nThe point: p.\n\n## Levers\n### Do · Go {#go}\ndeparture: old-brief\n"), /Let them choose/);
 });

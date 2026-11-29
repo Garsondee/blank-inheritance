@@ -5,6 +5,7 @@
  * writes. Pure: no Foundry, no DOM. design/gm-book.md §2 to §4.
  */
 
+import { waysAgainst } from "./person-dc.mjs";
 import { ATTITUDES } from "./parse.mjs";
 import { hauntView } from "./haunt.mjs";
 import { clockState } from "../scene-brief.mjs";
@@ -292,7 +293,8 @@ function personView(scene, person, state, idx) {
     attitudeLabel: ATTITUDE_LABEL[step],
     attitudeIndex: ATTITUDES.indexOf(step),
     steps: playedBy ? [] : ATTITUDES.map((a, i) => ({ id: a, label: ATTITUDE_LABEL[a], on: a === step, index: i })),
-    dcs: merged.dc ? Object.entries(merged.dc).map(([k, v]) => ({ name: k[0].toUpperCase() + k.slice(1), dc: v })) : []
+    // each one pressable: the ways a player meets it (core/book/person-dc.mjs), the DC already set
+    dcs: merged.dc ? Object.entries(merged.dc).map(([k, v]) => ({ key: k, name: k[0].toUpperCase() + k.slice(1), dc: v, ways: waysAgainst(k).join(",") })) : []
   };
 }
 

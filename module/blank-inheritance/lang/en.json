@@ -559,9 +559,9 @@
       "DismissHint": "Click or press any key to continue"
     },
     "Runner": {
-      "Title": "Scene Runner",
+      "Title": "GM Book",
       "AnySkill": "Any skill",
-      "Toggle": "Scene Runner",
+      "Toggle": "GM Book",
       "NoScene": "No scene chosen yet. Pick where to start:",
       "Cast": "Who is here",
       "Beats": "Running order",
@@ -641,7 +641,7 @@
         "Title": "Rules in this scene",
         "Hint": "The system's own card for each. Any other rule: Ctrl+K, then rule and a word."
       },
-      "Hide": "Hide the Scene Runner",
+      "Hide": "Hide the GM Book",
       "PickScene": "Pick a scene",
       "TimerHint": "How long this scene has been running, against how long the brief says it takes. It starts at the first thing you mark as done.",
       "NotStarted": "Not started",
@@ -1264,7 +1264,7 @@
       "Reset": "Reset",
       "Exit": "Exit demo",
       "SessionIntegration": {
-        "Title": "Session 0/1: Scene Runner, the map, and the stage",
+        "Title": "Session 0/1: the GM Book, the map, and the stage",
         "Step1": "Open Episode One and land on its first scene, The Road In.",
         "Step2": "Cue the next beat, Kit Issue — one click, since it now both loads the script and cuts the table there. Kit Issue is a different location, so watch the party's marker cross the map before the scene changes underneath it.",
         "Step3": "Bring Kit Issue's quartermaster, Nobu, onto the stage. His brief calls for an Announced entrance, so the banner should sound on its own — nobody has to remember to click it.",
@@ -1340,9 +1340,9 @@
         "ThenEpisode": "{title}: its title card, then {scene}",
         "ThenEpisodeOnly": "{title}: its title card",
         "ThenNothing": "Nothing more: stay on this scene",
-        "DetailEpisode": "After the opening, every screen shows the title card for {title}, then fades into {scene}. The Scene Runner switches to this episode.",
-        "DetailEpisodeHere": "After the opening, every screen shows the title card for {title}, then fades back into {scene}, where everyone already is. The Scene Runner switches to this episode.",
-        "DetailEpisodeNoScene": "After the opening, every screen shows the title card for {title}, then fades back to the scene it is on now. The Scene Runner switches to this episode.",
+        "DetailEpisode": "After the opening, every screen shows the title card for {title}, then fades into {scene}. The Book switches to this episode.",
+        "DetailEpisodeHere": "After the opening, every screen shows the title card for {title}, then fades back into {scene}, where everyone already is. The Book switches to this episode.",
+        "DetailEpisodeNoScene": "After the opening, every screen shows the title card for {title}, then fades back to the scene it is on now. The Book switches to this episode.",
         "DetailNothing": "After the opening, every screen goes straight back to the scene it is on now. No title card, and nobody is moved.",
         "TitleMissing": "Missing from the server: {path}. Without it, the opening goes straight to the fade.",
         "SceneNotBuilt": "Its first scene, {scene}, has no Foundry scene built yet.",
@@ -1462,7 +1462,7 @@
         "Partial": "The undo finished, but these parts failed: {steps}. See the console."
       },
       "Option": {
-        "clearChat": "Clear the chat log (the Scene Runner reads old rolls from it)",
+        "clearChat": "Clear the chat log",
         "endCombats": "End any combat",
         "cutToStart": "Cut to the first scene",
         "deleteInductionCharacters": "Delete characters made at the induction terminal",
@@ -1472,7 +1472,7 @@
       "Step": {
         "snapshot": "Save a snapshot of everything below, for undo.",
         "city": "Cancel any departure on The City and remove every pawn.",
-        "settings": "Set the clock, bookings, the Scene Runner, scene-close flags, equipment given out, portrait splashes, the soundscape, every event deck and every regular's attitude back to the start, and stop all sound.",
+        "settings": "Set the clock, bookings, the Book, scene-close flags, equipment given out, portrait splashes, the soundscape, every event deck and every regular's attitude back to the start, and stop all sound.",
         "downtime": "Clear private downtime bookings.",
         "papers": "Take every handout back from the players.",
         "stage": "Clear who is on stage in every campaign scene.",
@@ -1500,7 +1500,7 @@
         "Lead": "Stand-ins play for every player account that has a character, by the same rules a real player meets. The switches are yours alone: they never turn on for anyone else.",
         "Departures": "Choose where to go on The City",
         "AutoGo": "Press Go once everyone has chosen",
-        "Rolls": "Roll the Scene Runner's checks",
+        "Rolls": "Roll the Book's checks",
         "Downtime": "Book a slice each quarter",
         "Strategy": "Choosing:",
         "PickNow": "Choose for everyone now",
@@ -1523,7 +1523,7 @@
       },
       "Jump": {
         "Heading": "Jump to a scene",
-        "Lead": "Opens the scene in the Scene Runner, cuts to its backdrop and sets the clock to its day and quarter.",
+        "Lead": "Opens the scene in the Book, cuts to its backdrop and sets the clock to its day and quarter.",
         "Go": "Go there",
         "NoBackdrop": "The Runner is on that scene, but it has no backdrop to cut to."
       },

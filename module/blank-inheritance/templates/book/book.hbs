@@ -480,6 +480,22 @@
               {{#each check.parts}}<span class="bi-lever__checkline"><span class="bi-lever__ways">{{label}}</span><span class="bi-lever__dc">DC {{dc}}</span></span>{{/each}}
               {{#if checkOpen}}
                 <span class="bi-lever__status"><span class="bi-book__live-lamp" aria-hidden="true"></span> Check open on every screen</span>
+                {{#if lights.length}}
+                <div class="bi-check__lights bi-lever__lights">
+                  <ol class="bi-leds">
+                    {{#each lights}}
+                    {{#if this.empty}}
+                    <li class="bi-leds__slot is-empty"><span class="bi-led" data-state="off" aria-hidden="true"><i class="bi-led__flare"></i></span></li>
+                    {{else}}
+                    <li class="bi-leds__slot{{#unless this.asked}} is-unasked{{/unless}}" data-user-id="{{this.userId}}">
+                      <span class="bi-led" data-state="{{#if this.asked}}{{this.state}}{{else}}off{{/if}}" role="img" aria-label="{{this.name}}{{#if this.degreeLabel}}: {{this.degreeLabel}}{{/if}}"><i class="bi-led__flare" aria-hidden="true"></i></span>
+                      <span class="bi-leds__name" title="{{this.name}}{{#if this.degreeLabel}}: {{this.degreeLabel}}{{/if}}">{{this.name}}</span>
+                    </li>
+                    {{/if}}
+                    {{/each}}
+                  </ol>
+                </div>
+                {{/if}}
               {{else}}
                 <button type="button" class="bi-book__button bi-book__button--primary" data-action="askRoll" data-lever-id="{{id}}"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{#if check.blind}}Roll it in secret{{else}}Ask for the roll{{/if}}</button>
               {{/if}}
@@ -565,11 +581,6 @@
               {{/if}}
             </div>
             {{/if}}
-            {{#if departure}}
-            <div class="bi-lever__actions">
-              <button type="button" class="bi-book__button bi-book__button--primary" data-action="departure" data-lever-id="{{id}}"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Open The City for their choices</button>
-            </div>
-            {{/if}}
             </div>
             {{/unless}}
           </article>
@@ -608,7 +619,7 @@
               {{#if pushed}}<div><dt>If pushed</dt><dd>{{pushed}}</dd></div>{{/if}}
               {{#if never}}<div class="bi-person__never"><dt>Never says</dt><dd>{{never}}</dd></div>{{/if}}
             </dl>
-            {{#if dcs.length}}<p class="bi-person__dcs">{{#each dcs}}<span>{{name}} <strong>{{dc}}</strong></span>{{/each}}</p>{{/if}}
+            {{#if dcs.length}}<p class="bi-person__dcs">{{#each dcs}}<button type="button" class="bi-person__dc" data-action="askAgainst" data-person-id="{{../id}}" data-person-name="{{../name}}" data-against="{{name}}" data-dc="{{dc}}" data-ways="{{ways}}" title="Ask the table to roll against {{../name}}'s {{name}} {{dc}}"><i class="fa-solid fa-dice-d20" aria-hidden="true"></i> {{name}} <strong>{{dc}}</strong></button>{{/each}}</p>{{/if}}
           </article>
           {{/each}}
         </div>

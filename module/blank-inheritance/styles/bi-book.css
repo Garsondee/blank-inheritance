@@ -687,6 +687,13 @@
   background: var(--book-paper-2);
 }
 #bi-book .bi-lever__checkline { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+/* the six lights on the card while its check is open (the console's own bank, a full row under the check line) */
+#bi-book .bi-lever__lights { flex: 1 0 100%; margin-top: 4px; }
+#bi-book .bi-lever__lights .bi-leds__name { font-size: 14px; }
+/* a person's DC, pressable: asks the table to roll against it (core/book/person-dc.mjs) */
+#bi-book .bi-person__dc { display: inline-flex; align-items: baseline; gap: 6px; margin: 0 8px 6px 0; padding: 3px 10px; font: inherit; font-size: 15px; border: 1px solid var(--book-rule, rgb(0 0 0 / 20%)); border-radius: 999px; background: var(--book-paper-2); color: inherit; cursor: pointer; }
+#bi-book .bi-person__dc:hover { background: var(--book-paper-3, var(--book-paper-2)); border-color: currentColor; }
+#bi-book .bi-person__dc i { font-size: 14px; opacity: 0.7; }
 #bi-book .bi-lever__ways { font-size: 19px; font-weight: 600; }
 #bi-book .bi-lever__dc { font: 22px/1 var(--book-mono); }
 #bi-book .bi-lever__status { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; color: #174d2c; }
