@@ -1,0 +1,21 @@
+{
+  "round": 1,
+  "model": "claude-opus-5-5",
+  "max_tokens": 20000,
+  "effort": "high",
+  "betas": [
+    "server-side-fallback-2026-07-01"
+  ],
+  "fallbacks": "default",
+  "cache_ttl": "5m",
+  "chars": 130859,
+  "estimated_input_tokens": 43620,
+  "whole_book": null,
+  "guide": [
+    "story/WRITING-GUIDE.md"
+  ],
+  "exemplar": [
+    "reviews/writer/cold-open/round-1/checked.md",
+    "reviews/writer/minds-eye-dawn-a/round-1/checked.md"
+  ]
+}
