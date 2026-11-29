@@ -874,7 +874,7 @@
               <button type="button" class="bi-tick" data-action="tick" data-tick-key="{{tick.key}}" aria-pressed="{{#if tick.on}}true{{else}}false{{/if}}" title="{{#if tick.on}}Presented. Untick{{else}}Tick off once presented{{/if}}"><i class="fa-regular {{#if tick.on}}fa-square-check{{else}}fa-square{{/if}}" aria-hidden="true"></i></button>
               <h3>{{title}}</h3>
               {{#unless ../view.closed}}
-              <button type="button" class="bi-book__button {{#if stamped}}bi-book__button--primary{{/if}}" data-action="stamp" data-landing-id="{{id}}" aria-pressed="{{#if stamped}}true{{else}}false{{/if}}">
+              <button type="button" class="bi-book__button {{#if stamped}}bi-book__button--primary{{/if}}" data-action="stamp" data-landing-id="{{id}}" aria-pressed="{{#if stamped}}true{{else}}false{{/if}}" title="{{#if stamped}}Press again to take the stamp back{{else}}Stamp this as how the scene landed{{/if}}">
                 {{#if stamped}}<i class="fa-solid fa-stamp" aria-hidden="true"></i> Stamped{{else}}Stamp this{{/if}}
               </button>
               {{/unless}}
@@ -888,7 +888,7 @@
           {{#unless view.closed}}
           <article class="bi-landing bi-landing--else {{#if view.stamp.custom}}is-stamped{{/if}}">
             <header class="bi-landing__head"><h3>Something else</h3></header>
-            {{#if view.stamp.custom}}<p>Stamped: {{view.stamp.title}}</p>{{/if}}
+            {{#if view.stamp.custom}}<p class="bi-landing__elserow">Stamped: {{view.stamp.title}} <button type="button" class="bi-book__button" data-action="unstamp" title="Take this stamp back: nothing is stamped">Take it back</button></p>{{/if}}
             <p class="bi-landing__elserow">
               <input type="text" class="bi-book__else-input" placeholder="What happened, in a few words" aria-label="What happened instead">
               <button type="button" class="bi-book__button" data-action="stampElse">Stamp it</button>

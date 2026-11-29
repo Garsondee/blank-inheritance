@@ -231,7 +231,8 @@ export function cardOf(m, { ink = null } = {}) {
     if (at) { n.style.setProperty("--ink-x", `${at.x.toFixed(4)}em`); n.style.setProperty("--ink-y", `${at.y.toFixed(4)}em`); }
     return n;
   };
-  const card = el("div", `sc-roll sc-tone-${m.tone ?? "neutral"}`);
+  // a natural 20 or 1 has a look of its own on top of its degree's (sc-nat-20, sc-nat-1)
+  const card = el("div", `sc-roll sc-tone-${m.tone ?? "neutral"}${m.natural === 20 || m.natural === 1 ? ` sc-nat-${m.natural}` : ""}`);
   if (m.who?.colour) card.style.setProperty("--who", m.who.colour);
   let i = 0;
   // beside the dice: + 7 ATHLETICS − 2 FRIGHTENED = (18)
@@ -279,21 +280,44 @@ function sign(kind, i) {
   return s;
 }
 
-/** The total on its medallion, dressed for its degree. */
+/**
+ * The total on its medallion, dressed for its degree, and for a natural 20 or 1 on top of that (Ingram, 2026-11-29: "give
+ * the natural 1 and the natural 20 roll some special love ... NAT 1 and NAT 20 are special in addition to being crit success
+ * or fail"). A natural 20: a burst of gold behind the medallion, a ring of light thrown out as it lands, more glints, and a
+ * plaque over it. A natural 1: brass chips break from the rim and fall, a puff of dust, the medallion sags askew, and its
+ * plaque hangs crooked. A critical failure is no longer cracked ("The cracked result circle doesn't look great"): its ring
+ * goes to tarnished iron and it lands heavily.
+ */
 function medalOf(m, i, number) {
   const medal = el("span", "sc-medal", null, i);
-  if (m.tone === "critical-success") {
-    medal.append(el("span", "sc-rays"), laurel("sc-laurel sc-laurel-l"), laurel("sc-laurel sc-laurel-r"));
-    for (let k = 0; k < 3; k++) medal.append(sparkle(k));
+  const nat = m.natural === 20 || m.natural === 1 ? m.natural : null;
+  if (nat === 20) medal.append(el("span", "sc-burst"), el("span", "sc-shock"));
+  if (m.tone === "critical-success" || nat === 20) medal.append(el("span", "sc-rays"));
+  if (m.tone === "critical-success") medal.append(laurel("sc-laurel sc-laurel-l"), laurel("sc-laurel sc-laurel-r"));
+  if (m.tone === "critical-success" || nat === 20) for (let k = 0; k < (nat === 20 ? 5 : 3); k++) medal.append(sparkle(k));
+  if (nat === 1) {
+    medal.append(el("span", "sc-dust"));
+    for (let k = 0; k < 4; k++) medal.append(shard(k));
   }
   const face = el("span", "sc-medal-face");
   const disc = el("span", "sc-medal-disc");
-  // a critical failure's crack runs across the disc, under the total, never through it
-  if (m.tone === "critical-failure") disc.append(crack());
   disc.append(number("sc-medal-v", m.total));
   face.append(disc);
   medal.append(face);
+  if (nat) {
+    const plaque = el("span", "sc-nat");
+    plaque.append(el("span", "sc-nat-word", "Natural"), el("span", "sc-nat-n", String(nat)));
+    medal.append(plaque);
+  }
   return medal;
+}
+
+/** A chip of brass broken from a natural 1's rim, falling: four, each its own shape, place and fall. */
+function shard(k) {
+  const s = svg(`sc-shard sc-shard-${k}`, "0 0 20 20");
+  const d = ["M2 3 L17 1 L13 12 L5 15 Z", "M1 6 L12 2 L18 9 L8 17 Z", "M4 1 L16 6 L11 18 L2 11 Z", "M3 4 L19 5 L14 15 Z"][k % 4];
+  s.append(shape("path", { d }));
+  return s;
 }
 
 /** A sprig of laurel curling up one side of the medallion: leaves along a curve, each turned along it. */
@@ -323,14 +347,5 @@ function laurel(cls) {
 function sparkle(k) {
   const s = svg(`sc-spark sc-spark-${k}`, "-10 -10 20 20");
   s.append(shape("path", { d: "M0,-10 C0.9,-2.2 2.2,-0.9 10,0 C2.2,0.9 0.9,2.2 0,10 C-0.9,2.2 -2.2,0.9 -10,0 C-2.2,-0.9 -0.9,-2.2 0,-10Z" }));
-  return s;
-}
-
-/** The crack across a critical failure's medallion. */
-function crack() {
-  const s = svg("sc-crack", "0 0 100 100");
-  const d = "M10 30 L30 42 L25 51 L47 59 L42 69 L65 77 L61 85 L90 93 M47 59 L58 50 L72 53";
-  // a dark split with an ember-red seam in it, so it reads on the dark disc
-  s.append(shape("path", { d, class: "sc-crack-line" }), shape("path", { d, class: "sc-crack-seam" }));
   return s;
 }

@@ -52,7 +52,7 @@ test("a die taken away cannot be read off a row that only adds: then every die i
 
 test("a roll this screen may not read shows whose it was and nothing else", () => {
   const r = reckoningOf({ story: { parts: [{ label: "d20", value: 13 }, { label: "Stealth", value: 7 }], dc: 15, degree: 2 }, dice: d20(13), total: 20, who: { name: "Gamemaster" }, read: false });
-  assert.deepEqual(r, { terms: [], total: null, dc: null, degree: null, tone: "neutral", who: { name: "Gamemaster", colour: null } });
+  assert.deepEqual(r, { terms: [], total: null, dc: null, degree: null, tone: "neutral", natural: null, who: { name: "Gamemaster", colour: null } });
 });
 
 test("a percentile die counts its tens and its units", () => {
@@ -84,4 +84,40 @@ test("results come one at a time: a roll rises once its dice have lain a beat, a
   near(riseAt(10, [9.5], 1.2), 10.7, "a roll that rose half a second before: this one waits its turn");
   near(riseAt(10, [2], 1.2), 10, "one long since risen holds nothing up");
   near(riseAt(10, [9.5, 10.7], 1.2), 11.9, "behind every roll ahead of it in the queue");
+});
+
+// Ingram, 2026-11-29: "give the natural 1 and the natural 20 roll some special love ... NAT 1 and NAT 20 are special in
+// addition to being crit success or fail". The card knows the natural, whatever the degree.
+test("a natural 20 or 1 is on the reckoning, beside its degree, from the roll's own data or else off the dice", async () => {
+  const { naturalOfDice } = await import("../scripts/core/dice/reckoning.mjs");
+  const story = { parts: [{ label: "1d20", value: 20, die: true }, { label: "Athletics", value: 4 }], dc: 30, degree: 2 };
+  const d20 = (result, kept = true) => ({ shape: "d20", face: "plain", faces: 20, result, kept });
+  // Foundry's own natural, handed in: a natural 20 that only lifts a failure to a success is still a natural 20
+  const lifted = reckoningOf({ story, dice: [d20(20)], total: 24, natural: 20 });
+  assert.equal(lifted.natural, 20);
+  assert.equal(lifted.tone, "success");
+  assert.equal(reckoningOf({ story, dice: [d20(1)], total: 5, natural: 1 }).natural, 1);
+  assert.equal(reckoningOf({ story, dice: [d20(13)], total: 17, natural: 13 }).natural, null, "any other face is no natural");
+  assert.equal(reckoningOf({ story, dice: [d20(13)], total: 17, natural: null }).natural, null);
+  // read off the dice when no roll data came (api.dice.throw): the one kept d20
+  assert.equal(naturalOfDice([d20(4, false), d20(20)]), 20, "fortune: two thrown, the 20 kept");
+  assert.equal(naturalOfDice([d20(1), d20(20, false)]), 1, "misfortune: the 1 kept");
+  assert.equal(naturalOfDice([d20(20), d20(20)]), null, "a sum of d20s has no natural");
+  assert.equal(naturalOfDice([{ shape: "d6", face: "plain", faces: 6, result: 1, kept: true }]), null);
+  // a screen that may not read the roll knows no natural either
+  assert.equal(reckoningOf({ story, dice: [d20(20)], total: 24, natural: 20, read: false }).natural, null);
+});
+
+test("the card dresses a natural on top of its degree, and a critical failure is no longer cracked", async () => {
+  const { readFileSync } = await import("node:fs");
+  const src = readFileSync(new URL("../scripts/render/dice-results.mjs", import.meta.url), "utf8");
+  assert.ok(src.includes('sc-nat-${m.natural}'), "the card carries sc-nat-20 or sc-nat-1");
+  assert.ok(!/function crack\(/.test(src) && !src.includes("sc-crack"), "the crack is gone");
+  const medal = src.slice(src.indexOf("function medalOf"), src.indexOf("function shard"));
+  assert.ok(medal.includes('el("span", "sc-burst"), el("span", "sc-shock")'), "a natural 20's burst and ring of light");
+  assert.ok(medal.includes('for (let k = 0; k < 4; k++) medal.append(shard(k));') && medal.includes('el("span", "sc-dust")'), "a natural 1's chips and dust");
+  assert.ok(medal.includes('el("span", "sc-nat-word", "Natural"), el("span", "sc-nat-n", String(nat))'), "the plaque");
+  const css = readFileSync(new URL("../styles/stagecraft.css", import.meta.url), "utf8");
+  assert.ok(!css.includes("sc-crack"));
+  assert.match(css, /\.sc-nat-word \{ font-size: max\(14px,/, "the plaque's words never under 14 px");
 });

@@ -12,6 +12,8 @@
  *   dc      what it was rolled against, when this screen may know it; else null
  *   degree  its degree of success, 0 (critical failure) to 3 (critical success), when this screen may know it; else null
  *   tone    the look that follows from the degree: one of TONES, or "neutral" with none
+ *   natural 20 or 1 when the roll's one kept d20 came up so, else null: special "in addition to being crit success or
+ *           fail" (Ingram, 2026-11-29: "give the natural 1 and the natural 20 roll some special love"), whatever the degree
  *   who     { name, colour } of whoever rolled, or null
  */
 
@@ -29,16 +31,29 @@ export function countOf(d) {
 const DIE_LABEL = /^\d*d\d+$/;
 
 /**
+ * A natural 20 or 1: the face of the roll's one kept d20 (a fortune or misfortune roll throws two and keeps one), when it
+ * came up 20 or 1; null for any other face, for no d20, or for more than one kept (a sum of d20s has no natural).
+ */
+export function naturalOfDice(kept = []) {
+  const d20s = kept.filter((d) => d?.kept !== false && Number(d?.faces) === 20 && (d.face ?? "plain") === "plain");
+  if (d20s.length !== 1) return null;
+  const r = Number(d20s[0].result);
+  return r === 20 || r === 1 ? r : null;
+}
+
+/**
  * @param o.story   core/dice/read.mjs#storyOf's answer for this screen: { parts, dc, degree, hidden }
  * @param o.dice    the dice thrown: [{ face, result, kept }]
  * @param o.total   Foundry's total, or null
  * @param o.who     { name, colour } (core/dice/reckoning.mjs#whoOf), or null
  * @param o.read    whether this screen may read the roll's numbers at all
+ * @param o.natural the natural face of the roll's d20 as Foundry's own roll data says it (core/dice/read.mjs#naturalOf), or
+ *                  undefined to read it off `dice` (naturalOfDice)
  */
-export function reckoningOf({ story = {}, dice = [], total = null, who = null, read = true } = {}) {
+export function reckoningOf({ story = {}, dice = [], total = null, who = null, read = true, natural = undefined } = {}) {
   const name = typeof who?.name === "string" ? who.name.replace(/\s+/g, " ").trim() : "";
   const person = name ? { name, colour: who.colour ?? null } : null;
-  const none = { terms: [], total: null, dc: null, degree: null, tone: "neutral", who: person };
+  const none = { terms: [], total: null, dc: null, degree: null, tone: "neutral", natural: null, who: person };
   if (!read || !Number.isFinite(total)) return none;
   const parts = Array.isArray(story?.parts) ? story.parts : [];
   const kept = dice.filter((d) => d.kept !== false);
@@ -57,7 +72,7 @@ export function reckoningOf({ story = {}, dice = [], total = null, who = null, r
   const showTotal = terms.length > 0 || kept.length !== 1 || !plain;
   const dc = Number.isFinite(story?.dc) ? story.dc : null;
   const degree = Number.isInteger(story?.degree) && story.degree >= 0 && story.degree <= 3 ? story.degree : null;
-  return { terms, total: showTotal ? String(total) : null, dc, degree, tone: degree === null ? "neutral" : TONES[degree], who: person };
+  return { terms, total: showTotal ? String(total) : null, dc, degree, tone: degree === null ? "neutral" : TONES[degree], natural: natural === undefined ? naturalOfDice(kept) : natural === 20 || natural === 1 ? natural : null, who: person };
 }
 
 /**

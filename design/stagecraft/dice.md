@@ -190,8 +190,17 @@ Once all the dice of a roll are at rest (the last one stops):
      revealed, under the name the table uses); else a player's character's; else the GM's own name; someone the table
      has not met is named only on the GM's screens (`core/dice/reckoning.mjs#whoOf`).
    - **Each degree its own look:** a critical success's medallion in gold with laurels, rays and glints, its ribbon gold;
-     a success green; a failure rust; a critical failure's medallion cracked, with an ember in the crack, and it
-     shudders as it lands. A roll against nothing has no ribbon: the rule meets at a stud.
+     a success green; a failure rust; a critical failure's ring tarnished iron round an oxblood face with a slow ember
+     under the total, landing heavily (the crack it had went, her word of 29 November: "The cracked result circle doesn't
+     look great"). A roll against nothing has no ribbon: the rule meets at a stud.
+   - **A natural 20 or 1 has a look of its own, on top of its degree's** (her word of 29 November: "NAT 1 and NAT 20 are
+     special in addition to being crit success or fail"), so a natural 20 that only lifts a failure to a success still
+     shows it. A natural 20: a gold burst blooms behind the medallion, a ring of light flies out once as it lands, the ring
+     burns bright gold, more glints, and a gold plaque, NATURAL 20, drops in above it. A natural 1: chips break from the
+     rim and fall, a puff of dust, the medallion sags askew, and a dark red plaque, NATURAL 1, swings and hangs crooked.
+     The natural is the face of the roll's one kept d20 as Foundry's roll data says it (`core/dice/read.mjs#naturalOf`;
+     `core/dice/reckoning.mjs#naturalOfDice` for dice handed in through the api); a screen that may not read the roll
+     knows none.
    - **What a player is shown follows SF2E's own table settings**: the breakdown when the roll allows it (else one "?"
      term, so the dice and the total still agree), the DC when the table shows check DCs, the degree when it shows check
      outcomes. The GM sees everything (`core/dice/read.mjs#storyOf`, `core/dice/reckoning.mjs#reckoningOf`).
@@ -251,8 +260,9 @@ Her answer: *"Absolutely yes please."* In the first build: a **natural 20** on a
 once across its brass numerals as it turns to the table, with a soft warm bloom behind it; a **natural 1** comes up
 heavily, sinks a little, and its brass goes dull. Subtle, both: no flashes (the reduced-motion rule, §11).
 
-**Later, recorded and not built** (ledger Y3): effects for the four degrees of success shown to the players, and bigger
-effects of their own for natural 1s and 20s. The build leaves room for them: a roll's mood and result reach the
+**Built since, on the result card** (29 November): the four degrees' looks, and a natural 20's and a natural 1's own look
+on top of them (§7, the result card). **Still not built**: the line of light and the dull brass on the die itself
+described above, and the world switch for them in §13's table. The build leaves room for them: a roll's mood and result reach the
 renderer as named events, so an effect is a new picture for an existing event.
 
 ## 8. How they look

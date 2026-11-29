@@ -40,3 +40,12 @@ test("the Director's Panel's Cue goes through the Book first", () => {
   const cue = body(read("director-panel.mjs"), "static async #onCue", "static async #onPullEveryone");
   assert.match(cue, /if \(!\(await cutToThroughBook\(game\.scenes\.get\(sceneId\)\)\)\) await cueScene\(sceneId,/);
 });
+
+// A "Something else" stamp can be taken back: its handler (unstamp) had no key (the UI/UX audit of 2026-11-29, §2.9; her
+// word the same day, "Continue the other work you were doing too"). A named landing's stamp is a toggle, and says so.
+test("a Something else stamp has a key to take it back, and a stamped landing says a second press takes it back", () => {
+  const hbs = readFileSync(path.join(F, "../../templates/book/book.hbs"), "utf8");
+  assert.match(hbs, /\{\{#if view\.stamp\.custom\}\}[^\n]*data-action="unstamp"/);
+  assert.ok(hbs.includes('title="{{#if stamped}}Press again to take the stamp back{{else}}Stamp this as how the scene landed{{/if}}"'));
+  assert.ok(read("book.mjs").includes("unstamp: GMBook.#onUnstamp,"));
+});

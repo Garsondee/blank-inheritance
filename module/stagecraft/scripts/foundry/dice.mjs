@@ -289,7 +289,7 @@ export class DiceDirector {
    * Throw dice whose numbers are known (from a message, or handed in through api.dice.throw):
    * { id, dice: [{ shape, face?, label, result, kept?, show? }], total?, from?, mood?, look?, read? }.
    */
-  async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true, story = null, roller = null }) {
+  async throw({ id, dice, total = null, from = null, mood = null, look = "solid", read = true, story = null, roller = null, natural = undefined }) {
     await loadFont();
     this.plainWanted = true;                 // a roll has come: the plain stage, if that is what this screen shows, makes its dice picture now
     const layer = this.#layerNow();
@@ -307,7 +307,8 @@ export class DiceDirector {
     const band = fromCard?.person?.colour ?? null;
     // the result card: how the total came together, what it was against, and whose roll it was (core/dice/reckoning.mjs)
     const who = whoOf({ card: fromCard ? { name: fromCard.person?.name, colour: fromCard.person?.colour } : null, ...(roller ?? {}), viewerIsGM: !!game.user?.isGM });
-    const card = reckoningOf({ story: story ?? {}, dice, total, who, read });
+    // a natural 20 or 1 has a look of its own on the card, on top of its degree (2026-11-29)
+    const card = reckoningOf({ story: story ?? {}, dice, total, who, read, natural });
     const now = this.now();
     // calm: no tumble and no knocks; the dice are simply there, at rest, and rise (dice.md §11)
     const t0 = calmNow() ? now - plan.settle : now + DICE.lead;

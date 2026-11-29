@@ -2425,16 +2425,119 @@
   pointer-events: none;
 }
 
-/* a critical failure: the medallion cracked, and it shudders as it lands */
-.stagecraft-dice-results .sc-crack {
-  position: absolute;
-  inset: 6%;
-  z-index: 0;
-  overflow: visible;
+/* a critical failure: no crack (2026-11-29: "The cracked result circle doesn't look great"): the ring goes to tarnished
+   iron, the enamel to oxblood with a slow ember under it, and it lands heavily */
+.stagecraft-dice-results .sc-tone-critical-failure .sc-medal-face {
+  background:
+    radial-gradient(circle, transparent 80%, rgba(0, 0, 0, 0.3) 93%, rgba(0, 0, 0, 0.5) 100%),
+    conic-gradient(from 0deg, #5c5650 0deg, #3d3935 38deg, #2b2724 72deg, #4a443e 108deg, #7c7369 140deg, #4a443e 172deg, #2b2724 212deg, #514a43 262deg, #8f857a 298deg, #a59a8d 318deg, #7a7066 338deg, #5c5650 360deg);
 }
-.stagecraft-dice-results .sc-crack-line { fill: none; stroke: #050202; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 160; stroke-dashoffset: 160; }
-.stagecraft-dice-results .sc-crack-seam { fill: none; stroke: #ff6a45; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; filter: drop-shadow(0 0 2px #ff3a1c); stroke-dasharray: 160; stroke-dashoffset: 160; }
-.stagecraft-dice-results .sc-tone-critical-failure .sc-medal-disc { filter: saturate(0.8) brightness(0.88); }
+.stagecraft-dice-results .sc-tone-critical-failure .sc-medal-disc {
+  background:
+    radial-gradient(circle at 50% 62%, rgba(190, 40, 24, 0.34), transparent 58%),
+    radial-gradient(circle at 50% 50%, #241310 0%, #120807 72%);
+}
+.stagecraft-dice-results .sc-tone-critical-failure .sc-medal-v { color: #e9c8b8; }
+
+/* a natural 20, on top of its degree: a burst of gold behind the medallion and a ring of light thrown out as it lands, the
+   ring burnished bright, more glints, and its plaque */
+.stagecraft-dice-results .sc-nat-20 .sc-medal { margin: 0 calc(var(--die) * 0.44); }
+.stagecraft-dice-results .sc-burst {
+  position: absolute;
+  inset: calc(var(--die) * -0.7);
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 170, 0.95) 0%, rgba(255, 200, 90, 0.55) 22%, rgba(255, 170, 60, 0.18) 46%, transparent 68%);
+  opacity: 0;
+  transform: scale(0.3);
+}
+.stagecraft-dice-results .sc-shock {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  border: calc(var(--die) * 0.05) solid rgba(255, 233, 168, 0.9);
+  box-shadow: 0 0 calc(var(--die) * 0.12) rgba(255, 210, 110, 0.9);
+  opacity: 0;
+}
+.stagecraft-dice-results .sc-nat-20 .sc-rays {
+  inset: calc(var(--die) * -0.62);
+  background: repeating-conic-gradient(rgba(255, 232, 160, 0.62) 0deg 4deg, transparent 4deg 15deg);
+}
+.stagecraft-dice-results .sc-nat-20 .sc-medal-face {
+  background:
+    radial-gradient(circle, transparent 80%, rgba(120, 70, 0, 0.16) 93%, rgba(90, 50, 0, 0.3) 100%),
+    conic-gradient(from 0deg, #f1cf72 0deg, #c99a3a 38deg, #a87a25 72deg, #dcae52 108deg, #fff0b8 140deg, #dcae52 172deg, #a87a25 212deg, #e2b75a 262deg, #fff4c9 298deg, #ffffff 318deg, #ffe7a0 338deg, #f1cf72 360deg);
+  box-shadow: 0 0 calc(var(--die) * 0.16) rgba(255, 214, 120, 0.85), 0 0 calc(var(--die) * 0.5) rgba(255, 190, 80, 0.45), 0 0 0 1px rgba(80, 50, 0, 0.6);
+}
+.stagecraft-dice-results .sc-nat-20 .sc-medal-v { color: #fff3cf; text-shadow: 0 0 calc(var(--die) * 0.08) rgba(255, 214, 120, 0.9); }
+.stagecraft-dice-results .sc-spark-3 { top: calc(var(--die) * -0.24); left: calc(var(--die) * 0.1); width: calc(var(--die) * 0.16); height: calc(var(--die) * 0.16); }
+.stagecraft-dice-results .sc-spark-4 { bottom: calc(var(--die) * -0.14); right: calc(var(--die) * 0.04); width: calc(var(--die) * 0.13); height: calc(var(--die) * 0.13); }
+
+/* a natural 1, on top of its degree: chips of brass break from the rim and fall, a puff of dust, the medallion sags askew,
+   and its plaque hangs crooked */
+.stagecraft-dice-results .sc-shard {
+  position: absolute;
+  z-index: 3;
+  width: calc(var(--die) * 0.17);
+  height: calc(var(--die) * 0.17);
+  fill: #b48a3e;
+  stroke: #3b2a10;
+  stroke-width: 1.2;
+  opacity: 0;
+}
+.stagecraft-dice-results .sc-shard-0 { top: calc(var(--die) * 0.04); right: calc(var(--die) * 0.1); --fx: 0.34; --fr: 160deg; }
+.stagecraft-dice-results .sc-shard-1 { top: calc(var(--die) * 0.42); right: calc(var(--die) * -0.04); --fx: 0.5; --fr: -210deg; width: calc(var(--die) * 0.13); height: calc(var(--die) * 0.13); }
+.stagecraft-dice-results .sc-shard-2 { bottom: calc(var(--die) * 0.1); left: calc(var(--die) * 0.02); --fx: -0.4; --fr: 240deg; }
+.stagecraft-dice-results .sc-shard-3 { top: calc(var(--die) * 0.16); left: calc(var(--die) * 0.06); --fx: -0.28; --fr: -140deg; width: calc(var(--die) * 0.12); height: calc(var(--die) * 0.12); }
+/* chips from a critical failure's ring are its tarnished iron */
+.stagecraft-dice-results .sc-tone-critical-failure .sc-shard { fill: #7a7066; stroke: #1e1b18; }
+.stagecraft-dice-results .sc-dust {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: calc(var(--die) * -0.22);
+  height: calc(var(--die) * 0.45);
+  z-index: 0;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 60%, rgba(150, 132, 110, 0.55), rgba(110, 96, 80, 0.22) 45%, transparent 70%);
+  filter: blur(calc(var(--die) * 0.03));
+  opacity: 0;
+}
+.stagecraft-dice-results .sc-nat-1 .sc-medal-face { transform: rotate(-14deg) translateY(6%); }
+
+/* the plaque over a natural's medallion: NATURAL and its number, in the card's own capitals */
+.stagecraft-dice-results .sc-nat {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: calc(var(--die) * -0.34);
+  display: flex;
+  align-items: baseline;
+  gap: calc(var(--die) * 0.05);
+  padding: calc(var(--die) * 0.02) calc(var(--die) * 0.1);
+  white-space: nowrap;
+  border-radius: calc(var(--die) * 0.04);
+  font-family: "Modesto Condensed", "Antonio", "Arial Narrow", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.stagecraft-dice-results .sc-nat-word { font-size: max(14px, calc(var(--die) * 0.15)); }
+.stagecraft-dice-results .sc-nat-n { font-size: max(16px, calc(var(--die) * 0.21)); }
+.stagecraft-dice-results .sc-nat-20 .sc-nat {
+  color: #3a2304;
+  background: linear-gradient(180deg, #fff2c2, #e3b452 60%, #b8842a);
+  box-shadow: 0 0 0 1px #6f4c1d, 0 0 calc(var(--die) * 0.14) rgba(255, 210, 110, 0.85), 0 calc(var(--die) * 0.03) calc(var(--die) * 0.08) rgba(0, 0, 0, 0.55);
+}
+.stagecraft-dice-results .sc-nat-1 .sc-nat {
+  color: #f4d6c8;
+  background: linear-gradient(180deg, #6e1c14, #3c0d09);
+  box-shadow: 0 0 0 1px #1c0503, 0 calc(var(--die) * 0.03) calc(var(--die) * 0.08) rgba(0, 0, 0, 0.6);
+  transform-origin: 20% 0;
+}
 
 /* ---------------------------------------------------------------- how it comes in, piece by piece, and goes */
 
@@ -2470,21 +2573,45 @@
 .stagecraft-dice-results .sc-roll.is-up .sc-spark-1 { animation: sc-twinkle 2.6s ease-in-out calc(var(--i, 0) * 85ms + 1300ms) infinite; }
 .stagecraft-dice-results .sc-roll.is-up .sc-spark-2 { animation: sc-twinkle 2.6s ease-in-out calc(var(--i, 0) * 85ms + 2000ms) infinite; }
 .stagecraft-dice-results .sc-roll.is-up.sc-tone-critical-success .sc-ribbon::after { animation: sc-gleam 3.6s ease-in-out calc(var(--n, 4) * 85ms + 300ms) infinite; }
-.stagecraft-dice-results .sc-roll.is-up.sc-tone-critical-failure .sc-medal-face { animation: sc-shudder 0.42s ease-in-out calc(var(--n, 4) * 85ms) both; }
-.stagecraft-dice-results .sc-roll.is-up .sc-crack-line,
-.stagecraft-dice-results .sc-roll.is-up .sc-crack-seam { animation: sc-draw 0.32s ease-in calc(var(--n, 4) * 85ms) forwards; }
+.stagecraft-dice-results .sc-roll.is-up.sc-tone-critical-failure .sc-medal-face { animation: sc-thud 0.5s cubic-bezier(0.3, 0, 0.5, 1) calc(var(--i, 0) * 85ms) both; }
+.stagecraft-dice-results .sc-roll.is-up.sc-tone-critical-failure .sc-medal-disc { animation: sc-ember 3.2s ease-in-out calc(var(--n, 4) * 85ms) infinite; }
+/* a natural 20: the burst blooms and settles, the ring of light flies out once, the plaque drops in */
+.stagecraft-dice-results .sc-roll.is-up .sc-burst { animation: sc-bloom 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) calc(var(--i, 0) * 85ms + 120ms) forwards, sc-glow 3s ease-in-out calc(var(--i, 0) * 85ms + 1.3s) infinite; }
+.stagecraft-dice-results .sc-roll.is-up .sc-shock { animation: sc-shock 0.9s cubic-bezier(0.1, 0.7, 0.3, 1) calc(var(--i, 0) * 85ms + 160ms) forwards; }
+.stagecraft-dice-results .sc-roll.is-up.sc-nat-20 .sc-nat { animation: sc-plaque-in 0.55s cubic-bezier(0.18, 1.6, 0.4, 1) calc(var(--i, 0) * 85ms + 380ms) forwards; }
+.stagecraft-dice-results .sc-roll.is-up .sc-spark-3 { animation: sc-twinkle 2.6s ease-in-out calc(var(--i, 0) * 85ms + 900ms) infinite; }
+.stagecraft-dice-results .sc-roll.is-up .sc-spark-4 { animation: sc-twinkle 2.6s ease-in-out calc(var(--i, 0) * 85ms + 1700ms) infinite; }
+/* a natural 1: it lands, sags askew, its chips fall away, the dust puffs, and the plaque swings and hangs crooked */
+.stagecraft-dice-results .sc-roll.is-up.sc-nat-1 .sc-medal-face { animation: sc-sag 0.9s cubic-bezier(0.3, 0, 0.4, 1) calc(var(--i, 0) * 85ms + 150ms) both; }
+.stagecraft-dice-results .sc-roll.is-up .sc-shard { animation: sc-fall 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) calc(var(--i, 0) * 85ms + 380ms) forwards; }
+.stagecraft-dice-results .sc-roll.is-up .sc-shard-1 { animation-delay: calc(var(--i, 0) * 85ms + 470ms); }
+.stagecraft-dice-results .sc-roll.is-up .sc-shard-2 { animation-delay: calc(var(--i, 0) * 85ms + 420ms); }
+.stagecraft-dice-results .sc-roll.is-up .sc-shard-3 { animation-delay: calc(var(--i, 0) * 85ms + 540ms); }
+.stagecraft-dice-results .sc-roll.is-up .sc-dust { animation: sc-puff 1.4s ease-out calc(var(--i, 0) * 85ms + 300ms) forwards; }
+.stagecraft-dice-results .sc-roll.is-up.sc-nat-1 .sc-nat { animation: sc-plaque-hang 1.3s cubic-bezier(0.3, 0, 0.3, 1) calc(var(--i, 0) * 85ms + 500ms) forwards; }
 
 @keyframes sc-turn { to { transform: rotate(360deg); } }
 @keyframes sc-in { to { opacity: 0.8; } }
 @keyframes sc-twinkle { 0%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); } 45% { opacity: 1; transform: scale(1) rotate(25deg); } 70% { opacity: 0; transform: scale(0.6) rotate(40deg); } }
 @keyframes sc-gleam { 0% { background-position: 160% 0; } 35%, 100% { background-position: -60% 0; } }
 @keyframes sc-shudder { 0%, 100% { transform: none; } 20% { transform: translateX(-3%) rotate(-3deg); } 45% { transform: translateX(3%) rotate(2deg); } 70% { transform: translateX(-1.5%) rotate(-1deg); } }
-@keyframes sc-draw { to { stroke-dashoffset: 0; } }
+@keyframes sc-thud { 0% { transform: translateY(-14%) scale(1.04); } 55% { transform: translateY(3%) scale(1.03, 0.95); } 75% { transform: translateY(-1%); } 100% { transform: none; } }
+@keyframes sc-ember { 0%, 100% { box-shadow: inset 0 0 0 calc(var(--die) * 0.04) var(--enamel), inset 0 0 0 calc(var(--die) * 0.05) rgba(0, 0, 0, 0.55), inset 0 0 calc(var(--die) * 0.1) rgba(160, 30, 15, 0.2); } 50% { box-shadow: inset 0 0 0 calc(var(--die) * 0.04) var(--enamel), inset 0 0 0 calc(var(--die) * 0.05) rgba(0, 0, 0, 0.55), inset 0 0 calc(var(--die) * 0.22) rgba(220, 60, 25, 0.5); } }
+@keyframes sc-bloom { 0% { opacity: 0; transform: scale(0.3); } 30% { opacity: 1; transform: scale(1.15); } 100% { opacity: 0.55; transform: scale(1); } }
+@keyframes sc-glow { 0%, 100% { opacity: 0.55; } 50% { opacity: 0.8; } }
+@keyframes sc-shock { 0% { opacity: 0.95; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes sc-plaque-in { 0% { opacity: 0; transform: translateX(-50%) translateY(-60%) scale(1.4); } 100% { opacity: 1; transform: translateX(-50%); } }
+@keyframes sc-sag { 0% { transform: none; } 35% { transform: rotate(5deg); } 70% { transform: rotate(-17deg) translateY(7%); } 100% { transform: rotate(-14deg) translateY(6%); } }
+@keyframes sc-fall { 0% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translate(calc(var(--die) * var(--fx, 0.3)), calc(var(--die) * 1.3)) rotate(var(--fr, 180deg)); } }
+@keyframes sc-puff { 0% { opacity: 0; transform: scale(0.5); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.5) translateY(-10%); } }
+@keyframes sc-plaque-hang { 0% { opacity: 0; transform: translateX(-50%) translateY(-40%) rotate(0deg); } 25% { opacity: 1; transform: translateX(-50%) rotate(14deg); } 50% { transform: translateX(-50%) rotate(-4deg); } 72% { transform: translateX(-50%) rotate(9deg); } 100% { opacity: 1; transform: translateX(-50%) rotate(7deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .stagecraft-dice-results * { animation: none !important; transition-duration: 0.01s !important; transition-delay: 0s !important; }
-  .stagecraft-dice-results .sc-crack-line, .stagecraft-dice-results .sc-crack-seam { stroke-dashoffset: 0; }
   .stagecraft-dice-results .sc-rays { opacity: 0.6; }
+  .stagecraft-dice-results .sc-burst { opacity: 0.55; transform: none; }
+  .stagecraft-dice-results .sc-nat { opacity: 1; }
+  .stagecraft-dice-results .sc-nat-1 .sc-nat { transform: translateX(-50%) rotate(7deg); }
 }
 
 /*
