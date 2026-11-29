@@ -99,6 +99,7 @@
   // A snapshot of every combatant (square, HP, every item) and the tracker, taken at the start of each enemy turn and
   // kept in this browser's storage, so a reload doesn't lose it. W.resetTurn() puts the board back to it.
   const SNAP_KEY = () => `watcher-turn-snapshot:${canvas.scene?.id}`;
+  const TURN_MSGS_KEY = () => `watcher-turn-messages:${canvas.scene?.id}`;
   function capture() {
     const c = game.combat;
     const tokensNow = (c?.combatants?.size ? c.combatants.map((cb) => cb.token?.object) : canvas.tokens.placeables).filter((t) => t?.actor);
@@ -116,6 +117,8 @@
     const data = capture();
     try { localStorage.setItem(SNAP_KEY(), JSON.stringify(data)); } catch (err) { console.warn("Watcher | snapshot not stored", err); }
     window.__watcherSnapshot = data;
+    turnMessages = [];
+    try { localStorage.setItem(TURN_MSGS_KEY(), "[]"); } catch { /* the page keeps them */ }
     return { at: new Date(data.at).toISOString(), combatants: Object.keys(data.tokens).length, round: data.combat?.round ?? null };
   }
   function lastSnap() {
@@ -145,7 +148,9 @@
     }
     let removed = 0;
     if (chat) {
-      const mine = game.messages.contents.filter((m) => m.timestamp >= was.at && m.author?.id === game.user.id);
+      // By id, as this page recorded them since the snapshot: a message's timestamp is the server's clock, not mine.
+      const ids = turnMessages.length ? turnMessages : JSON.parse(localStorage.getItem(TURN_MSGS_KEY()) ?? "[]");
+      const mine = ids.map((id) => game.messages.get(id)).filter((m) => m && m.author?.id === game.user.id);
       await ChatMessage.deleteDocuments(mine.map((m) => m.id));
       removed = mine.length;
     }
@@ -207,7 +212,7 @@
     lastLines = list;
     const api = game.modules.get("blank-inheritance")?.api;
     if (api?.watcherSay) return api.watcherSay({ active: !!active, lines: list });
-    await game.user.update({ "flags.blank-inheritance.watcher.active": !!active, "flags.blank-inheritance.watcher.at": Date.now(), "flags.blank-inheritance.watcher.-=lines": null });
+    await game.user.update({ "flags.blank-inheritance.watcher.active": !!active, "flags.blank-inheritance.watcher.at": game.time.serverTime, "flags.blank-inheritance.watcher.-=lines": null });
     return { recipients: 0, lines: [], note: "watcherSay not in this world yet: lines withheld" };
   }
 
@@ -559,7 +564,12 @@
     logPc(doc.id, { kind: "move", from: fromSq, to: toSq, toward: closer && closer[1] > 0 ? closer[0].name : null });
     await triggered(React.reactionTriggers({ kind: "move", pcId: doc.id, squares, wasInReach }, enemies), doc.name, "moved");
   }
+  const received = [];   // {actorId, at: performance.now()} for every chat message this page receives
+  let turnMessages = [];  // ids of my own messages since the last snapshot (what a reset may remove)
   async function onPcCard(m) {
+    received.push({ actorId: m.speaker?.actor ?? null, at: performance.now() });
+    if (received.length > 400) received.splice(0, received.length - 400);
+    if (m.author?.id === game.user.id) { turnMessages.push(m.id); try { localStorage.setItem(TURN_MSGS_KEY(), JSON.stringify(turnMessages)); } catch { /* the page keeps them */ } }
     const actor = m.speaker?.actor ? game.actors.get(m.speaker.actor) : null;
     if (actor?.type !== "character" || !pcTurnNow()) return;
     const pc = (m.speaker.token && canvas.tokens.get(m.speaker.token)) || canvas.tokens.placeables.find((t) => t.actor?.id === actor.id);
@@ -614,8 +624,10 @@
     return best;
   }
   /** Pause, tell each PC what it may react to, and wait until she unpauses; a card from that PC meanwhile uses it. */
+  /** Did a card from this actor reach this page since `since` (performance.now())? */
+  const cardSince = (actorId, since) => received.some((r) => r.actorId === actorId && r.at >= since);
   async function offer(list, enemy, what) {
-    const since = Date.now();
+    const since = performance.now();
     if (!game.paused) game.togglePause(true, { broadcast: true });
     const api = game.modules.get("blank-inheritance")?.api;
     if (api?.watcherOffer) {
@@ -627,7 +639,7 @@
         // A React: wait for that PC's card (her reaction roll), or for a GM to unpause by hand.
         for (const x of reacting) {
           const p = canvas.tokens.get(x.enemyId);
-          while (game.paused && !game.messages.contents.some((m) => m.timestamp >= since && m.speaker?.actor === p?.actor?.id)) await sleep(500);
+          while (game.paused && !cardSince(p?.actor?.id, since)) await sleep(500);
           reactionUsedRound.set(x.enemyId, round());
         }
         await sleep(reacting.length ? 1200 : 300);
@@ -643,7 +655,7 @@
     while (game.paused) await sleep(500);
     for (const x of list) {
       const p = canvas.tokens.get(x.enemyId);
-      const acted = game.messages.contents.some((m) => m.timestamp >= since && m.speaker?.actor === p?.actor?.id);
+      const acted = cardSince(p?.actor?.id, since);
       if (acted) reactionUsedRound.set(x.enemyId, round());
     }
     return list.map((x) => `${x.name}: ${reactionUsedRound.get(x.enemyId) === round() ? "reacted" : "passed"}`);
@@ -796,7 +808,7 @@
   // turns it amber after 3 minutes without one).
   clearInterval(window.__watcherHeartbeat);
   window.__watcherHeartbeat = setInterval(async () => {
-    if (busy || await armed()) { lastArmed = Date.now(); if (game.user.getFlag("blank-inheritance", "watcher")?.active) game.user.setFlag("blank-inheritance", "watcher.at", Date.now()); }
+    if (busy || await armed()) { lastArmed = Date.now(); if (game.user.getFlag("blank-inheritance", "watcher")?.active) game.user.setFlag("blank-inheritance", "watcher.at", game.time.serverTime); }
   }, 60 * 1000);
 
   window.W = { tok, side, sq, tokens, board, sheet, speed, between, path, move, strike, apply, say, ask, plan, ic, need, plans, endTurn,

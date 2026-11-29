@@ -23,6 +23,14 @@ export const WATCHER_ASK = "watcher-ask";
 /** A status older than this is shown as stale: the agent may have stopped without saying so. */
 export const STALE_MS = 3 * 60 * 1000;
 
+/**
+ * Clocks (the Boss, 2026-11-29: Ingram's PC runs about 12.4 s ahead of the server). The agent stamps `at` and the GM's
+ * deck measures `now` on different machines, so both read Foundry's synced `game.time.serverTime`, never `Date.now()`.
+ * That clock restarts with the server (it is the server's own uptime), so a stamp more than this far in the future is
+ * from an earlier run of the server: stale, never lit.
+ */
+export const CLOCK_GRACE_MS = 60 * 1000;
+
 /** At most this many lines, each at most this long: the lamp is a glance, not a log. */
 export const MAX_LINES = 2;
 export const MAX_LINE_LENGTH = 140;
@@ -67,7 +75,7 @@ export function lampView({ online, flag, lines = [], now }) {
   const shown = cleanLines(lines);
   if (!flag?.active) return { state: "idle", lit: false, lines: shown };
   const age = typeof flag.at === "number" ? now - flag.at : Infinity;
-  if (!(age <= STALE_MS)) return { state: "stale", lit: false, lines: shown };
+  if (!(age <= STALE_MS) || age < -CLOCK_GRACE_MS) return { state: "stale", lit: false, lines: shown };
   return { state: "ready", lit: true, lines: shown };
 }
 

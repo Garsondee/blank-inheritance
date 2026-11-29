@@ -21,6 +21,9 @@ const MODULE_ID = "blank-inheritance";
 const SOCKET = `module.${MODULE_ID}`;
 const TICK_MS = 30 * 1000; // re-read the age, so a silent agent's lamp goes stale on its own
 
+/** Foundry's synced server clock: the same on every screen, whatever each machine's own clock says. */
+const serverNow = () => game.time?.serverTime ?? Date.now();
+
 const STATE_LABEL = {
   ready: "Active",
   stale: "Not heard from lately",
@@ -41,7 +44,7 @@ const myPlans = new Map();
  *   watcherPlan({ creature, round, now, next, since })
  */
 export function watcherPlan(plan) {
-  const message = planMessage(plan);
+  const message = planMessage(plan, serverNow());
   myPlans.set(message.creature, message);
   const recipients = gmRecipients(game.users?.contents ?? [], game.user.id);
   if (recipients.length) game.socket.emit(SOCKET, message, { recipients });
@@ -53,7 +56,8 @@ export function watcherPlan(plan) {
  * its lines go to the connected GMs only.
  */
 export async function watcherSay({ active = true, lines = [] } = {}) {
-  const now = Date.now();
+  // The server's clock, synced on every screen: the GM's deck measures the age by it too (core CLOCK_GRACE_MS).
+  const now = serverNow();
   const { at } = watcherStatusFlag({ active }, now);
   await game.user.update({
     [`flags.${MODULE_ID}.watcher.active`]: Boolean(active),
@@ -74,7 +78,7 @@ export function deckWatcherFor() {
   if (!game.user?.isGM) return null;
   const user = findWatcherUser(game.users?.contents ?? []);
   if (user?.id === game.user.id) return null;
-  const view = user ? lampView({ online: Boolean(user.active), flag: user.getFlag(MODULE_ID, "watcher"), lines: heard, now: Date.now() })
+  const view = user ? lampView({ online: Boolean(user.active), flag: user.getFlag(MODULE_ID, "watcher"), lines: heard, now: serverNow() })
     : { state: "offline", lit: false, lines: [] };
   return { ...view, label: STATE_LABEL[view.state], plans: view.state === "offline" ? [] : plans.map(planView) };
 }
