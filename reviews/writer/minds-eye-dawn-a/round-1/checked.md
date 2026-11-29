@@ -6,7 +6,7 @@ From very high up, the bay is a wide curve of water held between two arms of gre
 
 Out in the bay lies an island of black rock, joined to the shore by a long, straight causeway. The rock is black marble, polished by wind and spray until it shines like obsidian, and the low sun runs down its wet sides in lines of gold. Walls stand along its top, too far below to be more than shapes.
 
-The city is waking. Smoke goes up from its kitchen chimneys in thin blue threads, straight in the still air. Further round the shore, the tall stacks of the works send up heavier smoke, brown and slow. Cranes stand over the shipyards with their arms raised. Fishing boats come in across the bay, each drawing a pale line behind it, and a ferry turns out of the harbour to meet them. Along the waterfront the harbour lamps go out one after another, and the first tram of the day moves along under its wire, a small green box with a spark at its pole. From up here, none of it makes a sound.
+The city is waking. Smoke goes up from its kitchen chimneys in thin blue threads, straight in the still air. Further round the shore, the tall stacks of the works send up heavier smoke, brown and slow. Cranes stand over the shipyards with their arms raised. Fishing boats come in across the bay, each drawing a pale line behind it, and a ferry turns out of the harbour past them. Along the waterfront the harbour lamps go out one after another, and the first tram of the day moves along under its wire, a small green box with a spark at its pole. From up here, none of it makes a sound.
 
 Then the mind's eye drops. It falls through the gulls and the smoke, down past wet roof tiles and washing lines and the first shutters going up, to a narrow street at the foot of the temple hill.
 
@@ -16,7 +16,7 @@ On that street, between a shop that mends paper umbrellas and a noodle stall wit
 
 The recorder takes up most of the room. It is a long brass case on iron legs, worn bright where hands have rested on it for years. Twenty pens stand in a row along it, one for each bell, over a strip of paper that winds slowly from one drum to another. All night those twenty pens have marked every stroke on the strip, while the clerks took turns at the desk and the kettle.
 
-The older clerk is asleep in his chair, with his coat over him. A patient young clerk tears the night's strip off against the brass edge, holds it up to the window, and reads it from one end to the other without hurrying. On the wall above her desk, last month's strip is pinned up, gone a little yellow. Beside a two on it, in pencil, somebody has written a question mark.
+The older clerk is asleep in his chair, with his coat over him. The other, a patient young clerk, tears the night's strip off against the brass edge, holds it up to the window, and reads it from one end to the other without hurrying. On the wall above her desk, last month's strip is pinned up, gone a little yellow. Beside a two on it, in pencil, somebody has written a question mark.
 
 The young clerk sets the night's strip down, and lifts the telephone.
 
