@@ -3246,7 +3246,7 @@ plot that is worth having (D150).)
 **Round the table.** Once the recruits are made, ask each player four things, and write the answers down.
 
 - Where does your recruit live, and so which road brings them in? (The Road In's ferry, lorry, tram or train, or
-  home, where their letter is wherever they leave it tonight.)
+  home, where their letter is wherever they leave it on the night before they report.)
 - Who is home? Family in Kurose, or a letter to somebody a long way off.
 - What do they hope for here, and what are they afraid of?
 - Why do they report on Moonday next, when they could have run?
