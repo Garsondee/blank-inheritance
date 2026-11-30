@@ -413,21 +413,19 @@
   --bi-orb-center: 50%;
   --bi-hotbar-left-w: 0px;
   --bi-hotbar-right-w: 0px;
-  /* Runtime: the display's glass and case on screen, written by foundry/display.mjs#placeDisplayHotbar after every
-     fit, for Foundry's hotbar to be laid into the glass (bi-foundry-bridge.css). */
+  /* Runtime: the display's glass on screen and the deck's scale there (a plain number), written by
+     foundry/display.mjs#placeDisplayHotbar after every fit, for Foundry's hotbar to be laid into the glass
+     (bi-foundry-bridge.css; round three, 30 Nov 2026: its keys all inside it, so the case is no longer measured). */
   --bi-display-x: 0px;
   --bi-display-y: 0px;
   --bi-display-w: 0px;
   --bi-display-h: 0px;
-  --bi-display-case-x: 0px;
-  --bi-display-case-y: 0px;
-  --bi-display-case-h: 0px;
+  --bi-display-scale: 1;
   /* Runtime: where the pager stands on screen (its right and bottom edges), written by foundry/phone.mjs#placeComms,
      for the comms device to rise from it, locked to the deck (round three, 30 Nov 2026); before the first measure, the
      deck's top right. */
   --bi-pager-right: 36px;
   --bi-pager-bottom: var(--bi-bar-height, 0px);
-  --bi-display-slot: 30px;
   /* Runtime: the session rail's two ends, written by
      foundry/session-rail.mjs#fitRail (clear of Foundry's scene navigation on
      the left and the sidebar on the right). */

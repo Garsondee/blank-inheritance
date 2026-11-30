@@ -20,6 +20,7 @@ import {
   legendModesFor, nextDisplayMode, partyRows, plainRule, rollsIn, setChoices, setPage, SHEET_KEYS, shieldGauge, trackRows
 } from "../core/display.mjs";
 import { actionListFor, actionRows } from "../core/deck-actions.mjs";
+import { segmentSvg } from "../core/segments.mjs";
 import { normalizeBookState } from "../core/book/state.mjs";
 import { trackView } from "../core/book/tracks.mjs";
 import { checkIsStale } from "../core/check-console.mjs";
@@ -93,9 +94,11 @@ export function registerDisplay() {
   // {{biLamp name}}: a condition lamp's picture (core/display.mjs#LAMP_ICONS, our own polygons, never user text).
   const { Handlebars: HB } = globalThis;
   HB?.registerHelper("biLamp", (name) => new HB.SafeString(lampIconSvg(typeof name === "string" ? name : "")));
-  // An F key changed: User#assignHotbarMacro updates without hooks, but Foundry redraws its own hotbar on every change
-  // to it (User#_onUpdate), so that redraw is the signal; a macro renamed or deleted under a key is the other.
-  Hooks.on("renderHotbar", () => {
+  // Every render of Foundry's hotbar: dressed for the glass (dressHotbar). And an F key changed: User#
+  // assignHotbarMacro updates without hooks, but Foundry redraws its own hotbar on every change to it (User#_onUpdate),
+  // so that redraw is the signal; a macro renamed or deleted under a key is the other.
+  Hooks.on("renderHotbar", (app, element) => {
+    dressHotbar(element ?? app?.element);
     if (keysSignature() !== drawnKeys) redrawDisplay();
   });
   const onMacro = (macro) => {
@@ -112,6 +115,7 @@ export function registerDisplay() {
   Hooks.on("updateSetting", onSetting);
   Hooks.on("createSetting", onSetting);
   Hooks.once("ready", () => {
+    dressHotbar(ui.hotbar?.element);
     if (!game.user?.isGM) return;
     loadTrackDefs();
     onCommsChange(() => redrawDisplay());
@@ -434,11 +438,12 @@ export function openSheetAt(actor, tab) {
   sheet.render(true);
 }
 
-const PLACE_VARS = ["--bi-display-x", "--bi-display-y", "--bi-display-w", "--bi-display-h", "--bi-display-case-x", "--bi-display-case-y", "--bi-display-case-h"];
+const PLACE_VARS = ["--bi-display-x", "--bi-display-y", "--bi-display-w", "--bi-display-h", "--bi-display-scale"];
 
 /**
- * Measure the display's glass and case on screen, for bi-foundry-bridge.css to lay Foundry's #hotbar into it (the
- * deck scales; #hotbar lives outside it, a child of #interface). With no display mounted the measures go.
+ * Measure the display's glass on screen, and the deck's scale there, for bi-foundry-bridge.css to lay Foundry's
+ * #hotbar into it (the deck scales; #hotbar lives outside it, a child of #interface, so the bridge sizes each of its
+ * keys in the glass's own authored pixels times that scale). With no display mounted the measures go.
  */
 export function placeDisplayHotbar() {
   const style = document.body.style;
@@ -453,7 +458,26 @@ export function placeDisplayHotbar() {
   style.setProperty("--bi-display-y", `${r.top}px`);
   style.setProperty("--bi-display-w", `${r.width}px`);
   style.setProperty("--bi-display-h", `${r.height}px`);
-  style.setProperty("--bi-display-case-x", `${box.left}px`);
-  style.setProperty("--bi-display-case-y", `${box.top}px`);
-  style.setProperty("--bi-display-case-h", `${box.height}px`);
+  // offsetWidth is the glass's authored width, untouched by the deck's transform
+  style.setProperty("--bi-display-scale", String(win.offsetWidth ? r.width / win.offsetWidth : 1));
+}
+
+/**
+ * Foundry's hotbar dressed for the glass (round three, her note of 30 Nov: "notice that each hotbar item has a number
+ * at the top corner but you don't change the size and style of it"). Its numbers, and its page number, in the glass's
+ * own segment digits; and its own keys' tooltips rising above them, as its slots' do, rather than out across the case
+ * (Foundry points the left keys' left and the right keys' right). Foundry draws its whole bar again on each page turn
+ * or macro change, so this runs after every render of it. The text stays, and the segments come in a span of our own
+ * (.bi-hotkey), hidden by bi-components.css and shown by bi-foundry-bridge.css in the glass alone: with the theme off,
+ * Foundry's own numbers stand as they were.
+ * @param {HTMLElement} [element]   the hotbar's element
+ */
+export function dressHotbar(element) {
+  if (!element?.querySelectorAll) return;
+  for (const el of element.querySelectorAll("#action-bar .slot .key, .hotbar-page-number")) {
+    const text = el.textContent.trim();
+    if (!text || el.querySelector(".bi-hotkey")) continue;
+    el.insertAdjacentHTML("beforeend", `<span class="bi-hotkey" aria-hidden="true">${segmentSvg(text)}</span>`);
+  }
+  for (const side of element.querySelectorAll(".hotbar-controls")) side.dataset.tooltipDirection = "UP";
 }

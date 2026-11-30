@@ -7716,6 +7716,9 @@
 .bi-deck-save--ask .bi-deck-save__big { right: 50%; transform: translateX(50%); }
 /* segments: every one drawn, the unlit ones as a liquid crystal's faint ghost */
 .bi-seg { display: block; height: 100%; width: auto; overflow: visible; }
+/* Foundry's hotbar numbers in segments (foundry/display.mjs#dressHotbar, round three): hidden here, shown only in the
+   display's glass by bi-foundry-bridge.css, behind the theme's switch; with it off, Foundry's own numbers stand alone */
+.bi-hotkey { display: none; }
 .bi-seg__s { fill: var(--bi-lcd-ghost); }
 .bi-seg__s.is-on { fill: var(--bi-lcd-ink); filter: var(--bi-lcd-glow); }
 /* hover lifts an orange glow round the glass; the clip would cut a shadow on the window itself, so it is the cell's */

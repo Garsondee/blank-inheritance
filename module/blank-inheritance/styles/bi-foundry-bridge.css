@@ -477,6 +477,258 @@ body.bi-theme:has(#bi-command-bar.bi-deck) #hotbar #action-bar {
   flex-wrap: nowrap;
 }
 
+/* The display (Ingram, 2026-11-30; foundry/display.mjs, deck-display.hbs): Foundry's own hotbar lives in the display's
+   glass, so its drag-and-drop, its right-click menu and its pages all keep working. foundry/display.mjs measures the
+   glass after every fit (--bi-display-x, -y, -w and -h) and the deck's scale on screen (--bi-display-scale): #hotbar
+   lives outside the deck's own transform, so each measure below is the glass's own, in its authored pixels, times
+   that scale. In CHAR and SET (phase 2b), TRACK and PARTY (phase 5) the hotbar is put away whole, its keys with it.
+
+   MACRO, round three, at her notes of 30 Nov ("We have two elements outside the display which should be inside"; "You
+   could use square buttons, ten across in a row with the numbers either above or below. Ideally restyle them from
+   Foundry default to something suitable."): the ten slots stand as square keys in one row, each a cell of the glass
+   built as CHAR's lamps are (a faint edge while empty, lit while a macro is on it, full under a hand or a drop), its
+   number in the glass's segments under it (foundry/display.mjs#dressHotbar). The sound and main menu keys stand
+   inside the glass at its left, the page control and the lock and clear keys at its right, in the glass's own ink; a
+   hand on one inverts it, as on SET's choices, and its tooltip rises above it, as the keys' do. The glass's glare lies over all of it, as over CHAR's lamps. Foundry
+   fades its hotbar to 40% while no hand is on it (faded-ui): in the glass that was dimmed ink, so it stays whole.
+   Across the glass (446 x 66, authored): 9 | sound, menu 20 | 5 rule 5 | ten keys of 31, 4 apart (346) | 5 rule 5 |
+   page 16 | 6 | lock, clear 20 | 8. Down it: each column 46 high, from 10 to 56; a key 31, then 3, then its number 12. */
+body.bi-theme:has(#bi-command-bar .bi-display) #interface > #hotbar {
+  left: var(--bi-display-x);
+  top: var(--bi-display-y);
+  bottom: auto;
+  width: var(--bi-display-w);
+  height: var(--bi-display-h);
+  transform: none;
+  display: block;
+  opacity: 1;
+}
+/* the hotbar shows in MACRO only; elsewhere the empty hotbar box over the glass lets a hand through to the lamps and to
+   SET's choices (found live 2026-11-30: keyed on CHAR alone, SET's choices lay under the hotbar's slots). The sound key
+   is SETUP's too (Mute sound, on the comms device), and the main menu is Escape's, as everywhere in Foundry. */
+body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #hotbar #hotbar-controls-left,
+body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #hotbar #action-bar,
+body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #hotbar #hotbar-controls-right {
+  display: none;
+}
+body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #interface > #hotbar { pointer-events: none; }
+/* one glare over the glass and all in it: in MACRO the hotbar's, so the keys lie under it as CHAR's lamps do */
+body.bi-theme .bi-display[data-mode="macro"] .bi-display__window::after { display: none; }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #interface > #hotbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 15%) 0%, rgb(255 255 255 / 3%) 22%, transparent 34%),
+    radial-gradient(55% 45% at 85% 115%, rgb(255 150 60 / 14%), transparent 70%);
+}
+/* MACRO: the ten keys, in one row */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar {
+  position: absolute;
+  left: calc(39px * var(--bi-display-scale));
+  top: calc(10px * var(--bi-display-scale));
+  display: flex;
+  flex-wrap: nowrap;
+  gap: calc(4px * var(--bi-display-scale));
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+/* a rule either side of them, as CHAR's and TRACK's faces divide theirs (.bi-display__rule: from 6 to 58) */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar::before,
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar::after {
+  content: "";
+  position: absolute;
+  top: calc(-4px * var(--bi-display-scale));
+  width: 1px;
+  height: calc(52px * var(--bi-display-scale));
+  background: linear-gradient(180deg, transparent, rgb(255 138 31 / 35%), transparent);
+  pointer-events: none;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar::before { left: calc(-5px * var(--bi-display-scale)); }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar::after { right: calc(-5px * var(--bi-display-scale)); }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  width: calc(31px * var(--bi-display-scale));
+  height: calc(31px * var(--bi-display-scale));
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+}
+/* each key a cell of the glass: its edge, whole round its cut corners, under the dark glass of its face */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot::before,
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot::before {
+  z-index: -2;
+  inset: 0;
+  background: rgb(255 138 31 / 26%);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot::after {
+  z-index: -1;
+  inset: 1px;
+  background: linear-gradient(180deg, #0f1012, #060607);
+  clip-path: polygon(3.4px 0, calc(100% - 3.4px) 0, 100% 3.4px, 100% calc(100% - 3.4px), calc(100% - 3.4px) 100%, 3.4px 100%, 0 calc(100% - 3.4px), 0 3.4px);
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot.full::before { background: rgb(255 138 31 / 62%); }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot:hover::before,
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot.drop-target::before { background: var(--bi-vu-orange); }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot:hover::after,
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot.drop-target::after {
+  background: radial-gradient(85% 75% at 50% 38%, rgb(255 138 31 / 24%), #070708 88%);
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot .slot-icon {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  border-radius: 0;
+  object-fit: cover;
+  clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px);
+}
+/* its number under it, centred, in the glass's segments */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot .key {
+  position: absolute;
+  top: calc(100% + 3px * var(--bi-display-scale));
+  left: 0;
+  right: 0;
+  width: auto;
+  height: calc(12px * var(--bi-display-scale));
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  display: flex;
+  justify-content: center;
+  font-size: 0;
+  line-height: 0;
+  color: #ffcf8a;
+}
+/* the hotbar's own keys, inside the glass: the sound and the main menu at its left; the page, the lock and the clear
+   at its right */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-controls-left,
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-controls-right {
+  position: absolute;
+  top: calc(10px * var(--bi-display-scale));
+  width: auto;
+  height: calc(46px * var(--bi-display-scale));
+  margin: 0;
+  display: flex;
+  justify-content: flex-start;
+  gap: calc(6px * var(--bi-display-scale));
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-controls-left {
+  left: calc(9px * var(--bi-display-scale));
+  flex-direction: column;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-controls-right {
+  right: calc(8px * var(--bi-display-scale));
+  flex-direction: row;
+  align-items: stretch;
+}
+/* the lock and the clear (a div; the page control beside it is a nav, and a column too) */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-controls-right > div.flexcol {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: calc(6px * var(--bi-display-scale));
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar .hotbar-controls button.ui-control {
+  flex: none;
+  width: calc(20px * var(--bi-display-scale));
+  height: calc(20px * var(--bi-display-scale));
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  display: grid;
+  place-items: center;
+  font-size: calc(13px * var(--bi-display-scale));
+  line-height: 1;
+  color: #ffcf8a;
+  text-shadow: 0 0 5px rgb(255 138 31 / 55%);
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar .hotbar-controls button.ui-control:hover,
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar .hotbar-controls button.ui-control:focus-visible {
+  outline: none;
+  color: #160b02;
+  background: #ffcf8a;
+  box-shadow: 0 0 8px var(--bi-vu-orange);
+  text-shadow: none;
+}
+/* the page: SET's own arrows and number (deck-display.hbs), up for the next page and down for the one before, as
+   Foundry has them */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls {
+  position: relative;
+  flex: none;
+  width: calc(16px * var(--bi-display-scale));
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .hotbar-page-control {
+  position: relative;
+  flex: none;
+  width: calc(16px * var(--bi-display-scale));
+  height: calc(14px * var(--bi-display-scale));
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 0;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .hotbar-page-control::before {
+  content: "";
+  position: absolute;
+  inset: calc(3px * var(--bi-display-scale)) calc(2px * var(--bi-display-scale));
+  background: #ffcf8a;
+  transform: none;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .page-next::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .page-prev::before { clip-path: polygon(0 0, 100% 0, 50% 100%); }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .hotbar-page-control:hover { filter: drop-shadow(0 0 3px var(--bi-vu-orange)); }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .hotbar-page-control:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .hotbar-page-number {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: calc(11px * var(--bi-display-scale));
+  margin: calc(-5.5px * var(--bi-display-scale)) 0 0;
+  display: flex;
+  justify-content: center;
+  font-size: 0;
+  line-height: 0;
+  color: #ffcf8a;
+}
+/* until its segments are drawn (each render of the hotbar draws them), a number stands in the deck's type */
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot .key:not(:has(.bi-hotkey)),
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-page-controls .hotbar-page-number:not(:has(.bi-hotkey)) {
+  font: 700 calc(14px * var(--bi-display-scale))/1 var(--bi-font-condensed);
+  text-shadow: 0 0 5px rgb(255 138 31 / 55%);
+}
+/* the segments (.bi-hotkey, drawn into every render of the hotbar) show in the glass only: bi-components.css keeps
+   them hidden everywhere else, so with the theme off Foundry's own numbers stand alone */
+body.bi-theme:has(#bi-command-bar .bi-display) #hotbar .bi-hotkey { display: block; height: 100%; }
+body.bi-theme:has(#bi-command-bar .bi-display) #hotbar .bi-hotkey .bi-seg__s { fill: rgb(255 138 31 / 11%); }
+body.bi-theme:has(#bi-command-bar .bi-display) #hotbar .bi-hotkey .bi-seg__s.is-on { fill: #ffcf8a; filter: drop-shadow(0 0 0.8px var(--bi-vu-orange)) drop-shadow(0 0 2.4px rgb(255 138 31 / 75%)); }
+
 /* The deck owns the bottom band of the screen, edge to edge — so Foundry's
    furniture that lives at the foot of its two side columns stands ON TOP of
    the deck instead of the deck shrinking around it: the player roster (foot of
@@ -937,65 +1189,4 @@ body.bi-theme .bi-banner-lane .bi-banner { pointer-events: auto; }
     border: 1px solid CanvasText;
     forced-color-adjust: none;
   }
-}
-
-
-/* The display (Ingram, 2026-11-30; foundry/display.mjs, deck-display.hbs): Foundry's own hotbar lives in the display's
-   glass, so its drag-and-drop, its right-click menu and its pages all keep working. foundry/display.mjs measures the
-   glass and the case after every fit (--bi-display-*). In MACRO the ten slots stand in two rows of five, half size,
-   inside the glass, with the page and lock keys at its right; in CHAR the slots and those keys are put away. In both,
-   the main menu and mute keys stand in a column just left of the display's case, so they are never lost. */
-body.bi-theme:has(#bi-command-bar .bi-display) #interface > #hotbar {
-  left: var(--bi-display-x);
-  top: var(--bi-display-y);
-  bottom: auto;
-  width: var(--bi-display-w);
-  height: var(--bi-display-h);
-  transform: none;
-  display: block;
-  --bi-display-slot: calc((var(--bi-display-h) - 14px) / 2);
-}
-body.bi-theme:has(#bi-command-bar .bi-display) #hotbar #hotbar-controls-left {
-  position: fixed;
-  left: calc(var(--bi-display-case-x) - 34px);
-  top: calc(var(--bi-display-case-y) + 6px);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  width: auto;
-  height: auto;
-}
-/* the hotbar's bars show in MACRO only: in CHAR and SET (phase 2b) they are put away, and the empty hotbar box over
-   the glass lets a hand through to the lamps and to SET's choices (found live 2026-11-30: keyed on CHAR alone, SET's
-   choices lay under the hotbar's slots); its menu and mute keys still take a hand */
-body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #hotbar #action-bar,
-body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #hotbar #hotbar-controls-right {
-  display: none;
-}
-body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #interface > #hotbar { pointer-events: none; }
-body.bi-theme:has(#bi-command-bar .bi-display) #hotbar #hotbar-controls-left { pointer-events: auto; }
-body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  display: grid;
-  grid-template-columns: repeat(5, var(--bi-display-slot));
-  grid-auto-rows: var(--bi-display-slot);
-  gap: 4px 6px;
-  width: auto;
-  height: auto;
-  margin: 0;
-}
-body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot {
-  width: var(--bi-display-slot);
-  height: var(--bi-display-slot);
-  margin: 0;
-}
-body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-controls-right {
-  position: absolute;
-  right: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  height: auto;
 }

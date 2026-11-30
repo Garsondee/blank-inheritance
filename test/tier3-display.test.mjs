@@ -6,8 +6,9 @@
 // What this holds: the deck renders the display as a constant part and fills it from the same subject as the banks; the
 // template's MODE pusher, lamps, gauges and sheet keys, and no PHOSPHOR or SET until their phases (no button that does
 // nothing); the per-person mode is a client setting; the sheet keys use sf2e's own openTab, the unlit lamps sf2e's own
-// ConditionManager through rolls.mjs; Foundry's #hotbar is laid into the glass from the display's measures, put away in
-// CHAR (letting a hand through to the lamps) and set two rows of five in MACRO; the display stands no higher than the
+// ConditionManager through rolls.mjs; Foundry's #hotbar is laid into the glass from the display's measures, put away
+// whole outside MACRO (letting a hand through to the lamps) and, in MACRO since round three, ten square keys in one row
+// numbered in segments under them, with the hotbar's own keys inside the glass; the display stands no higher than the
 // orb's crown; and, from the local sf2e tree, the facts it relies on (skipping loudly when that tree is absent).
 
 import { test } from "node:test";
@@ -62,19 +63,86 @@ test("the template: MODE on the case's side, the lamps with sf2e's name and rule
   assert.match(display, /const esc = foundry\.utils\.escapeHTML;/, "the tooltip is shown as HTML, so its text is escaped");
 });
 
-test("Foundry's hotbar is laid into the glass from the display's measures: put away in CHAR, two rows of five in MACRO", () => {
+test("Foundry's hotbar is laid into the glass from the display's measures, and put away whole outside MACRO", () => {
   assert.match(deck, /placeDisplayHotbar\(\);\n\s*\/\/ The admin key stands at the right-hand end/, "measured at the end of every fit");
   for (const v of ["--bi-display-x", "--bi-display-y", "--bi-display-w", "--bi-display-h"]) assert.ok(display.includes(`style.setProperty("${v}"`), `${v} is measured`);
+  // the deck's scale on screen, for the hotbar (outside the deck's transform) to size its keys in the glass's own pixels
+  assert.match(display, /style\.setProperty\("--bi-display-scale", String\(win\.offsetWidth \? r\.width \/ win\.offsetWidth : 1\)\);/);
+  assert.match(read("styles", "bi-tokens.css"), /\n  --bi-display-scale: 1;\n/);
   const placed = rule(bridge, "body.bi-theme:has(#bi-command-bar .bi-display) #interface > #hotbar");
   assert.match(placed, /left: var\(--bi-display-x\);/);
   assert.match(placed, /top: var\(--bi-display-y\);/);
   assert.match(placed, /transform: none;/);
-  // the bars show in MACRO only (regression, 2026-11-30: keyed on CHAR alone, SET's choices lay under the hotbar's slots)
-  assert.match(bridge, /\.bi-display:not\(\[data-mode="macro"\]\)\) #hotbar #action-bar,\nbody\.bi-theme:has\(#bi-command-bar \.bi-display:not\(\[data-mode="macro"\]\)\) #hotbar #hotbar-controls-right \{\n  display: none;/);
+  // Foundry fades its hotbar to 40% while no hand is on it (faded-ui): in the glass that was dimmed ink (round three)
+  assert.match(placed, /opacity: 1;/);
+  // the hotbar shows in MACRO only, its own keys with it (regression, 2026-11-30: keyed on CHAR alone, SET's choices lay
+  // under the hotbar's slots; round three: the sound and menu keys went inside the glass, so they are put away too)
+  assert.match(bridge, /\.bi-display:not\(\[data-mode="macro"\]\)\) #hotbar #hotbar-controls-left,\nbody\.bi-theme:has\(#bi-command-bar \.bi-display:not\(\[data-mode="macro"\]\)\) #hotbar #action-bar,\nbody\.bi-theme:has\(#bi-command-bar \.bi-display:not\(\[data-mode="macro"\]\)\) #hotbar #hotbar-controls-right \{\n  display: none;/);
   assert.match(bridge, /\.bi-display:not\(\[data-mode="macro"\]\)\) #interface > #hotbar \{ pointer-events: none; \}/, "a hand reaches the lamps and SET's choices through the empty bar");
   assert.doesNotMatch(bridge, /data-mode="char"\]\) #hotbar/, "no rule for CHAR alone");
-  assert.match(bridge, /#hotbar #hotbar-controls-left \{ pointer-events: auto; \}/, "the menu and mute keys still take a hand");
-  assert.match(rule(bridge, 'body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar'), /grid-template-columns: repeat\(5, var\(--bi-display-slot\)\);/);
+});
+
+// Round three, her notes of 30 Nov: "We have two elements outside the display which should be inside"; "You could use
+// square buttons, ten across in a row with the numbers either above or below. Ideally restyle them from Foundry default
+// to something suitable."
+test("MACRO: ten square keys in one row, numbered under them in segments, and every key of the hotbar inside the glass", () => {
+  const M = 'body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar';
+  const u = (block, prop) => Number(block.match(new RegExp(`[\\s;{]${prop}: calc\\((-?[\\d.]+)px \\* var\\(--bi-display-scale\\)\\);`))?.[1]);
+  // nothing of the hotbar stands outside the display any more: no case measures, nothing fixed beside it
+  const own = bridge.slice(bridge.indexOf("/* The display (Ingram, 2026-11-30;"));
+  assert.ok(own.length > 1000, "the display's hotbar block is found");
+  assert.doesNotMatch(own, /position: fixed;/, "no part of the hotbar is set beside the display");
+  for (const [name, text] of [["display.mjs", display], ["the bridge", bridge], ["the tokens", read("styles", "bi-tokens.css")]]) {
+    assert.doesNotMatch(text, /--bi-display-case|--bi-display-slot/, `${name} still speaks of the case's measures or the old half-size slot`);
+  }
+  // the ten keys: one row, square, a cell of the glass built as CHAR's lamps are
+  const bar = rule(bridge, `${M} #action-bar`);
+  assert.match(bar, /display: flex;/);
+  assert.match(bar, /flex-wrap: nowrap;/);
+  const slot = rule(bridge, `${M} #action-bar .slot`);
+  const key = u(slot, "width");
+  assert.equal(key, u(slot, "height"), "square");
+  assert.match(slot, /margin: 0;/, "the rampart's orb-wide gap after the fifth slot is never kept in the glass");
+  assert.match(rule(bridge, `${M} #action-bar .slot::before`), /clip-path: polygon\(4px 0,/, "its edge whole round its cut corners");
+  assert.match(rule(bridge, `${M} #action-bar .slot.full::before`), /background: rgb\(255 138 31 \/ 62%\);/, "lit while a macro is on it");
+  // its number under it, centred, in segments drawn into every render of the bar
+  const num = rule(bridge, `${M} #action-bar .slot .key`);
+  assert.match(num, /top: calc\(100% \+ 3px \* var\(--bi-display-scale\)\);/);
+  assert.match(num, /justify-content: center;/);
+  assert.match(num, /font-size: 0;/, "Foundry's text gives way to the segments");
+  assert.match(display, /import \{ segmentSvg \} from "\.\.\/core\/segments\.mjs";/);
+  assert.match(display, /export function dressHotbar\(element\) \{[\s\S]*?querySelectorAll\("#action-bar \.slot \.key, \.hotbar-page-number"\)[\s\S]*?insertAdjacentHTML\("beforeend", `<span class="bi-hotkey" aria-hidden="true">\$\{segmentSvg\(text\)\}<\/span>`\)/);
+  assert.match(display, /Hooks\.on\("renderHotbar", \(app, element\) => \{\n\s*dressHotbar\(element \?\? app\?\.element\);/, "after every render of the bar");
+  assert.match(display, /Hooks\.once\("ready", \(\) => \{\n\s*dressHotbar\(ui\.hotbar\?\.element\);/, "and the bar already drawn");
+  // anywhere else, Foundry's own numbers: hidden by the components (whatever the theme), shown by the gated bridge
+  assert.match(css, /\n\.bi-hotkey \{ display: none; \}/);
+  assert.match(bridge, /\nbody\.bi-theme:has\(#bi-command-bar \.bi-display\) #hotbar \.bi-hotkey \{ display: block; height: 100%; \}/);
+  // the hotbar's own keys inside the glass, their tooltips rising as the keys' do, a hand inverting them as on SET's choices
+  const left = rule(bridge, `${M} #hotbar-controls-left`);
+  assert.match(left, /flex-direction: column;/);
+  assert.match(rule(bridge, `${M} #hotbar-controls-left,\n${M} #hotbar-controls-right`), /position: absolute;/);
+  assert.match(display, /for \(const side of element\.querySelectorAll\("\.hotbar-controls"\)\) side\.dataset\.tooltipDirection = "UP";/);
+  const hand = rule(bridge, `${M} .hotbar-controls button.ui-control:hover,\n${M} .hotbar-controls button.ui-control:focus-visible`);
+  assert.match(hand, /color: #160b02;/);
+  assert.match(hand, /background: #ffcf8a;/);
+  assert.match(rule(css, ".bi-display__choice:hover,\n.bi-display__choice:focus-visible"), /color: #160b02; background: #ffcf8a;/, "as SET's choices invert");
+  // they all fit across the glass with room for a rule either side of the keys: 9 | 20 | rule | ten keys | rule | page | lock
+  const glass = px(rule(css, ".bi-display__window"), "width");
+  const keysLeft = u(bar, "left"), gap = u(bar, "gap");
+  const keysRight = keysLeft + 10 * key + 9 * gap;
+  const ctl = u(rule(bridge, `${M} .hotbar-controls button.ui-control`), "width");
+  const pageW = u(rule(bridge, `${M} #hotbar-page-controls`), "width");
+  const inner = u(rule(bridge, `${M} #hotbar-controls-left,\n${M} #hotbar-controls-right`), "gap");
+  // the right-hand keys' own rule (the shared rule's second line names them too, so the last one of that name)
+  const rightRule = bridge.slice(bridge.lastIndexOf(`\n${M} #hotbar-controls-right {`), bridge.indexOf("}", bridge.lastIndexOf(`\n${M} #hotbar-controls-right {`)) + 1);
+  const rightStart = glass - u(rightRule, "right") - ctl - inner - pageW;
+  const leftEnd = u(left, "left") + ctl;
+  assert.ok(keysLeft - leftEnd >= 10, `the sound and menu keys end at ${leftEnd}, the keys start at ${keysLeft}: room for the rule`);
+  assert.ok(rightStart - keysRight >= 10, `the keys end at ${keysRight}, the page control starts at ${rightStart}: room for the rule`);
+  assert.ok(key >= 30, `keys of ${key}px, never smaller than the half-size slots they replace`);
+  // the glass's one glare lies over the keys too
+  assert.match(bridge, /\.bi-display\[data-mode="macro"\] \.bi-display__window::after \{ display: none; \}/);
+  assert.match(rule(bridge, 'body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #interface > #hotbar::after'), /pointer-events: none;/);
 });
 
 test("the display stands over the left of the deck, no higher than the orb's crown, its text at 14px or more", () => {
