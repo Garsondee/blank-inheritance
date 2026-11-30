@@ -1,0 +1,170 @@
+/* The deck's new displays: 1980s liquid crystal and glowing glass (design gallery; not module code). */
+:root {
+  --lcd-hi: #c9d1b6; --lcd: #b3bd9f; --lcd-lo: #9aa686;     /* grey-green liquid crystal */
+  --lcd-ink: #1b2118; --lcd-ghost: rgb(27 33 24 / 8%);       /* lit and unlit segments */
+  --glass-hi: #1c1f24; --glass: #0c0d10; --glass-lo: #050506;
+  --glow: #ff8a1f; --glow-hot: #ffcf8a; --glow-dim: rgb(255 138 31 / 9%);
+  --hair: #5b7fd6;                                            /* the blue hairline frames */
+  --legend: #e8ecef; --legend-dim: #8f99a3;
+  --silver-hi: #dde2e4; --silver: #bfc6ca; --silver-lo: #a2aaaf; --ink: #22272a;
+  --black-cell: #1f2022;
+  --cut: 9px;                                                 /* the chamfer on every window */
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 40px 56px 80px; background: #0b0c0e; color: var(--legend); font-family: "Rajdhani", "Antonio", sans-serif; font-size: 16px; }
+h1 { font-family: "Antonio", sans-serif; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; font-size: 30px; margin: 0 0 6px; }
+.sub { color: var(--legend-dim); font-size: 16px; margin: 0 0 34px; max-width: 1180px; line-height: 1.45; }
+h2 { font-family: "Antonio", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; font-size: 20px; color: #ffb14a; margin: 46px 0 6px; }
+h2 + p { color: var(--legend-dim); margin: 0 0 18px; max-width: 1180px; line-height: 1.45; }
+.row { display: flex; flex-wrap: wrap; gap: 26px; align-items: flex-start; }
+.cap { font-family: "Share Tech Mono", monospace; font-size: 14px; color: var(--legend-dim); margin-top: 8px; letter-spacing: 0.04em; }
+
+/* --- Segments --- */
+.segs { display: block; height: 100%; width: auto; overflow: visible; }
+.segs .seg { fill: var(--lcd-ghost); }
+.segs .seg.on { fill: var(--lcd-ink); filter: drop-shadow(0.45px 0.6px 0 rgb(0 0 0 / 16%)); }
+.glass .segs .seg { fill: var(--glow-dim); }
+.glass .segs .seg.on { fill: var(--glow-hot); filter: drop-shadow(0 0 0.8px var(--glow)) drop-shadow(0 0 2.6px rgb(255 138 31 / 75%)); }
+
+/* --- The bezel: black glass, a blue hairline, cut corners --- */
+.bezel {
+  position: relative; padding: 10px; background: linear-gradient(180deg, var(--glass-hi), var(--glass) 40%, var(--glass-lo));
+  clip-path: polygon(var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
+}
+.bezel::before { /* the blue hairline, inset and cut like the glass */
+  content: ""; position: absolute; inset: 4px; pointer-events: none;
+  border: 1px solid var(--hair); opacity: 0.85;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+/* light off the glass: a soft sheen across the top, and its bounce low on the far side */
+.bezel::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(162deg, rgb(255 255 255 / 13%) 0%, rgb(255 255 255 / 4%) 22%, transparent 34%),
+    radial-gradient(60% 40% at 92% 108%, rgb(255 255 255 / 6%), transparent 70%);
+}
+
+/* --- An LCD window --- */
+.lcd {
+  position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  background: radial-gradient(120% 140% at 30% 0%, var(--lcd-hi), var(--lcd) 55%, var(--lcd-lo));
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 28%), inset 0 -1px 0 rgb(255 255 255 / 30%);
+  color: var(--lcd-ink);
+}
+.lcd::after { /* the polariser's sheen, and the light bounced back up from below */
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 6%) 26%, transparent 38%),
+    linear-gradient(0deg, rgb(255 255 255 / 8%), transparent 30%);
+}
+.lcd .txt { font-family: "DotGothic16", "Share Tech Mono", monospace; font-size: 16px; line-height: 1.3; letter-spacing: 0.02em; }
+
+/* --- Glowing glass (orange) --- */
+.glass {
+  position: relative; background: radial-gradient(130% 120% at 20% 0%, #23170d, var(--glass) 55%, #030303);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  box-shadow: inset 0 0 0 1px rgb(255 138 31 / 22%), inset 0 0 18px rgb(255 138 31 / 10%);
+}
+.glass::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(165deg, rgb(255 255 255 / 16%) 0%, rgb(255 255 255 / 3%) 24%, transparent 36%),
+    radial-gradient(55% 45% at 85% 115%, rgb(255 150 60 / 14%), transparent 70%);
+}
+
+/* --- The illuminator stripe: orange capitals between two arrowheads --- */
+.illum { display: inline-flex; align-items: center; gap: 8px; font-family: "Antonio", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.22em; color: #f0a040; text-transform: uppercase; }
+.illum::before, .illum::after { content: ""; border: 5px solid transparent; }
+.illum::before { border-right: 9px solid #f0a040; border-left: 0; }
+.illum::after { border-left: 9px solid #f0a040; border-right: 0; }
+.legend { font-family: "Antonio", sans-serif; font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--legend); }
+.legend.dim { color: var(--legend-dim); }
+.ticks { display: inline-block; width: 3px; height: 10px; background: #f0b040; margin: 0 6px; }
+
+/* --- Marching lines: the one animation, used for "working" and "waiting" --- */
+.march-x { height: 3px; background: repeating-linear-gradient(90deg, var(--glow) 0 7px, transparent 7px 13px); animation: march-x 0.9s linear infinite; filter: drop-shadow(0 0 3px rgb(255 138 31 / 70%)); }
+.lcd .march-x { background: repeating-linear-gradient(90deg, var(--lcd-ink) 0 7px, transparent 7px 13px); filter: none; }
+@keyframes march-x { to { background-position: 13px 0; } }
+.march-frame { position: relative; }
+.march-frame::before { content: ""; position: absolute; inset: -3px; pointer-events: none; padding: 2px;
+  background: repeating-linear-gradient(45deg, var(--glow) 0 6px, transparent 6px 12px); animation: march-diag 0.9s linear infinite;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); }
+@keyframes march-diag { to { background-position: 17px 0; } }
+.blink { animation: blink 1.1s steps(1, end) infinite; }
+@keyframes blink { 50% { opacity: 0.15; } }
+
+/* --- Swatches --- */
+.swatch { width: 300px; }
+.swatch .face { height: 120px; display: grid; place-items: center; }
+.silver { background: linear-gradient(180deg, var(--silver-hi), var(--silver) 50%, var(--silver-lo)); color: var(--ink); }
+
+/* --- Save / Perception readouts --- */
+.saves { display: inline-flex; gap: 10px; padding: 12px; }
+.save { width: 132px; display: flex; flex-direction: column; gap: 4px; }
+.save .lcd { flex-direction: column; align-items: stretch; gap: 3px; padding: 7px 10px 8px; height: 92px; }
+.save .top { display: flex; justify-content: space-between; align-items: center; height: 15px; }
+.save .name { height: 15px; }
+.save .big { height: 38px; display: flex; justify-content: flex-end; }
+.save .low { display: flex; justify-content: space-between; align-items: center; height: 13px; }
+.save .dc { height: 13px; }
+.pips { display: flex; gap: 3px; }
+.pips i { width: 8px; height: 8px; background: var(--lcd-ghost); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.pips i.on { background: var(--lcd-ink); }
+.save .key { height: 22px; display: grid; place-items: center; font-family: "Antonio", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.18em; color: #ffcf8a; text-shadow: 0 0 6px rgb(255 138 31 / 80%); }
+.save .key.off { color: #aab2b9; text-shadow: none; }
+.save.hover { filter: drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 8px rgb(255 138 31 / 60%)); }
+.state-name { font-family: "Share Tech Mono", monospace; font-size: 14px; color: #ffb14a; width: 150px; padding-top: 34px; }
+
+/* --- The comms strip on the deck, and the open device --- */
+.comms-strip { width: 560px; padding: 10px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 10px 12px; align-items: center; }
+.comms-strip .count { height: 26px; padding: 4px 8px; }
+.comms-strip .ticker { height: 34px; overflow: hidden; }
+.keys { display: flex; gap: 8px; }
+.gkey { min-width: 64px; height: 28px; display: grid; place-items: center; padding: 0 10px; font-family: "Antonio", sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 0.16em; color: #ffcf8a; text-shadow: 0 0 6px rgb(255 138 31 / 70%); }
+.gkey.quiet { color: #b0b8bf; text-shadow: none; }
+.device { width: 980px; padding: 14px; display: grid; grid-template-columns: 300px 1fr; grid-template-rows: auto 1fr auto; gap: 12px; }
+.device .head { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; }
+.tabs { display: flex; gap: 6px; }
+.tabs .gkey { min-width: 0; }
+.tabs .gkey.on { box-shadow: inset 0 -2px 0 var(--glow); }
+.threads { display: flex; flex-direction: column; gap: 6px; }
+.thread { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; }
+.lamp { width: 10px; height: 10px; border-radius: 50%; background: #3b3f44; }
+.lamp.on { background: var(--glow); box-shadow: 0 0 8px var(--glow); }
+.lamp.cool { background: #8fb4ff; box-shadow: 0 0 6px #5b7fd6; }
+.who { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 16px; }
+.kind { font-family: "Share Tech Mono", monospace; font-size: 14px; opacity: 0.75; }
+.view { display: flex; flex-direction: column; gap: 10px; padding: 12px; min-height: 300px; }
+.msg { max-width: 80%; padding: 8px 12px; }
+.msg.me { align-self: flex-end; }
+.msg .meta { font-family: "Share Tech Mono", monospace; font-size: 14px; opacity: 0.7; margin-bottom: 3px; }
+.compose { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+.compose .field { height: 40px; }
+.switch { display: flex; gap: 4px; }
+.queue { display: flex; gap: 10px; align-items: center; }
+.queue .lcd { padding: 5px 10px; height: 30px; }
+
+/* --- Settings and the reserved NET slot --- */
+.settings { width: 640px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.bar { display: grid; grid-template-columns: 120px 1fr 56px; gap: 10px; align-items: center; }
+.bargraph { display: flex; gap: 3px; height: 18px; }
+.bargraph i { flex: 1; background: var(--lcd-ghost); clip-path: polygon(2px 0, 100% 0, calc(100% - 2px) 100%, 0 100%); }
+.bargraph i.on { background: var(--lcd-ink); }
+.net { width: 320px; height: 180px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; }
+
+/* --- Deck layouts (schematic, to scale) --- */
+.deckview { position: relative; width: 1664px; height: 300px; transform-origin: 0 0; }
+.deckwrap { width: calc(1664px * 0.78); height: calc(300px * 0.78); }
+.deckwrap .deckview { transform: scale(0.78); }
+.blk { position: absolute; display: grid; place-items: center; font-family: "Antonio", sans-serif; letter-spacing: 0.12em; text-transform: uppercase; font-size: 16px; }
+.blk.silver { border-radius: 3px; box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgb(0 0 0 / 25%); }
+.blk.black { background: linear-gradient(180deg, #2e3033, var(--black-cell)); color: #cfd4d7; border-radius: 3px; box-shadow: inset 0 0 0 1px #474a4e; }
+.orb { position: absolute; border-radius: 50%; background: radial-gradient(circle at 50% 40%, #ffb14a, #e8600f 55%, #3a1606 80%); box-shadow: 0 0 0 14px #c9ced1, 0 0 0 22px #1a1b1d, 0 0 0 30px #bfc6ca; }
+.macro { position: absolute; display: grid; grid-template-columns: repeat(5, 30px); grid-auto-rows: 30px; gap: 4px; }
+.macro i { background: #15171a; border: 1px solid #2c2f33; border-radius: 4px; font-style: normal; font-family: "Share Tech Mono", monospace; font-size: 14px; color: #6d757c; padding: 1px 3px; }
+.new { outline: 2px dashed rgb(255 138 31 / 60%); outline-offset: 3px; }
+.note { position: absolute; font-family: "Share Tech Mono", monospace; font-size: 14px; color: #ffb14a; }
+.comms-strip .ticker .txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }

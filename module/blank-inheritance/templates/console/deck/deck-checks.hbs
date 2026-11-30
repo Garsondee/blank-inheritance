@@ -1,51 +1,51 @@
 {{!--
-    One of the deck's two black key banks — nine skills, three by three.
-    core/deck-layout.mjs#splitChecks deals A–M to the left bank and N–T to the
-    right and pads both to nine, so a creature with fewer skills shows blank
-    caps in the same places instead of a bank that changes shape per token.
+    One of the deck's two black key banks, its skills grouped by the attribute they add (Ingram, 2026-11-30, with her
+    October words in front of her: "Organise by associated attribute and make them more like casino buttons", Casio
+    watch keys she confirmed). core/deck-layout.mjs#splitChecks deals Strength and Dexterity, then Intelligence to the
+    left bank and Wisdom, then Charisma to the right, two columns each, and each column's keys spread to fill it: no
+    blank key and no gap, and no column headings (her rules of 2026-10-05, kept). Each key's hairline is its
+    attribute's colour.
 
-    Each key (D063) is a wide cap: a recessed nameplate across its top with the
-    skill's whole name, and below it the number that will actually be rolled
-    (ux-doctrine Law 1) beside its proficiency pips, between two ribbed grips.
-    The plate's wash and the grips are in the colour of the attribute the skill
-    adds, which is the only grouping there is: the keys stay in alphabetical
-    order. Its data-preview-* attributes are what the central instrument reads
-    out while a hand is on it — no Foundry call on hover.
+    Each key is a small watch: a polished steel ring, a black glass cap set into it with the attribute's hairline, the
+    skill's name, the number that will actually be rolled (ux-doctrine Law 1) in orange segments, lit when trained and
+    dim when not, and its proficiency as four marks down its left edge. Its data-preview-* attributes are what the
+    central instrument reads out while a hand is on it — no Foundry call on hover.
 --}}
 <div class="bi-deck-bank" data-side="{{bank.side}}">
     <div class="bi-deck__cell bi-deck-bank__cell">
         <span class="bi-deck__legend">{{localize "BLANKINHERITANCE.Deck.Skills"}}</span>
         {{#if bank.empty}}
-        {{!-- No character to read (2026-11-30): the bank says so, instead of nine blank keys. --}}
+        {{!-- No character to read (2026-11-30): the bank says so, instead of an empty plate. --}}
         <div class="bi-deck-bank__empty">
             <b>{{localize "BLANKINHERITANCE.Deck.BankEmptyTitle"}}</b>
             <span>{{#if (eq bank.side "left")}}{{localize "BLANKINHERITANCE.Deck.BankEmptyLeft"}}{{else}}{{localize "BLANKINHERITANCE.Deck.BankEmptyRight"}}{{/if}}</span>
         </div>
         {{else}}
         <div class="bi-deck-bank__keys">
-            {{#each bank.keys}}
-            {{#if this}}
-            {{#if this.ask}}
-            <button type="button" class="bi-deck-key bi-deck-key--ask" data-attribute="{{this.attribute}}" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
-                aria-label="{{localize 'BLANKINHERITANCE.Deck.Ask'}} {{this.label}}"
-                data-preview-title="{{this.label}}" data-preview-value="{{localize 'BLANKINHERITANCE.Deck.Ask'}}" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.AskTheTableSub'}}">
-                <span class="bi-deck-key__plate"><span class="bi-deck-key__label">{{this.label}}</span></span>
-                <span class="bi-deck-key__read"><span class="bi-deck-key__ask">{{localize "BLANKINHERITANCE.Deck.Ask"}}</span></span>
-            </button>
-            {{else}}
-            <button type="button" class="bi-deck-key" data-attribute="{{this.attribute}}" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
-                data-rank="{{this.rank}}" aria-label="{{this.label}} {{this.modLabel}}"
-                data-preview-title="{{this.label}}" data-preview-value="{{this.modLabel}}" data-preview-sub="{{this.previewSub}}">
-                <span class="bi-deck-key__plate"><span class="bi-deck-key__label">{{this.label}}</span></span>
-                <span class="bi-deck-key__read">
-                    <span class="bi-deck-key__mod">{{this.modLabel}}</span>
-                    <span class="bi-deck-key__pips" aria-hidden="true">{{#each this.dots}}<i{{#if this}} class="is-lit"{{/if}}></i>{{/each}}</span>
-                </span>
-            </button>
-            {{/if}}
-            {{else}}
-            <span class="bi-deck-key bi-deck-key--blank" aria-hidden="true"><span class="bi-deck-key__plate"></span></span>
-            {{/if}}
+            {{#each bank.columns}}
+            <div class="bi-deck-bank__col">
+                {{#each this.keys}}
+                {{#if this.ask}}
+                <button type="button" class="bi-deck-key bi-deck-key--ask" data-attribute="{{this.attribute}}" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
+                    aria-label="{{localize 'BLANKINHERITANCE.Deck.Ask'}} {{this.label}}"
+                    data-preview-title="{{this.label}}" data-preview-value="{{localize 'BLANKINHERITANCE.Deck.Ask'}}" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.AskTheTableSub'}}">
+                    <span class="bi-deck-key__cap" aria-hidden="true"></span>
+                    <span class="bi-deck-key__ranks" aria-hidden="true"></span>
+                    <span class="bi-deck-key__label">{{this.label}}</span>
+                    <span class="bi-deck-key__mod" aria-hidden="true">{{biSeg "ASK" "fourteen"}}</span>
+                </button>
+                {{else}}
+                <button type="button" class="bi-deck-key" data-attribute="{{this.attribute}}" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
+                    data-rank="{{this.rank}}" aria-label="{{this.label}} {{this.modLabel}}"
+                    data-preview-title="{{this.label}}" data-preview-value="{{this.modLabel}}" data-preview-sub="{{this.previewSub}}">
+                    <span class="bi-deck-key__cap" aria-hidden="true"></span>
+                    <span class="bi-deck-key__ranks" aria-hidden="true">{{#each this.dots}}<i{{#if this}} class="is-lit"{{/if}}></i>{{/each}}</span>
+                    <span class="bi-deck-key__label">{{this.label}}</span>
+                    <span class="bi-deck-key__mod" aria-hidden="true">{{biSeg this.modLabel}}</span>
+                </button>
+                {{/if}}
+                {{/each}}
+            </div>
             {{/each}}
         </div>
         {{/if}}

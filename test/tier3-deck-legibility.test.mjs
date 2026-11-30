@@ -28,9 +28,9 @@ function sizesFor(cls) {
 
 const FLOORS = {
   "bi-deck-key__label": 13,   // skill names on the keys
-  "bi-deck-key__ask": 12.5,   // "ASK" on the keys
-  "bi-deck-round__mod": 12.5, // a round key's modifier or "ASK"
-  "bi-deck-round__label": 12, // Perception, Fortitude, Reflex, Will (13 crowded the keys: C158, 2026-11-28)
+  // "ASK" on the keys is drawn in segments since 2026-11-30 (test/tier3-deck-keys-contract.test.mjs).
+  // Perception and the saves were round keys with 12px names until 2026-11-30; their windows draw segments, held by
+  // test/tier3-save-windows.test.mjs.
   "bi-deck-pill__label": 12,  // Book, Sound, Find, Console, Comms, Demo, Init, Fight
   "bi-deck__legend": 15,      // SKILLS and the other section legends
   "bi-deck__engraved": 12,    // LOG and the other engraved plates
@@ -53,7 +53,7 @@ test("every deck legend is set at or above its floor", () => {
 });
 
 test("names on keys use the narrow, heavier face, so the larger size fits the same nameplates", () => {
-  for (const cls of ["bi-deck-key__label", "bi-deck-key__ask", "bi-deck-round__label", "bi-deck-pill__label", "bi-deck__legend"]) {
+  for (const cls of ["bi-deck-key__label", "bi-deck-pill__label", "bi-deck__legend"]) {
     const main = sizesFor(cls).find((s) => /font-family:\s*var\(--bi-font-condensed\)/.test(s.body));
     assert.ok(main, `.${cls} is set in --bi-font-condensed (Rajdhani)`);
     assert.match(main.body, /font-weight:\s*(600|700)/, `.${cls} is semibold or bold`);

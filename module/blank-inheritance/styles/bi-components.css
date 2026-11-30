@@ -7584,12 +7584,10 @@
 
 /* --- The key banks (inner, black) --------------------------------------- */
 
-/* Nine keys, three by three, and never a blank one for a character: Ingram,
-   2026-10-05 (D063), "there is no point physically grouping buttons thus
-   causing some buttons to be blank". The keys got wider instead: the bank's
-   own margins were trimmed and the inner modules widened (bi-tokens.css §7a,
-   --bi-deck-inner), so a cap is a little over twice as wide as it is tall,
-   where it was under twice. */
+/* The skills grouped by the attribute they add, two columns to a bank (Ingram, 2026-11-30, with her October words in
+   front of her: "Organise by associated attribute and make them more like casino buttons", Casio watch keys she
+   confirmed): Strength and Dexterity, then Intelligence on the left; Wisdom, then Charisma on the right. Her rules of
+   2026-10-05 still hold: no blank key, no gap (each column's keys spread to fill it), no colour legend. */
 .bi-deck-bank { box-sizing: border-box; height: 100%; padding: 22px 7px 11px; }
 .bi-deck-bank__cell { height: 100%; padding: 13px 6px 9px; }
 .bi-deck-bank__cell > .bi-deck__legend {
@@ -7602,146 +7600,106 @@
 }
 .bi-deck-bank__keys {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 6px;
   height: 100%;
 }
+.bi-deck-bank__col { display: flex; flex-direction: column; gap: 4px; min-width: 0; min-height: 0; }
+.bi-deck-bank__col > .bi-deck-key { flex: 1 1 0; }
 
-/* The skill key, as a real key cap (2026-09-23, Ingram: "give some thought
-   to making the skill buttons and the round buttons more attractive, real
-   and 'clicky' with hover and toggle states for when they are pressed").
-   Three physical facts, drawn in order:
-     - the cap stands on a SKIRT: a 3px dark band below it, which is the
-       key's travel. Pressed, the cap drops into it (translateY) and the band
-       shrinks to 1px — the eye reads that as the key going down.
-     - the top face is faintly DISHED: brighter at the lip, darker toward the
-       centre, with a hairline catch-light along the top edge.
-     - the centre is worn shinier than the edges: thousands of presses.
-   Hover lifts the rim into the deck's one warm colour. Pressing is held on
-   screen a beat longer than the click itself (.is-pressed, foundry/deck.mjs),
-   and a key that has just rolled stays lit for a moment (.is-fired) so the
-   hand knows which one fired.
-   Since D063 (Ingram: "a wider ratio, a plate to show the text on ... and we
-   should recolour them in a subtle way that indicates which main stat they
-   are effected by"), the cap carries a recessed NAMEPLATE across its top
-   with the skill's whole name, and below it the number beside its pips,
-   between two ribbed grips. The plate's wash and the grips are in the
-   colour of the attribute the skill adds. */
+/* The skill key as a Casio watch key (2026-11-30; before it, a dark cap on a skirt with a nameplate and ribbed grips,
+   2026-09-23 and D063). Three layers, as on the watch:
+     - the RING: polished steel lit from above, cut at the corners like the watch's case (the button's ::before);
+     - the CAP: black glass set into it, its hairline the attribute's colour as the watch's frame line is blue, a band of
+       light across its top (.bi-deck-key__cap and its ::before and ::after);
+     - the PRINT: the skill's name in white, the number that will be rolled in orange segments, lit when trained and dim
+       when not, and four rank marks down the left edge, lit from the bottom.
+   The button itself carries no clip, so hover can lift an orange glow round its ring and focus can draw its outline.
+   Pressed, it sinks a pixel and its glass darkens; a key that has just rolled keeps an orange hairline a moment. */
 .bi-deck-key {
   appearance: none;
   position: relative;
+  isolation: isolate;
   box-sizing: border-box;
   min-width: 0;
   min-height: 0;
   height: auto;
-  margin: 0 0 3px;
-  padding: 4px 4px 3px;
+  margin: 0;
+  padding: 0 7px 0 8px;
   display: grid;
-  /* One column the cap's whole width: Foundry's own button style centres a
-     grid's tracks, which shrank every nameplate to its text. */
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   justify-content: stretch;
-  row-gap: 2px;
-  align-items: stretch;
-  border: 1px solid #45484c;
-  border-top-color: #5a5e62;
-  border-radius: 8px;
-  background:
-    radial-gradient(58% 42% at 50% 56%, rgb(255 255 255 / 5%) 0%, rgb(255 255 255 / 0%) 100%),
-    radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / 9%) 0%, rgb(255 255 255 / 0%) 55%),
-    linear-gradient(180deg, #3a3d41 0%, #2b2d31 42%, #212226 100%);
-  box-shadow:
-    0 3px 0 #0c0d0e,
-    0 4px 6px rgb(0 0 0 / 60%),
-    inset 0 1px 0 rgb(255 255 255 / 16%),
-    inset 0 -2px 3px rgb(0 0 0 / 35%);
-  color: var(--bi-ns-legend);
-  font-family: var(--bi-font-plate);
+  column-gap: 5px;
+  border: none;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #f1f4f6;
+  font-family: var(--bi-font-condensed);
   cursor: pointer;
   transition: none;
 }
-.bi-deck-key:hover {
-  border-color: rgb(255 138 31 / 75%);
+.bi-deck-key::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
   background:
-    radial-gradient(58% 42% at 50% 56%, rgb(255 255 255 / 7%) 0%, rgb(255 255 255 / 0%) 100%),
-    radial-gradient(120% 90% at 50% 0%, rgb(255 255 255 / 12%) 0%, rgb(255 255 255 / 0%) 55%),
-    linear-gradient(180deg, #414448 0%, #303236 42%, #25262a 100%);
-  box-shadow:
-    0 3px 0 #0c0d0e,
-    0 4px 6px rgb(0 0 0 / 60%),
-    0 0 10px rgb(255 138 31 / 28%),
-    inset 0 1px 0 rgb(255 255 255 / 20%),
-    inset 0 -2px 3px rgb(0 0 0 / 35%);
+    linear-gradient(180deg, rgb(255 255 255 / 55%) 0%, rgb(255 255 255 / 0%) 32%, rgb(0 0 0 / 0%) 70%, rgb(0 0 0 / 18%) 100%),
+    linear-gradient(90deg, #a9b0b6 0%, #e4e8ea 22%, #f6f7f8 50%, #dde1e4 78%, #a3aab0 100%);
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
 }
-.bi-deck-key:hover .bi-deck-key__label { color: #eef1f2; }
-.bi-deck-key:active,
-.bi-deck-key.is-pressed {
-  transform: translateY(2px);
-  border-color: rgb(255 138 31 / 85%);
-  background: linear-gradient(180deg, #1f2023 0%, #28292d 60%, #2d2f33 100%);
-  box-shadow:
-    0 1px 0 #0c0d0e,
-    0 1px 2px rgb(0 0 0 / 60%),
-    inset 0 2px 5px rgb(0 0 0 / 70%),
-    0 0 12px rgb(255 138 31 / 40%);
+.bi-deck-key__cap {
+  position: absolute;
+  inset: 2px;
+  z-index: -1;
+  background: linear-gradient(180deg, #33373d 0%, #17191c 46%, #070809 100%);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
 }
-.bi-deck-key.is-fired .bi-deck-key__mod { color: var(--bi-vu-bright); text-shadow: 0 0 8px rgb(255 138 31 / 80%); }
-.bi-deck-key.is-fired { border-color: rgb(255 138 31 / 70%); }
-.bi-deck-key:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
-/* The nameplate: let into the cap a shade darker than it, washed with the
-   attribute's colour (the "subtle" recolour), and wide enough for the
-   skill's whole name with room to spare (test/tier3-deck-keys-contract.test.mjs
-   works it out from these numbers; tools/deck-keys/live-check.mjs measures it). */
-.bi-deck-key__plate {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 0;
-  height: 16px;
-  box-sizing: border-box;
-  padding: 0 4px;
-  border-radius: 3px;
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--attr, #3a3d41) 26%, transparent) 0%, color-mix(in srgb, var(--attr, #3a3d41) 14%, transparent) 100%),
-    linear-gradient(180deg, #111214 0%, #18191c 100%);
-  box-shadow:
-    inset 0 1px 2px rgb(0 0 0 / 80%),
-    inset 0 0 0 1px rgb(0 0 0 / 40%),
-    0 1px 0 rgb(255 255 255 / 9%);
+.bi-deck-key__cap::before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid var(--attr, #5b7fd6);
+  opacity: 0.9;
+  clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px);
 }
+.bi-deck-key__cap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(255 255 255 / 15%) 0%, rgb(255 255 255 / 4%) 42%, transparent 46%);
+}
+.bi-deck-key__ranks { display: flex; flex-direction: column-reverse; gap: 1.5px; }
+.bi-deck-key__ranks i { display: block; width: 3.5px; height: 3.5px; transform: rotate(45deg); background: rgb(255 255 255 / 16%); }
+.bi-deck-key__ranks i.is-lit { background: #f1f4f6; box-shadow: 0 0 3px rgb(255 255 255 / 60%); }
 .bi-deck-key__label {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--bi-font-condensed);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.05;
-  color: #eef1f2;
-  text-shadow: 0 1px 1px rgb(0 0 0 / 60%);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #f1f4f6;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 70%);
 }
-/* The number beside its pips, centred between the grips. */
-.bi-deck-key__read {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-width: 0;
-}
-.bi-deck-key__mod {
-  font-family: var(--bi-font-readout);
-  font-size: 15px;
-  line-height: 1;
-  color: var(--bi-ns-cap);
-}
-.bi-deck-key[data-rank="0"] .bi-deck-key__mod { color: #82888c; }
-.bi-deck-key__pips { display: flex; gap: 2px; height: 3px; }
-.bi-deck-key__pips i { display: block; width: 3px; height: 3px; border-radius: 50%; background: #3b3e42; }
-.bi-deck-key__pips i.is-lit { background: var(--bi-vu-orange); box-shadow: 0 0 3px rgb(255 138 31 / 75%); }
-.bi-deck-key--blank { cursor: default; opacity: 0.4; box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%); }
+.bi-deck-key[data-rank="0"] .bi-deck-key__label { color: #aab2b9; }
+.bi-deck-key__mod { display: block; height: 15px; }
+.bi-deck-key__mod .bi-seg__s { fill: rgb(255 138 31 / 10%); }
+.bi-deck-key__mod .bi-seg__s.is-on { fill: #ffcf8a; filter: drop-shadow(0 0 0.8px #ff8a1f) drop-shadow(0 0 2.4px rgb(255 138 31 / 75%)); }
+.bi-deck-key[data-rank="0"] .bi-deck-key__mod .bi-seg__s.is-on { fill: #c98a4e; filter: none; }
+.bi-deck-key:hover { filter: drop-shadow(0 0 1.5px var(--bi-vu-orange)) drop-shadow(0 0 6px rgb(255 138 31 / 55%)); }
+.bi-deck-key:hover .bi-deck-key__label { color: #ffffff; }
+.bi-deck-key:active,
+.bi-deck-key.is-pressed { transform: translateY(1px); }
+.bi-deck-key:active .bi-deck-key__cap,
+.bi-deck-key.is-pressed .bi-deck-key__cap { background: linear-gradient(180deg, #0b0c0e 0%, #16181b 60%, #25282c 100%); }
+.bi-deck-key.is-fired .bi-deck-key__cap::before { border-color: var(--bi-vu-orange); opacity: 1; }
+.bi-deck-key:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
 /* No character to read (2026-11-30: a player the GM has not yet given one, as at the start of a campaign): the bank
    says so and what will be there, instead of nine blank keys. */
 .bi-deck-bank__empty {
@@ -7768,26 +7726,6 @@
   line-height: 1.35;
   color: #b9a48a;
 }
-/* The grips (D063, keeping D062's "tactile bumped parts"): two moulded pads
-   at the ends of the number's row, ribbed like a knurled thumb grip, in the
-   colour of the attribute the skill adds. They ride the cap down when it is
-   pressed and leave the nameplate and the number clear. */
-.bi-deck-key::before,
-.bi-deck-key::after {
-  content: "";
-  position: absolute;
-  bottom: 5px;
-  width: 9px;
-  height: 11px;
-  border-radius: 2px;
-  background:
-    repeating-linear-gradient(90deg, rgb(255 255 255 / 26%) 0 1px, rgb(0 0 0 / 45%) 1px 2px, rgb(0 0 0 / 0%) 2px 3px),
-    linear-gradient(180deg, color-mix(in srgb, var(--attr, #5a5e62) 70%, #ffffff) 0%, var(--attr, #5a5e62) 50%, color-mix(in srgb, var(--attr, #5a5e62) 55%, #000000) 100%);
-  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 50%), 0 1px 0 rgb(255 255 255 / 6%);
-  pointer-events: none;
-}
-.bi-deck-key::before { left: 6px; }
-.bi-deck-key::after { right: 6px; }
 /* The attribute colours (bi-tokens.css §7a-iii). */
 .bi-deck-key[data-attribute="str"] { --attr: var(--bi-attr-str); }
 .bi-deck-key[data-attribute="dex"] { --attr: var(--bi-attr-dex); }
@@ -7866,8 +7804,10 @@
 .bi-deck-flank {
   position: absolute;
   /* Ingram, 2026-11-30, the player's deck "very badly messed up": the Init and End Turn names (the GM's Init and Fight
-     too) sat on the spine's bottom screws (12px, 6px in from each corner, y 179-191). The column now ends at 176. */
-  top: 14px;
+     too) sat on the spine's bottom screws (12px, 6px in from each corner, y 179-191). The column now ends at 176.
+     2026-11-30, the save windows: their square corners covered half of the TOP corner screws (y 6-18), which the round
+     keys had cleared, so the column starts at 20. */
+  top: 20px;
   bottom: 20px;
   width: 64px;
   z-index: 3;
@@ -7879,97 +7819,85 @@
 .bi-deck-flank--left  { left: 0; }
 .bi-deck-flank--right { right: 0; }
 
-/* C158 (Ingram, 2026-11-28: "Lack of breathing room"): the flank column is 172px tall and holds two round keys, their
-   names and the Init or Fight pill. At 52px keys and 13px bold names the names touched the key below and the pill, so
-   the keys are 47px, the names 12px, and each name stands 5px clear of its key. */
-.bi-deck-defence { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-/* A creature with no such defence keeps the hole in the panel, not a gap in the layout. */
-.bi-deck-defence--blank .bi-deck-round__label { visibility: hidden; }
-
-/* A round push button in a knurled silver bezel, after the one below the
-   north star's Filter and Gain knob. Reworked 2026-09-23 to read as a real,
-   clicky control. The BUTTON is the machined bezel — a silver ring with a
-   knurled edge, which never moves — and its ::before is the black CAP set
-   into it: domed and lit from above at rest, brighter with an orange rim on
-   hover, sunk into the bezel with its highlight gone when pressed. (The
-   first pass had it the other way round and the ring painted over the cap:
-   a negative z-index child of an isolated element still paints above that
-   element's own background.) The modifier sits above the cap. */
-.bi-deck-round {
+/* --- Perception and the saves: liquid-crystal windows -------------------
+   Ingram, 2026-11-30, round two of the LCD design (design/ui/lcd-gallery/round-2.html): "the windows replace the round
+   keys". Each is a pane of black glass with the blue hairline and a liquid crystal set into it, showing the defence's
+   short name, its modifier large and its DC beneath, all in segments (core/segments.mjs, core/save-windows.mjs).
+   Pressed, it rolls, as the round key did; a roll made with it shows its total and degree for a few seconds
+   (foundry/deck.mjs#showSaveRoll), and a critical success walks a marching line round it. Each is 58 tall in the
+   flank's column, which starts below the spine's top screws (y 20) and ends above the bottom ones (y 176): two
+   windows and the Init / Fight pill leave 8px between each (C158's breathing room). */
+.bi-deck-defence { position: relative; display: flex; flex-direction: column; align-items: center; }
+.bi-deck-save {
   appearance: none;
   position: relative;
-  isolation: isolate;
   box-sizing: border-box;
-  width: 47px;
-  height: 47px;
+  display: block;
+  width: 60px;
+  height: 58px;
   min-height: 0;
   margin: 0;
   padding: 0;
   border: none;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
   cursor: pointer;
   transition: none;
-  color: var(--bi-ns-cap);
-  background:
-    radial-gradient(circle, rgb(0 0 0 / 0%) 74%, rgb(0 0 0 / 30%) 78%, rgb(0 0 0 / 0%) 84%),
-    repeating-conic-gradient(from 0deg, rgb(0 0 0 / 20%) 0deg 3deg, rgb(255 255 255 / 16%) 3deg 6deg),
-    radial-gradient(circle at 50% 25%, #f4f6f7 0%, #c8ced1 55%, #8f979b 100%);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 35%), 0 3px 4px rgb(0 0 0 / 40%);
+  background: linear-gradient(180deg, var(--bi-glass-hi), var(--bi-glass) 40%, var(--bi-glass-lo));
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  box-shadow: inset 0 0 0 1px rgb(91 127 214 / 60%);
 }
-.bi-deck-round::before {
+.bi-deck-save__lcd {
+  position: absolute;
+  inset: 4px;
+  display: block;
+  background: radial-gradient(120% 140% at 30% 0%, var(--bi-lcd-hi), var(--bi-lcd) 55%, var(--bi-lcd-lo));
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 28%), inset 0 -1px 0 rgb(255 255 255 / 30%);
+}
+/* the polariser's sheen, and the light bounced back up off the glass */
+.bi-deck-save__lcd::after {
   content: "";
   position: absolute;
-  z-index: -1;
-  inset: 5px;
-  border-radius: 50%;
-  /* A defence key gets pressed every single roll of that save — the faint
-     bright fingerprint low on the face is where a thumb actually lands. */
+  inset: 0;
+  pointer-events: none;
   background:
-    radial-gradient(13px 9px at 50% 66%, rgb(255 255 255 / 6%) 0%, rgb(255 255 255 / 0%) 100%),
-    radial-gradient(70% 45% at 50% 22%, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 0%) 100%),
-    radial-gradient(circle at 50% 35%, #4d5055 0%, #2a2c30 50%, #121315 100%);
-  box-shadow:
-    0 2px 3px rgb(0 0 0 / 60%),
-    inset 0 1px 1px rgb(255 255 255 / 26%),
-    inset 0 -3px 4px rgb(0 0 0 / 65%);
+    linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 6%) 26%, transparent 38%),
+    linear-gradient(0deg, rgb(255 255 255 / 8%), transparent 30%);
 }
-.bi-deck-round:hover::before {
+.bi-deck-save__name { position: absolute; left: 4px; top: 3px; height: 11px; }
+.bi-deck-save__big { position: absolute; right: 4px; top: 15px; height: 22px; }
+.bi-deck-save__dc { position: absolute; right: 4px; bottom: 2px; height: 10px; }
+/* the GM asks the table: ASK stands in the middle of the crystal, not right-aligned like a number */
+.bi-deck-save--ask .bi-deck-save__big { right: 50%; transform: translateX(50%); }
+/* segments: every one drawn, the unlit ones as a liquid crystal's faint ghost */
+.bi-seg { display: block; height: 100%; width: auto; overflow: visible; }
+.bi-seg__s { fill: var(--bi-lcd-ghost); }
+.bi-seg__s.is-on { fill: var(--bi-lcd-ink); filter: drop-shadow(0.45px 0.6px 0 rgb(0 0 0 / 16%)); }
+/* hover lifts an orange glow round the glass; the clip would cut a shadow on the window itself, so it is the cell's */
+.bi-deck-defence:has(> .bi-deck-save:hover) { filter: drop-shadow(0 0 1.5px var(--bi-vu-orange)) drop-shadow(0 0 7px rgb(255 138 31 / 55%)); }
+.bi-deck-save:active .bi-deck-save__lcd,
+.bi-deck-save.is-pressed .bi-deck-save__lcd { transform: translateY(1px); filter: brightness(0.93); }
+.bi-deck-save.is-fired,
+.bi-deck-save[data-roll] { box-shadow: inset 0 0 0 1.5px var(--bi-vu-orange), inset 0 0 8px rgb(255 138 31 / 50%); }
+.bi-deck-defence:has(> .bi-deck-save:focus-visible) { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
+.bi-deck-save--blank { cursor: default; opacity: 0.45; }
+/* a creature without that defence keeps the window, blank, and it neither glows nor presses */
+.bi-deck-defence--blank { pointer-events: none; }
+.bi-deck-defence:has(> .bi-deck-save[data-roll="crit"])::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
   background:
-    radial-gradient(13px 9px at 50% 66%, rgb(255 255 255 / 8%) 0%, rgb(255 255 255 / 0%) 100%),
-    radial-gradient(70% 45% at 50% 22%, rgb(255 255 255 / 30%) 0%, rgb(255 255 255 / 0%) 100%),
-    radial-gradient(circle at 50% 35%, #585b60 0%, #303236 50%, #141517 100%);
-  box-shadow:
-    0 2px 3px rgb(0 0 0 / 60%),
-    0 0 0 2px rgb(255 138 31 / 60%),
-    0 0 12px rgb(255 138 31 / 55%),
-    inset 0 1px 1px rgb(255 255 255 / 30%),
-    inset 0 -3px 4px rgb(0 0 0 / 65%);
+    repeating-linear-gradient(90deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) top / 100% 1.5px no-repeat,
+    repeating-linear-gradient(90deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) bottom / 100% 1.5px no-repeat,
+    repeating-linear-gradient(180deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) left / 1.5px 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) right / 1.5px 100% no-repeat;
+  filter: drop-shadow(0 0 2px var(--bi-vu-orange));
+  animation: bi-save-march 0.9s linear infinite;
 }
-.bi-deck-round:active::before,
-.bi-deck-round.is-pressed::before {
-  inset: 6px;
-  background: radial-gradient(circle at 50% 62%, #34373b 0%, #1f2124 55%, #0d0e10 100%);
-  box-shadow:
-    0 0 0 2px rgb(255 138 31 / 75%),
-    0 0 12px rgb(255 138 31 / 50%),
-    inset 0 3px 6px rgb(0 0 0 / 85%);
-}
-.bi-deck-round:active .bi-deck-round__mod,
-.bi-deck-round.is-pressed .bi-deck-round__mod { transform: translateY(1px); }
-.bi-deck-round.is-fired .bi-deck-round__mod { color: var(--bi-vu-bright); text-shadow: 0 0 8px rgb(255 138 31 / 80%); }
-.bi-deck-round:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
-.bi-deck-round--blank { cursor: default; opacity: 0.4; }
-.bi-deck-round__mod { font-family: var(--bi-font-readout); font-size: 15px; line-height: 1; }
-.bi-deck-round__label {
-  font-family: var(--bi-font-condensed);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1;
-  color: var(--bi-ns-ink);
-  white-space: nowrap;
+@keyframes bi-save-march { to { background-position: 9px 0, -9px 100%, 0 -9px, 100% 9px; } }
+@media (prefers-reduced-motion: reduce) {
+  .bi-deck-defence:has(> .bi-deck-save[data-roll="crit"])::after { animation: none; }
 }
 
 /* --- The central instrument ---------------------------------------------- */
@@ -8883,19 +8811,7 @@
 
 /* --- Asking the table (the Director with nothing selected) --------------- */
 
-.bi-deck-key--ask .bi-deck-key__label { color: #d8dcde; }
-.bi-deck-key__ask {
-  padding: 1px 5px;
-  border-radius: 999px;
-  font-family: var(--bi-font-condensed);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--bi-vu-bright);
-  box-shadow: inset 0 0 0 1px rgb(255 138 31 / 45%);
-}
-.bi-deck-round--ask .bi-deck-round__mod { font-family: var(--bi-font-condensed); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--bi-vu-bright); }
+.bi-deck-key--ask .bi-deck-key__label { color: #e3e7ea; }
 
 /* --- Annunciators printed on the orb's face ----------------------------- */
 

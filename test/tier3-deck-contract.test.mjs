@@ -106,7 +106,7 @@ test("every deck control that swaps state declares transition: none (regression:
   // Foundry's base <button> rule animates `all` over .5s, which made a
   // photographed two-state control visibly SLIDE (reported live 2026-09-17).
   for (const selector of [
-    ".bi-deck-key", ".bi-deck-round", ".bi-deck-pill__cap", ".bi-deck-map", ".bi-deck-selector__knob",
+    ".bi-deck-key", ".bi-deck-save", ".bi-deck-pill__cap", ".bi-deck-map", ".bi-deck-selector__knob",
     ".bi-deck-selector__knob::before", ".bi-orb__hit"
   ]) {
     assert.match(rule(components, selector), /transition:\s*none/, `${selector} can animate between states`);

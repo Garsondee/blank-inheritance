@@ -19,16 +19,16 @@ const rule = (css, selector) => {
 };
 const px = (body, prop) => Number(body.match(new RegExp(`(?:^|[;\\s])${prop}:\\s*([\\d.]+)px`))?.[1]);
 
-test("02: the round keys and their names fit their 172px column with room to spare", () => {
-  // The flank (top 16, bottom 8 of the 196px faceplate) holds two keys with their names and the Init / Fight pill.
-  const key = px(rule(components, ".bi-deck-round"), "height");
-  const gap = px(rule(components, ".bi-deck-defence"), "gap");
-  const name = px(rule(components, ".bi-deck-round__label"), "font-size");
+test("02: the save windows and the pill stand at least 7px apart in their column", () => {
+  // The flank holds two of the save windows (2026-11-30: in the round keys' places, the names now inside them) and the
+  // Init / Fight pill. Before C158 the names touched the keys and the pill; the windows have no names to touch, and the
+  // column now starts below the spine's top screws, so what is held is the space between the three.
+  const flank = rule(components, ".bi-deck-flank");
+  const column = 196 - px(flank, "top") - px(flank, "bottom");
+  const win = px(rule(components, ".bi-deck-save"), "height");
   const pill = 24;
-  const used = 2 * (key + gap + name) + pill;
-  assert.ok(gap >= 5, `a name stands at least 5px clear of its key (is ${gap})`);
-  // Before C158: 2 x (52 + 3 + 13) + 24 = 160, 12px for three gaps, and the names touched the keys and the pill.
-  assert.ok(172 - used >= 18, `at least 18px left over to space the column (${172 - used}px)`);
+  const gap = (column - (2 * win + pill)) / 2;
+  assert.ok(gap >= 7, `each gap is at least 7px (${gap}px)`);
 });
 
 test("03: the sidebar's strip is not framed as a box, and no bright rule runs down beside it", () => {

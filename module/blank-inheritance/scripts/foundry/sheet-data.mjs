@@ -94,7 +94,10 @@ export function sheetSkillGroups(actor) {
     entries: group.entries.map((entry) => {
       const flat = entry.slug === "perception" ? perceptionData : skillData[entry.slug] ?? saveData[entry.slug] ?? {};
       const mod = Number(flat.mod ?? flat.value ?? 0);
-      return { ...entry, mod, modLabel: formatMod(mod), ...proficiencyDots(flat.rank ?? 0) };
+      // sf2e's own DC, from the statistic's trace data (Statistic#getTraceData carries `dc: this.dc.value`): the deck's
+      // save windows print it (2026-11-30), and never work one out themselves (ux-doctrine Law 1).
+      const dc = Number.isFinite(Number(flat.dc)) && flat.dc !== null && flat.dc !== undefined ? Number(flat.dc) : null;
+      return { ...entry, mod, modLabel: formatMod(mod), dc, ...proficiencyDots(flat.rank ?? 0) };
     })
   }));
 }

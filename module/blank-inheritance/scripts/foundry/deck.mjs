@@ -55,8 +55,16 @@ import { currentMoment, segmentContext } from "./campaign-state.mjs";
 import { currentEntries, localClock } from "./session-log.mjs";
 import { directorState } from "./audio-director.mjs";
 import { leftDrawerEdge } from "./drawer-edge.mjs";
+import { segmentSvg } from "../core/segments.mjs";
+import { SAVE_ROLL_HOLD_MS, saveRollReadout, saveWindow } from "../core/save-windows.mjs";
 
 const MODULE_ID = "blank-inheritance";
+
+// The deck's segment displays (core/segments.mjs, 2026-11-30): {{biSeg text}} draws seven segments, {{biSeg text
+// "fourteen"}} fourteen. The markup is built from our own polygons, never from what a user typed, so it is safe as-is.
+// Foundry's Handlebars is a global; a test that loads this file without Foundry has none, and needs no helper.
+const { Handlebars: HB } = globalThis;
+HB?.registerHelper("biSeg", (text, kind) => new HB.SafeString(segmentSvg(text ?? "", { kind: typeof kind === "string" ? kind : "seven" })));
 
 /* ---------------------------------------------------------------------- */
 /*  Module faces                                                           */
@@ -98,16 +106,15 @@ export function attributeName(attribute) {
 }
 
 /**
- * One key bank as its template draws it: its nine keys, each tinted by the attribute it adds and saying so on hover
- * ("Trained · Wisdom", D063).
+ * One key bank as its template draws it: its columns of keys, grouped by attribute (core/deck-layout.mjs#splitChecks,
+ * 2026-11-30), each key tinted by the attribute it adds and saying so on hover ("Trained · Wisdom", D063).
  */
 export function deckBankFor(checks, side) {
-  const keys = (checks?.[side]?.skills ?? []).map((key) => {
-    if (!key || key.ask) return key;
-    return { ...key, previewSub: [key.rankLabel, attributeName(key.attribute)].filter(Boolean).join(" · ") };
-  });
-  // Nothing to read at all (a player with no character yet): the bank says so instead of drawing nine blank keys.
-  return { side, keys, empty: keys.length > 0 && keys.every((key) => !key) };
+  const shape = (key) => (!key || key.ask ? key : { ...key, previewSub: [key.rankLabel, attributeName(key.attribute)].filter(Boolean).join(" · ") });
+  const columns = (checks?.[side]?.columns ?? []).map((column) => ({ ...column, keys: column.keys.map(shape) }));
+  const keys = columns.flatMap((column) => column.keys);
+  // Nothing to read at all (a player with no character yet): the bank says so instead of drawing an empty plate.
+  return { side, columns, keys, empty: keys.length === 0 };
 }
 
 /** Focus, and the dying/wounded track — read the same way sheet-data reads everything else. */
@@ -442,7 +449,7 @@ export function deckOrbFor(actor, { mode, seat = "player", canAdvance = false, c
     needle: { from, to },
     readout: idle,
     annunciators,
-    flanks: { left: checks.left.defences, right: checks.right.defences },
+    flanks: { left: checks.left.defences.map(saveWindow), right: checks.right.defences.map(saveWindow) },
     keys: {
       initiative: {
         ...initiative,
@@ -659,14 +666,42 @@ export function paintOrbWindow(root = document.getElementById("bi-command-bar"))
  */
 function lightKeyForRoll(flags) {
   const root = document.getElementById("bi-command-bar");
-  if (!root) return;
+  if (!root) return null;
   const keys = [...root.querySelectorAll('[data-action="rollCheck"][data-slug]')];
   const slug = rollSlug(checkContext(flags), keys.map((k) => k.dataset.slug));
   const key = keys.find((k) => k.dataset.slug === slug);
-  if (!key || key.classList.contains("is-fired")) return;
-  for (const lit of root.querySelectorAll(".is-fired")) lit.classList.remove("is-fired");
-  key.classList.add("is-fired");
-  setTimeout(() => key.classList.remove("is-fired"), 1400);
+  if (!key) return null;
+  if (!key.classList.contains("is-fired")) {
+    for (const lit of root.querySelectorAll(".is-fired")) lit.classList.remove("is-fired");
+    key.classList.add("is-fired");
+    setTimeout(() => key.classList.remove("is-fired"), 1400);
+  }
+  return key;
+}
+
+/**
+ * A save window shows the roll just made with it, its total and its degree in segments, for SAVE_ROLL_HOLD_MS, then
+ * goes back to its modifier (round two of the LCD design, 2026-11-30); a critical success walks a marching line round
+ * it (data-roll="crit"). Decoration only: a re-render that replaces the window simply drops it early.
+ */
+const saveIdle = new WeakMap();
+const saveTimers = new WeakMap();
+function showSaveRoll(win, roll) {
+  const shown = saveRollReadout(roll);
+  const big = win.querySelector(".bi-deck-save__big");
+  const low = win.querySelector(".bi-deck-save__dc");
+  if (!shown || !big || !low) return;
+  if (!saveIdle.has(win)) saveIdle.set(win, { big: big.innerHTML, low: low.innerHTML });
+  big.innerHTML = segmentSvg(shown.big);
+  low.innerHTML = segmentSvg(shown.low, { kind: "fourteen" });
+  win.dataset.roll = shown.tone;
+  clearTimeout(saveTimers.get(win));
+  saveTimers.set(win, setTimeout(() => {
+    const idle = saveIdle.get(win);
+    if (idle) { big.innerHTML = idle.big; low.innerHTML = idle.low; }
+    saveIdle.delete(win);
+    delete win.dataset.roll;
+  }, SAVE_ROLL_HOLD_MS));
 }
 
 /**
@@ -689,7 +724,8 @@ export function noteRoll(message) {
   });
   if (!roll) return;
   readout.lastRoll = roll;
-  lightKeyForRoll(message.flags);
+  const key = lightKeyForRoll(message.flags);
+  if (key?.classList.contains("bi-deck-save")) showSaveRoll(key, roll);
   paintOrbWindow();
   clearTimeout(readout.timer);
   readout.timer = setTimeout(() => paintOrbWindow(), ORB_ROLL_HOLD_MS + 50);
@@ -777,7 +813,7 @@ export function afterDeckRender(app, { isGM, subjectId, onStep, onPick }) {
     // the release; .is-fired keeps a key that just rolled lit for a moment,
     // so the hand knows which key fired. Both are pure decoration: a
     // re-render that replaces the key simply drops them.
-    const PRESSABLE = ".bi-deck-key, .bi-deck-round, .bi-deck-map, .bi-deck-pill__cap, .bi-deck-log__more";
+    const PRESSABLE = ".bi-deck-key, .bi-deck-save, .bi-deck-map, .bi-deck-pill__cap, .bi-deck-log__more";
     root.addEventListener("pointerdown", (event) => {
       const key = event.target?.closest?.(PRESSABLE);
       if (!key || key.disabled || !root.contains(key)) return;
@@ -791,7 +827,7 @@ export function afterDeckRender(app, { isGM, subjectId, onStep, onPick }) {
       window.addEventListener("pointercancel", release);
     });
     root.addEventListener("click", (event) => {
-      const key = event.target?.closest?.(".bi-deck-key, .bi-deck-round, .bi-deck-map");
+      const key = event.target?.closest?.(".bi-deck-key, .bi-deck-save, .bi-deck-map");
       if (!key || key.disabled || !root.contains(key)) return;
       for (const lit of root.querySelectorAll(".is-fired")) lit.classList.remove("is-fired");
       key.classList.add("is-fired");

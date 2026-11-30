@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The deck's new modules, round two</title>
+<link rel="stylesheet" href="../../../module/blank-inheritance/styles/bi-fonts.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="round-2.css">
+<style>
+  body { padding: 40px 56px 90px; }
+  .stage { display: inline-block; position: relative; padding: 34px 40px 30px; zoom: 1.5;
+    background: radial-gradient(120% 140% at 50% 0%, #1a1c20, #0b0c0e 70%); border-radius: 4px; }
+  .stage.wide { padding: 30px 30px 26px; }
+  .stage .cap { zoom: 0.6667; font-size: 21px; margin-top: 14px; color: #a7b0b8; }
+  .rimmed { display: flex; flex-direction: column; align-items: flex-start; }
+  .rim { position: relative; height: 26px; margin-top: 4px; display: flex; width: 100%; }
+  .rim i { display: block; height: 100%; }
+  .rim .light { background: linear-gradient(180deg, #eceef0, #d1d5d8 40%, #bfc4c8); flex: 1; border-radius: 3px 3px 0 0; }
+  .rim .dark { background: linear-gradient(180deg, #2d3034, #1d1f22 40%, #17191b); flex: 1.07; border-radius: 3px 3px 0 0; }
+  .rim .light + .dark, .rim .dark + .light { margin-left: 2px; }
+  .grid { display: flex; flex-wrap: wrap; gap: 28px 34px; align-items: flex-end; }
+  .lampset { display: grid; grid-template-columns: repeat(11, 92px); gap: 10px 8px; }
+  .lampset figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .lampset figcaption { font: 600 14px/1.15 "Antonio", sans-serif; letter-spacing: 0.08em; color: #b8c0c7; text-align: center; }
+  .lampset .r2-lamp { transform: scale(1.5); margin: 7px; }
+  .lampset .r2-cond { transform: scale(1.7); margin: 12px 0 14px; }
+  .tip-arrow { position: absolute; bottom: calc(100% + 5px); width: 0; height: 0; border: 7px solid transparent; border-top: 9px solid #6b7690; border-bottom: 0; }
+  .flankpair { display: flex; flex-direction: column; gap: 6px; padding: 6px 2px; background: linear-gradient(180deg, #e4e7ea, #c4c9cd); border-radius: 3px; }
+  .flank-row { display: flex; gap: 22px; align-items: flex-start; }
+  .flank-row .lbl { font: 14px "Share Tech Mono", monospace; color: #ffb14a; margin-bottom: 6px; }
+  .sbs { display: flex; gap: 40px; align-items: flex-start; }
+  .plates { display: flex; gap: 4px; }
+  .keystate { display: grid; grid-template-columns: repeat(4, 150px); gap: 16px; }
+  .keystate .cap { margin-top: 6px; }
+  .note { color: #8f99a3; max-width: 1500px; line-height: 1.5; font-size: 18px; margin: 0 0 16px; }
+  h2 { font-size: 24px; } h2 + p { font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>The deck's new modules · round two</h1>
+<p class="sub">Your answer to round one, worked through: comms becomes a device you can hold and open; the hotbar's place becomes a glass instrument that shows your character; the skill keys become steel and black glass, grouped by attribute; and one switch turns every liquid crystal phosphor green. Design only: nothing here is in the module yet. Placeholders stand in for every name.</p>
+
+<h2>1 · Comms, a device</h2>
+<p>Closed, it sits on the deck's rim like a pager on a dashboard: a steel case with its screws, the hinge on top, an antenna, an LED that blinks when something arrives, the newest line on a liquid-crystal ticker, the count in orange glass, and the seam where it opens. Press it (or its side button) and it lifts off the deck into the middle of the space above it and flips open. The lid holds the conversation, and the base holds the threads, the line you write in, and a slide switch for IN CHARACTER or AS MYSELF. The GM's base carries the queue the Watcher works from. Every message still goes into the session log.</p>
+<div class="grid" id="comms-closed"></div>
+<div class="grid" id="comms-open" style="margin-top:28px"></div>
+
+<h2>2 · The instrument, where the hotbar was</h2>
+<p>A cased display in the hotbar's place on the left. By default it shows your character as the round centre doesn't: your conditions on a panel of lamps (section 3), your focus and shield as bar graphs, and your Bulk as a wedge with its limit marked. The keys under the glass open your sheet at Strikes, Gear, Spells, Feats or Effects, and the three F keys are your own shortcuts. MODE turns the glass to your macros (the hotbar, halved: two rows of five). SET programs an F key: pick from the list, or drop anything from your sheet onto the key. The GM's instrument shows the Book's tracks and the rolls in progress, or the whole party's conditions at a glance, and its keys light up by themselves when something needs you. None of them is a new lever.</p>
+<div class="grid" id="instruments"></div>
+
+<h2>3 · The conditions panel</h2>
+<p>Your status effects, turned retro: sf2e's conditions as the warning lamps of a 1980s dashboard, each with a short name in segments and its value in the corner. All fourteen lamps are always faintly there, as on an old dashboard, and light when the condition is on you. The thirteen are the commonest in a Starfinder fight, Suppressed among them; the fourteenth lights for any other condition, with a count if there are more. Hovering over a lamp shows its full name and sf2e's own rule, read off the condition itself. The GM's instrument can show the whole party's lamps at a glance. The pictures are mine, drawn low-poly, not sf2e's art: a tortoise for slowed, a hare for quickened, the parking brake for immobilized, a flat battery for fatigued, a seat belt for grabbed. Red harms, amber hinders, cyan helps.</p>
+<div class="grid" id="conds"></div>
+<div class="stage wide" style="margin-top:28px"><div class="r2"><div class="lampset" id="lampset"></div></div><div class="cap">every condition sf2e can put on a character, lit, with its short name; the last row unlit, as the bank shows them</div></div>
+
+<h2>4 · Perception and the saves, where the round keys were</h2>
+<p>Four liquid-crystal windows take the four round keys' places in the spine, two on each side of the round centre, so nothing else moves. Each shows its modifier large and its DC below it. Pressing one rolls it, as the round keys do now. A roll shows its total and degree for a few seconds, and a critical walks a marching line round the window.</p>
+<div class="grid" id="saves"></div>
+
+<h2>5 · The phosphor switch</h2>
+<p>One small steel button on the instrument's right side, PHOSPHOR printed beside it as LIGHT is on the watch. It does one thing: it turns every liquid crystal on the deck to phosphor green, like the dashboard. The orange glass stays orange.</p>
+<div class="grid" id="phos"></div>
+
+<h2>6 · The skill keys: steel and black glass, by attribute</h2>
+<p>Each key is a small watch: a polished steel ring, a black glass cap, the skill's name, its modifier in orange segments, its proficiency as four small marks, and a hairline in its attribute's colour. Layout A groups them by attribute, as you once asked ("grouped into sections with other skills which use the same stat like Wisdom"): Strength and Dexterity, then Intelligence on the left; Wisdom, then Charisma on the right. Trained skills glow, untrained ones stay dim, so a character's strengths show without reading. Layout B keeps today's alphabetical order in the new look.</p>
+<div class="grid" id="skills"></div>
+
+<script src="seg.js"></script>
+<script src="round-2.js"></script>
+<script>
+const R = window.R2;
+const stage = (html, cap = "", cls = "") => `<div class="stage ${cls}"><div class="r2${cls.includes("phos") ? " phos" : ""}">${html}</div>${cap ? `<div class="cap">${cap}</div>` : ""}</div>`;
+const rim = (html, kinds = ["dark", "light"]) => `<div class="rimmed">${html}<div class="rim">${kinds.map((k) => `<i class="${k}"></i>`).join("")}</div></div>`;
+
+// ---- data (placeholders only) ----
+const CHAR = { conds: { frightened: 2, "off-guard": true, "persistent-damage": true, persistentType: "fire", suppressed: true, quickened: true, clumsy: 1 },
+  focus: 2, shield: 6, bulk: 4, bulkLimit: 7 };
+const CALM = { conds: {}, focus: 3, shield: 8, bulk: 3, bulkLimit: 7 };
+const PARTY = { pcs: [
+  { name: "PC1", conds: [["frightened", 2], ["off-guard"]] }, { name: "PC2", conds: [] }, { name: "PC3", conds: [["persistent-damage", null, "bleed"], ["prone"]] },
+  { name: "PC4", conds: [["suppressed"], ["slowed", 1]] }, { name: "PC5", conds: [["quickened"]] }, { name: "PC6", conds: [["wounded", 1], ["fatigued"], ["drained", 1]] }
+] };
+// the hover's rule: sf2e's own text (the Player Core mirror in reference/srd, and sf2e's conditions compendium)
+const TIP_FEAR = { title: "Frightened 2", tone: "harm", rule: "You're gripped by fear and struggle to control your nerves. You take a status penalty equal to this value to all your checks and DCs. Unless specified otherwise, at the end of each of your turns, the value of your frightened condition decreases by 1.", source: "Player Core, p. 419" };
+const TIP_SUPPR = { title: "Suppressed", tone: "hinder", rule: "You've been affected by a high volume of incoming fire or a particularly dangerous attack that forces you to act less efficiently for your own safety. You take a –1 circumstance penalty to attack rolls and a –10-foot status penalty to all your Speeds.", source: "Starfinder Player Core" };
+const MACRO = { slots: [{ icon: "rolls" }, { icon: "comms" }, { icon: "sheet" }, null, { icon: "effect" }, { icon: "track" }, null, null, { icon: "fire" }, null], ticker: "3  NOTES" };
+const SET = { slot: "F3", at: 2, choices: ["STRIKE: PISTOL", "RELOAD", "TREAT WOUNDS", "RECALL KNOWLEDGE", "SHEET: SPELLS", "A MACRO"] };
+const TRACK = { tracks: [{ name: "BELLS", of: 6, on: 3 }, { name: "DAYLIGHT", of: 8, on: 5, tone: "help" }, { name: "REGARD", of: 5, on: 2 }], rolls: "3/6" };
+const FKEYS = ["PISTOL", "RELOAD", ""];
+
+// ---- 1 · comms ----
+document.getElementById("comms-closed").innerHTML =
+  stage(rim(R.commsClosed({ who: "A CHARACTER", line: "MEET ME BY THE FERRY", count: "02" })), "closed, on the deck (player): one new line on the ticker") +
+  stage(rim(R.commsClosed({ who: "PLAYER C TO", line: "A SHOPKEEPER", count: "02", gm: true })), "closed (GM): the queue's count, and the newest ask") +
+  stage(rim(R.commsClosed({ who: "A CHARACTER", line: "MEET ME BY THE FERRY", count: "02" }), ["dark", "light"]), "closed, phosphor", "phos");
+
+const PLAYER_OPEN = {
+  threads: [
+    { who: "A character", kind: "in the world", n: "02", lamp: "on", on: true },
+    { who: "Player B", kind: "player to player" },
+    { who: "The whole table", kind: "everyone" }
+  ],
+  thread: [
+    { meta: "A character · in the world · 19:42", txt: "You came through the gate this morning. Meet me by the ferry at dusk." },
+    { me: true, meta: "You · in character · 19:44", txt: "Why the ferry?" },
+    { meta: "A character · 19:45", txt: "Because nobody listens on the water." }
+  ],
+  compose: "I'll be there", sw: { a: "IN CHARACTER", b: "AS MYSELF", at: 0 }
+};
+const GM_OPEN = {
+  gm: true,
+  queue: [{ n: "02", l: "TO ANSWER" }, { n: "01", l: "REPLYING" }, { n: "09", l: "ANSWERED" }],
+  threads: [
+    { who: "Player A > a character", kind: "waiting 2 min", lamp: "on", on: true },
+    { who: "Player C > a shopkeeper", kind: "the Watcher replying" },
+    { who: "Player A / Player B", kind: "seen by the GM" }
+  ],
+  thread: [
+    { meta: "Player C · in character · 19:51 · to a shopkeeper", txt: "Do you sell maps of the lower city?" },
+    { me: true, draft: true, meta: "The Watcher · as the shopkeeper · drafting", txt: "Maps? Upstairs, if you can pay for them" }
+  ],
+  compose: "Answer, or let the Watcher finish", sw: { a: "AS THE SHOPKEEPER", b: "AS GM", at: 0 }
+};
+const openHtml = (o) => R.commsOpen(o);
+document.getElementById("comms-open").innerHTML =
+  stage(openHtml({ ...PLAYER_OPEN, angle: -64 }), "opening: lifted off the deck, the lid coming up on its hinge") +
+  stage(openHtml(PLAYER_OPEN), "open (player): the lid holds the thread, the base the threads and your line") +
+  stage(openHtml(GM_OPEN), "open (GM): every thread, the Watcher's queue, answer as the character or as yourself") +
+  stage(openHtml({ ...PLAYER_OPEN, app: "SETUP" }).replace(/<div class="r2-lcd r2-screen">[\s\S]*?<\/div><\/div><\/div>/, `<div class="r2-lcd r2-screen r2-screen--setup">${R.setupScreen()}</div></div></div>`), "SETUP: your own sound levels and the deck's size; NET waits for the intranet") +
+  stage(openHtml(PLAYER_OPEN), "open, phosphor", "phos");
+
+// ---- 2 · the instrument ----
+document.getElementById("instruments").innerHTML =
+  stage(R.instrument({ mode: "char", data: { char: CHAR, fkeys: FKEYS } }), "CHAR (the default): conditions, focus, shield, Bulk, class DC") +
+  stage(R.instrument({ mode: "char", data: { char: CALM, fkeys: FKEYS } }), "CHAR, nothing wrong: the lamps stay dark") +
+  stage(R.instrument({ mode: "macro", data: { macro: MACRO, fkeys: FKEYS } }), "MACRO: the hotbar, halved, two rows of five") +
+  stage(R.instrument({ mode: "set", data: { set: SET, fkeys: FKEYS, setting: 2 } }), "SET: choosing what F3 does") +
+  stage(R.instrument({ gm: true, mode: "track", data: { track: TRACK } }), "GM: the Book's tracks and the rolls in progress; the keys light by themselves") +
+  stage(R.instrument({ gm: true, mode: "party", data: { party: PARTY } }), "GM: PARTY, every character's lamps at a glance") +
+  stage(R.instrument({ gm: true, mode: "macro", data: { macro: MACRO } }), "GM: MODE turns it to her macros");
+
+// ---- 3 · the conditions panel ----
+// a lamp's place in the bank, for pointing a hover at it: the window starts 20 + 6.5 in, tiles are 36 wide with 2 between
+const tileX = (i) => 20 + 6.5 + 6 + (i % 7) * 38 + 18;
+const withTip = (inst, tip, i) => `<div style="position:relative;margin-top:212px">${inst}<div style="position:absolute;left:${Math.max(0, tileX(i) - 60)}px;bottom:calc(100% + 14px)">${R.condTip(tip)}</div><div class="tip-arrow" style="left:${tileX(i) - 7}px"></div></div>`;
+document.getElementById("conds").innerHTML =
+  stage(R.instrument({ mode: "char", data: { char: CHAR, fkeys: FKEYS } }), "a fight: frightened 2, persistent fire, suppressed, off-guard, quickened; clumsy 1 on the fourteenth lamp") +
+  stage(R.instrument({ mode: "char", data: { char: CALM, fkeys: FKEYS } }), "nothing on you: every lamp faintly there, none lit") +
+  stage(withTip(R.instrument({ mode: "char", data: { char: CHAR, fkeys: FKEYS } }), TIP_FEAR, 0), "hover on FEAR: the full name and the rule") +
+  stage(withTip(R.instrument({ mode: "char", data: { char: CHAR, fkeys: FKEYS } }), TIP_SUPPR, 4), "hover on SUPPR: Starfinder's own condition") +
+  stage(R.instrument({ gm: true, mode: "party", data: { party: PARTY } }), "the GM: the party's conditions at a glance (PARTY)");
+const ALL = Object.keys(R.COND);
+const lampFig = (slug, on, type) => `<figure>${R.condTile(slug, { on, type })}<figcaption>${R.COND[slug][0]}${type ? " (" + type + ")" : ""}</figcaption></figure>`;
+const VALUED = { frightened: 2, sickened: 1, drained: 1, slowed: 1, stunned: 2, clumsy: 1, enfeebled: 1, stupefied: 1, wounded: 1, doomed: 1 };
+document.getElementById("lampset").innerHTML =
+  ALL.map((s) => lampFig(s, VALUED[s] ?? true)).join("") +
+  ["bleed", "acid", "electricity"].map((t) => lampFig("persistent-damage", true, t)).join("") +
+  R.BANK.slice(0, 7).map((s) => lampFig(s, false)).join("");
+const LAMPS_OLD = [
+  ["frightened", "harm", 2, "FRIGHTENED"], ["sickened", "harm", 1, "SICKENED"], ["fire", "harm", 2, "PERSISTENT FIRE"], ["bleed", "harm", 1, "BLEEDING"],
+  ["offguard", "hinder", null, "OFF-GUARD"], ["prone", "hinder", null, "PRONE"], ["grabbed", "hinder", null, "GRABBED"], ["slowed", "hinder", 1, "SLOWED"],
+  ["stunned", "hinder", 2, "STUNNED"], ["immobilized", "hinder", null, "IMMOBILIZED"], ["fatigued", "hinder", null, "FATIGUED"], ["hidden", "help", null, "HIDDEN"],
+  ["invisible", "help", null, "INVISIBLE"], ["quickened", "help", null, "QUICKENED"], ["effect", "help", 3, "AN EFFECT, 3 ROUNDS"], ["offguard", "hinder", null, "UNLIT"]
+];
+
+
+// ---- 4 · saves ----
+const SAVES = [{ name: "PER", value: "+7", dc: 17 }, { name: "FORT", value: "+5", dc: 15 }, { name: "REF", value: "+8", dc: 18 }, { name: "WILL", value: "+4", dc: 14 }];
+const flank = (pair) => `<div class="flankpair">${pair.map(R.save).join("")}</div>`;
+const savesStage = (label, s, cls = "") => stage(`<div class="flank-row">${flank(s.slice(0, 2))}<div style="width:310px"></div>${flank(s.slice(2))}</div>`, label, cls);
+const rolled = SAVES.map((s, i) => i === 2 ? { ...s, value: "22", foot: "SUCC", state: "is-rolled" } : s);
+const crit = SAVES.map((s, i) => i === 0 ? { ...s, value: "31", foot: "CRIT", state: "is-crit" } : s);
+const ask = SAVES.map((s) => ({ ...s, value: "ASK", foot: "" }));
+const none = SAVES.map((s) => ({ ...s, value: "--", foot: "" }));
+document.getElementById("saves").innerHTML =
+  savesStage("idle: two each side of the round centre (the gap is the orb)", SAVES) +
+  savesStage("rolled: Reflex 22, a success", rolled) +
+  savesStage("critical: Perception 31, a marching line round it", crit) +
+  savesStage("GM: asks the table", ask) +
+  savesStage("no character yet", none);
+
+// ---- 5 · phosphor ----
+const together = (cls) => stage(`<div style="display:flex;gap:26px;align-items:flex-end">${R.instrument({ mode: "char", data: { char: CHAR, fkeys: FKEYS } })}<div class="flankpair">${R.save(SAVES[0])}${R.save(SAVES[1])}</div>${R.commsClosed({})}</div>`, cls ? "PHOSPHOR on: every liquid crystal glows green" : "PHOSPHOR off: the liquid crystal as it is", cls);
+document.getElementById("phos").innerHTML = together("") + together("phos");
+
+// ---- 6 · skills ----
+const K = (name, mod, rank, attr) => ({ name, mod, rank, attr });
+const A_LEFT = [
+  { head: [{ label: "STR", attr: "str" }, { label: "DEX", attr: "dex" }], keys: [K("Athletics", "+5", 1, "str"), K("Acrobatics", "+7", 1, "dex"), K("Piloting", "+9", 2, "dex"), K("Stealth", "+3", 0, "dex"), K("Thievery", "+3", 0, "dex")] },
+  { head: [{ label: "INT", attr: "int" }], keys: [K("Arcana", "+2", 0, "int"), K("Computers", "+8", 1, "int"), K("Crafting", "+6", 1, "int"), K("Occultism", "+2", 0, "int"), K("Society", "+6", 1, "int")] }
+];
+const A_RIGHT = [
+  { head: [{ label: "WIS", attr: "wis" }], keys: [K("Medicine", "+5", 1, "wis"), K("Nature", "+1", 0, "wis"), K("Religion", "+1", 0, "wis"), K("Survival", "+5", 1, "wis")] },
+  { head: [{ label: "CHA", attr: "cha" }], keys: [K("Deception", "+2", 0, "cha"), K("Diplomacy", "+6", 1, "cha"), K("Intimidation", "+2", 0, "cha"), K("Performance", "+2", 0, "cha")] }
+];
+const asGM = (cols) => cols.map((c) => ({ ...c, keys: c.keys.map((k) => ({ ...k, ask: true, lit: true })) }));
+const ALPHA = [...A_LEFT, ...A_RIGHT].flatMap((c) => c.keys).sort((a, b) => a.name.localeCompare(b.name));
+const bPlate = (keys) => `<div class="r2-skillplate"><span class="r2-skillplate__title">SKILLS</span><span class="r2-bgrid">${keys.map((k) => R.skillKey({ ...k, state: "tall" })).join("")}</span></div>`;
+document.getElementById("skills").innerHTML =
+  stage(`<div class="plates">${R.skillPlate({ columns: A_LEFT })}<div style="width:30px"></div>${R.skillPlate({ columns: A_RIGHT })}</div>`, "A (recommended): by attribute; the spine sits in the gap") +
+  stage(`<div class="plates">${R.skillPlate({ columns: asGM(A_LEFT) })}<div style="width:30px"></div>${R.skillPlate({ columns: asGM(A_RIGHT) })}</div>`, "A, the GM's deck: every key asks the table") +
+  stage(`<div class="plates">${bPlate(ALPHA.slice(0, 9))}<div style="width:30px"></div>${bPlate(ALPHA.slice(9))}</div>`, "B: today's alphabetical order, in the new look") +
+  stage(`<div class="keystate">${R.skillKey({ ...K("Stealth", "+3", 0, "dex") })}${R.skillKey({ ...K("Piloting", "+9", 2, "dex") })}${R.skillKey({ ...K("Piloting", "+9", 2, "dex"), state: "is-hover" })}${R.skillKey({ ...K("Piloting", "+9", 2, "dex"), state: "is-pressed" })}</div><div class="keystate"><div class="cap">untrained: dim</div><div class="cap">trained: lit</div><div class="cap">hover</div><div class="cap">pressed</div></div>`, "");
+</script>
+<style>
+  .r2-bgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: calc(100% - 24px); align-content: space-evenly; }
+  .r2-skill.tall { height: 44px; grid-template-columns: auto 1fr; grid-template-rows: auto auto; row-gap: 2px; padding: 4px 7px; }
+  .r2-skill.tall .r2-skill__name { grid-row: 1; grid-column: 1 / 3; text-align: center; }
+  .r2-skill.tall .r2-skill__ranks { grid-row: 2; grid-column: 1; flex-direction: row; gap: 2.5px; }
+  .r2-skill.tall .r2-skill__mod { grid-row: 2; grid-column: 2; justify-self: end; }
+  .keystate .r2-skill { width: 140px; }
+  .r2-screen--setup { gap: 14px; padding: 18px 22px; justify-content: center; }
+</style>
+</body>
+</html>

@@ -558,6 +558,18 @@
   --bi-attr-wis: #3f968a;   /* sea green     Wisdom       */
   --bi-attr-cha: #95618f;   /* heather plum  Charisma     */
 
+  /* 7c. THE DECK'S 1980s DISPLAYS (2026-11-30): liquid crystal and black glass, for the save windows and the modules
+     that follow them (design/ui/lcd-gallery/round-2.html). The phosphor switch turns the liquid crystal green by
+     changing these. */
+  --bi-lcd-hi: #c9d1b6;
+  --bi-lcd: #b3bd9f;
+  --bi-lcd-lo: #9aa686;
+  --bi-lcd-ink: #1b2118;
+  --bi-lcd-ghost: rgb(27 33 24 / 9%);
+  --bi-glass-hi: #1c1f24;
+  --bi-glass: #0c0d10;
+  --bi-glass-lo: #050506;
+
   /* ---------------------------------------------------------------
      7b. THE FIELD KIT — Foundry's and sf2e's own windows (2026-11-26)
      Ingram: "a completely new colour scheme made from military olives and

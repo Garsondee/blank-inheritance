@@ -1,17 +1,19 @@
 #!/usr/bin/env node
 /**
- * The deck's skill keys, live (D063): wider keys, every name whole on its plate, each key tinted by its attribute.
+ * The deck's skill keys, live: grouped by attribute as Casio watch keys (Ingram, 2026-11-30), every name whole, each key
+ * tinted by its attribute, and still no blank key and no gap (her rules of 2026-10-05, D063).
  *
  *   node tools/deck-keys/live-check.mjs        (the local Foundry on port 30000, world blank-inheritance-kuuhaku-souzoku)
  *
  * Drives the local Foundry from headless Chrome as the GM and as a test player with a character, at Ingram's own
  * window (2560 x 1271) and at 1920 x 1080, with real pointer events. It checks:
- *   - each bank is nine keys under its one "Skills" legend, in alphabetical order, with no blank key;
- *   - every one of the eighteen skills has one key, tinted with its attribute's colour, with a ribbed grip each end;
- *   - every key is over twice as wide as it is tall, and every skill's name is whole on its nameplate with room to
- *     spare, on the GM's asking keys and on a player's rolling keys, at both window sizes;
- *   - a player's keys carry their number and lit pips for their rank, and a hand on one tells the central instrument
- *     the attribute it adds;
+ *   - each bank is two columns under its one "Skills" legend, grouped by attribute (Strength and Dexterity, then
+ *     Intelligence; Wisdom, then Charisma), by name within one, with no blank key, and each column's keys filling it;
+ *   - every one of the eighteen skills has one key, tinted with its attribute's colour, which is its glass's hairline;
+ *   - every key is over four times as wide as it is tall, and every skill's name is whole with room to spare, on the
+ *     GM's asking keys and on a player's rolling keys, at both window sizes;
+ *   - a player's keys carry their number in segments and lit rank marks for their rank, and a hand on one tells the
+ *     central instrument the attribute it adds;
  *   - the check window a player sees uses the same keys.
  * The world is left as it was: the test player and character are deleted, the check put to the table is cleared,
  * and the cards its own logins whispered are removed. Screenshots go to design/ui/shots/deck-keys/.
@@ -31,7 +33,7 @@ const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 const URL_ = "http://localhost:30000";
 const SHOTS = path.join(repo, "design", "ui", "shots", "deck-keys");
 const PLAYER = "Deck keys test player";
-const SPARE = 4; // px a skill's name must clear on its plate, at the deck's authored size
+const SPARE = 4; // px a skill's name must clear in its key, at the deck's authored size
 const RANKS = { acrobatics: 1, intimidation: 2, performance: 3, computers: 4 };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 mkdirSync(SHOTS, { recursive: true });
@@ -91,26 +93,31 @@ const readBanks = (p) =>
     return [...document.querySelectorAll("#bi-command-bar .bi-deck-bank")].map((bank) => ({
       side: bank.dataset.side,
       legend: [...bank.querySelectorAll(".bi-deck__legend")].map((l) => l.textContent.trim()),
-      keys: [...bank.querySelectorAll(".bi-deck-bank__keys > .bi-deck-key")].map((key) => {
+      columns: [...bank.querySelectorAll(".bi-deck-bank__col")].map((col) => {
+        const keys = [...col.querySelectorAll(".bi-deck-key")];
+        // from the first key's top to the last key's bottom, against the column: 1 when the keys fill it
+        const span = keys.length ? keys.at(-1).getBoundingClientRect().bottom - keys[0].getBoundingClientRect().top : 0;
+        return { slugs: keys.map((k) => k.dataset.slug), fill: span / col.getBoundingClientRect().height };
+      }),
+      keys: [...bank.querySelectorAll(".bi-deck-bank__keys .bi-deck-key")].map((key) => {
         const rect = key.getBoundingClientRect();
         const label = key.querySelector(".bi-deck-key__label");
-        const plate = key.querySelector(".bi-deck-key__plate");
-        const plateStyle = plate ? getComputedStyle(plate) : null;
-        const plateInner = plate ? plate.clientWidth - parseFloat(plateStyle.paddingLeft) - parseFloat(plateStyle.paddingRight) : 0;
+        const cap = key.querySelector(".bi-deck-key__cap");
         return {
           blank: key.classList.contains("bi-deck-key--blank"),
           slug: key.dataset.slug ?? null,
           attribute: key.dataset.attribute ?? null,
           attr: getComputedStyle(key).getPropertyValue("--attr").trim(),
           token: key.dataset.attribute ? tokens.getPropertyValue(`--bi-attr-${key.dataset.attribute}`).trim() : null,
-          grips: [getComputedStyle(key, "::before").backgroundImage, getComputedStyle(key, "::after").backgroundImage].filter((b) => /repeating-linear-gradient/.test(b)).length,
+          hairline: cap ? getComputedStyle(cap, "::before").borderTopColor : null,
           text: label?.textContent.trim() ?? "",
           ratio: rect.width / rect.height,
           cut: label ? label.scrollWidth > label.clientWidth : false,
-          spare: label ? plateInner - textWidth(label) : null,
-          mod: key.querySelector(".bi-deck-key__mod")?.textContent.trim() ?? null,
-          lit: key.querySelectorAll(".bi-deck-key__pips i.is-lit").length,
-          pips: key.querySelectorAll(".bi-deck-key__pips i").length,
+          // clientWidth is already in the deck's authored px (a transform does not change it); the text's box is scaled
+          spare: label ? label.clientWidth - textWidth(label) : null,
+          mod: key.querySelector(".bi-deck-key__mod svg")?.getAttribute("aria-label") ?? null,
+          lit: key.querySelectorAll(".bi-deck-key__ranks i.is-lit").length,
+          pips: key.querySelectorAll(".bi-deck-key__ranks i").length,
           ask: key.classList.contains("bi-deck-key--ask"),
           sub: key.dataset.previewSub ?? null
         };
@@ -123,22 +130,24 @@ const live = (banks) => allKeys(banks).filter((k) => !k.blank);
 const tightest = (keys) => keys.filter((k) => k.spare !== null).sort((a, b) => a.spare - b.spare)[0];
 
 function checkBanks(view, banks) {
-  check(`${view}: two banks of nine keys, under one legend each and nothing else`,
-    banks.length === 2 && banks.every((b) => b.keys.length === 9 && b.legend.length === 1 && b.legend[0] === "Skills"),
-    banks.map((b) => `${b.side} ${b.keys.length} keys, legend ${JSON.stringify(b.legend)}`).join("; "));
+  check(`${view}: two banks of two columns, ten keys and eight, under one legend each and nothing else`,
+    banks.length === 2 && banks.every((b) => b.columns.length === 2 && b.legend.length === 1 && b.legend[0] === "Skills") && banks[0].keys.length === 10 && banks[1].keys.length === 8,
+    banks.map((b) => `${b.side} ${b.columns.map((c) => c.slugs.length).join("+")} keys, legend ${JSON.stringify(b.legend)}`).join("; "));
   const keys = live(banks);
   check(`${view}: all eighteen skills have a key, and none is blank`, keys.length === 18 && new Set(keys.map((k) => k.slug)).size === 18 && allKeys(banks).every((k) => !k.blank));
-  const order = banks.map((b) => b.keys.map((k) => k.text));
-  check(`${view}: the keys keep their alphabetical order, A–M left and N–T right`,
-    order.every((list) => list.join("|") === [...list].sort((a, b) => a.localeCompare(b)).join("|")) && order[0].at(-1).localeCompare(order[1][0]) < 0,
-    order.map((l) => `${l[0]}…${l.at(-1)}`).join(" / "));
-  const wrong = keys.filter((k) => SKILL_ATTRIBUTES[k.slug] !== k.attribute || !k.attr || k.attr !== k.token || k.grips !== 2);
-  check(`${view}: every key is tinted with its attribute's colour and has a ribbed grip at each end`, wrong.length === 0, wrong.map((k) => k.slug).join(", "));
-  const narrow = keys.filter((k) => k.ratio < 2);
-  check(`${view}: every key is over twice as wide as it is tall`, narrow.length === 0, `narrowest ${Math.min(...keys.map((k) => k.ratio)).toFixed(2)}:1`);
+  const want = [["str", "dex"], ["int"], ["wis"], ["cha"]].map((attrs) => attrs.flatMap((a) => Object.entries(SKILL_ATTRIBUTES).filter(([, at]) => at === a).map(([slug]) => slug).sort((x, y) => x.localeCompare(y))));
+  const got = banks.flatMap((b) => b.columns.map((c) => c.slugs));
+  check(`${view}: grouped by attribute: Strength and Dexterity, then Intelligence; Wisdom, then Charisma; by name within one`,
+    JSON.stringify(got) === JSON.stringify(want), got.map((c) => c.join(",")).join(" | "));
+  const gaps = banks.flatMap((b) => b.columns).filter((c) => c.fill < 0.97);
+  check(`${view}: each column's keys fill it: no gap`, gaps.length === 0, banks.flatMap((b) => b.columns).map((c) => c.fill.toFixed(3)).join(" "));
+  const wrong = keys.filter((k) => SKILL_ATTRIBUTES[k.slug] !== k.attribute || !k.attr || k.attr !== k.token || !k.hairline);
+  check(`${view}: every key is tinted with its attribute's colour, as its glass's hairline`, wrong.length === 0, wrong.map((k) => k.slug).join(", "));
+  const narrow = keys.filter((k) => k.ratio < 4);
+  check(`${view}: every key is over four times as wide as it is tall, a watch key`, narrow.length === 0, `narrowest ${Math.min(...keys.map((k) => k.ratio)).toFixed(2)}:1`);
   const cut = keys.filter((k) => k.cut || k.spare < SPARE);
   const tight = tightest(keys);
-  check(`${view}: every skill's name is whole on its plate with ${SPARE}px to spare`, cut.length === 0, `tightest: ${tight?.text} ${tight?.spare.toFixed(1)}px${cut.length ? `; short: ${cut.map((k) => k.text).join(", ")}` : ""}`);
+  check(`${view}: every skill's name is whole with ${SPARE}px to spare`, cut.length === 0, `tightest: ${tight?.text} ${tight?.spare.toFixed(1)}px${cut.length ? `; short: ${cut.map((k) => k.text).join(", ")}` : ""}`);
 }
 
 async function shoot(p, file) {
@@ -190,8 +199,8 @@ try {
   const plBanks = await readBanks(pl);
   checkBanks("player at 2560x1271", plBanks);
   const bySlug = Object.fromEntries(live(plBanks).map((k) => [k.slug, k]));
-  check("player: every key prints its number and four pips", live(plBanks).every((k) => /^[+-]\d+$/.test(k.mod ?? "") && k.pips === 4));
-  check("player: the pips light for each skill's rank", Object.entries(RANKS).every(([slug, rank]) => bySlug[slug]?.lit === rank) && bySlug.medicine?.lit === 0,
+  check("player: every key prints its number in segments and four rank marks", live(plBanks).every((k) => /^[+-]\d+$/.test(k.mod ?? "") && k.pips === 4));
+  check("player: the rank marks light for each skill's rank", Object.entries(RANKS).every(([slug, rank]) => bySlug[slug]?.lit === rank) && bySlug.medicine?.lit === 0,
     Object.keys(RANKS).map((s) => `${s} ${bySlug[s]?.lit}`).join(", "));
   check("player: each key says on hover which attribute it adds", bySlug.medicine?.sub?.endsWith("Wisdom") && bySlug.athletics?.sub?.endsWith("Strength"), `${bySlug.medicine?.sub} / ${bySlug.athletics?.sub}`);
   // A real hand on a key: the central instrument reads it out.
@@ -214,11 +223,11 @@ try {
   const playerWindow = '[id^="bi-check-player-"]';
   const opened = await pl.waitForSelector(`${playerWindow} .bi-deck-key[data-slug="medicine"]`, { timeout: 10000 }).catch(() => null);
   const windowKeys = await pl.evaluate((w) => [...document.querySelectorAll(`${w} .bi-check__keybank .bi-deck-key`)].map((k) => {
-    const label = k.querySelector(".bi-deck-key__plate .bi-deck-key__label");
-    return { slug: k.dataset.slug, attribute: k.dataset.attribute, attr: getComputedStyle(k).getPropertyValue("--attr").trim(), whole: label ? label.scrollWidth <= label.clientWidth : false, mod: k.querySelector(".bi-deck-key__read .bi-deck-key__mod")?.textContent.trim() };
+    const label = k.querySelector(".bi-deck-key__label");
+    return { slug: k.dataset.slug, attribute: k.dataset.attribute, attr: getComputedStyle(k).getPropertyValue("--attr").trim(), glass: Boolean(k.querySelector(".bi-deck-key__cap")), whole: label ? label.scrollWidth <= label.clientWidth : false, mod: k.querySelector(".bi-deck-key__mod svg")?.getAttribute("aria-label") };
   }), playerWindow);
-  check("the player's check window offers the same keys: plate, number and attribute colour",
-    Boolean(opened) && windowKeys.length === 2 && windowKeys.every((k) => SKILL_ATTRIBUTES[k.slug] === k.attribute && k.attr && k.whole && /^[+-]\d+$/.test(k.mod ?? "")),
+  check("the player's check window offers the same keys: the glass, the name, the number and the attribute's colour",
+    Boolean(opened) && windowKeys.length === 2 && windowKeys.every((k) => SKILL_ATTRIBUTES[k.slug] === k.attribute && k.attr && k.glass && k.whole && /^[+-]\d+$/.test(k.mod ?? "")),
     JSON.stringify(windowKeys));
   if (opened) {
     const r = await pl.evaluate((w) => { const b = document.querySelector(w).getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; }, playerWindow);

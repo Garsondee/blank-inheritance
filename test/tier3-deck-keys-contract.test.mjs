@@ -1,15 +1,20 @@
-// Tier 3 — the deck's skill keys: wider, a nameplate for the name, tinted by attribute (D063, 2026-10-05).
+// Tier 3 — the deck's skill keys: grouped by attribute, as Casio watch keys (Ingram, 2026-11-30), keeping her October
+// rules for what a bank must never have (D063, 2026-10-05).
 //
-// Ingram: "Skill roll buttons could do with having a wider ratio, a plate to show the text on (lots of text is cut
-// off currently) and we should recolour them in a subtle way that indicates which main stat they are effected by",
-// then: "No need to physically group them, no need to have a colour legend, avoid gaps or empty spaces since that's
-// wasteful ... there is no point physically grouping buttons thus causing some buttons to be blank".
+// Ingram, 2026-10-05: "Skill roll buttons could do with having a wider ratio, a plate to show the text on (lots of text
+// is cut off currently) and we should recolour them in a subtle way that indicates which main stat they are effected
+// by", then: "No need to physically group them, no need to have a colour legend, avoid gaps or empty spaces since
+// that's wasteful ... there is no point physically grouping buttons thus causing some buttons to be blank".
+// Ingram, 2026-11-30, with those words in front of her (round two of the LCD design): "Organise by associated attribute
+// and make them more like casino buttons", and asked, Casio watch keys. Her newer word groups the keys; the October
+// rules it did not change still hold: no blank key, no gap, no colour legend.
 //
-// What this holds: the banks stay nine keys each, three by three, in alphabetical order, with no legend but "Skills";
-// every key carries its attribute, a recessed nameplate with the skill's name, and its number beside its pips between
-// two ribbed grips in the attribute's colour; the player's check window uses the same keys; and, worked out from the
-// stylesheet's own numbers, a key is over twice as wide as it is tall and its nameplate holds the longest skill name
-// with room to spare (tools/deck-keys/live-check.mjs measures the same in a real Foundry).
+// What this holds: each bank is its skills grouped by attribute in two columns (Strength and Dexterity, then
+// Intelligence; Wisdom, then Charisma), under the one legend "Skills", with no column headings, no blank key, and each
+// column's keys spread to fill it; every key carries its attribute, its name, the number in segments and its rank
+// marks, and the player's check window uses the same keys; the key is a steel ring round black glass whose hairline is
+// the attribute's colour, unclipped so hover can glow; and, worked out from the stylesheet's own numbers, a key is over
+// four times as wide as it is tall and the longest name fits beside the widest number with room to spare.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -17,7 +22,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-import { DECK_REFERENCE } from "../module/blank-inheritance/scripts/core/deck-layout.mjs";
+import { BANK_COLUMNS, DECK_REFERENCE, splitChecks } from "../module/blank-inheritance/scripts/core/deck-layout.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const moduleRoot = path.join(here, "..", "module", "blank-inheritance");
@@ -43,46 +48,62 @@ const px = (block, property) => {
   return m[1].split(/\s+/).map((v) => parseFloat(v));
 };
 const ATTRIBUTES = ["str", "dex", "con", "int", "wis", "cha"];
+const SF2E_SKILLS = [
+  "Acrobatics", "Arcana", "Athletics", "Computers", "Crafting", "Deception", "Diplomacy", "Intimidation", "Medicine",
+  "Nature", "Occultism", "Performance", "Piloting", "Religion", "Society", "Stealth", "Survival", "Thievery"
+];
+const sf2eGroups = () => [{ id: "skills", entries: SF2E_SKILLS.map((label) => ({ slug: label.toLowerCase(), label, lore: false })) }];
 
-test("a bank is nine keys, three by three, under one legend: no sections, no colour legend, no spare slots", () => {
-  // Since 2026-11-30 a bank with nothing to read (a player with no character yet) says so instead of drawing blank keys.
-  assert.match(bankHbs, /<span class="bi-deck__legend">\{\{localize "BLANKINHERITANCE\.Deck\.Skills"\}\}<\/span>\s*\n\s*\{\{#if bank\.empty\}\}[\s\S]*?\{\{else\}\}\s*\n\s*<div class="bi-deck-bank__keys">\s*\n\s*\{\{#each bank\.keys\}\}/);
-  assert.doesNotMatch(bankHbs, /bi-deck-bank__section|bi-deck-bank__swatch|bank\.sections/, "keys are not grouped by attribute");
-  const grid = rule(components, ".bi-deck-bank__keys");
-  assert.match(grid, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
-  assert.match(grid, /grid-template-rows: repeat\(3, minmax\(0, 1fr\)\);/);
+test("a bank is its skills grouped by attribute in two columns, under one legend: no headings, no blank key, no gap", () => {
+  assert.deepEqual(BANK_COLUMNS, { left: [["str", "dex"], ["int"]], right: [["wis"], ["cha"]] });
+  const { left, right } = splitChecks(sf2eGroups());
+  assert.deepEqual(left.columns.map((c) => c.keys.length), [5, 5]);
+  assert.deepEqual(right.columns.map((c) => c.keys.length), [4, 4]);
+  assert.ok([...left.skills, ...right.skills].every(Boolean), "no blank key");
+  // the template: the one legend, then columns of keys; no heading, no swatch, no blank cap
+  assert.match(bankHbs, /<span class="bi-deck__legend">\{\{localize "BLANKINHERITANCE\.Deck\.Skills"\}\}<\/span>\s*\n\s*\{\{#if bank\.empty\}\}[\s\S]*?\{\{else\}\}\s*\n\s*<div class="bi-deck-bank__keys">\s*\n\s*\{\{#each bank\.columns\}\}\s*\n\s*<div class="bi-deck-bank__col">\s*\n\s*\{\{#each this\.keys\}\}/);
+  assert.doesNotMatch(bankHbs, /bi-deck-bank__head|bi-deck-bank__swatch|bank\.sections|\{\{this\.attributes\}\}/, "no column heading or colour legend");
+  assert.doesNotMatch(bankHbs, /bi-deck-key--blank/, "no blank key");
+  // the stylesheet: columns side by side, each column's keys spread to fill it, so a short column leaves no gap
+  assert.match(rule(components, ".bi-deck-bank__keys"), /grid-auto-flow: column;/);
+  assert.match(rule(components, ".bi-deck-bank__col"), /flex-direction: column;/);
+  assert.match(components, /\n\.bi-deck-bank__col > \.bi-deck-key \{ flex: 1 1 0; \}/);
+  // the deck hands the columns on, and says so when there is nothing to read
   assert.match(commandBar, /zone\.bank = deckBankFor\(checks, side\);/);
   const bankFor = deckSrc.match(/export function deckBankFor\(checks, side\) \{[\s\S]*?\n\}/)?.[0] ?? "";
-  assert.match(bankFor, /const keys = \(checks\?\.\[side\]\?\.skills \?\? \[\]\)\.map/);
-  assert.match(bankFor, /empty: keys\.length > 0 && keys\.every\(\(key\) => !key\)/, "a bank with nothing to read says so (2026-11-30)");
+  assert.match(bankFor, /const columns = \(checks\?\.\[side\]\?\.columns \?\? \[\]\)\.map/);
+  assert.match(bankFor, /empty: keys\.length === 0/, "a bank with nothing to read says so (2026-11-30)");
   assert.match(bankFor, /previewSub: \[key\.rankLabel, attributeName\(key\.attribute\)\]\.filter\(Boolean\)\.join\(" · "\)/, "a key says on hover which attribute it adds");
 });
 
-test("every key carries its attribute, a nameplate with the skill's name, and its number beside its pips; a blank cap keeps an empty plate", () => {
+test("every key carries its attribute, its name, its number in segments and its rank marks; the check window's keys are the same", () => {
   for (const [name, hbs] of [["deck", bankHbs], ["player window", playerHbs]]) {
     assert.match(hbs, /class="bi-deck-key[^"]*" data-attribute="\{\{this\.attribute\}\}"/, `${name}: a key without its attribute`);
-    assert.match(hbs, /<span class="bi-deck-key__plate"><span class="bi-deck-key__label">\{\{this\.label\}\}<\/span><\/span>/, `${name}: the name is not on a plate`);
-    assert.match(hbs, /<span class="bi-deck-key__read">\s*\n\s*<span class="bi-deck-key__mod">/, `${name}: the number is not in its row`);
+    assert.match(hbs, /<span class="bi-deck-key__cap" aria-hidden="true"><\/span>/, `${name}: a key without its glass`);
+    assert.match(hbs, /<span class="bi-deck-key__ranks" aria-hidden="true">\{\{#each this\.(dots|pips)\}\}<i\{\{#if this\}\} class="is-lit"\{\{\/if\}\}><\/i>\{\{\/each\}\}<\/span>/, `${name}: no rank marks`);
+    assert.match(hbs, /<span class="bi-deck-key__label">\{\{this\.label\}\}<\/span>/, `${name}: the name is missing`);
+    assert.match(hbs, /<span class="bi-deck-key__mod" aria-hidden="true">\{\{biSeg this\.(modLabel|mod)\}\}<\/span>/, `${name}: the number is not in segments`);
   }
-  assert.match(bankHbs, /<span class="bi-deck-key__read"><span class="bi-deck-key__ask">/, "an asking key says Ask in the number's row");
-  assert.match(bankHbs, /<span class="bi-deck-key bi-deck-key--blank" aria-hidden="true"><span class="bi-deck-key__plate"><\/span><\/span>/);
+  assert.match(bankHbs, /<span class="bi-deck-key__mod" aria-hidden="true">\{\{biSeg "ASK" "fourteen"\}\}<\/span>/, "an asking key says ASK in segments");
   assert.match(consoleSrc, /attribute: attributeOf\(slug\),/, "the player window's keys are tinted by the attribute they add");
 });
 
-test("the key's stylesheet: a plate row over a number row, ribbed grips and a washed plate in the attribute's colour", () => {
+test("the key is a steel ring round black glass whose hairline is the attribute's colour, and the button is unclipped so hover glows", () => {
   const key = rule(components, ".bi-deck-key");
-  assert.match(key, /grid-template-rows: auto minmax\(0, 1fr\);/, "the nameplate sits over the number");
+  assert.match(key, /grid-template-columns: auto minmax\(0, 1fr\) auto;/, "rank marks, the name, the number");
   // Regression, found live 2026-10-05: Foundry's own button style centres a grid's tracks, which shrank every
-  // nameplate to its text. One explicit full-width column, stretched.
-  assert.match(key, /grid-template-columns: minmax\(0, 1fr\);/);
+  // nameplate to its text. The name's track stretches.
   assert.match(key, /justify-content: stretch;/);
-  const grips = rule(components, ".bi-deck-key::before,\n.bi-deck-key::after");
-  assert.match(grips, /repeating-linear-gradient\(90deg/, "the grips are ribbed");
-  assert.match(grips, /var\(--attr, #5a5e62\)/, "the grips are in the attribute's colour");
-  assert.match(grips, /pointer-events: none;/, "a grip never takes a press");
-  assert.match(components, /\n\.bi-deck-key::before \{ left: 6px; \}\n\.bi-deck-key::after \{ right: 6px; \}/, "one grip at each end of the number's row");
-  assert.match(rule(components, ".bi-deck-key__plate"), /color-mix\(in srgb, var\(--attr, #3a3d41\) 26%, transparent\)/, "the plate's wash is subtle");
-  assert.match(checkCss, /\.bi-check__keybank \.bi-deck-key \{[^}]*min-height: 42px;/, "the player window's keys have room for both rows");
+  assert.doesNotMatch(key, /clip-path/, "a clipped button would cut off its own hover glow and focus outline");
+  assert.match(rule(components, ".bi-deck-key::before"), /clip-path: polygon\(/, "the ring is cut at the corners, like the watch's case");
+  assert.match(rule(components, ".bi-deck-key::before"), /linear-gradient\(90deg, #a9b0b6 0%, #e4e8ea 22%, #f6f7f8 50%/, "polished steel, light across");
+  assert.match(rule(components, ".bi-deck-key__cap"), /background: linear-gradient\(180deg, #33373d 0%, #17191c 46%, #070809 100%\);/, "black glass");
+  assert.match(rule(components, ".bi-deck-key__cap::before"), /border: 1px solid var\(--attr, #5b7fd6\);/, "the hairline is the attribute's colour");
+  assert.match(components, /\n\.bi-deck-key:hover \{ filter: drop-shadow\(/, "hover lifts a glow round the ring");
+  // the check window's keys are narrower, three to a row with the check's DC (found live 2026-11-30, "Intimidation"
+  // was cut on one row): two rows, the name whole across the top
+  assert.match(checkCss, /\.bi-check__keybank \.bi-deck-key \{ grid-template-columns: auto minmax\(0, 1fr\) auto; grid-template-rows: auto auto;/);
+  assert.match(checkCss, /\.bi-check__keybank \.bi-deck-key__label \{ grid-row: 1; grid-column: 1 \/ -1;/, "the name has the key's whole width");
 });
 
 test("six attribute colours, each its own, reach the keys", () => {
@@ -94,23 +115,27 @@ test("six attribute colours, each its own, reach the keys", () => {
   }
 });
 
-test("at the deck's authored size a key is over twice as wide as it is tall, and its nameplate holds the longest name with room to spare", () => {
-  // Signika at 11px, measured in the browser (2026-10-05): "Performance" is the widest of the eighteen at 60.1px.
-  const LONGEST = 60.1;
+test("at the deck's authored size a key is over four times as wide as it is tall, and the longest name fits beside '+12' with room to spare", () => {
+  // Rajdhani bold at 14px, measured in the local Foundry (2026-11-30): "Performance" is the widest of the eighteen at
+  // 61.8px ("Intimidation" 59.3px). Was Signika at 11px, 60.1px (2026-10-05).
+  const LONGEST = 61.8;
   const SPARE = 5;
   const inner = parseFloat(tokens.match(/--bi-deck-inner: ([\d.]+)px;/)[1]);
   const [bankTop, bankX, bankBottom] = px(rule(components, ".bi-deck-bank"), "padding");
   const [cellTop, cellX, cellBottom] = px(rule(components, ".bi-deck-bank__cell"), "padding");
   const [gap] = px(rule(components, ".bi-deck-bank__keys"), "gap");
+  const [rowGap] = px(rule(components, ".bi-deck-bank__col"), "gap");
   const border = parseFloat(rule(components, ".bi-deck__cell").match(/border: ([\d.]+)px solid/)[1]);
   const key = rule(components, ".bi-deck-key");
-  const [, keyX] = px(key, "padding");
-  const keyBorder = parseFloat(key.match(/border: ([\d.]+)px solid/)[1]);
-  const [, , skirt] = px(key, "margin");
-  const [, plateX] = px(rule(components, ".bi-deck-key__plate"), "padding");
-  const width = (inner - 2 * bankX - 2 * border - 2 * cellX - 2 * gap) / 3;
-  const height = (DECK_REFERENCE.faceplate - bankTop - bankBottom - 2 * border - cellTop - cellBottom - 2 * gap) / 3 - skirt;
-  const room = width - 2 * keyBorder - 2 * keyX - 2 * plateX;
-  assert.ok(width / height > 2.1, `a key ${width.toFixed(1)} x ${height.toFixed(1)} is not wider than before (${(width / height).toFixed(2)}:1)`);
-  assert.ok(room >= LONGEST + SPARE, `the nameplate leaves ${room.toFixed(1)}px for a name, short of ${LONGEST}px plus ${SPARE}px to spare`);
+  const [, padRight, , padLeft] = px(key, "padding");
+  const [columnGap] = px(key, "column-gap");
+  const [ranks] = px(rule(components, ".bi-deck-key__ranks i"), "width");
+  const [modHeight] = px(rule(components, ".bi-deck-key__mod"), "height");
+  const width = (inner - 2 * bankX - 2 * border - 2 * cellX - gap) / 2;
+  const rows = 5; // the longer columns, on the left bank
+  const height = (DECK_REFERENCE.faceplate - bankTop - bankBottom - 2 * border - cellTop - cellBottom - (rows - 1) * rowGap) / rows;
+  const widestNumber = (3 * 12 * modHeight) / 19; // "+12": three cells of twelve units, drawn nineteen tall
+  const room = width - padLeft - padRight - ranks - 2 * columnGap - widestNumber;
+  assert.ok(width / height > 4, `a key ${width.toFixed(1)} x ${height.toFixed(1)} is a watch key, wide and low (${(width / height).toFixed(2)}:1)`);
+  assert.ok(room >= LONGEST + SPARE, `the name has ${room.toFixed(1)}px, short of ${LONGEST}px plus ${SPARE}px to spare`);
 });

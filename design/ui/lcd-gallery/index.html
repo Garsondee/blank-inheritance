@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The deck's new displays — design gallery</title>
+<link rel="stylesheet" href="../../../module/blank-inheritance/styles/bi-fonts.css">
+<link rel="stylesheet" href="gallery.css">
+<script src="seg.js"></script>
+</head>
+<body>
+<h1>The deck's new displays</h1>
+<p class="sub">A design gallery, not module code. Ingram, 30 November: "1980s coloured segmented polygon display with a slightly bounced light reflection ... orange and black shiny glass with a nice glow ... and the rest liquid crystal". Only the new parts take this look: Perception and the three saves, and the comms. Everything else on the deck stays as it is.</p>
+
+<section id="materials">
+<h2>1 · Materials</h2>
+<p>Three surfaces. The liquid crystal (grey-green, every unlit segment faintly there), the orange glass (black, glowing, with the light bounced off it), and the deck's own brushed silver they are mounted in. Each window has cut corners and a blue hairline, as the reference does; no maker's name anywhere.</p>
+<div class="row">
+  <div class="swatch"><div class="bezel"><div class="lcd face" style="height:120px;justify-content:center"><span data-seg="88:88" style="height:48px;display:block"></span></div></div><div class="cap">liquid crystal in black glass</div></div>
+  <div class="swatch"><div class="bezel"><div class="glass face" style="height:120px;display:grid;place-items:center"><span data-seg="88:88" style="height:48px;display:block"></span></div></div><div class="cap">orange glass, glowing</div></div>
+  <div class="swatch"><div class="face silver" style="height:140px;display:grid;place-items:center;border-radius:4px"><span class="illum" style="color:#b0600f">Comms</span></div><div class="cap">the deck's silver (unchanged)</div></div>
+</div>
+</section>
+
+<section id="type">
+<h2>2 · Segment type</h2>
+<p>Seven segments for numbers, fourteen for words; each segment one low-poly hexagon, slanted a little as the old displays were. Words longer than a label are set in a dot-matrix face instead, at 16px, so they stay readable.</p>
+<div class="bezel" style="display:inline-block"><div class="lcd" style="height:70px"><span data-seg="+0123456789-" style="height:44px;display:block"></span></div></div>
+<div style="height:14px"></div>
+<div class="bezel" style="display:inline-block"><div class="lcd" style="height:60px"><span data-seg="PERCEPTION FORT REF WILL" data-kind="fourteen" style="height:34px;display:block"></span></div></div>
+<div style="height:14px"></div>
+<div class="bezel" style="display:inline-block"><div class="glass" style="height:60px;padding:12px 16px"><span data-seg="COMMS 02 NEW" data-kind="fourteen" style="height:34px;display:block"></span></div></div>
+</section>
+
+<section id="saves">
+<h2>3 · Perception and the three saves, always visible</h2>
+<p>Four liquid-crystal readouts in one black-glass strip: the name in fourteen segments, the modifier large in seven, the DC beside the proficiency marks. Pressing a readout rolls it, as the round keys do now. A roll shows its total and its degree for a few seconds; a critical walks a marching line round the glass.</p>
+<div id="save-states"></div>
+</section>
+
+<section id="comms">
+<h2>4 · Comms</h2>
+<p>The main feature. On the deck, an always-visible strip: the unread count in glowing glass, the newest line on a liquid-crystal ticker, and two keys. Opened, the device: threads on the left (to another player, or to a character in the world), the thread on the right, and the line to write in, with IN CHARACTER or AS MYSELF. Every message goes into the session log; the GM sees every thread; messages to characters reach the Watcher's live feed, which answers in the character's name and keeps a queue.</p>
+<div class="bezel comms-strip">
+  <span class="illum">Comms</span>
+  <div class="lcd ticker"><span class="txt">A character, in the world: “Meet me by the ferry at dusk.”</span></div>
+  <div class="glass count"><span data-seg="02" style="height:18px;display:block"></span></div>
+  <div class="march-x" style="grid-column:1/-1"></div>
+  <span class="legend dim" style="grid-column:1/3">2 new · 1 waiting for an answer</span>
+  <div class="keys"><div class="glass gkey">Read</div><div class="glass gkey">Send</div></div>
+</div>
+<div class="cap">the strip on the deck (player)</div>
+<div style="height:26px"></div>
+<div class="bezel device" id="device-player">
+  <div class="head"><span class="illum">Comms</span><div class="tabs"><div class="glass gkey on">Messages</div><div class="glass gkey quiet">Settings</div><div class="glass gkey quiet">Net · soon</div></div></div>
+  <div class="threads">
+    <div class="lcd thread"><i class="lamp on"></i><div><div class="who">A character</div><div class="kind">in the world · 2 new</div></div><span data-seg="02" style="height:14px;display:block"></span></div>
+    <div class="lcd thread"><i class="lamp"></i><div><div class="who">Player B</div><div class="kind">player to player</div></div><span></span></div>
+    <div class="lcd thread"><i class="lamp cool"></i><div><div class="who">The whole table</div><div class="kind">everyone</div></div><span></span></div>
+  </div>
+  <div class="lcd view">
+    <div class="msg"><div class="meta">A character · in the world · 19:42</div><div class="txt">You came through the gate this morning. Meet me by the ferry at dusk.</div></div>
+    <div class="msg me"><div class="meta">You · in character · 19:44</div><div class="txt">Why the ferry?</div></div>
+    <div class="msg"><div class="meta">A character · in the world · 19:45</div><div class="txt">Because nobody listens on the water.</div></div>
+    <div class="march-x" style="width:120px;margin-top:6px"></div><div class="kind">the GM is answering…</div>
+  </div>
+  <div class="compose">
+    <div class="switch"><div class="glass gkey">In character</div><div class="glass gkey quiet">As myself</div></div>
+    <div class="lcd field"><span class="txt">Write a message…<span class="blink">▌</span></span></div>
+    <div class="glass gkey">Send</div>
+  </div>
+</div>
+<div class="cap">the device, open (player)</div>
+<div style="height:26px"></div>
+<div class="bezel device" id="device-gm">
+  <div class="head"><span class="illum">Comms · GM</span>
+    <div class="queue">
+      <span class="legend">Queue</span>
+      <div class="glass" style="padding:5px 10px;height:30px"><span data-seg="02" style="height:18px;display:block"></span></div><span class="legend dim">to answer</span>
+      <div class="lcd" style="width:60px"><span data-seg="01" style="height:18px;display:block"></span></div><span class="legend dim">Watcher replying</span>
+      <div class="lcd" style="width:60px"><span data-seg="09" style="height:18px;display:block"></span></div><span class="legend dim">answered</span>
+    </div></div>
+  <div class="threads">
+    <div class="lcd thread"><i class="lamp on"></i><div><div class="who">Player A → a character</div><div class="kind">in the world · waiting 2 min</div></div><span class="kind">answer</span></div>
+    <div class="lcd thread"><i class="lamp on"></i><div><div class="who">Player C → a shopkeeper</div><div class="kind">in the world · Watcher replying</div></div><span class="kind">take</span></div>
+    <div class="lcd thread"><i class="lamp cool"></i><div><div class="who">Player A ↔ Player B</div><div class="kind">player to player · seen by GM</div></div><span></span></div>
+  </div>
+  <div class="lcd view">
+    <div class="msg"><div class="meta">Player C · in character · 19:51 → a shopkeeper</div><div class="txt">Do you sell maps of the lower city?</div></div>
+    <div class="msg me"><div class="meta">the Watcher · as the shopkeeper · drafting</div><div class="txt">Maps? Upstairs, if you can pay for them…</div><div class="march-x" style="width:90px;margin-top:6px"></div></div>
+  </div>
+  <div class="compose">
+    <div class="switch"><div class="glass gkey">As the shopkeeper</div><div class="glass gkey quiet">As GM</div></div>
+    <div class="lcd field"><span class="txt">Answer, or let the Watcher finish…</span></div>
+    <div class="glass gkey">Send</div>
+  </div>
+</div>
+<div class="cap">the device, open (GM): every thread, and the Watcher's queue</div>
+</section>
+
+<section id="settings">
+<h2>5 · Settings, and a place kept for the Net</h2>
+<p>The device's second page is the player's own settings: their sound levels (the same levels as "Your sound levels") and the deck's options. The third is kept for the intranet browser to come (fake sites, news, rumours, hints): nothing built yet.</p>
+<div class="row">
+  <div class="bezel settings">
+    <span class="illum">Settings</span>
+    <div class="bar"><span class="legend">Music</span><div class="bargraph" data-bars="7"></div><span data-seg="70" style="height:16px;display:block"></span></div>
+    <div class="bar"><span class="legend">Effects</span><div class="bargraph" data-bars="9"></div><span data-seg="90" style="height:16px;display:block"></span></div>
+    <div class="bar"><span class="legend">Voices</span><div class="bargraph" data-bars="5"></div><span data-seg="50" style="height:16px;display:block"></span></div>
+    <div class="bar"><span class="legend">Deck size</span><div class="bargraph" data-bars="6"></div><span data-seg="100" style="height:16px;display:block"></span></div>
+    <div class="bar"><span class="legend">Comms sound</span><div class="lcd" style="width:110px;height:26px"><span data-seg="ON" data-kind="fourteen" style="height:16px;display:block"></span></div><span></span></div>
+  </div>
+  <div class="bezel net"><span class="illum">Net</span><div class="glass" style="height:70px;padding:14px;display:grid;place-items:center"><span data-seg="SOON" data-kind="fourteen" style="height:34px;display:block"></span></div><div class="march-x"></div><span class="legend dim">kept for the intranet browser</span></div>
+</div>
+</section>
+
+<section id="decks">
+<h2>6 · Where it all goes</h2>
+<p>To scale (1664 authored pixels wide). The macro bar is halved and set as two rows of five on the left; Perception and the saves stand on the left bank as one strip; the comms strip stands on the right where the second half of the macro bar was. The deck grows upwards only where these two strips stand. The four round keys in the spine give way to the strip, so the spine's flanks keep only Init and Turn. Dashed outlines mark what is new.</p>
+<div class="deckwrap"><div class="deckview" id="deck-player"></div></div>
+<div class="cap">the player's deck</div>
+<div style="height:20px"></div>
+<div class="deckwrap"><div class="deckview" id="deck-gm"></div></div>
+<div class="cap">the GM's deck: the same strips, the comms strip carrying the queue, and a TRACK strip for the Book's tracks, the rolls in progress and notices</div>
+</section>
+
+<script>
+// Save readouts in their states.
+const STATES = [
+  ["idle", [["PER", "+7", "17", 2], ["FORT", "+5", "15", 1], ["REF", "+8", "18", 2], ["WILL", "+4", "14", 1]], {}],
+  ["hover: Reflex", [["PER", "+7", "17", 2], ["FORT", "+5", "15", 1], ["REF", "+8", "18", 2], ["WILL", "+4", "14", 1]], { hover: 2, key: 2 }],
+  ["rolled: success", [["PER", "+7", "17", 2], ["FORT", "+5", "15", 1], ["REF", "22", "SUC", 2], ["WILL", "+4", "14", 1]], { rolled: 2 }],
+  ["critical success", [["PER", "31", "CRIT", 2], ["FORT", "+5", "15", 1], ["REF", "+8", "18", 2], ["WILL", "+4", "14", 1]], { crit: 0 }],
+  ["no character yet", [["PER", "--", "--", 0], ["FORT", "--", "--", 0], ["REF", "--", "--", 0], ["WILL", "--", "--", 0]], { none: true }],
+  ["GM: asks the table", [["PER", "ASK", "", 0], ["FORT", "ASK", "", 0], ["REF", "ASK", "", 0], ["WILL", "ASK", "", 0]], { gm: true }]
+];
+const host = document.getElementById("save-states");
+for (const [name, saves, opt] of STATES) {
+  const row = document.createElement("div");
+  row.className = "row"; row.style.marginBottom = "18px";
+  row.innerHTML = `<div class="state-name">${name}</div><div class="bezel saves">${saves.map(([n, big, dc, rank], i) => `
+    <div class="save${opt.hover === i ? " hover" : ""}${opt.crit === i ? " march-frame" : ""}">
+      <div class="lcd">
+        <div class="top"><span class="name" data-seg="${n}" data-kind="fourteen"></span><div class="pips">${[0, 1, 2, 3].map((p) => `<i class="${p < rank ? "on" : ""}"></i>`).join("")}</div></div>
+        <div class="big" data-seg="${big}" data-kind="${/[A-Z]/.test(big) ? "fourteen" : "seven"}"></div>
+        <div class="low"><span class="legend" style="color:#1b2118;letter-spacing:.12em;font-size:14px">${opt.rolled === i || opt.crit === i ? "" : dc && dc !== "--" ? "DC" : ""}</span><span class="dc" data-seg="${dc}" data-kind="${/[A-Z]/.test(dc) ? "fourteen" : "seven"}"></span></div>
+      </div>
+      <div class="glass key${opt.key === i || opt.rolled === i || opt.crit === i ? "" : " off"}">${opt.gm ? "ASK" : opt.none ? "—" : "ROLL"}</div>
+    </div>`).join("")}</div>`;
+  host.append(row);
+}
+// Bar graphs.
+for (const g of document.querySelectorAll(".bargraph")) g.innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < Number(g.dataset.bars) ? "on" : ""}"></i>`).join("");
+
+// The two decks, to scale. Faceplate 196 tall from y 104; cheeks 24; shoulders 285; banks 304; spine 438.
+function deck(id, gm) {
+  const d = document.getElementById(id);
+  const Y = 104, H = 196, x = [0, 24, 309, 613, 1051, 1355, 1640];
+  const blocks = [
+    [x[0], 24, "black", ""], [x[1], 285, "silver", gm ? "Objectives | Watcher" : "Objectives | Dossier"], [x[2], 304, "black", "Skills A–M"],
+    [x[3], 438, "silver", ""], [x[4], 304, "black", "Skills N–T"], [x[5], 285, "silver", gm ? "Log" : "Lore · Action · Downtime"], [x[6], 24, "black", ""]
+  ];
+  let html = blocks.map(([l, w, k, t]) => `<div class="blk ${k}" style="left:${l}px;top:${Y}px;width:${w}px;height:${H}px">${t}</div>`).join("");
+  html += `<div class="orb" style="left:${613 + 219 - 114}px;top:${Y - 96}px;width:228px;height:228px"></div>`;
+  html += `<div class="blk silver" style="left:${613 + 6}px;top:${Y + 120}px;width:58px;height:24px;font-size:14px">Init</div><div class="blk silver" style="left:${613 + 374}px;top:${Y + 120}px;width:58px;height:24px;font-size:14px">Turn</div>`;
+  if (!gm) html += `<div class="blk" style="left:${613 + 70}px;top:${Y + 166}px;width:62px;height:22px;background:linear-gradient(#ffb14a,#e8600f);color:#1a0e05;font-weight:700;font-size:14px;border-radius:6px">Sheet</div><div class="blk" style="left:${613 + 306}px;top:${Y + 166}px;width:62px;height:22px;background:linear-gradient(#ffb14a,#e8600f);color:#1a0e05;font-weight:700;font-size:14px;border-radius:6px">Party</div>`;
+  // new: macros 2 x 5, left
+  html += `<div class="macro new" style="left:36px;top:${Y - 76}px">${Array.from({ length: 10 }, (_, i) => `<i>${(i + 1) % 10}</i>`).join("")}</div>`;
+  // new: the saves strip on the left bank
+  html += `<div class="bezel new" style="position:absolute;left:${x[2] + 6}px;top:${Y - 70}px;width:292px;height:66px;padding:7px;display:flex;gap:6px">${["PER", "FORT", "REF", "WILL"].map((n, i) => `<div class="lcd" style="flex:1;flex-direction:column;align-items:stretch;gap:2px;padding:4px 6px"><span data-seg="${n}" data-kind="fourteen" style="height:12px;display:block"></span><span data-seg="${gm ? "ASK" : ["+7", "+5", "+8", "+4"][i]}" data-kind="${gm ? "fourteen" : "seven"}" style="height:26px;display:flex;justify-content:flex-end"></span></div>`).join("")}</div>`;
+  // new: the comms strip on the right
+  html += `<div class="bezel new" style="position:absolute;left:${x[4] + 4}px;top:${Y - 70}px;width:${gm ? 300 : 584}px;height:66px;padding:8px 10px;display:flex;align-items:center;gap:10px">
+    <span class="illum" style="font-size:14px">Comms</span><div class="lcd" style="flex:1;height:40px"><span class="txt" style="font-size:15px">${gm ? "Queue: 2 to answer" : "A character: “Meet me by the ferry…”"}</span></div>
+    <div class="glass" style="padding:6px 8px;height:34px"><span data-seg="02" style="height:20px;display:block"></span></div></div>`;
+  if (gm) html += `<div class="bezel new" style="position:absolute;left:${x[4] + 312}px;top:${Y - 70}px;width:272px;height:66px;padding:8px 10px;display:flex;flex-direction:column;gap:5px">
+    <div style="display:flex;gap:8px;align-items:center"><span class="legend" style="width:84px;font-size:14px">Bells</span><div class="bargraph" data-bars="3" style="flex:1;height:12px"></div></div>
+    <div style="display:flex;gap:8px;align-items:center"><span class="legend" style="width:84px;font-size:14px">Rolls in</span><div class="lcd" style="height:20px;flex:1;padding:2px 6px"><span data-seg="3/6" style="height:14px;display:block"></span></div><i class="lamp on"></i></div></div>`;
+  d.innerHTML = html;
+  for (const g of d.querySelectorAll(".bargraph")) g.innerHTML = Array.from({ length: 10 }, (_, i) => `<i class="${i < Number(g.dataset.bars) ? "on" : ""}"></i>`).join("");
+}
+deck("deck-player", false);
+deck("deck-gm", true);
+segFill();
+</script>
+</body>
+</html>

@@ -8,7 +8,7 @@ import assert from "node:assert/strict";
 import {
   DECK_REFERENCE,
   MAX_LAMPS,
-  SKILL_SLOTS_PER_SIDE,
+  BANK_COLUMNS,
   arcPath,
   arcPathUnder,
   askTheTable,
@@ -132,15 +132,17 @@ function sf2eGroups({ lores = [] } = {}) {
   ];
 }
 
-test("splitChecks puts A–M on the left bank and N–T on the right, nine and nine", () => {
+test("splitChecks groups the skills by attribute (Ingram, 2026-11-30): Strength and Dexterity, then Intelligence left; Wisdom, then Charisma right", () => {
   const { left, right } = splitChecks(sf2eGroups());
-  assert.deepEqual(left.skills.map((s) => s.label), SKILL_LABELS.slice(0, 9));
-  assert.deepEqual(right.skills.map((s) => s.label), SKILL_LABELS.slice(9));
-  assert.equal(left.skills.length, SKILL_SLOTS_PER_SIDE);
-  assert.equal(right.skills.length, SKILL_SLOTS_PER_SIDE);
+  const labels = (column) => column.keys.map((s) => s.label);
+  assert.deepEqual(left.columns.map((c) => c.attributes), [["str", "dex"], ["int"]]);
+  assert.deepEqual(left.columns.map(labels), [["Athletics", "Acrobatics", "Piloting", "Stealth", "Thievery"], ["Arcana", "Computers", "Crafting", "Occultism", "Society"]]);
+  assert.deepEqual(right.columns.map(labels), [["Medicine", "Nature", "Religion", "Survival"], ["Deception", "Diplomacy", "Intimidation", "Performance"]]);
+  assert.deepEqual(left.skills.map((s) => s.label), left.columns.flatMap(labels), "skills is the bank's keys in reading order");
+  assert.deepEqual(BANK_COLUMNS.left, [["str", "dex"], ["int"]]);
 });
 
-test("every key carries the attribute its skill adds, and keeps its alphabetical place: colour groups, the order does not (D063)", () => {
+test("every key carries the attribute its skill adds, which places it and tints it (D063, 2026-11-30)", () => {
   const { left, right } = splitChecks(sf2eGroups());
   const keys = [...left.skills, ...right.skills];
   assert.ok(keys.every(Boolean), "eighteen skills fill both banks: no blank key");
@@ -164,13 +166,21 @@ test("splitChecks never gives a lore its own key — lores are unbounded, so the
   assert.ok([...left.skills, ...right.skills].every((s) => !s || !s.lore), "a lore leaked onto a key bank");
 });
 
-test("splitChecks pads a creature with fewer skills out to fixed banks, so the panel never changes shape per token", () => {
-  const sparse = [{ id: "skills", entries: SKILL_LABELS.slice(0, 5).map((l) => entry(l)) }];
+test("a creature with fewer skills gets shorter columns and never a blank key; an empty column is dropped, a homebrew skill is kept", () => {
+  // Her rules of 2026-10-05, kept on 2026-11-30: "avoid gaps or empty spaces", "no point physically grouping buttons
+  // thus causing some buttons to be blank". The deck spreads a column's keys to fill it (bi-components.css).
+  const sparse = [{ id: "skills", entries: ["Acrobatics", "Athletics", "Deception", "Medicine", "Arcana"].map((l) => entry(l)) }];
   const { left, right } = splitChecks(sparse);
-  assert.equal(left.skills.length, SKILL_SLOTS_PER_SIDE);
-  assert.equal(right.skills.length, SKILL_SLOTS_PER_SIDE);
-  assert.equal(left.skills.filter(Boolean).length + right.skills.filter(Boolean).length, 5);
+  assert.ok([...left.skills, ...right.skills].every(Boolean), "no blank key");
+  assert.deepEqual(left.columns.map((c) => c.keys.map((k) => k.label)), [["Athletics", "Acrobatics"], ["Arcana"]]);
+  assert.deepEqual(right.columns.map((c) => c.keys.map((k) => k.label)), [["Medicine"], ["Deception"]]);
+  const noInt = splitChecks([{ id: "skills", entries: [entry("Athletics"), entry("Medicine")] }]);
+  assert.deepEqual(noInt.left.columns.map((c) => c.attributes), [["str", "dex"]], "a column with nothing in it is dropped, not left empty");
+  const homebrew = splitChecks([{ id: "skills", entries: [entry("Medicine"), entry("Diplomacy"), { slug: "hacking-the-vast", label: "Hacking the Vast", lore: false }] }]);
+  assert.deepEqual(homebrew.right.columns.at(-1).keys.map((k) => k.label), ["Diplomacy", "Hacking the Vast"], "a skill no column names joins the right bank's last");
   assert.deepEqual(left.defences, [null, null], "a missing defence is an empty slot, not a shifted one");
+  const none = splitChecks([]);
+  assert.deepEqual([none.left.columns, none.right.columns], [[], []], "nothing to read: no columns, and the deck says so");
 });
 
 test("a skill sf2e gives no fixed attribute still gets its key, untinted", () => {

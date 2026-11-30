@@ -26,11 +26,10 @@ test("the flank columns end above the spine's bottom screws, and fit their keys 
   const top = px(flank, "top");
   const bottom = px(flank, "bottom");
   assert.ok(PLATE - bottom < SCREW_TOP, `the column ends at ${PLATE - bottom}, above the screws at ${SCREW_TOP}`);
-  const key = px(rule(".bi-deck-round"), "height");
-  const gap = px(rule(".bi-deck-defence"), "gap");
-  const name = px(rule(".bi-deck-round__label"), "font-size");
+  // Two save windows (2026-11-30, in the round keys' places; each the height a key and its name took) and the pill.
+  const win = px(rule(".bi-deck-save"), "height");
   const cap = px(rule(".bi-deck-flank__key .bi-deck-pill__cap"), "height");
-  const spare = PLATE - top - bottom - (2 * (key + gap + name) + cap);
+  const spare = PLATE - top - bottom - (2 * win + cap);
   assert.ok(spare >= 12, `at least 12px left to space the column (${spare}px)`);
   assert.match(rule(".bi-deck-flank__key .bi-deck-pill__label"), /position:\s*absolute;\s*inset:\s*0;/, "the key's name is on its cap");
   // A grid put "Init" and its <b>+0</b> on two lines (shipped in ae0b4945, found and mended the same day): one row.

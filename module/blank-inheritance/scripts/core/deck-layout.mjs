@@ -218,44 +218,52 @@ export function lampPositions(lit, total, { centreX, y, pitch }) {
   return row.map((on, i) => ({ cx: round(start + i * pitch), cy: y, lit: on }));
 }
 
-/** The fixed number of skill keys on each inner module — three rows of three. */
-export const SKILL_SLOTS_PER_SIDE = 9;
+/**
+ * Which attributes each key bank holds, and how they fall into its two columns (Ingram, 2026-11-30, with her October
+ * words in front of her: "Organise by associated attribute and make them more like casino buttons", Casio watch keys
+ * she confirmed). Strength and Dexterity, then Intelligence on the left bank; Wisdom, then Charisma on the right:
+ * five and five, four and four for SF2E's eighteen skills. No skill adds Constitution.
+ */
+export const BANK_COLUMNS = Object.freeze({
+  left: Object.freeze([Object.freeze(["str", "dex"]), Object.freeze(["int"])]),
+  right: Object.freeze([Object.freeze(["wis"]), Object.freeze(["cha"])])
+});
 
 /**
- * Cut a character's checks onto the deck's two symmetric key banks.
+ * Cut a character's checks onto the deck's two key banks, grouped by the attribute each skill adds.
  *
- * Input is foundry/sheet-data.mjs#sheetSkillGroups's output (checkGroupsFor's
- * own grouping, enriched with the real modifier), which already sorts the
- * eighteen fixed skills by label — so an even split lands A–M on the left and
- * N–T on the right, a boundary a player learns once. Defences flank the
- * central instrument, Perception and Fortitude on the left, Reflex and Will on
- * the right. Lores are unbounded, so they never get keys at all: they go to a
- * rotary selector (see selectorState).
+ * Input is foundry/sheet-data.mjs#sheetSkillGroups's output (checkGroupsFor's own grouping, enriched with the real
+ * modifier). Each bank is two columns (BANK_COLUMNS), each column its attributes' skills in order and, within one
+ * attribute, by name. Defences flank the central instrument, Perception and Fortitude on the left, Reflex and Will on
+ * the right. Lores are unbounded, so they never get keys at all: they go to a rotary selector (see selectorState).
  *
- * Every key carries the attribute its skill adds (core/skills.mjs#
- * SKILL_ATTRIBUTES), which tints it (D063). The keys are NOT regrouped by it:
- * Ingram, 2026-10-05, "No need to physically group them ... there is no point
- * physically grouping buttons thus causing some buttons to be blank". The
- * colour does the grouping and the alphabet does the finding.
- *
- * Each bank is padded to exactly SKILL_SLOTS_PER_SIDE with nulls, so a
- * creature with fewer skills renders blank caps in the same places rather
- * than a bank that changes shape per token.
+ * Every key carries the attribute its skill adds (core/skills.mjs#SKILL_ATTRIBUTES), which tints it (D063). Her
+ * October rules still hold (2026-10-05: "avoid gaps or empty spaces", "no point physically grouping buttons thus
+ * causing some buttons to be blank", "no need to have a colour legend"): there are NO blank keys (a creature with fewer
+ * skills has shorter columns, whose keys the deck spreads to fill them, test/tier3-deck-keys-contract.test.mjs), no
+ * column headings, and a column with nothing in it is dropped rather than left empty. A skill whose attribute no
+ * column names (a homebrew one) joins the right bank's last column, so nothing is ever lost. `skills` is the bank's
+ * keys in reading order, for whatever only needs the list.
  */
 export function splitChecks(groups = []) {
   const skills = groups.find((g) => g.id === "skills")?.entries ?? [];
   const defences = groups.find((g) => g.id === "defences")?.entries ?? [];
   const fixed = skills.filter((entry) => !entry.lore).map((entry) => ({ ...entry, attribute: SKILL_ATTRIBUTES[entry.slug] ?? null }));
   const lores = skills.filter((entry) => entry.lore);
-  const half = Math.ceil(fixed.length / 2);
-  const pad = (list) => {
-    const trimmed = list.slice(0, SKILL_SLOTS_PER_SIDE);
-    return [...trimmed, ...Array(SKILL_SLOTS_PER_SIDE - trimmed.length).fill(null)];
+  const byName = (a, b) => String(a.label ?? "").localeCompare(String(b.label ?? ""));
+  const column = (attributes) => ({ attributes: [...attributes], keys: attributes.flatMap((attribute) => fixed.filter((e) => e.attribute === attribute).sort(byName)) });
+  const placed = new Set(Object.values(BANK_COLUMNS).flat(2));
+  const stray = fixed.filter((e) => !placed.has(e.attribute)).sort(byName);
+  const bank = (side) => {
+    const columns = BANK_COLUMNS[side].map(column);
+    if (side === "right" && stray.length) columns[columns.length - 1].keys.push(...stray);
+    const kept = columns.filter((c) => c.keys.length > 0);
+    return { columns: kept, skills: kept.flatMap((c) => c.keys) };
   };
   const defence = (slug) => defences.find((d) => d.slug === slug) ?? null;
   return {
-    left: { skills: pad(fixed.slice(0, half)), defences: [defence("perception"), defence("fortitude")] },
-    right: { skills: pad(fixed.slice(half)), defences: [defence("reflex"), defence("will")] },
+    left: { ...bank("left"), defences: [defence("perception"), defence("fortitude")] },
+    right: { ...bank("right"), defences: [defence("reflex"), defence("will")] },
     lores
   };
 }
