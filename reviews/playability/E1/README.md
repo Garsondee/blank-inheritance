@@ -122,3 +122,26 @@ in a room, and what a person's profile already says.
    with whose DC it really is said after; a person with no gallery entry (Mr. Seki) is a Knows, not a Person; Aid is
    said inside the check it helps; a room's Investigate takes only a check rolled in secret; and every check gives
    all four results, so the count game's Bells are written as its four degrees.
+
+## Mended at the edition: batch two (the Plot Agent, 30 November)
+
+What went in differently from the files (D196), for the next batch:
+
+1. **"Tell the player she has a fitter's eye, and let them choose again"** (`S6-kit-issue.md`). Kept, and the
+   scene's own rule after it: a recruit who bluffs anyway gets nothing until they come back and answer straight.
+   Otherwise the landing *bluffed* could never be reached.
+2. **Daylight did not say what happens past 0** (`S8-the-errand.md`). With 6 Daylight, the tram up, Shigure-an (2,
+   and it can never be missed) and the walk back after the three (2), only one or two other stops fit, so a table
+   that wants all five overruns. Entered: at 0 it is time to go, and they run for it; a stop made after it makes them
+   late, with no roll. The GM's bracket says plainly that the sums leave room for one or two stops besides the tea
+   house.
+3. **The machine shop's two actions in the drain were paid only at Second Period** (`S7-second-period.md`). A payoff
+   has to be written where it is used: Fight · The nest's own lever now says *two, for whoever brought Brack's dead
+   panel back with a critical success*.
+4. **The library was rollless in the scene's bracket** (`S7`). The bracket now points to Check · The library, so the
+   two do not disagree.
+5. **A Strike is not a skill** (`S7`, the plank whale; `S8`, the bout). The card reads a Check's skill and DC, so the
+   ranged Strike against AC 15 and the bout to the first touch are written as Knows, with their four results, and
+   the bout's skill actions (Feint, Tumble Through, Perform, Make an Impression) as Checks against her own DCs.
+6. **The Errand's clock is GM Core's Victory points piece** (`Victory points · Daylight. 6 Daylight points`), which
+   the card counts; First Period's count game, entered in batch one as a Check, could be moved to the same piece.

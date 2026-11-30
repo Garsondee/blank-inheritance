@@ -6133,6 +6133,8 @@ anybody, by paying a still's way on the island.)
 (Ways it can go, and what to do.
 - **A recruit bluffs her twice.** She says nothing the second time either, and the kit stays on her bench until
   they come back and answer straight. It is there in the morning.
+- **A recruit whispers the answer to another.** She hears it. It is a bluff for the one who used it, and an honest
+  answer for the one who whispered it, whom she signs for.
 - **A recruit argues with Vetch.** If they are right, he is not on the merits, and writes the name in his book all
   the same, for the manner of it. If the fitter has already said the buckle is to pattern, he does not write it.
 - **A recruit asks Nobu improperly,** by rank, or by a threat. He is sorry, and the shelf is empty. Asked properly
@@ -6161,14 +6163,59 @@ recruit who knows their kit can show it at her bench.
 
 **To run it.** About twenty minutes.
 
-- **Levers.** Ask Nobu properly for something extra. Answer the fitter straight, or bluff. Answer Vetch back, or
-  stand and take it.
+- **Levers.** Ask Nobu properly for something extra. Answer the fitter straight, or bluff, or show her they know
+  their kit. Answer Vetch back, or stand and take it. See through the docket.
 - **Landings.** One for each player. *Straight,* or *bluffed:* her regard for each of them starts here, and in
-  Chapter Three her second answer to a refit depends on it. *What Nobu found them:* write it down. It was on no
-  slip, and before the Book is out a police sergeant will be asking how things leave these stores without one.
-  *Any name in Vetch's book,* and *a refused docket,* if there was one: both are read at the Hearing.
+  Chapter Three her second answer to a refit depends on it. *Straight, and knew it,* for whoever showed her they
+  knew their kit: at the refit her second answer to them is a step better again. A recruit who was whispered an
+  answer is *bluffed*, and the one who whispered it is *straight*. *What Nobu found them:* write it down. It was
+  on no slip, and before the Book is out a police sergeant will be asking how things leave these stores without
+  one. *Any name in Vetch's book,* and *a refused docket,* if there was one: both are read at the Hearing.
 - **Kept back.** Why the fitter looks twice at them: at Kit Issue she keeps it to a fitter's interest, as she has
   kept her watch on the island for thirty-six years (S-evangeline).
+
+**The mechanics.** A queue, and three tests of character · level 1 · six players
+
+- **Check · Knowing their kit.** Crafting, standard (15), or the Lore of their trade, easy (13) · whoever answers
+  the fitter's question about a thing they know · in the open. It is Recall Knowledge (Player Core pg. 196). An
+  honest answer needs no roll, as the scene says: this is for a recruit who would show her they know it.
+  - **Critical success.** She signs, tells them two true things, and remembers the name: *straight, and knew it*.
+  - **Success.** The signature and the one true thing, and she says *correct*, which is the most she says.
+  - **Failure.** An honest answer that was wrong, so it counts as straight: the signature and the one true thing.
+    Wrong is not a bluff.
+  - **Critical failure.** As a failure, and the true thing she tells them is the correction.
+- **Knows · A bluff at her bench.** It is not rolled. A bluff is Lie, against her Perception DC, 35 (her
+  statblock: +25), which no recruit can reach. Tell the player once, plainly, that she has a fitter's eye. A
+  recruit who bluffs anyway gets nothing until they come back and answer straight, as the scene says.
+- **Check · Asking Nobu.** Diplomacy, standard (15) · a player who would rather roll than ask him properly · in
+  the open. It is Request (Player Core pg. 199). Asked properly, it needs no roll, and a Night-Ward Orderly or a
+  Tug-Yard Hand knows how.
+  - **Critical success.** As a success, and he asks what else they will need this week, and is right.
+  - **Success.** The something extra, off the books.
+  - **Failure.** The shelf is empty today, and not tomorrow.
+  - **Critical failure.** The improper ask: he is sorry, and the shelf is empty.
+- **Check · Vetch's inspection.** Will or Society, standard (15) · whoever he finds fault with · in the open. Will
+  is patience: standing and taking it, eyes front (GM Core pg. 15). Society is nerve: Recall Knowledge of the
+  dress regulations, to say that it is to pattern, and which pattern (Player Core pg. 206).
+  - **Critical success.** By patience, as a success. By nerve, they say it so politely that he does not write the
+    name.
+  - **Success.** By patience, he moves on and writes nothing. By nerve, he cannot fault it on the merits, and
+    writes the name anyway, for the manner, unless the fitter has already signed it.
+  - **Failure.** By patience, their face says what they think, and it goes in his book. By nerve, they cannot say
+    which pattern, and he writes the name.
+  - **Critical failure.** As a failure, and he reads the fault out to the queue.
+- **Check · The docket.** Crafting or Society, easy (13) · whoever reads the docket · in the open. It is Recall
+  Knowledge of what every shop and every second-year knows.
+  - **Critical success.** As a success, and that the trick is old enough that somebody in the city will know what
+    to do with it.
+  - **Success.** A compound levelling bubble is the bubble in a spirit level, and every new section is sent for
+    one.
+  - **Failure.** An odd part, and they go.
+  - **Critical failure.** As a failure.
+- **Pays.** Their issue kit, Nobu's something extra, and one true thing about their kit. A hero point may also be
+  offered for something in the scene (the page for the players, Hero points): of everything left on the docket,
+  one piece that is exactly what that recruit would have chosen, still second-hand and commercial grade (Rule ·
+  Promotion), and priced as the docket's.
 
 ### Scene 7 · Second Period
 
@@ -6183,24 +6230,30 @@ the last target on the butts is a plank whale, shot to rags by a hundred and twe
 Every tool on the island carries two marks: the fitter's plate, and a small C.W. If anyone asks, Brack says:
 Croglang Works. Lowest tender. Never failed me once, which is the annoying part.
 
+(The tries. In natural history the master has them hold a giant centipede's jar to the hard lamp, or tap the glass
+where it is warm. In the machine shop Brack puts a dead panel on the bench and asks them to bring it back. On the
+range each recruit has three shots at the plank whale. Whatever the roll, the room's answer is theirs: choosing
+the room is what pays off in the drain. The roll decides what else they carry down tonight.)
+
 (Croglang is Baldwin. The island that swears by clean steel, and curses his name every time a weld fails, buys its
 steel from him. Nobody at the table can know that yet. Four of your players will feel something walk over their
 grave, because Croglang was the name of a castle in a campaign they played years ago.)
 
-(If somebody goes to the library about that name, and one of the four old players will, this is what is there. All
-of it is public, and all of it is respectable. Croglang was a hold on Kortos, and the seat of the Baldwins until
-their house was dissolved. Croglang Works says so itself, in a brochure that is in the island's own tender file.
-Its founder came east sixty years ago: the son of ironworkers at that hold, ruined when their master was. He took
-the name, the brochure says, so that he would never forget what a lying stamp costs. The firm is in its third
-generation now: grandfather, father and son, each a Mr. W. Croglang. It has never failed an inspection. The Deputy
-Director knows all of this, and finds it reassuring: the one supplier with a family reason never to cheat. A
-recruit who runs to him with the name is thanked, and shown the file. The brochure, and the three generations, are
-the best kind of wall, because every question has an answer, and every answer is true as far as it goes. What a
-sharp table can hold on to is small. Nobody they ask has ever seen two of the three Mr. Croglangs in the same
-room.)
+(If somebody goes to the library about that name, and one of the four old players will, this is what is there,
+found with Check · The library. All of it is public, and all of it is respectable. Croglang was a hold on Kortos,
+and the seat of the Baldwins until their house was dissolved. Croglang Works says so itself, in a brochure that is
+in the island's own tender file. Its founder came east sixty years ago: the son of ironworkers at that hold,
+ruined when their master was. He took the name, the brochure says, so that he would never forget what a lying
+stamp costs. The firm is in its third generation now: grandfather, father and son, each a Mr. W. Croglang. It has
+never failed an inspection. The Deputy Director knows all of this, and finds it reassuring: the one supplier with
+a family reason never to cheat. A recruit who runs to him with the name is thanked, and shown the file. The
+brochure, and the three generations, are the best kind of wall, because every question has an answer, and every
+answer is true as far as it goes. What a sharp table can hold on to is small. Nobody they ask has ever seen two of
+the three Mr. Croglangs in the same room.)
 
 (Ways it can go, and what to do.
-- **Two or three choose the same room.** They share what it teaches, and tonight each of them can use it.
+- **Two or three choose the same room.** They share what it teaches, and tonight each of them can use it. The one
+  best at the try leads it, and the others Follow the Expert, and each still learns the room's answer.
 - **Nobody chooses one of the rooms.** Then nobody has that room's answer in the drain, and the drain still has a
   way through without it: slower, wetter, and louder.
 - **A recruit skips Second Period** to go somewhere else on the island. Vetch writes the name in his book, and they
@@ -6223,16 +6276,71 @@ teacher who notices.
 
 **To run it.** About twenty minutes.
 
-- **Levers.** Choose a room. In each there is one thing to try with their hands.
+- **Levers.** Choose a room, and try its thing with their hands: the jar in natural history, the dead panel in the
+  machine shop, three shots at the plank whale on the range. Ask about the C.W. mark. Go to the library about the
+  name.
 - **Landings.** *Who took which room.* Each pays off tonight. Natural history knows what a centipede runs from.
-  The machine shop can read an old control panel. The range knows what a shot does in a brick pipe.
+  The machine shop can read an old control panel. The range knows what a shot does in a brick pipe. *What each try
+  won,* read in the drain: the hard lens, or +1 against the venom; the old panel opened in two actions; a name
+  chalked on the butts.
 - **Kept back.** Who Croglang is: not here; the table learns it on Founding Day, in Book Two (S-croglang).
+
+**The mechanics.** Three rooms, and a try in each · level 1 · six players
+
+- **Check · The jar.** Nature, standard (15) · whoever is in natural history · in the open. It is Recall Knowledge
+  of an animal (Player Core pg. 202; GM Core pg. 54). Whatever the roll, they know what a centipede runs from
+  (Knows · Natural history, in the drain).
+  - **Critical success.** As a success, and its venom: a bite poisons, and a strong constitution shrugs it off. In
+    the drain, that recruit's first Fortitude save against the venom has a +1 circumstance bonus.
+  - **Success.** They come at warmth and run from a hard light, and the master hands over the spare hard lens
+    unasked.
+  - **Failure.** The room's answer all the same, from the master, and no lens unless they ask for it.
+  - **Critical failure.** The lid comes off. Nobody is bitten, the class spends the period finding it, and the
+    master remembers whose jar it was.
+- **Check · The dead panel.** Crafting, standard (15) · whoever is in the machine shop · in the open. It is
+  Repair, as a lesson and not a real repair (Player Core pg. 196). Whatever the roll, they can read an old panel
+  (Knows · The machine shop, in the drain).
+  - **Critical success.** As a success, and they read panels fast: in the drain, the old panel's sluice takes them
+    two actions, not three (Fight · The nest).
+  - **Success.** It lights, and Brack says *Bring it back* to them, which is her approval.
+  - **Failure.** It does not light, and Brack shows them why, slowly. They can still read a panel, and she
+    remembers them as slow.
+  - **Critical failure.** It sparks. Brack sighs, and tells the class what nineteen burst guns sounded like.
+- **Knows · The plank whale.** Each recruit on the range has three shots: a ranged Strike against AC 15, a target
+  with no statblock set at the level's standard DC (GM Core pg. 15). Whatever the roll, they know what a shot does
+  in a brick pipe (Knows · The range, in the drain).
+  - **Critical success.** As a success, and the whale's eye, which nobody has hit in years: the range officer
+    chalks their name on the butts.
+  - **Success.** A hit, and the range officer shows them what a shot does in a brick pipe: it comes back.
+  - **Failure.** A miss, and the lesson in the pipe all the same, aimed at them: they learn it the hard way, with
+    no harm.
+  - **Critical failure.** A wild shot goes into the brick pipe and comes back past their ear. They know what a
+    shot does in a brick pipe better than anybody.
+- **Check · The library.** Society, standard (15) · whoever goes to the library about Croglang · in the open. It
+  is a search of the island's tender file, or Decipher Writing on it (Player Core pg. 206).
+  - **Critical success.** As a success, and the one small thing a sharp table can hold: nobody they ask has ever
+    seen two of the three Mr. Croglangs in the same room.
+  - **Success.** The brochure, and everything public and true: the hold, the ruined ironworkers' son, three
+    generations of Mr. W. Croglang, and never a failed inspection.
+  - **Failure.** The tender file is out, and back tomorrow.
+  - **Critical failure.** As a failure.
+- **Pays.** The screwdriver for each of Brack's class, the hard lens and the spent cases. A hero point may also be
+  offered for something in the scene (the page for the players, Hero points): the teacher keeps them after, and
+  gives them the room's thing to take away: the lens, a spare fuse, or three spent cases. Brack's spare fuse, held
+  up beside the drain's panel, shows that its fuses are no pattern she issues.
 
 ### Scene 8 · The Errand
 
 This is the biggest scene of the day, and it is a walk. They go up through Kurose with a docket for something that
 does not exist, and the walk is your players' first real look at the part of the city the whole campaign turns on.
 It has five stops, and they choose how long to spend at each. They must be back at the stores hatch by seven.
+
+(The clock. The afternoon is counted in Daylight, six of it when they leave the stores, and the players can see
+it. Each stop costs 1, and Shigure-an costs 2, because nobody leaves Manako's table quickly. The tram up costs 1,
+and the tram back would cost 1, but the three rings while they sit at Shigure-an, and on a three the trams stop at
+dusk, so the way back after it is on foot, for 2. That leaves room for one or two stops besides the tea house, so
+where they spend the afternoon is a real choice. When the Daylight is gone, it is time to go, and they run for
+it.)
 
 **Bell Street.** A short street of shops selling ear plugs, charms, and insurance against the count. At the foot
 of a tram pole there is a jar of flowers, four days old. Nobody near it looks at it.
@@ -6345,7 +6453,7 @@ name down will have earned the first half of the truth.)
   man at Shigure-an has helped lost recruits with that docket for years. Or a shower comes over the Slope, and the
   nearest awning is his, and he asks them in.
 - **They split up across the stops.** Each stop is played for whoever is there, and the clock is the same for all
-  of them: whoever is not back by seven is late.
+  of them: whoever is not back by seven is late. Each keeps their own Daylight from the moment they part.
 - **They rub out the violet mark, or report it.** Dame Ottoline takes the name of whoever rubs it out, as she is
   paid to. Reported to the island or the police, it is filed as vandalism: nobody has a drawer for Cicada's marks
   yet, and the mark is back by morning.
@@ -6386,19 +6494,105 @@ her.
 
 **To run it.** An hour, or a whole evening if they like the walk.
 
-- **Levers.** At each stop, how long to stay. What to say to a frightened crowd. How to come at the wall. Whether
-  to take a telephone number.
+- **Levers.** Where to spend the afternoon's Daylight, and how long to stay at each stop. What to say to a
+  frightened crowd. Ask along Bell Street. How to come at the wall: talk, a salute, a bout to the first touch, a
+  feint, the tram pole, tram-stop law, or a joke. Whether to take a telephone number. When to run for it.
 - **Landings.** *The Bell Office:* **calmed**, **frightened**, or **walked on**. Calmed, Miss Tanuma is friendly
   from today, and the Slope with her, and her back room opens in Chapter Two with no favour owed. *The tram stop:*
   **a friend** (by talk, or by a fair bout, won or lost), **rank pulled**, or **bad blood** (she was shamed in
   front of the people who pay her). It is read tonight in the drain, on the third day, at the fish market and in
   Bell Street, and it is the Day Board's first standing. *The tea house:* **who has his number**, and **who asked
   about the shrine** and was given a name. *The clock:* **back by seven**, or **late**. Whoever planned the route
-  on Ota's wall map at First Period has the time of one more stop, and a false lead there costs one. Late, Vetch
-  has them on a charge before their boots are unlaced.
+  on Ota's wall map at First Period has 1 Daylight more, and a false lead there costs 1. Late, Vetch has them on a
+  charge before their boots are unlaced.
 - **Kept back.** Whose flowers those are: nobody tells them, and a sharp table joins the Thursdays up later
   (S-manako). The knight's life: she cannot be killed or crippled here, because she is the freelances' face for
   the whole Book.
+
+**The mechanics.** A walk of five stops, against the clock · level 1 · six players
+
+- **Victory points · Daylight.** 6 Daylight points, counted down from the stores (GM Core pg. 206). It ends when
+  they are back at the stores hatch, or when the Daylight is gone and they run for it.
+  - **Each stop.** 1 Daylight, and Shigure-an 2.
+  - **The tram.** 1 up. 1 back, until the three rings at Shigure-an; after it the trams stop at dusk, and the way
+    back is on foot, for 2.
+  - **The wall map.** Whoever planned the route at First Period gets 1 Daylight back; a false lead there costs 1.
+  - **The last tram.** Tramway Lore, or a Tram Family recruit, knows the last tram before a three's dusk: once,
+    with no roll, the way back costs 1, not 2.
+  - **Split up.** Each keeps their own Daylight from the moment they part.
+  - **At 0.** It is time to go: Check · The run back. A stop made after it makes them late, with no roll.
+- **Check · The run back.** Athletics, standard (15) · each recruit not yet back when the Daylight is gone · in
+  the open. It is a Hustle across the Slope (Player Core pg. 193). A recruit who is already fast can Aid a slower
+  one: the helper rolls Athletics against 15 first, for +1 on a success, or +2 on a critical success (Player Core
+  pg. 408).
+  - **Critical success.** As a success, with breath to spare.
+  - **Success.** Back by seven.
+  - **Failure.** Late: Vetch has them on a charge before their boots are unlaced.
+  - **Critical failure.** As a failure.
+- **Check · The Bell Office's crowd.** Diplomacy or Society, standard (15) · a player who would rather roll than
+  say what their recruit says · in the open. Anything that would calm a real crowd works with no roll, as the
+  scene says. Intimidation sends the crowd home too, frightened. Miss Tanuma remembers who said what, either way.
+  - **Critical success.** As a success, and the crowd go home saying the Directorate's words to each other.
+  - **Success.** **Calmed.**
+  - **Failure.** Uneasy, and going home: for the landing, **walked on**.
+  - **Critical failure.** **Frightened**, read again on the Slope.
+- **Check · Bell Street's gossip.** Diplomacy, easy (13) · whoever asks along the shops · in the open. It is
+  Gather Information (Player Core pg. 199). A Temple-Hill Child knows the Thursdays with no roll.
+  - **Critical success.** As a success, and that the flowers at the tram pole are fresh every Thursday. Not why.
+  - **Success.** Most of the bells were cast in this street, and a woman died here last spring.
+  - **Failure.** Shops, and charms, and insurance against the count.
+  - **Critical failure.** As a failure.
+- **Knows · Tram-stop law: the bout.** If a blade comes out, it is a bout in encounter mode, on the stage or a
+  small grid, ended by the first Strike that hits; no damage is rolled. Dame Ottoline fights fair, and better than
+  any recruit: AC 18, or 20 with her shield raised. What wins her, whatever the score, is a salute, a fair bout
+  and a handshake after, and losing well wins her too. What loses her is the uniform used as a weapon: a
+  Demoralize or a Coerce here is that weapon, and **bad blood** however it rolls. She cannot be killed or crippled
+  here.
+- **Check · Talking it down.** Diplomacy, DC 16 · whoever speaks to her before steel is drawn · in the open. It is
+  Make an Impression, against her Will DC (Player Core pg. 199). One sentence from a Hiring-Hall Runner, or from
+  whoever was kind to her at the ferry's rail, needs no roll.
+  - **Critical success.** As a success, and she salutes them first.
+  - **Success.** No blade, and **a friend**.
+  - **Failure.** The blade comes out, and the bout is on, fairly.
+  - **Critical failure.** As a failure.
+- **Check · A feint.** Deception, DC 18 · a recruit in the bout · in the open. It is Feint, against her Perception
+  DC (Player Core pg. 198).
+  - **Critical success.** She is off-guard against their Strikes until the end of their next turn.
+  - **Success.** She is off-guard against their next Strike.
+  - **Failure.** Nothing changes.
+  - **Critical failure.** They are off-guard to her next Strike.
+- **Check · By the tram pole.** Acrobatics, DC 16 · a recruit in the bout · in the open. It is Tumble Through,
+  against her Reflex DC, past the sword too long for the pavement (Player Core pg. 192).
+  - **Critical success.** As a success.
+  - **Success.** They are behind her, and the steward calls it a touch on the shoulder.
+  - **Failure.** She blocks the way.
+  - **Critical failure.** As a failure, and they fall prone at the foot of the pole.
+- **Check · Tram-stop law.** Society, standard (15) · a recruit who calls a point of the custom she has broken, a
+  boot over the kerb · in the open. A Constable's Child needs no roll.
+  - **Critical success.** As a success, and the steward rings his bell for them.
+  - **Success.** The steward stops the bout and calls it a draw.
+  - **Failure.** The steward says it was a fair boot.
+  - **Critical failure.** As a failure, and the street laughs at the recruit, not at her.
+- **Check · Making her laugh.** Performance, DC 16 · a recruit in the bout, or before it · in the open. It is
+  Perform, against her Will DC (Player Core pg. 203).
+  - **Critical success.** As a success, and she laughs until she has to sit down on the kerb.
+  - **Success.** She lowers the blade, and salutes. The bout is over, and she is **a friend**.
+  - **Failure.** She smiles, and the bout goes on.
+  - **Critical failure.** She hears it as one more laugh at her on this corner: a step colder.
+- **Check · The recorder.** Crafting, standard (15) · whoever looks at Madam Plink's bench · in the open. It is
+  Recall Knowledge. Nothing hangs on it either way.
+  - **Critical success.** As a success, and that it is in for its yearly service, so the clerks count by hand
+    until the third day.
+  - **Success.** The Bell Office's recorder: twenty pens for twenty bells.
+  - **Failure.** A brass drum with pens.
+  - **Critical failure.** As a failure.
+- **Knows · Shigure-an.** No roll at all, no Sense Motive and no pause: a roll against Manako would be a hint. The
+  play there is the table's own: whether to ask about the shrine, whether to take his number, and whether to pay
+  him.
+- **Pays.** What can be found, given or taken, above. A hero point, as the scene has it, for calming the Bell
+  Office or treating Dame Ottoline as a knight before the people who pay her. A hero point may also be offered for
+  something in the scene (the page for the players, Hero points): a tram driver who knows their family runs one
+  more car after the three, and the way back costs 1 Daylight, not 2.
 
 ### Scene 9 · The Train Back
 
@@ -6727,10 +6921,11 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
     of round 7 it is at the waist and the room is lost: everybody gets out by the ladder or the outfall, soaked,
     and the crates are left (the sluice never opens). Once the sluice is open the water falls a step a round, and
     at the ankle the floor is plain.
-  - **Lever.** The old panel. Whoever was in the machine shop opens the sluice with three actions in one turn,
-    with no roll (Knows · The machine shop), if no centipede is next to them when they begin: the three breaths
-    somebody must keep the centipedes off for. Anybody else may try the same three actions with Crafting or
-    Thievery, hard (17): a failure costs the turn, and a critical failure jams the wheel until the next round.
+  - **Lever.** The old panel. Whoever was in the machine shop opens the sluice with three actions in one turn
+    (two, for whoever brought Brack's dead panel back with a critical success at Second Period), with no roll
+    (Knows · The machine shop), if no centipede is next to them when they begin: the three breaths somebody must
+    keep the centipedes off for. Anybody else may try the same three actions with Crafting or Thievery, hard (17):
+    a failure costs the turn, and a critical failure jams the wheel until the next round.
   - **Lever.** A hard light. A lamp turned full and held on one centipede (an Interact, each turn) sends it away
     from the light on its next turn, and it does not bite while the light is on it. Whoever sat in natural history
     knows it (Knows · Natural history). One light holds one centipede.
