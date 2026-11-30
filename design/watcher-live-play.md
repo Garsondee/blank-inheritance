@@ -213,3 +213,10 @@ Players message characters in the world from the deck's comms device; the GM or 
   `api.commsTyping({thread, on})` (expires after about 90 s unless renewed); `api.commsDraft({thread, text})` to the
   GMs only. In voice, from that person's brief only, never the GM's notes; players see only the character's name.
 - My side (the ring in `watcher-helpers.js`) waits for the API, which the Style Agent will announce with its hook payloads.
+- **My side, built 30 November:** `tools/live-play/comms.mjs` (pure: which messages want an answer, the ring and its
+  key, whether a thread still waits; `test/tier1-watcher-comms.test.mjs`), and in my page the hook, a keyed ring with
+  its own retry (only while the thread still waits in `api.commsQueue()`), and `W.commsQueue`, `W.commsThread`,
+  `W.startReply` (typing on, renewed every 45 s), `W.draft`, `W.reply` (a refusal means she has it: leave the thread)
+  and `W.stopReply`. Proved in the local world against the real comms code, through the real hook, with a stand-in
+  queue in my page only: a message not waiting, and her reply as the character, rang nothing; a player's message rang
+  once and the bell woke me; the same message again rang nothing more.

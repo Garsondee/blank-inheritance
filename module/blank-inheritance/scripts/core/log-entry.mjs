@@ -22,7 +22,9 @@ export const LOG_TAGS = Object.freeze([
   "thread",
   "setup",
   "npc",
-  "rule"
+  "rule",
+  // the comms device's messages (phase 3b, 2026-11-30): every one goes in the log, tagged
+  "comms"
 ]);
 
 /**
@@ -80,6 +82,18 @@ export function stampEntry({ text, at, scene = null, mode = null, subject = null
 export function appendEntry(entries = [], entry) {
   if (!entry) return entries;
   return [...entries, entry];
+}
+
+/**
+ * The day's lines when more than one screen writes them: what is on disk, in its order, then this screen's lines the
+ * disk does not have yet (a write of its own that failed). Two screens write the log since phase 3b of the deck (30 Nov
+ * 2026): the comms keeper is the Watcher's screen while Ingram is away. The log is append-only, so the union loses
+ * nothing; a line is the same line when its time, author, tag and words are.
+ */
+export function mergeEntries(onDisk = [], mine = []) {
+  const key = (e) => `${e?.at}|${e?.context?.author ?? ""}|${e?.tag ?? ""}|${e?.text}`;
+  const have = new Set(onDisk.map(key));
+  return [...onDisk, ...mine.filter((e) => !have.has(key(e)))];
 }
 
 /**

@@ -34,6 +34,7 @@ import { registerRollEcho } from "./foundry/roll-echo.mjs";
 import { registerWatcherLamp, watcherPlan, watcherSay } from "./foundry/watcher-lamp.mjs";
 import { registerDisplay } from "./foundry/display.mjs";
 import { useDeckAction } from "./foundry/rolls.mjs";
+import { commsDraft, commsQueue, commsReply, commsThread, commsTyping, registerComms, startComms } from "./foundry/comms.mjs";
 import { registerReactionWindow, watcherFlash, watcherOffer } from "./foundry/reaction-window.mjs";
 import { loadSessionLog } from "./foundry/session-log.mjs";
 import { checkStorageRoot } from "./foundry/storage-check.mjs";
@@ -140,6 +141,14 @@ Hooks.once("init", () => {
     mod.api = {
       // The display's F keys run a deck action through this, from the macro SET makes (foundry/display.mjs, 2026-11-30).
       useDeckAction,
+      // The comms device's messages, for the Watcher Live Play Agent (agreed 30 Nov 2026, the notes folder's
+      // interface-agent/casio/PHASE-3-COMMS.md): its queue, a thread's history, a reply as the thread's character
+      // (the keeper decides whether it may), the replying mark and the draft the GMs see.
+      commsQueue,
+      commsThread,
+      commsReply,
+      commsTyping,
+      commsDraft,
       // The live-play agent publishes its lamp through this (foundry/watcher-lamp.mjs): lines to the GMs only.
       watcherSay,
       // ... its plan log (GMs only), the reaction flash (everyone) and the React or Pass window (the PC's owners and the
@@ -311,6 +320,7 @@ Hooks.once("init", () => {
   // The deck's display, the glass panel where the hotbar was: its per-person mode and its lamps' pictures
   // (foundry/display.mjs; Ingram, 2026-11-30).
   registerDisplay();
+  registerComms();
 
   // A scene switch a slow screen dropped while still drawing the last scene gets one retry when it is ready
   // (foundry/scene-retry.mjs; QA Q1, 2026-11-24).
@@ -666,6 +676,14 @@ Hooks.once("ready", async () => {
     mountPhone();
   } catch (err) {
     console.error("Blank Inheritance | Could not mount the phone:", err);
+  }
+
+  // The comms device's messages (phase 3b): the keeper reads its store, any other screen asks it for its threads and
+  // sends what waited for a GM (foundry/comms.mjs).
+  try {
+    await startComms();
+  } catch (err) {
+    console.error("Blank Inheritance | Could not start comms:", err);
   }
 
   // The audio chain, on every client. Splicing our buses into Foundry's own

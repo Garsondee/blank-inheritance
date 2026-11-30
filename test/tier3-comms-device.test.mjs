@@ -56,9 +56,9 @@ test("the device opens with its lid up: a liquid-crystal screen on the deck's cr
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.bi-comms__lid \{ transition: none; \} \}/);
 });
 
-test("the apps: SETUP and NET for everyone, the GM's LOG first; NET is greyed and says why, never a dead key", () => {
-  assert.match(phone, /const GM_APPS = \[SESSION_LOG_APP, SETUP_APP, NET_APP\];/);
-  assert.match(phone, /const PLAYER_APPS = \[SETUP_APP, NET_APP\];/);
+test("the apps: MSG first for everyone (phase 3b), then the GM's LOG, SETUP and NET; NET is greyed and says why, never a dead key", () => {
+  assert.match(phone, /const GM_APPS = \[MSG_APP, SESSION_LOG_APP, SETUP_APP, NET_APP\];/);
+  assert.match(phone, /const PLAYER_APPS = \[MSG_APP, SETUP_APP, NET_APP\];/);
   assert.match(phone, /const SETUP_APP = \{ id: "setup", labelKey: "BLANKINHERITANCE\.Phone\.Setup", faIcon: "fa-solid fa-sliders", render: renderRadio \};/, "Radio, into SETUP");
   assert.match(phone, /if \(app\?\.soon\) \{\n\s*ui\.notifications\?\.info\(game\.i18n\.localize\("BLANKINHERITANCE\.Phone\.NetSoon"\)\);\n\s*return;/);
   assert.match(device, /\{\{#if this\.soon\}\} aria-disabled="true" data-tooltip="\{\{localize this\.soonKey\}\}"\{\{\/if\}\}/);

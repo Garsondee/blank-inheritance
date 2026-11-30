@@ -4390,118 +4390,6 @@
 .bi-terminal__main--paper > * { max-width: 900px; margin: 20px auto; width: calc(100% - 40px); }
 
 /* =====================================================================
-   MESSAGING — two panes, Share Tech Mono for the log itself: a chat
-   transcript reading like a terminal session is exactly the right amount
-   of "computer" for a 1950s-tech setting, not a bubble-and-avatar app.
-   ===================================================================== */
-.bi-msg { display: flex; height: 100%; }
-.bi-msg__list {
-  flex: none;
-  width: 220px;
-  overflow-y: auto;
-  border-right: 1px solid rgb(0 0 0 / 40%);
-  padding: 8px;
-}
-.bi-msg__section {
-  font-family: var(--bi-font-legend);
-  font-size: 9px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--bi-brass);
-  margin: 10px 4px 5px;
-}
-.bi-msg__section:first-child { margin-top: 2px; }
-.bi-msg__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  border: none;
-  background: none;
-  padding: 7px 8px;
-  border-radius: 4px;
-  color: var(--bi-bone-dim);
-  cursor: pointer;
-  font-family: var(--bi-font-condensed);
-  font-size: 13px;
-  text-align: left;
-}
-.bi-msg__item:hover { background: rgb(255 255 255 / 5%); }
-.bi-msg__item[aria-pressed="true"] { background: rgb(111 227 154 / 10%); color: var(--bi-bone); }
-.bi-msg__item .bi-lamp { flex: none; }
-.bi-msg__item-unread {
-  margin-left: auto;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--bi-vermilion);
-  box-shadow: 0 0 5px var(--bi-vermilion);
-}
-.bi-msg__item-unread[hidden] { display: none; }
-
-.bi-msg__thread { flex: 1; display: flex; flex-direction: column; min-width: 0; }
-.bi-msg__log { flex: 1; overflow-y: auto; padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
-.bi-msg__row { display: flex; gap: 10px; max-width: 82%; }
-.bi-msg__row--me { align-self: flex-end; flex-direction: row-reverse; }
-.bi-msg__avatar {
-  flex: none;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--bi-mat-pod);
-  box-shadow: var(--bi-bevel-up), 0 0 0 1px var(--bi-brass-shadow);
-  font-family: var(--bi-font-readout);
-  font-size: 10px;
-  font-weight: 700;
-  color: var(--bi-phosphor);
-}
-.bi-msg__bubble {
-  background: var(--bi-steel-900);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 6%);
-  border-radius: 3px;
-  padding: 8px 10px;
-}
-.bi-msg__row--me .bi-msg__bubble { background: #0d2015; box-shadow: inset 0 0 0 1px rgb(111 227 154 / 20%); }
-.bi-msg__who { font-family: var(--bi-font-legend); font-size: 10px; color: var(--bi-brass); margin-bottom: 3px; }
-.bi-msg__text { font-family: var(--bi-font-readout); font-size: 13px; line-height: 1.5; color: var(--bi-bone); white-space: pre-wrap; }
-.bi-msg__time { font-family: var(--bi-font-readout); font-size: 9px; color: var(--bi-bone-dark); margin-top: 4px; }
-.bi-msg__composer {
-  flex: none;
-  display: flex;
-  gap: 8px;
-  padding: 10px 12px;
-  border-top: 1px solid rgb(0 0 0 / 40%);
-}
-.bi-msg__input {
-  flex: 1;
-  background: var(--bi-steel-900);
-  border: none;
-  box-shadow: var(--bi-bevel-down);
-  border-radius: 3px;
-  padding: 9px 10px;
-  color: var(--bi-bone);
-  font-family: var(--bi-font-readout);
-  font-size: 13px;
-}
-.bi-msg__input:focus { outline: 2px solid var(--bi-cyan); outline-offset: 1px; }
-.bi-msg__send {
-  flex: none;
-  border: none;
-  border-radius: 3px;
-  padding: 0 16px;
-  background: var(--bi-mat-pod);
-  color: var(--bi-phosphor);
-  font-family: var(--bi-font-legend);
-  font-size: 11px;
-  cursor: pointer;
-  box-shadow: var(--bi-bevel-up), 0 0 0 1px var(--bi-brass-shadow);
-}
-.bi-msg__send:hover { color: #b9ffd4; }
-.bi-msg__empty { flex: 1; display: grid; place-items: center; color: var(--bi-bone-dark); font-family: var(--bi-font-legend); font-size: 12px; }
-
-/* =====================================================================
    EMAIL — the same two-pane instinct, formal register: Chakra Petch for
    the list (this is metadata, the same face .bi-legend already uses),
    Share Tech Mono for the body (still a screen, still GLASS).
@@ -9595,6 +9483,121 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-comms__log-row:not(:has(b)) span { grid-column: 2 / 4; }
 .bi-comms__log-row em { font-style: normal; opacity: 0.7; white-space: nowrap; }
 .bi-comms__log-row.is-empty { display: block; opacity: 0.75; box-shadow: none; }
+
+/* --- MSG, the comms device's messages (phase 3b, 2026-11-30) ---------------------------------------------------
+   On the lid's liquid crystal (foundry/comms-app.mjs): the threads on the left, the open thread and the compose line
+   on the right; the GM's three counts in segments, one to a row. In the crystal's own tokens, so PHOSPHOR turns it
+   green; the deck's one type, 14px in its three roles (LEGEND for the counts' names and a thread's title, KEY for what
+   is pressed, SCREEN for the words), and no dimmed text: an LCD's ink is on or off, and ink at 70% fell to about
+   4.3:1 on the crystal. Foundry's own `button` rule centres a button's content and lays it out as a flex box, so each
+   key here says how it is laid out, and a long name ends in an ellipsis instead of losing both its ends. (The
+   September Console prototype's two-pane MESSAGING block, which shared seven of these names and stretched the thread
+   rows, went with this phase.) */
+.bi-msg { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 0; min-height: 236px; height: 100%; }
+.bi-msg__side { display: flex; flex-direction: column; gap: 8px; padding: 12px 10px 10px 14px; box-shadow: inset -1px 0 0 var(--bi-lcd-ghost); min-height: 0; }
+.bi-msg__counts { display: flex; flex-direction: column; gap: 5px; padding-bottom: 8px; box-shadow: inset 0 -1px 0 var(--bi-lcd-ghost); }
+.bi-msg__count { display: flex; align-items: center; gap: 8px; }
+.bi-msg__countnum { display: block; flex: none; height: 20px; }
+.bi-msg__countlbl { font: 700 14px/1 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bi-lcd-ink); white-space: nowrap; }
+.bi-msg__threads { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
+.bi-msg__thread {
+  appearance: none;
+  flex: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  height: 26px;
+  margin: 0;
+  padding: 0 8px;
+  border: none;
+  background: none;
+  color: var(--bi-lcd-ink);
+  font: 600 14px/1 var(--bi-font-condensed);
+  text-align: left;
+  cursor: pointer;
+}
+.bi-msg__thread span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-msg__thread:hover { background: var(--bi-lcd-ghost); }
+.bi-msg__thread.is-open { background: var(--bi-lcd-ink); color: var(--bi-lcd-hi); }
+.bi-msg__thread:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
+.bi-msg__lamp { flex: none; width: 7px; height: 7px; border-radius: 50%; box-shadow: inset 0 0 0 1px currentColor; }
+.bi-msg__thread.is-fresh .bi-msg__lamp { background: currentColor; filter: var(--bi-lcd-glow); }
+.bi-msg__sidekeys { display: flex; }
+.bi-msg__sidekey,
+.bi-msg__send,
+.bi-msg__voice,
+.bi-msg__remove,
+.bi-msg__settle {
+  appearance: none;
+  min-height: 0;
+  height: 26px;
+  margin: 0;
+  padding: 0 10px;
+  border: 1.5px solid var(--bi-lcd-ink);
+  background: none;
+  color: var(--bi-lcd-ink);
+  font: 700 14px/1 var(--bi-font-condensed);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.bi-msg__sidekey:hover,
+.bi-msg__send:hover,
+.bi-msg__voice:hover,
+.bi-msg__remove:hover,
+.bi-msg__settle:hover { background: var(--bi-lcd-ghost); }
+.bi-msg__voice.is-on { background: var(--bi-lcd-ink); color: var(--bi-lcd-hi); }
+.bi-msg__sidekey:focus-visible,
+.bi-msg__send:focus-visible,
+.bi-msg__voice:focus-visible,
+.bi-msg__remove:focus-visible,
+.bi-msg__settle:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
+.bi-msg__main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 12px 16px 10px 14px; gap: 8px; }
+/* the head in two lines: the thread's name (LEGEND) across the whole first, so a long name ("Test contact · Console
+   test player A") is never squeezed by the key; its kind and state (SCREEN) under it, with the GM's key beside the
+   state it changes */
+.bi-msg__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: center; min-width: 0; }
+.bi-msg__settle { grid-column: 2; grid-row: 2; flex: none; }
+.bi-msg__title { grid-column: 1 / -1; grid-row: 1; font: 700 14px/1.2 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bi-lcd-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-msg__kind { grid-column: 1; grid-row: 2; font: 600 14px/1.2 var(--bi-font-condensed); color: var(--bi-lcd-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-msg__list { flex: 1 1 auto; min-height: 96px; max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.bi-msg__msg { display: flex; flex-direction: column; gap: 2px; padding-left: 10px; box-shadow: inset 2px 0 0 var(--bi-lcd-ghost); }
+.bi-msg__msg.is-mine { box-shadow: inset 2px 0 0 var(--bi-lcd-ink); }
+/* the Watcher's draft, not sent: a dashed bar, never faded ink */
+.bi-msg__msg.is-draft { box-shadow: none; padding-left: 8px; border-left: 2px dashed var(--bi-lcd-ink); }
+.bi-msg__meta { font: 700 14px/1.2 var(--bi-font-condensed); color: var(--bi-lcd-ink); }
+.bi-msg__body { font: 600 14px/1.35 var(--bi-font-condensed); color: var(--bi-lcd-ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+.bi-msg__empty { margin: 0; font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); }
+.bi-msg__compose { display: flex; flex-direction: column; gap: 6px; }
+.bi-msg__compose[hidden] { display: none; }
+.bi-msg__text {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  resize: none;
+  margin: 0;
+  padding: 6px 8px;
+  border: 1.5px solid var(--bi-lcd-ink);
+  border-radius: 0;
+  background: var(--bi-lcd-ghost);
+  color: var(--bi-lcd-ink);
+  font: 600 14px/1.35 var(--bi-font-condensed);
+}
+.bi-msg__text::placeholder { color: var(--bi-lcd-ink); opacity: 0.72; }
+.bi-msg__text:focus { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; box-shadow: none; }
+.bi-msg__keys { display: flex; align-items: center; gap: 8px; }
+.bi-msg__voices { flex: 1 1 auto; display: flex; gap: 6px; min-width: 0; }
+/* a block, not Foundry's centred flex box, so a long character's name ends in an ellipsis; the short voices never
+   give way to it (flex shrinks every key by its size, and took "As myself" down with a long name, seen 30 Nov) */
+.bi-msg__voice { display: block; flex: 0 1 auto; min-width: 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; line-height: 23px; text-align: center; }
+.bi-msg__voice[data-msg-voice="as-myself"],
+.bi-msg__voice[data-msg-voice="gm"] { flex-shrink: 0; }
+.bi-msg__note { margin: 0; font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); }
+.bi-msg__note:empty { display: none; }
+.bi-msg__contact { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); }
+.bi-msg__drop { margin-top: 6px; padding: 12px; border: 1.5px dashed var(--bi-lcd-ink); font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); text-align: center; }
 
 /* --- SETUP, the comms device's settings (phase 3a, 2026-11-30) -------------------------------------------------
    Her loudness controls (the Radio, moved in: "Into SETUP"), as the round-two gallery's liquid-crystal rows

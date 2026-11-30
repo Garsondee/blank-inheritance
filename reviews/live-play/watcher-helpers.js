@@ -33,13 +33,14 @@
   // Ingram: "it needs life and a bit more randomness". The motion is the pure module's; here it is only played out:
   // each point broadcast with User#broadcastActivity({cursor}), timed by a worker clock (a hidden page's own timers
   // can be slowed to once a minute by Chrome; a worker's are not).
-  let C = null, Cam = null, Chat = null, TS = null, Doors = null, Senses = null, React = null, Reading = null;
+  let C = null, Cam = null, Chat = null, TS = null, Doors = null, Senses = null, React = null, Reading = null, CommsRules = null;
   try { C = await import(`${BELL_URL}/lib/cursor.mjs`); } catch (err) { console.warn("Watcher | cursor module not loaded; plain glides", err); }
   try { Cam = await import(`${BELL_URL}/lib/camera.mjs`); } catch (err) { console.warn("Watcher | camera module not loaded; no pulls", err); }
   try { Chat = await import(`${BELL_URL}/lib/chat.mjs`); } catch (err) { console.warn("Watcher | chat module not loaded; plain whispers", err); }
   try { TS = await import(`${BELL_URL}/lib/turn-snapshot.mjs`); } catch (err) { console.warn("Watcher | snapshot module not loaded; no reset turn", err); }
   try { Doors = await import(`${BELL_URL}/lib/doors.mjs`); Senses = await import(`${BELL_URL}/lib/senses.mjs`); } catch (err) { console.warn("Watcher | doors/senses modules not loaded", err); }
   try { React = await import(`${BELL_URL}/lib/reactions.mjs`); Reading = await import(`${BELL_URL}/lib/pc-reading.mjs`); } catch (err) { console.warn("Watcher | reactions/reading modules not loaded", err); }
+  try { CommsRules = await import(`${BELL_URL}/lib/comms.mjs`); } catch (err) { console.warn("Watcher | comms rules not loaded", err); }
   const clock = (() => {
     try {
       const w = new Worker(URL.createObjectURL(new Blob(["onmessage=(e)=>setTimeout(()=>postMessage(e.data.id),e.data.ms)"], { type: "text/javascript" })));
@@ -795,6 +796,65 @@
     Hooks.on("updateToken", (doc, ch) => { if (("x" in ch || "y" in ch) && doc.actor?.type === "character") window.W?.onPcMove?.(doc); });
     Hooks.on("createChatMessage", (m) => window.W?.onPcCard?.(m));
   }
+  // ---- Comms (design §10, agreed with the CSS / Style Agent): a player's message to a world character rings the bell.
+  // One ring per message (its key); a retry rings only while the thread still waits in api.commsQueue(), so a message
+  // she or I already answered, or one she is typing in, never wakes me again. Enemy turns come first when I wake.
+  const commsApi = () => game.modules.get("blank-inheritance")?.api;
+  const commsRung = new Set();
+  let commsRetry = null;
+  async function ringComms(reason, key, threadId) {
+    clearTimeout(commsRetry);
+    if (commsRung.has(key)) return false;
+    const queue = commsApi()?.commsQueue?.() ?? [];
+    if (CommsRules && !CommsRules.stillWaiting(queue, threadId)) return false;
+    try {
+      await fetch(`${BELL}/ring`, { method: "POST", headers: { "Content-Type": "text/plain" }, body: reason });
+      commsRung.add(key);
+      return true;
+    } catch {
+      commsRetry = setTimeout(() => ringComms(reason, key, threadId), 5000);
+      return false;
+    }
+  }
+  function onCommsMessage({ message, thread } = {}) {
+    if (!CommsRules || !CommsRules.wantsAnswer(message, thread)) return;
+    const { reason, key } = CommsRules.commsRing(message, thread);
+    window.W?.events?.push(`${new Date().toISOString().slice(11, 19)} comms: ${thread?.contact?.name ?? "?"} has a message`);
+    ringComms(reason, key, thread?.id);
+  }
+  /** What waits for me: the world threads waiting or replying, oldest first (the module's own copy on my screen). */
+  const commsQueue = () => commsApi()?.commsQueue?.() ?? [];
+  const commsThread = (id, limit = 50) => commsApi()?.commsThread?.(id, { limit }) ?? null;
+  // Drafting: the typing mark runs out 90 s of server time after it is set, so it is renewed while I write.
+  const typingTimers = new Map();
+  async function startReply(threadId) {
+    const api = commsApi();
+    if (!api?.commsTyping) return { ok: false, reason: "no comms api" };
+    const r = await api.commsTyping({ thread: threadId, on: true });
+    clearInterval(typingTimers.get(threadId));
+    typingTimers.set(threadId, setInterval(() => api.commsTyping({ thread: threadId, on: true }), CommsRules?.TYPING_RENEW_MS ?? 45000));
+    return r;
+  }
+  const draft = (threadId, text) => commsApi()?.commsDraft?.({ thread: threadId, text });
+  /** Send, in the contact's voice. A refusal (gm-replying, answered ...) means she has it: leave the thread. */
+  async function reply(threadId, text, replyTo = null) {
+    clearInterval(typingTimers.get(threadId)); typingTimers.delete(threadId);
+    const api = commsApi();
+    if (!api?.commsReply) return { ok: false, reason: "no comms api" };
+    const r = await api.commsReply({ thread: threadId, text, ...(replyTo ? { replyTo } : {}) });
+    if (!r?.ok) await api.commsTyping?.({ thread: threadId, on: false }).catch?.(() => {});
+    return r;
+  }
+  async function stopReply(threadId) {
+    clearInterval(typingTimers.get(threadId)); typingTimers.delete(threadId);
+    await commsApi()?.commsDraft?.({ thread: threadId, text: "" });
+    return commsApi()?.commsTyping?.({ thread: threadId, on: false });
+  }
+  if (!window.__watcherCommsHooked) {
+    window.__watcherCommsHooked = true;
+    Hooks.on("blank-inheritance.commsMessage", (payload) => window.W?.onCommsMessage?.(payload));
+  }
+
   if (!window.__watcherBellHooked) {
     window.__watcherBellHooked = true;
     Hooks.on("updateCombat", () => window.W?.ringForTurn());
@@ -816,7 +876,8 @@
     claim, ring, ringForTurn, armed, turnKey, pull, beginTurn, snap, previewReset, resetTurn, go, open, stepCrossing, senses, burrowed,
     noteMoved: (id) => movedAt.set(id, Date.now()), memory: () => memory,
     prepareReactions, onPcMove, onPcCard, useReaction, pendingReactions, resume, pcTurns, pcLog: () => pcLog,
-    pcReactionsTo, firstLeave, offer, step: stepTo, noteRecent: (id) => { if (id) recent = id; } };
+    pcReactionsTo, firstLeave, offer, step: stepTo,
+    onCommsMessage, commsQueue, commsThread, startReply, draft, reply, stopReply, noteRecent: (id) => { if (id) recent = id; } };
   prepareReactions().catch((err) => console.warn("Watcher | reactions not read", err));
   idle(true); // the hand is alive from the moment the helper loads (forgetting this left it still in the first test)
   return "W ready: " + Object.keys(window.W).join(", ");

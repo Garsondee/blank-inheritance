@@ -86,6 +86,7 @@ export const KEPT_SETTINGS = Object.freeze({
   openingVideoFolder: "where the opening videos are served from",
   adminSnapshot: "the admin panel's own record of the last reset, which undo reads",
   adminTestParty: "which characters the admin panel lent to which player accounts",
+  commsContacts: "who in the world can be messaged on the comms device, chosen with Ingram (30 Nov 2026): never reset with the story",
   sessionNotes: "Ingram's end-of-session notes (design/session-notes.md): a reset never clears what she wrote for Claude",
   oldPlotCutover: "when the old plot's play journals were retired (core/retire.mjs#CUTOVER_SETTING): a fact about this world, so it runs once"
 });

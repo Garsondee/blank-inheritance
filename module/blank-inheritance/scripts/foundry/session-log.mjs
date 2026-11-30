@@ -21,7 +21,7 @@
  * prompt the GM can actually act on.
  */
 
-import { appendEntry, sessionFileName, stampEntry } from "../core/log-entry.mjs";
+import { appendEntry, mergeEntries, sessionFileName, stampEntry } from "../core/log-entry.mjs";
 import { ensureDirectory, fetchModuleJson, tryListModuleJsonIds, writeStorageJson } from "./io.mjs";
 
 const MODULE_ID = "blank-inheritance";
@@ -153,6 +153,26 @@ export async function loadSessionLog(nowIso) {
 }
 
 /**
+ * What another screen added to the day's file since this one read it, joined to this screen's lines (core/
+ * log-entry.mjs#mergeEntries). Every write persists the whole buffer, so a screen that read the file at its page load
+ * used to replace every line written since by any other screen. Two screens write the log since phase 3b of the deck:
+ * the comms keeper is the Watcher's screen while Ingram is away. Found live on 30 Nov 2026 in the local world: the
+ * Watcher's first comms line left the day's file holding that line alone. An unreadable file changes nothing: this
+ * screen writes what it has, as before.
+ */
+async function catchUp(nowIso) {
+  const filename = sessionFileName(nowIso);
+  try {
+    const present = await tryListModuleJsonIds(`storage/${DIR_NAME}`);
+    if (present !== null && !present.includes(filename.replace(/\.json$/i, ""))) return;
+    const onDisk = await fetchModuleJson(`storage/${DIR_NAME}/${filename}`, { fresh: true });
+    if (Array.isArray(onDisk?.entries)) buffer = mergeEntries(onDisk.entries, buffer);
+  } catch {
+    // not there or not readable now
+  }
+}
+
+/**
  * Record one typed line with the context the GM did not have to type.
  *
  * Returns the stamped entry, or null when the line was empty — a stray Enter
@@ -186,7 +206,10 @@ export async function recordLogEntry({ text, nowIso, scene = null, mode = null, 
 
   pendingWrites += 1;
   try {
+    const readBefore = loadedFile === sessionFileName(nowIso);
     await loadSessionLog(nowIso);
+    // read earlier: another screen may have written the day's file since, and its lines join before this one writes
+    if (readBefore) await catchUp(nowIso);
     buffer = appendEntry(buffer, entry);
     // Tell whoever draws the log that it grew — the deck's log shoulder and
     // the session rail's pins (2026-09-23). Found live: an entry written by

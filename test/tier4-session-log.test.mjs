@@ -196,3 +196,26 @@ test("a persist failure keeps the entry buffered, warns the GM, and does not cac
     uninstall();
   }
 });
+
+test("two screens write the day's log in turn, and neither drops the other's lines (regression: found live 2026-11-30, phase 3b's comms keeper; the Watcher's screen, which read the file at its page load, replaced the whole day with its one line)", async () => {
+  const moduleFiles = {};
+  const { world, uninstall } = installMockFoundry({ moduleManifest, moduleFiles, browse: true });
+  try {
+    // this screen (the Watcher's, keeping the comms while Ingram is away) read the day's log at its page load: empty then
+    resetSessionLog();
+    await recordLogEntry({ text: "comms: A to everyone (as themselves): hello", nowIso: "2026-11-30T18:00:00.000Z", subject: "thread:everyone" });
+    publishUploadedSessionLog(world, moduleFiles, "2026-11-30.json");
+    // another screen (Ingram's) then adds her own lines to the day's file
+    const day = moduleFiles["storage/sessions/2026-11-30.json"];
+    const her = (at, text, tag = null) => ({ at, tag, text, context: { scene: null, mode: null, subject: null, author: "Gamemaster" } });
+    moduleFiles["storage/sessions/2026-11-30.json"] = { ...day, entries: [...day.entries, her("2026-11-30T18:10:00.000Z", "her note"), her("2026-11-30T18:11:00.000Z", "they took the lift", "decision")] };
+
+    // this screen writes again: her lines are kept, in their place, and its own follows
+    await recordLogEntry({ text: "comms: A to Test contact (in character): a spare battery?", nowIso: "2026-11-30T18:20:00.000Z", subject: "thread:w.c.u" });
+    const written = JSON.parse(world.uploadedFiles.get("modules/blank-inheritance/storage/sessions/2026-11-30.json"));
+    assert.deepEqual(written.entries.map((e) => e.text), ["A to everyone (as themselves): hello", "her note", "they took the lift", "A to Test contact (in character): a spare battery?"]);
+    assert.deepEqual(currentEntries().map((e) => e.text), written.entries.map((e) => e.text), "this screen's log shows her lines too");
+  } finally {
+    uninstall();
+  }
+});

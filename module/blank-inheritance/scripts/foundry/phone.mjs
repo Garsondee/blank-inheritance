@@ -6,13 +6,15 @@
  * 30 Nov 2026, phase 3 of the deck's 1980s build (design/ui/lcd-gallery/round-2.html, as she chose it): the games are
  * gone ("Remove the games": Snake, Pet and Fortune, with their pure logic and the Pet's client setting); the Radio's
  * loudness controls are the SETUP app ("Into SETUP", her answer of 30 Nov); NET waits greyed and says why (the
- * intranet, reserved, not built); the Session Log stays the GM's. MSG, the messages, comes with phase 3b
- * (interface-agent/casio/PHASE-3-COMMS.md in the notes folder: the format agreed with the Watcher Live Play Agent).
+ * intranet, reserved, not built); the Session Log stays the GM's. MSG, the messages, came with phase 3b
+ * (foundry/comms.mjs and comms-app.mjs; the format agreed with the Watcher Live Play Agent, PHASE-3-COMMS.md).
  */
 
 import { currentEntries, localClock } from "./session-log.mjs";
 import { renderRadio } from "./radio-app.mjs";
 import { formatLogEntriesForDisplay, pagerLines } from "../core/phone.mjs";
+import { onCommsChange, pagerFeedHere } from "./comms.mjs";
+import { renderMessages } from "./comms-app.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "blank-inheritance";
@@ -68,8 +70,11 @@ const SETUP_APP = { id: "setup", labelKey: "BLANKINHERITANCE.Phone.Setup", faIco
 /** NET: the intranet (fake sites, news, rumours, hints), reserved and not built; its key is greyed and says so. */
 const NET_APP = { id: "net", labelKey: "BLANKINHERITANCE.Phone.Net", faIcon: "fa-solid fa-globe", soon: true, render: () => null };
 
-const GM_APPS = [SESSION_LOG_APP, SETUP_APP, NET_APP];
-const PLAYER_APPS = [SETUP_APP, NET_APP];
+/** MSG: the messages (phase 3b): the table, the players, and the people in the world Ingram has made contactable. */
+const MSG_APP = { id: "msg", labelKey: "BLANKINHERITANCE.Phone.Msg", faIcon: "fa-solid fa-comments", render: renderMessages };
+
+const GM_APPS = [MSG_APP, SESSION_LOG_APP, SETUP_APP, NET_APP];
+const PLAYER_APPS = [MSG_APP, SETUP_APP, NET_APP];
 
 /* ------------------------------------------------------------------ */
 /*  The shell                                                         */
@@ -207,7 +212,13 @@ let active = null;
 
 /** Mount the phone, or re-assert an already-mounted one -- same lifecycle as the command bar. */
 export function mountPhone() {
-  if (!active) active = new Phone();
+  if (!active) {
+    active = new Phone();
+    // a message came: the pager on the deck shows it (MSG, on the lid, repaints its own lists)
+    onCommsChange(() => {
+      foundry.applications.instances.get("bi-command-bar")?.render({ parts: ["comms"] });
+    });
+  }
   active.render({ force: true });
   installEscapeToClose();
   return active;
@@ -245,15 +256,17 @@ export function phoneIsOpen() {
 }
 
 /**
- * The closed device on the deck: its ticker, its count and whether it is out (open). Phase 3a has no messages yet, so
- * it says so; phase 3b feeds it the latest message and the count (unread for a player, waiting for the GM).
+ * The closed device on the deck: its ticker, its count and whether it is out (open). The ticker shows the latest
+ * message someone else wrote (or says there are none); the count is the threads with something new for a player, the
+ * queue (to answer and replying) for the GM (core/comms.mjs#pagerFeed).
  */
 export function deckCommsFor({ seat } = {}) {
   const gm = seat === "director";
   const idle = [game.i18n.localize("BLANKINHERITANCE.Deck.Comms"), game.i18n.localize("BLANKINHERITANCE.Phone.NoMessages")];
+  const feed = pagerFeedHere();
   return {
     open: phoneIsOpen(),
-    ...pagerLines({ gm, idle }),
+    ...pagerLines({ gm, idle, latest: feed.latest, count: feed.count }),
     labelKey: gm ? "BLANKINHERITANCE.Phone.Queue" : "BLANKINHERITANCE.Phone.New"
   };
 }
