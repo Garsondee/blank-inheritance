@@ -1,0 +1,567 @@
+{
+  "$schema": "../schema/npc.schema.json",
+  "id": "nobu",
+  "type": "npc",
+  "authoring": {
+    "status": "drafted"
+  },
+  "name": "Nobu",
+  "role": "The quartermaster",
+  "pole": null,
+  "ancestry": null,
+  "affiliation": null,
+  "canon": null,
+  "designNotes": "Plot 2.0: card `nobu` (story/ledger/cards.md), his profile in DEPTH.md's The people, S-nobu, D138 and D149, and Kit Issue, the allowance, the stores audit, the Spoil Heap (the end of the bench), the cells and Book Three's audit. His people are not decided in the plot, so the human trait stays until they are (the cast leans away from human, D126: the Plot Agent's to say). S-nobu (the monthly slip for crates he never opened, the lab boy of 4879) is in the private note only; the table learns it in Book Three. Deception +12 on the sheet (the Merchant's own, elite): he keeps the slip to himself for forty years, and would tell the doctor before a policeman. Talk only in Book One: no fight of theirs is written (D145), so the level is a GUESS, and the Paizo Rules and Mechanics Agent may rule another. Statblock from the roster (npm run npcs).",
+  "status": "drafted 2026-11-30 by the NPC Agent, as a comms contact (bi-u79)",
+  "reskin": {
+    "level": 1,
+    "source": {
+      "uuid": "Compendium.pf2e.pathfinder-npc-core.Actor.qCKNT6U8O0su578A",
+      "name": "Merchant",
+      "package": "pf2e",
+      "pack": "pathfinder-npc-core",
+      "packLabel": "NPC Core",
+      "license": "ORC",
+      "title": "Pathfinder NPC Core"
+    },
+    "base": {
+      "_id": "qCKNT6U8O0su578A",
+      "img": "systems/pf2e/icons/default-icons/npc.svg",
+      "items": [
+        {
+          "_id": "JhChbxQQ86XkkbMk",
+          "img": "icons/equipment/chest/breastplate-banded-leather-brown.webp",
+          "name": "Padded Armor",
+          "system": {
+            "acBonus": 1,
+            "baseItem": "padded-armor",
+            "bulk": {
+              "value": 0.1
+            },
+            "category": "light",
+            "checkPenalty": 0,
+            "containerId": null,
+            "description": {
+              "value": "<p>This armor is simply a layer of heavy, quilted cloth, but it is sometimes used because it's so inexpensive. Padded armor is easier to damage and destroy than other types of armor. Heavy armor comes with a padded armor undercoat included in its Price, though it loses the comfort trait when worn under heavy armor. You can wear just that padded armor undercoat to sleep in, if your heavy armor is destroyed, or when otherwise not wearing the full heavy armor. This allows you to keep magic armor invested and benefit from the power of any runes on the associated heavy armor, but no one else can wear your heavy armor without the padded undercoat.</p>"
+            },
+            "dexCap": 3,
+            "equipped": {
+              "carryType": "worn",
+              "handsHeld": 0,
+              "inSlot": true,
+              "invested": null
+            },
+            "group": null,
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {
+                "sp": 2
+              }
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "rules": [],
+            "runes": {
+              "potency": 0,
+              "property": [],
+              "resilient": 0
+            },
+            "size": "med",
+            "slug": "padded-armor",
+            "speedPenalty": 0,
+            "strength": 0,
+            "traits": {
+              "rarity": "common",
+              "value": [
+                "comfort"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "armor",
+          "effects": []
+        },
+        {
+          "_id": "P3HCHCil1R8QALJv",
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Fist",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 4
+            },
+            "damageRolls": {
+              "0": {
+                "damage": "1d4+2",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": [
+                "agile",
+                "nonlethal",
+                "unarmed"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "Pe7yUse4ccPZPy7Z",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "Sales Specialist",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "interaction",
+            "description": {
+              "value": "<p>For encounters involving negotiation or mercantile skill, a merchant is a 4th-level challenge.</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        },
+        {
+          "_id": "RlKi9kBotypUiYQS",
+          "img": "systems/pf2e/icons/default-icons/lore.svg",
+          "name": "Mercantile Lore",
+          "system": {
+            "description": {
+              "value": ""
+            },
+            "mod": {
+              "value": 12
+            },
+            "proficient": {
+              "value": 0
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {},
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "lore",
+          "effects": []
+        },
+        {
+          "_id": "fIMjGs4I2C62EHkG",
+          "img": "icons/weapons/clubs/club-banded-brown.webp",
+          "name": "Club",
+          "system": {
+            "baseItem": "club",
+            "bonus": {
+              "value": 0
+            },
+            "bonusDamage": {
+              "value": 0
+            },
+            "bulk": {
+              "value": 1
+            },
+            "category": "simple",
+            "containerId": null,
+            "damage": {
+              "damageType": "bludgeoning",
+              "dice": 1,
+              "die": "d6"
+            },
+            "description": {
+              "value": "<p>This is a piece of stout wood shaped or repurposed to bludgeon an enemy. Clubs can be intricately carved pieces of martial art or as simple as a tree branch or piece of wood.</p>"
+            },
+            "equipped": {
+              "carryType": "held",
+              "handsHeld": 1,
+              "invested": null
+            },
+            "expend": null,
+            "group": "club",
+            "hardness": 0,
+            "hp": {
+              "max": 0,
+              "value": 0
+            },
+            "level": {
+              "value": 0
+            },
+            "material": {
+              "grade": null,
+              "type": null
+            },
+            "price": {
+              "value": {}
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": "Pathfinder Player Core"
+            },
+            "quantity": 1,
+            "range": null,
+            "reload": {
+              "value": "-"
+            },
+            "rules": [],
+            "runes": {
+              "potency": 0,
+              "property": [],
+              "striking": 0
+            },
+            "size": "med",
+            "slug": "club",
+            "splashDamage": {
+              "value": 0
+            },
+            "traits": {
+              "rarity": "common",
+              "value": [
+                "thrown-10"
+              ]
+            },
+            "usage": {
+              "canBeAmmo": false,
+              "value": "held-in-one-hand"
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "weapon",
+          "effects": []
+        },
+        {
+          "_id": "l0GUb81GL7jVWIdo",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "fIMjGs4I2C62EHkG"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Club",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 4
+            },
+            "damageRolls": {
+              "x0epiuoOEckXonNu": {
+                "damage": "1d6+2",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": "club",
+            "traits": {
+              "value": [
+                "thrown-10"
+              ]
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "qbO04lsWdcNAfIMM",
+          "flags": {
+            "pf2e": {
+              "linkedWeapon": "fIMjGs4I2C62EHkG"
+            }
+          },
+          "img": "systems/pf2e/icons/default-icons/melee.svg",
+          "name": "Club",
+          "system": {
+            "attackEffects": {
+              "value": []
+            },
+            "bonus": {
+              "value": 4
+            },
+            "damageRolls": {
+              "NdPGuZ9vvrZ0PFvM": {
+                "damage": "1d6+2",
+                "damageType": "bludgeoning"
+              }
+            },
+            "description": {
+              "value": ""
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "range": null,
+            "rules": [],
+            "slug": "club",
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "melee",
+          "effects": []
+        },
+        {
+          "_id": "tDia9PqZk9lPblrF",
+          "img": "systems/pf2e/icons/actions/Passive.webp",
+          "name": "Appraising Eye",
+          "system": {
+            "actionType": {
+              "value": "passive"
+            },
+            "actions": {
+              "value": null
+            },
+            "category": "interaction",
+            "description": {
+              "value": "<p>The merchant can use Mercantile Lore to @UUID[Compendium.pf2e.actionspf2e.Item.1OagaWtBpVXExToo]{Recall Knowledge} about items, including determining their value. They can also attempt to @UUID[Compendium.pf2e.actionspf2e.Item.eReSHVEPCsdkSL4G]{Identify Magic} using Mercantile Lore and can do so without first knowing whether the item is magical.</p>"
+            },
+            "publication": {
+              "license": "ORC",
+              "remaster": true,
+              "title": ""
+            },
+            "rules": [],
+            "slug": null,
+            "traits": {
+              "value": []
+            },
+            "_migration": {
+              "version": 0.961,
+              "previous": null
+            }
+          },
+          "type": "action",
+          "effects": []
+        }
+      ],
+      "name": "Merchant",
+      "system": {
+        "abilities": {
+          "cha": {
+            "mod": 3
+          },
+          "con": {
+            "mod": -1
+          },
+          "dex": {
+            "mod": 0
+          },
+          "int": {
+            "mod": 2
+          },
+          "str": {
+            "mod": 2
+          },
+          "wis": {
+            "mod": 2
+          }
+        },
+        "attributes": {
+          "ac": {
+            "details": "",
+            "value": 13
+          },
+          "allSaves": {
+            "value": ""
+          },
+          "hp": {
+            "details": "",
+            "max": 7,
+            "temp": 0,
+            "value": 7
+          },
+          "speed": {
+            "otherSpeeds": [],
+            "value": 25
+          }
+        },
+        "details": {
+          "blurb": "",
+          "languages": {
+            "details": "",
+            "value": [
+              "common"
+            ]
+          },
+          "level": {
+            "value": -1
+          },
+          "privateNotes": "",
+          "publicNotes": "<p>Small settlements can typically support one or two generalist merchants, and larger cities house multiple specialists—experts in one type of product. Merchants range from vendors hustling in the public square to wealthy tycoons running entire commercial organizations. A merchant might have an additional Lore skill about a specific category of item (such as jewelry or magic weapons), with a skill modifier equal to their Mercantile Lore.</p><hr /><p>Expertise is forged through years of effort and often tedious work. Artisans are masters of their craft, able to create works both practical and beautiful.</p>",
+          "publication": {
+            "license": "ORC",
+            "remaster": true,
+            "title": "Pathfinder NPC Core"
+          }
+        },
+        "initiative": {
+          "statistic": "perception"
+        },
+        "perception": {
+          "details": "",
+          "mod": 6,
+          "senses": []
+        },
+        "resources": {},
+        "saves": {
+          "fortitude": {
+            "saveDetail": "",
+            "value": 1
+          },
+          "reflex": {
+            "saveDetail": "",
+            "value": 2
+          },
+          "will": {
+            "saveDetail": "",
+            "value": 10
+          }
+        },
+        "skills": {
+          "deception": {
+            "base": 10
+          },
+          "diplomacy": {
+            "base": 12
+          },
+          "performance": {
+            "base": 8
+          },
+          "society": {
+            "base": 8
+          }
+        },
+        "traits": {
+          "rarity": "common",
+          "size": {
+            "value": "med"
+          },
+          "value": [
+            "human",
+            "humanoid"
+          ]
+        },
+        "_migration": {
+          "version": 0.961,
+          "previous": null
+        }
+      },
+      "type": "npc",
+      "effects": []
+    },
+    "recipe": {
+      "kind": "reskin",
+      "id": "nobu",
+      "name": "Nobu",
+      "authoring": {
+        "status": "drafted"
+      },
+      "from": "Compendium.pf2e.pathfinder-npc-core.Actor.qCKNT6U8O0su578A",
+      "adjustment": "elite",
+      "drop": [
+        "Club"
+      ],
+      "rename": {
+        "Mercantile Lore": "Stores Lore",
+        "Sales Specialist": "Stores Specialist",
+        "Appraising Eye": "Quartermaster's Eye"
+      },
+      "replace": {
+        "merchants": "quartermasters",
+        "merchant": "quartermaster",
+        "Merchants": "Quartermasters",
+        "Merchant": "Quartermaster",
+        "mercantile skill": "requisitions",
+        "Mercantile Lore": "Stores Lore"
+      },
+      "languages": [
+        "common"
+      ],
+      "notes": {
+        "publicNotes": "<p>The island's quartermaster, at the stores hatch: generous, and he will find something extra off the books for anybody who asks him properly. He pays the day's allowance at the hatch before liberty.</p>",
+        "privateNotes": "<p>Asked properly, he needs no roll; asked by rank or a threat, he is sorry, and the shelf is empty until they ask properly. He has their promotion ready at each level.</p><p>What he keeps: he was the boy washing glassware in the lab in 4879, and never knew what he saw; his not knowing helped to cost a young chemist, Manako, his career. He has been making up for it ever since, by being kind to recruits and by paying a still's way on the island: once a month he signs a slip that lets its sealed crates cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. He never opened them, and nothing in them came from the stores. The table learns it in Book Three.</p><p>After the fitter's stores audit he is grey in the face, and brings her tea. To whoever he once found something for he says only: it is my signature, on something I never opened. He would tell the doctor before he told a policeman, and whoever hears him can make him promise to see the doctor, a promise he keeps in Chapter Four.</p>"
+      }
+    }
+  }
+}

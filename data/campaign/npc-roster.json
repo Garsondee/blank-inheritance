@@ -1125,6 +1125,309 @@
         "B1.C1.E1.S11"
       ],
       "note": "bi-lh3, 28 November: DEPTH.md's gallery, \"a goblin of fifteen with a boat-hook, level 0\", for a fight, from his whole brief. NPC Core's Dockhand (L0), a harbour labourer, as it is: Athletics, Intimidation and Labor Lore kept; the bottle, Swig and Heft Crate dropped (a boy of fifteen); the Boat-Hook added at the Dockhand's own fist bonus (+7, its high band) with a d6 for the hook, reach 10 feet and trip, so he can keep a uniform off Sanza as the fight's Tactics say. A goblin: Small, darkvision, Goblin. Deception +3, low, because he gives his name and nothing else."
+    },
+    {
+      "npcId": "gribble",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Koz2GhqliCU5sIJl",
+        "drop": [
+          "Arbalest",
+          "Bolts"
+        ],
+        "replace": {
+          "mechanics": "crew chiefs",
+          "mechanic": "crew chief",
+          "Mechanics": "Crew chiefs",
+          "Mechanic": "Crew chief"
+        },
+        "size": "small",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "goblin"
+          ]
+        },
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "languages": [
+          "common",
+          "goblin"
+        ],
+        "notes": {
+          "publicNotes": "<p>A goblin crew chief who keeps the boilers in the machine shop, and sings to the fire while she does. She is offended by the word gremlin: goblin, with a G, as in genius.</p>",
+          "privateNotes": "<p>She plays with fire, and Little Dragon worships it, so the two have argued about the stove for nine years. She and Chief Marrow argue about who takes the spanners, and both are wrong.</p><p>If Marrow calls a mitflit recruit a gremlin, she corrects him with a spanner. A pilot she comes to like may be given her boiler charm.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E2.S5"
+      ],
+      "note": "bi-u79, 2026-11-30: a comms contact, from the whole brief and every DEPTH.md section that names them. NPC Core's Mechanic (L1): Crafting +16 and Engineering Lore +16 (a master for machines), Mechanical Repair, Risky Upgrade, and the Heavy Wrench kept; the arbalest dropped. A goblin (of this world): Small, darkvision, Goblin."
+    },
+    {
+      "npcId": "little-dragon",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Koz2GhqliCU5sIJl",
+        "drop": [
+          "Arbalest",
+          "Bolts"
+        ],
+        "replace": {
+          "mechanics": "crew chiefs",
+          "mechanic": "crew chief",
+          "Mechanics": "Crew chiefs",
+          "Mechanic": "Crew chief"
+        },
+        "size": "small",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "kobold"
+          ]
+        },
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "languages": [
+          "common",
+          "draconic"
+        ],
+        "notes": {
+          "publicNotes": "<p>A kobold crew chief called Little Dragon, which is what his name, Ryuko, means. He believes every boiler holds a sleeping dragon, keeps a paper shrine on every dashboard, and names each machine after a dragon from a picture book.</p>",
+          "privateNotes": "<p>Drawn by a pilot at Hangar Two, he wants to rename every machine on the row after a dragon. He and Gribble have argued about the stove for nine years: he worships fire, and she plays with it.</p><p>A pilot he comes to like may be given his paper shrine for a dashboard.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E2.S5"
+      ],
+      "note": "bi-u79, 2026-11-30: a comms contact, from the whole brief and every DEPTH.md section that names them. NPC Core's Mechanic (L1): Crafting +16 and Engineering Lore +16 (a master for machines), Mechanical Repair, Risky Upgrade, and the Heavy Wrench kept; the arbalest dropped. A kobold (of this world): Small, darkvision, Draconic."
+    },
+    {
+      "npcId": "tomo",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Koz2GhqliCU5sIJl",
+        "drop": [
+          "Arbalest",
+          "Bolts"
+        ],
+        "replace": {
+          "mechanics": "crew chiefs",
+          "mechanic": "crew chief",
+          "Mechanics": "Crew chiefs",
+          "Mechanic": "Crew chief"
+        },
+        "size": "small",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "ratfolk"
+          ]
+        },
+        "senses": [
+          {
+            "type": "low-light-vision"
+          }
+        ],
+        "languages": [
+          "common",
+          "ysoki"
+        ],
+        "add": {
+          "lore": [
+            {
+              "name": "Gambling Lore",
+              "band": "moderate"
+            }
+          ]
+        },
+        "notes": {
+          "publicNotes": "<p>A ratfolk crew chief, the only person in the machine shop who fits inside a digger's guts. He chews pencils to splinters, and runs a side book on anything that moves.</p>",
+          "privateNotes": "<p>His side book is run with Taka, and at the beetle race it takes bets from anybody, recruits included.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E2.S5"
+      ],
+      "note": "bi-u79, 2026-11-30: a comms contact, from the whole brief and every DEPTH.md section that names them. NPC Core's Mechanic (L1): Crafting +16 and Engineering Lore +16 (a master for machines), Mechanical Repair, Risky Upgrade, and the Heavy Wrench kept; the arbalest dropped. A ratfolk (of this world): Small, low-light vision, Ysoki; Gambling Lore, moderate, for his side book."
+    },
+    {
+      "npcId": "moss",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Koz2GhqliCU5sIJl",
+        "drop": [
+          "Arbalest",
+          "Bolts"
+        ],
+        "replace": {
+          "mechanics": "crew chiefs",
+          "mechanic": "crew chief",
+          "Mechanics": "Crew chiefs",
+          "Mechanic": "Crew chief"
+        },
+        "size": "small",
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "leshy",
+            "plant"
+          ]
+        },
+        "senses": [
+          {
+            "type": "low-light-vision"
+          }
+        ],
+        "languages": [
+          "common",
+          "fey"
+        ],
+        "notes": {
+          "publicNotes": "<p>A leshy crew chief who grows a little of herself in the rivet seams, and lays her cheek on a hull to hear what is wrong with it. She says very little, and is right about the metal every time.</p>",
+          "privateNotes": "<p>She and Chief Marrow argue about whether moss is rust's cousin. A saucer left by the boiler pleases her, and she says nothing about it. A pilot she comes to like may be given her sprig.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E2.S5"
+      ],
+      "note": "bi-u79, 2026-11-30: a comms contact, from the whole brief and every DEPTH.md section that names them. NPC Core's Mechanic (L1): Crafting +16 and Engineering Lore +16 (a master for machines), Mechanical Repair, Risky Upgrade, and the Heavy Wrench kept; the arbalest dropped. A leshy (of this world): Small, plant, low-light vision, Fey."
+    },
+    {
+      "npcId": "sachi",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Koz2GhqliCU5sIJl",
+        "drop": [
+          "Arbalest",
+          "Bolts"
+        ],
+        "replace": {
+          "mechanics": "crew chiefs",
+          "mechanic": "crew chief",
+          "Mechanics": "Crew chiefs",
+          "Mechanic": "Crew chief"
+        },
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "lashunta"
+          ]
+        },
+        "languages": [
+          "common",
+          "lashunta"
+        ],
+        "skills": {
+          "deception": 6
+        },
+        "notes": {
+          "publicNotes": "<p>A crew chief who wears a headscarf in the heat of the boiler room, and answers questions a breath before they are asked. When two of the shop argue, she ends it before it starts, and nobody can say how.</p>",
+          "privateNotes": "<p>She is a lashunta, from another world, and the scarf hides her antennae: on the island a glamour would wear through. Her tells are the scarf, which moves when there is no wind, and the answers, which come a breath early. It is for the players to find out.</p><p>Doctor Mordant saw what she is the first time she came to Medical, as he sees every hidden person, and has said nothing, and will not. Her sister is Miss Nami, the schoolmistress in the laundress's book.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E2.S5"
+      ],
+      "note": "bi-u79, 2026-11-30: a comms contact, from the whole brief and every DEPTH.md section that names them. NPC Core's Mechanic (L1): Crafting +16 and Engineering Lore +16 (a master for machines), Mechanical Repair, Risky Upgrade, and the Heavy Wrench kept; the arbalest dropped. A lashunta (of the Starfinder books, so hiding): Medium, Lashunta; Deception +6 (moderate) for the story she tells."
+    },
+    {
+      "npcId": "marrow",
+      "level": 2,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.Koz2GhqliCU5sIJl",
+        "adjustment": "elite",
+        "drop": [
+          "Arbalest",
+          "Bolts"
+        ],
+        "replace": {
+          "mechanics": "crew chiefs",
+          "mechanic": "crew chief",
+          "Mechanics": "Crew chiefs",
+          "Mechanic": "Crew chief"
+        },
+        "traits": {
+          "remove": [
+            "human"
+          ],
+          "add": [
+            "dwarf"
+          ]
+        },
+        "senses": [
+          {
+            "type": "darkvision"
+          }
+        ],
+        "languages": [
+          "common",
+          "dwarven"
+        ],
+        "skills": {
+          "deception": 3
+        },
+        "notes": {
+          "publicNotes": "<p>A dwarf crew chief with thirty years in the machine shop, loud, and superstitious about the little blue ones he calls gremlins. He has been losing spanners for thirty years, and blames them.</p>",
+          "privateNotes": "<p>He swears at Hangar Two when the fitter will not release a machine (she is right: a line was weeping), and goes to the pilot who was made to wait. By the end of the Book he would give an arm for that pilot, and may be asked to.</p><p>He calls a mitflit recruit a gremlin to their face on the first night, and Gribble corrects him with a spanner; by the refit he is asking their opinion of a boiler and pretending he is not, and he moves their peg in the ready room to their own height. It was Marrow who threw a spanner at one of the little ones in the fish market, and Pip knows his face.</p><p>He nails a horseshoe of cold iron inside his gremlin trap, and over the hangar door. It cannot hurt the little ones, and they will not go near it (Rule · Cold iron). He does not argue with the fitter. Friendly, he builds the rig for any refit a player has to show her, and it works first time; unfriendly, something goes missing from that player's machine before every walk, and he says it was the gremlins.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S4",
+        "B1.C1.E2.S5"
+      ],
+      "note": "bi-u79, 2026-11-30: a comms contact, from the whole brief and every DEPTH.md section that names them. NPC Core's Mechanic (L1) made elite (L2): Crafting +16 and Engineering Lore +16 (a master for machines), Mechanical Repair, Risky Upgrade, and the Heavy Wrench kept; the arbalest dropped. A dwarf (of this world): darkvision, Dwarven. Elite for thirty years in the shop; Deception low (3, so +5 on the sheet)."
+    },
+    {
+      "npcId": "nobu",
+      "level": 1,
+      "reskin": {
+        "from": "Compendium.pf2e.pathfinder-npc-core.Actor.qCKNT6U8O0su578A",
+        "adjustment": "elite",
+        "drop": [
+          "Club"
+        ],
+        "rename": {
+          "Mercantile Lore": "Stores Lore",
+          "Sales Specialist": "Stores Specialist",
+          "Appraising Eye": "Quartermaster's Eye"
+        },
+        "replace": {
+          "merchants": "quartermasters",
+          "merchant": "quartermaster",
+          "Merchants": "Quartermasters",
+          "Merchant": "Quartermaster",
+          "mercantile skill": "requisitions",
+          "Mercantile Lore": "Stores Lore"
+        },
+        "languages": [
+          "common"
+        ],
+        "notes": {
+          "publicNotes": "<p>The island's quartermaster, at the stores hatch: generous, and he will find something extra off the books for anybody who asks him properly. He pays the day's allowance at the hatch before liberty.</p>",
+          "privateNotes": "<p>Asked properly, he needs no roll; asked by rank or a threat, he is sorry, and the shelf is empty until they ask properly. He has their promotion ready at each level.</p><p>What he keeps: he was the boy washing glassware in the lab in 4879, and never knew what he saw; his not knowing helped to cost a young chemist, Manako, his career. He has been making up for it ever since, by being kind to recruits and by paying a still's way on the island: once a month he signs a slip that lets its sealed crates cross the checkpoints as island stores, and his runner pays the Salt Dogs to carry them. He never opened them, and nothing in them came from the stores. The table learns it in Book Three.</p><p>After the fitter's stores audit he is grey in the face, and brings her tea. To whoever he once found something for he says only: it is my signature, on something I never opened. He would tell the doctor before he told a policeman, and whoever hears him can make him promise to see the doctor, a promise he keeps in Chapter Four.</p>"
+        }
+      },
+      "appearsIn": [
+        "B1.C1.E1.S6"
+      ],
+      "note": "bi-u79, 2026-11-30: a comms contact, from his whole brief. NPC Core's Merchant (L-1) made elite (L1: sf2e adds two levels below level 1): Diplomacy, Deception, Society and Mercantile Lore made Stores Lore; Sales Specialist made Stores Specialist (a 4th-level challenge in requisitions); the club dropped. Kit Issue's Check · Asking Nobu is a fixed DC 15, so nothing on this sheet is rolled against at the hatch. Level 1 is a GUESS."
     }
   ],
   "existing": []
