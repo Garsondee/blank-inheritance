@@ -6601,6 +6601,11 @@ across, every charm on the train goes flat. A lamp dims. A glamour itches. Anyon
 thin, like a held breath. A commuter, not looking up from the paper: everyone's luck goes flat on the causeway.
 You get used to it. Do not gamble on the island.
 
+(The card game. Three of the staff going back early are playing for small stakes in the next seat, and one of them
+has a lucky charm pinned to her lapel. Halfway across, the charm goes flat with every other charm on the train,
+and her luck goes with it: she loses the next hand to whoever is playing, with no roll, and laughs about it. So
+the table sees the causeway drink luck, in a game, before anybody tells them why.)
+
 At the stores hatch they decide how to hand in their paper: file the requisition quietly, file it so the whole
 queue hears, or hand in nothing. The fitter is still at her bench, plating the last of the day's issue. She does
 not look up.
@@ -6632,11 +6637,54 @@ flat on the causeway, and is itself again on the far shore.
 
 **To run it.** About ten minutes.
 
-- **Levers.** How to hand in the paper.
+- **Levers.** Sit in on the staff's card game, or work out what the causeway does to a charm. How to hand in the
+  paper: quietly, aloud, to Vetch, or copied out in their own hand.
 - **Landings.** **Filed quietly:** it reaches the desk above Vetch's with nobody the wiser, and it is back in his
   hands, countersigned, before the night is out. **Filed aloud:** a whole queue hears a first-day section turn an
   officer's hazing into a real requisition, and by supper it is the mess's favourite story. **Nothing handed in:**
-  the bubble is a joke on them, as it is on everybody.
+  the bubble is a joke on them, as it is on everybody. *Who played the staff,* and what they won or lost: the
+  staff remember who sat in. *The mess's name for them,* if they filed it aloud so well that the mess gave them
+  one: *the Spirit Levels*. *The wrong tray,* if a quiet filing went astray: Vetch knows whose it was.
+- **Kept back.** Why the Rock drinks magic: a check on the causeway reads only that it is the stone itself, and
+  not a ward (S-second-ship).
+
+**The mechanics.** A ride, a game and a paper · level 1 · six players
+
+- **Check · The card game.** Games Lore, easy (13), or Deception, standard (15), to bluff · whoever sits in with
+  the staff · in the open. The stakes are a few credits, the Quartermaster's to set.
+  - **Critical success.** They win the pot, and the staff ask them to sit in again.
+  - **Success.** They win a little.
+  - **Failure.** They lose a little.
+  - **Critical failure.** They lose their stake.
+  - **A single roll.** A player who would rather not play the hands makes one flat check instead, DC 11, and wins
+    or loses a few credits.
+  - **Cheating.** Thievery, to Palm a card against the dealer's Perception DC, standard (15) (Player Core pg.
+    209). It works the same on the causeway as anywhere: the causeway takes luck, not skill.
+- **Check · What the causeway does.** Arcana, Occultism or Religion, standard (15) · whoever works out why the
+  charms went flat · in the open. It is Recall Knowledge. The commuter says the plain version to anybody.
+  - **Critical success.** As a success, and that whatever keeps a charm working is simply gone, as if something
+    drank it.
+  - **Success.** It is the stone itself, not a ward, and nothing is being cast here.
+  - **Failure.** Luck goes flat on the causeway, as the commuter says.
+  - **Critical failure.** A false lead: a ward on the causeway, for the island's safety.
+- **Check · Filed quietly.** Society, standard (15) · whoever files the requisition at the hatch without a fuss ·
+  in the open. It is Recall Knowledge of the island's forms: which tray, at which hatch, for a requisition that
+  must go above Vetch's desk (Player Core pg. 206).
+  - **Critical success.** As a success, and the hatch clerk stamps it before the queue has seen it.
+  - **Success.** The right tray, with nobody the wiser.
+  - **Failure.** The wrong tray. The hatch clerk carries it up tonight all the same, and tells Vetch whose it was.
+  - **Critical failure.** As a failure.
+- **Check · Filed aloud.** Performance or Diplomacy, standard (15) · whoever files it so that the whole queue
+  hears · in the open. It is Perform, or a speech, to make the queue hear it as a story (Player Core pg. 203).
+  - **Critical success.** As a success, and by the morning the mess calls them *the Spirit Levels*.
+  - **Success.** By supper it is the mess's favourite story.
+  - **Failure.** The queue hears a section showing off.
+  - **Critical failure.** As a failure, and Vetch hears it from the queue before they reach him.
+- **Knows · The fitter at her bench.** Nothing is rolled on her: her face shows nothing, and her Perception DC is
+  35. Play her exactly as the scene has her.
+- **Pays.** Nothing: it is a ride. A hero point may also be offered for something in the scene (the page for the
+  players, Hero points): they knew where the island's officers ride, and sat with them, and one officer of your
+  choice remembers their face. A Tram Family recruit knows the carriage with no roll, as the scene says.
 
 ### Scene 10 · Canteen
 
@@ -6662,7 +6710,8 @@ Ren, who is writing something on a napkin and hiding it; and Lark, a young tengu
 until he wishes he were dead.
 
 (Mitsu's dare, from Assembly. If a recruit won it, the pudding is paid now, in front of Section Eight, by Mitsu
-herself. If she won, she comes to collect, loudly.)
+herself. If she won, she comes to collect, loudly. And the count game, from First Period: if Section Eight won it,
+she collects on that too, and if it was a draw, she demands her rematch.)
 
 (Section Eight, the six's own year, and Lady Ladle: Faces in the crowd has them.)
 
@@ -6728,13 +6777,87 @@ point, if you give one, is for whoever says Shinobu's name aloud in that hall.
 **To run it.** About twenty minutes.
 
 - **Levers.** Ask Taka anything: he gives three true answers, and then says that he has to live here. Keep the
-  hall's silence about the father on the radio, or break it. Go over to the Lance's table, or to Section Four's.
+  hall's silence about the father on the radio, or break it, and work out why he is still waiting. Go over to the
+  Lance's table, or to Section Four's, and win their first regard. Read the hall. Look at Hanae's timetable. Fake
+  a little homesickness at the hatch. Trade Bonfire's card to Lark. Take Mitsu's rematch, if First Period was a
+  draw.
 - **Landings.** *What they asked Taka:* write the three down. Later he asks whether he was right. *The silence:*
   **kept**, or **broken**. If one of the six says the girl's name aloud in that hall, somebody at the staff table
   makes a note, and somebody in the kitchen tells Mr. Kudo that a recruit asked. *Section Four:* the first word
-  between the two sections, and who said it. *The Lance's table,* if they went.
+  between the two sections, and who said it. *The Lance's table,* if they went. *Section Four's regard,* its first
+  points: kept over Book One, and read again at the range's wager, on the quay at the fish market, and on the net.
+  *What the hall said,* to whoever read it. *Who traded with Lark,* and what she owes them. *Who won the rematch,*
+  if there was one.
 - **Kept back.** Who the Young One is: nobody tells them more than the papers print; that waits for Book Three
-  (S-young-one).
+  (S-young-one). Where Nozomi is, and why a line of Hanae's timetable is marked: The one who said no, in Chapter
+  Two.
+
+**The mechanics.** A hall, a rival section and a radio · level 1 · six players
+
+- **Influence · Section Four's regard.** 6 Influence points, kept over Book One (GM Core pg. 209; Victory Points
+  may be gathered over a whole campaign, pg. 206). Tonight, at their table, is its first round: whoever goes over
+  makes one try.
+  - **Discovery.** Perception or Society, standard (15), at their table: what each of them wants. Reika, fair and
+    by the book; Kage, who says what everybody thinks; Oto, who likes everybody; Hanae, who reads timetables
+    (Taka's own answers).
+  - **Influence.** Diplomacy, to answer Reika's cold question with grace (Make an Impression, against her Will DC,
+    standard (15) until her statblock is made); Society, standard (15), to address her by her family's style;
+    Performance, standard (15), to make Oto laugh; or Deception, standard (15), to say something worse back to
+    Kage.
+  - **Points.** A critical success is 2, a success 1, a failure none, and a critical failure takes 1 away, and
+    Reika looks away.
+  - **At 2.** Reika looks at them.
+  - **At 4.** A seat at Section Four's table, any night.
+  - **At 6.** Reika's help on the net, which is always lawful, because she would rather not disobey on the net.
+  - **Rounds.** Each later meeting of the two sections is one more round, by the same skills: the range's wager,
+    in Episode Two, and the quay at the fish market, in Chapter Two.
+- **Check · Reading the hall.** Diplomacy, standard (15) · whoever works the tables for one true thing beyond
+  Taka's three · in the open. It is Gather Information (Player Core pg. 199).
+  - **Critical success.** As a success, and that the provost has a notice out with a small reward on it, for the
+    empty chair.
+  - **Success.** The night's postings before they are read: Section Four has harbour patrol in real machines.
+  - **Failure.** Gossip, and nothing in it they can use.
+  - **Critical failure.** A false lead: Section Nine is being posted to the drain as a punishment. It is the
+    tradition, not a punishment.
+- **Check · Hanae's timetable.** Perception, hard (17) · whoever looks at what she is reading · in the open. A
+  Tram Family recruit reads its marked line at a glance, with no roll (their background).
+  - **Critical success.** As a success, and one line on it is marked.
+  - **Success.** It is the night tram's page, read so often that it has gone soft.
+  - **Failure.** A tram timetable.
+  - **Critical failure.** As a failure.
+- **Check · The father on the radio.** Society, hard (17) · whoever works out why Shinobu is still waiting · in
+  the open. A Constable's Child knows with no roll, as the scene says. Saying her name aloud is a choice, with no
+  roll, and its hero point.
+  - **Critical success.** As a success, and that the island could attest tonight, and has not.
+  - **Success.** Three weeks without a hearing under Baldwin's Law is lawful, and her hearing waits on somebody
+    from the Directorate to attest to what the siren is.
+  - **Failure.** It is not right, and nobody here will say so.
+  - **Critical failure.** A false lead: she must have done something worse than a siren.
+- **Check · A second bowl.** Deception, standard (15) · a recruit who is not homesick, and pretends · in the open.
+  It is Lie, against Lady Ladle's Perception DC, which stands at 15 until her statblock is made (Player Core pg.
+  198). She gives the bowl either way.
+  - **Critical success.** As a success, and a third bowl, for the road.
+  - **Success.** Nobody is the wiser.
+  - **Failure.** She says so, kindly, in front of the queue.
+  - **Critical failure.** As a failure, and the queue laughs, kindly too.
+- **Check · Bonfire's card, traded to Lark.** Diplomacy, standard (15) · whoever has Bonfire Kessel's signed card
+  · in the open.
+  - **Critical success.** As a success, and Lark decides that Section Nine is the most interesting section on the
+    island, a week before she becomes its admirer.
+  - **Success.** The best of the deal, and Lark owes them a favour.
+  - **Failure.** A fair trade, and nothing owed.
+  - **Critical failure.** Lark gets the best of it, and tells Kage.
+- **Check · Mitsu's rematch.** Perception, standard (15) · each of the six, if First Period's count game was a
+  draw · in the open. Mitsu rings a spoon on three glasses, the radio's three bells as near as she can make them,
+  and the six must name them before she does.
+  - **Critical success.** As a success, and named before she has finished ringing.
+  - **Success.** Named first: the first success wins the rematch, and Mitsu pays up, loudly.
+  - **Failure.** Not yet; another of the six may still name them first.
+  - **Critical failure.** As a failure, and Mitsu names them, and crows.
+- **Pays.** The second bowl, and Bonfire's card. A hero point, as the scene has it, for whoever says Shinobu's
+  name aloud in that hall. A hero point may also be offered for something in the scene (the page for the players,
+  Hero points): somebody they know at another table, as the scene's bend allows, and they come back with whatever
+  that table is saying: a success at Reading the hall, with no roll.
 
 ### Scene 11 · Flood Tunnel Clearance
 
@@ -6782,7 +6905,9 @@ And the machinery wakes a nest of giant centipedes, between the two groups.
 patrol with its pick handles, a constable with a lamp and a whistle from the outfall road, and the procession from
 the hill with its hand bells, all for one noise in a drain, and six recruits in waders who have already dealt with
 it. Everybody is very serious about it. Play it straight. It is the city that crushes the smallest monster, in
-small, and whoever calms the patrol and talks to the constable is the police's first sight of the six.)
+small, and whoever calms the patrol and talks to the constable is the police's first sight of the six as a section
+on duty. Each obstacle that followed one of them down from the walk is in that crowd, so every failure on the walk
+makes it harder to calm.)
 
 Six nobodies in waders, on their first night, get the chance to rescue the people who came to save the world. If
 they made a friend of the knight this afternoon, it takes one sentence. If they pulled rank on her, she wants
@@ -6867,14 +6992,18 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
 
 **To run it.** About an hour.
 
-- **Levers.** What to leave on the ledge. What to do with two smugglers. One sentence to the knight, or none. The
-  panel, the lamps, the pipe. Who is carried out first.
+- **Levers.** What gets in each player's way on the walk there, and how they get past it. What to leave on the
+  ledge, and whether to look at its tools. What to do with two smugglers. One sentence to the knight, or none. The
+  panel, the lamps, the pipe. Who is carried out first. What to say to the crowd at the top of the ladder.
 - **Landings.** *The ledge:* **what was left**, in its exact words, or **nothing**. It is read in Chapter Three,
   and in Book Four. *The Salt Dogs:* **arrested**, **let go**, **paid off**, or **got away**. Arrested, Whistle
   Sanza is in a cell when the six are allowed to question detainees. Let go, he owes them one answer. Paid off,
   the Salt Dogs think they own a piece of the six. *The freelances:* **brought out**, or **hurt**. If the six get
   every one of them up the ladder, the Day Board is friendly from tonight, whatever happened at the tram stop.
-  *The bells:* **who said the Banker**, and **who said Old Salt**. *The drain:* **cleared**, or **left**.
+  *The bells:* **who said the Banker**, and **who said Old Salt**. *The drain:* **cleared**, or **left**. *The
+  walk:* what followed each of them, and what any of them brought. *The police's first sight of the six,* as a
+  section on duty: **a good word**, **names only**, or **a story at the station**. It is read at the stores audit,
+  where Sergeant Banba has the constable's note in his book.
 - **Kept back.** The little ones: nobody sees one; they are met in Chapter Three, at the wall trap
   (S-door-keepers). The knight's life: she leaves alive, even if she is carried, because she is the freelances'
   face for the whole Book.
@@ -6895,6 +7024,49 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
   - **Success.** The packing inside is the island's own stores packing, and its slip is a real one, not a forgery.
   - **Failure.** Smuggled chemicals, in somebody's packing.
   - **Critical failure.** A false lead: the grey paste is a common sealant, for the crates.
+- **Check · The walk there.** Diplomacy, Intimidation, Society, Deception, Athletics, Acrobatics, Piloting,
+  Stealth, Religion or Nature, standard (15), or Tramway Lore, easy (13) · each player, past the obstacle they
+  named · in the open. Each player names what is in their way, or takes one of the scene's six, and says how their
+  recruit gets past it; you name the skill from what they say. Aid works: a recruit already past may help one who
+  is not (Player Core pg. 408).
+  - **The ward patrol.** Diplomacy to send them home, or Intimidation.
+  - **The drunk freelances.** Society to show the right papers, Deception to show the wrong ones, or Athletics to
+    walk on.
+  - **The tram across the junction.** Athletics to climb over, Acrobatics to go under, Piloting to move it, or
+    Tramway Lore.
+  - **The procession.** Religion to fall in and walk with it, or Stealth to slip past.
+  - **The boy who whistles.** Stealth past him, or Diplomacy and a coin for his silence.
+  - **The dog.** Nature, to Command an Animal (Player Core pg. 202), or a biscuit, and good RP is the roll.
+  - **Critical success.** Past, and they bring something useful down the ladder: a lamp from the procession, a
+    coil of rope from the tram, or one of the patrol, now on their side at the end.
+  - **Success.** Past, and nothing follows.
+  - **Failure.** Past, but it follows them: it is in the crowd at the top of the ladder when it is over (Check ·
+    The ladder head).
+  - **Critical failure.** As a failure.
+  - **Intimidation.** It works, and it costs: past, and that obstacle's people are at the ladder head at the end,
+    unfriendly.
+- **Check · The ladder head.** Diplomacy or Society, standard (15), and 1 harder for each failure on the walk ·
+  whoever calms the crowd and talks to the constable, when it is over · in the open.
+  - **Critical success.** The constable shakes hands, and gives them a name to ask for at the station.
+  - **Success.** The crowd goes home, and the constable writes down six names and a good word.
+  - **Failure.** They go home grumbling, and the constable writes down six names.
+  - **Critical failure.** The constable takes them for the smugglers' friends until Vetch arrives with the
+    requisition, and it is a story at the station by morning.
+- **Check · The tools on the ledge.** Crafting, standard (15) · whoever looks at the tools without taking one · in
+  the open. It is Recall Knowledge. A mitflit recruit knows with no roll (D182), as the scene says. Taking a tool
+  is never rolled: nobody is watching, so it always works, and the little ones' standing falls a step, as the
+  scene says.
+  - **Critical success.** As a success, and each tool is worn to the same small grip.
+  - **Success.** A working set, laid out in the order a bench is laid out for very small hands.
+  - **Failure.** Small tools, in a row.
+  - **Critical failure.** As a failure.
+- **Check · The Banker's bell.** Religion or Society, hard (17) · whoever did not hear the Banker at the
+  checkpoint this morning, on seeing the lorry's stamp on the crates · in the open. Tonight's radio named the
+  Banker in the count. Whoever heard it at the checkpoint says it with no roll, and so does a Temple-Hill Child.
+  - **Critical success.** As a success, and that it was the Banker rung for this very slip.
+  - **Success.** The Banker is Abadar's bell, and it rings for a fraud: they can say it aloud too.
+  - **Failure.** A bell, and a crate.
+  - **Critical failure.** As a failure.
 - **Knows · Natural history.** Whoever sat in natural history this afternoon knows, with no roll, that these
   animals come at warmth and run from a hard light.
 - **Knows · The machine shop.** Whoever was in the machine shop can read the old panel, with no roll.
@@ -6954,6 +7126,8 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
   - **Asked.** Who the load is for: Sanza keeps it to himself, because it is worth more to him than a night in a
     cell, and in Chapter Four it is his price (The cells). Nib gives his name and nothing else.
   - **Tell.** Sanza whistles through his tusks when he is thinking of hitting somebody.
+  - **Read.** Sense Motive on his offer: Perception against his Deception DC, 18 (his statblock: +8; Player Core
+    pg. 409). A success, and the share is real, and so is the debt the Salt Dogs will think it buys.
   - **Force.** Arrested, they go quietly if both are held, and Nib asks for his boat-hook back.
 - **Person · Dame Ottoline Marsh.** With her company, she wants to find out what the three is for, as the ward
   association paid them to.
@@ -6983,6 +7157,11 @@ centipedes and the freelances is played on the grid, and the rooms are the way t
   - **The nest.** Nothing to find: it is the fight's, on the grid.
   - **The outfall.**
     - **Notice.** Dame Ottoline Marsh (with her company, when they come up from the sea).
+- **Pays.** What can be found, given or taken, above, and the waders by morning. A hero point, as the scene has
+  it, for bringing every freelance up the ladder. A hero point may also be offered for something in the scene (the
+  page for the players, Hero points): one obstacle from the walk turns into help at the drain, the player's choice
+  and your word: the drunk freelances sober enough to hold the ladder, say, or the procession's hand bells
+  drowning the centipedes' chitter.
 
 **The six reach level 2.**
 

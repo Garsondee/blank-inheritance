@@ -145,3 +145,30 @@ What went in differently from the files (D196), for the next batch:
    the bout's skill actions (Feint, Tumble Through, Perform, Make an Impression) as Checks against her own DCs.
 6. **The Errand's clock is GM Core's Victory points piece** (`Victory points · Daylight. 6 Daylight points`), which
    the card counts; First Period's count game, entered in batch one as a Check, could be moved to the same piece.
+
+## Mended at the edition: batch three (the Plot Agent, 30 November)
+
+What went in differently from the files (D197):
+
+1. **A quiet filing in the wrong tray went up "a day late"** (`S9-the-train-back.md`). Flood Tunnel's ladder head
+   has Vetch holding the requisition that same night, countersigned in green ink by Rand, so a day's delay would
+   break the hand's first appearance. Entered: the hatch clerk carries it up tonight all the same, and tells Vetch
+   whose it was. Before a cost lands, read where the thing it delays is next used.
+2. **The mess's name, "for the Plot Agent to choose"** (`S9`). Chosen: *the Spirit Levels*, from the bubble.
+3. **Hanae's timetable, asked and not settled** (`S10-canteen.md`). It was already the plot's: she keeps a tram
+   timetable with one line marked (The one who said no), and the Tram Family background reads that line at a glance.
+   Kept, with where Nozomi is and why the line is marked kept back for Chapter Two. Search `DEPTH.md` for a person's
+   name before calling an idea new.
+4. **The flat charm and the Rock** (`S9`). Checked: the Rock's drinking magic is public (Intake Medicals tells a
+   Detector why no room has magic), so the check may say *the stone itself, not a ward*; why it drinks magic is the
+   ship under it (S-second-ship), and the check stops short of it.
+5. **Section Four's regard, "what it buys, the Plot Agent's to set"** (`S10`). Set: at 2 Reika looks at them (Taka's
+   own "will not look at them until they have done something worth looking at"), at 4 a seat at their table, at 6
+   her lawful help on the net; later rounds named where the sections really meet, the range's wager and the fish
+   market's quay.
+6. **"The police's first sight of the six"** (`S11-flood-tunnel-clearance.md`). The six meet Sergeant Banba himself
+   on the lorry, that morning, so the ladder head is the police's first sight of them *as a section on duty*, read
+   at the stores audit, where Banba next meets their side.
+7. **Mitsu's rematch, "name the radio's three bells"** (`S10`). The radio names them aloud, so there is nothing to
+   guess. Entered: Mitsu rings them on three glasses, as near as she can, and the six name them from the ring.
+8. **Flood Tunnel had no Pays line** for its hero point swap, so one was added after its Place.
