@@ -7503,9 +7503,11 @@
    and a capped/ellipsised label (defensive: a longer translation of
    "Console" must shrink to fit rather than spill the row past the panel's
    own edge) rather than a name specific to a count that will keep changing. */
-.bi-deck__pills--tight { justify-content: space-between; gap: 3px; }
+/* space-evenly with narrower caps (2026-11-30): space-between spread unequal boxes, so "Journal" and "Comms" stood 4px
+   apart while "Gear" and "Notes" stood 14px apart. */
+.bi-deck__pills--tight { justify-content: space-evenly; gap: 0px; }
 .bi-deck__pills--tight .bi-deck-pill { max-width: 42px; }
-.bi-deck__pills--tight .bi-deck-pill__cap { width: 36px; }
+.bi-deck__pills--tight .bi-deck-pill__cap { width: 32px; }
 .bi-deck__pills--tight .bi-deck-pill__label {
   max-width: 42px;
   overflow: hidden;
@@ -7514,6 +7516,8 @@
 }
 /* Every pill row stands clear of the plate's bottom screws too. */
 .bi-deck-shoulder > .bi-deck__pills { padding-left: 5px; padding-right: 5px; }
+/* ...and above them: the labels ended at y 189 of 196, on the screws' line (y 179-191); now they end at 178. */
+.bi-deck-shoulder > .bi-deck__pills { margin-bottom: 11px; }
 .bi-deck-pill {
   display: inline-flex;
   flex-direction: column;
@@ -7738,6 +7742,32 @@
 .bi-deck-key__pips i { display: block; width: 3px; height: 3px; border-radius: 50%; background: #3b3e42; }
 .bi-deck-key__pips i.is-lit { background: var(--bi-vu-orange); box-shadow: 0 0 3px rgb(255 138 31 / 75%); }
 .bi-deck-key--blank { cursor: default; opacity: 0.4; box-shadow: inset 0 1px 0 rgb(255 255 255 / 5%); }
+/* No character to read (2026-11-30: a player the GM has not yet given one, as at the start of a campaign): the bank
+   says so and what will be there, instead of nine blank keys. */
+.bi-deck-bank__empty {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 22px;
+  text-align: center;
+}
+.bi-deck-bank__empty b {
+  font-family: var(--bi-font-condensed);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e3c8a2;
+}
+.bi-deck-bank__empty span {
+  font-family: var(--bi-font-plate);
+  font-size: 13px;
+  line-height: 1.35;
+  color: #b9a48a;
+}
 /* The grips (D063, keeping D062's "tactile bumped parts"): two moulded pads
    at the ends of the number's row, ribbed like a knurled thumb grip, in the
    colour of the attribute the skill adds. They ride the cap down when it is
@@ -7794,13 +7824,15 @@
 
 .bi-deck-flank {
   position: absolute;
-  top: 16px;
-  bottom: 8px;
+  /* Ingram, 2026-11-30, the player's deck "very badly messed up": the Init and End Turn names (the GM's Init and Fight
+     too) sat on the spine's bottom screws (12px, 6px in from each corner, y 179-191). The column now ends at 176. */
+  top: 14px;
+  bottom: 20px;
   width: 64px;
   z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
 }
 .bi-deck-flank--left  { left: 0; }
@@ -8276,7 +8308,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.bi-orb__line--title { font-family: var(--bi-font-plate); font-size: 12.5px; font-weight: 600; line-height: 1.1; color: #f3c490; }
+.bi-orb__line--title { font-family: var(--bi-font-condensed); font-size: 14px; font-weight: 700; line-height: 1.1; color: #f3c490; }
 .bi-orb__line--value { font-family: var(--bi-font-readout); font-size: 20px; line-height: 1; color: #ffe2b8; text-shadow: 0 0 8px rgb(255 150 50 / 55%); }
 .bi-orb__line--sub { font-family: var(--bi-font-plate); font-size: 11.5px; line-height: 1.1; color: #d99b5c; }
 .bi-orb__window[data-tone="good"] .bi-orb__line--value { color: #fff0cf; text-shadow: 0 0 10px rgb(255 200 90 / 80%); }
@@ -8627,6 +8659,8 @@
   gap: 5px;
 }
 .bi-deck-selectors .bi-deck-shoulder__head { justify-content: space-between; }
+/* A selector cell is 81px wide: its legend at the key banks' 15px cut DOWNTIME off (2026-11-30). */
+.bi-deck-selector > .bi-deck__legend { font-size: 13px; letter-spacing: 0.06em; }
 /* Five fixed rows in every cell — legend, knob, screen, keys, second keys —
    so the three knobs and their screens line up across the shoulder whether
    or not a cell has a second row of keys (only Strike does). */
@@ -8634,11 +8668,13 @@
   min-width: 0;
   padding: 5px 4px 5px;
   display: grid;
-  grid-template-rows: 12px 50px 26px 18px 18px;
+  /* 2026-11-30: rows 16 52 32 20 20 with 4px gaps fill the 159px cell (was 12 50 26 18 18 and 3px: 38px of dead black
+     below the keys), and the names, screens and keys grow into the room. */
+  grid-template-rows: 16px 52px 32px 20px 20px;
   justify-items: center;
   align-items: center;
   align-content: start;
-  gap: 3px;
+  gap: 4px;
 }
 /* 50px: three knobs across a 285px shoulder, each above a two-line screen
    and up to two rows of keys (measured live 2026-09-23). */
@@ -8672,7 +8708,7 @@
    leave the keys below in the same place. */
 .bi-deck-selector__lcd {
   width: 100%;
-  height: 26px;
+  height: 32px;
   min-width: 0;
   padding: 2px 3px;
   display: grid;
@@ -8688,9 +8724,10 @@
   line-clamp: 2;
   text-align: center;
   overflow-wrap: anywhere;
-  font-family: var(--bi-font-plate);
-  font-size: 10px;
-  line-height: 11px;
+  font-family: var(--bi-font-condensed);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 13px;
   color: #f0b46e;
 }
 /* Every selector cell ends in a row of keys, each carrying its number. */
@@ -8698,8 +8735,8 @@
 .bi-deck-map {
   appearance: none;
   box-sizing: border-box;
-  width: 22px;
-  height: 18px;
+  width: 24px;
+  height: 20px;
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -8711,7 +8748,7 @@
   box-shadow: 0 2px 0 #0c0d0e, 0 2px 3px rgb(0 0 0 / 60%), inset 0 1px 0 rgb(255 255 255 / 12%);
   color: var(--bi-ns-cap);
   font-family: var(--bi-font-readout);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1;
   cursor: pointer;
   transition: none;
@@ -8746,8 +8783,22 @@
 
 /* --- The flank keys: Initiative and Turn (2026-09-23) --------------------- */
 
-.bi-deck-flank__key { margin-top: 2px; }
-.bi-deck-flank__key .bi-deck-pill__cap { width: 46px; }
+/* The flank key's name is printed on its own cap (2026-11-30), not under it: the column then fits two full-size round
+   keys, their names and this key above the screws, with room between them. */
+.bi-deck-flank__key { position: relative; margin-top: 0; }
+.bi-deck-flank__key .bi-deck-pill__cap { width: 56px; height: 20px; }
+.bi-deck-flank__key .bi-deck-pill__label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 55%);
+  white-space: nowrap;
+}
+.bi-deck-flank__key:has(.bi-deck-pill__cap:disabled) .bi-deck-pill__label { opacity: 0.5; }
+.bi-deck-flank__key:has(.bi-deck-pill__cap:active) .bi-deck-pill__label,
+.bi-deck-flank__key:has(.bi-deck-pill__cap.is-pressed) .bi-deck-pill__label { transform: translateY(1px); }
 .bi-deck-flank__key .bi-deck-pill__label b { font-family: var(--bi-font-readout); font-weight: normal; color: #7a4a12; }
 
 /* --- Asking the table (the Director with nothing selected) --------------- */

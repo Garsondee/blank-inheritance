@@ -45,14 +45,16 @@ const px = (block, property) => {
 const ATTRIBUTES = ["str", "dex", "con", "int", "wis", "cha"];
 
 test("a bank is nine keys, three by three, under one legend: no sections, no colour legend, no spare slots", () => {
-  assert.match(bankHbs, /<span class="bi-deck__legend">\{\{localize "BLANKINHERITANCE\.Deck\.Skills"\}\}<\/span>\s*\n\s*<div class="bi-deck-bank__keys">\s*\n\s*\{\{#each bank\.keys\}\}/);
+  // Since 2026-11-30 a bank with nothing to read (a player with no character yet) says so instead of drawing blank keys.
+  assert.match(bankHbs, /<span class="bi-deck__legend">\{\{localize "BLANKINHERITANCE\.Deck\.Skills"\}\}<\/span>\s*\n\s*\{\{#if bank\.empty\}\}[\s\S]*?\{\{else\}\}\s*\n\s*<div class="bi-deck-bank__keys">\s*\n\s*\{\{#each bank\.keys\}\}/);
   assert.doesNotMatch(bankHbs, /bi-deck-bank__section|bi-deck-bank__swatch|bank\.sections/, "keys are not grouped by attribute");
   const grid = rule(components, ".bi-deck-bank__keys");
   assert.match(grid, /grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);/);
   assert.match(grid, /grid-template-rows: repeat\(3, minmax\(0, 1fr\)\);/);
   assert.match(commandBar, /zone\.bank = deckBankFor\(checks, side\);/);
   const bankFor = deckSrc.match(/export function deckBankFor\(checks, side\) \{[\s\S]*?\n\}/)?.[0] ?? "";
-  assert.match(bankFor, /keys: \(checks\?\.\[side\]\?\.skills \?\? \[\]\)\.map/);
+  assert.match(bankFor, /const keys = \(checks\?\.\[side\]\?\.skills \?\? \[\]\)\.map/);
+  assert.match(bankFor, /empty: keys\.length > 0 && keys\.every\(\(key\) => !key\)/, "a bank with nothing to read says so (2026-11-30)");
   assert.match(bankFor, /previewSub: \[key\.rankLabel, attributeName\(key\.attribute\)\]\.filter\(Boolean\)\.join\(" · "\)/, "a key says on hover which attribute it adds");
 });
 

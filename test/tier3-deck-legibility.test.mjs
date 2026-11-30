@@ -43,7 +43,11 @@ test("every deck legend is set at or above its floor", () => {
   for (const [cls, floor] of Object.entries(FLOORS)) {
     const sizes = sizesFor(cls);
     assert.ok(sizes.length, `no font-size found for .${cls}`);
-    for (const s of sizes) if (s.px < floor && !/\.bi-comms__head/.test(s.sel)) low.push(`${s.sel}: ${s.px}px < ${floor}px`);
+    // A selector cell is 81px wide: its legend is held to 13px, the key banks' to 15px (2026-11-30: DOWNTIME was cut off).
+    for (const s of sizes) {
+      const own = /\.bi-deck-selector > \.bi-deck__legend$/.test(s.sel) ? 13 : floor;
+      if (s.px < own && !/\.bi-comms__head/.test(s.sel)) low.push(`${s.sel}: ${s.px}px < ${own}px`);
+    }
   }
   assert.deepEqual(low, [], `deck lettering under its floor:\n  ${low.join("\n  ")}`);
 });

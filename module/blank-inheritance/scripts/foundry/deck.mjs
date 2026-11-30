@@ -101,13 +101,12 @@ export function attributeName(attribute) {
  * ("Trained · Wisdom", D063).
  */
 export function deckBankFor(checks, side) {
-  return {
-    side,
-    keys: (checks?.[side]?.skills ?? []).map((key) => {
-      if (!key || key.ask) return key;
-      return { ...key, previewSub: [key.rankLabel, attributeName(key.attribute)].filter(Boolean).join(" · ") };
-    })
-  };
+  const keys = (checks?.[side]?.skills ?? []).map((key) => {
+    if (!key || key.ask) return key;
+    return { ...key, previewSub: [key.rankLabel, attributeName(key.attribute)].filter(Boolean).join(" · ") };
+  });
+  // Nothing to read at all (a player with no character yet): the bank says so instead of drawing nine blank keys.
+  return { side, keys, empty: keys.length > 0 && keys.every((key) => !key) };
 }
 
 /** Focus, and the dying/wounded track — read the same way sheet-data reads everything else. */
@@ -380,9 +379,9 @@ export function deckOrbFor(actor, { mode, seat = "player", canAdvance = false, c
         tone: hp.tier === "critical" || hp.tier === "down" ? "bad" : "neutral"
       }
     : {
-        title: game.i18n.localize(asking ? "BLANKINHERITANCE.Deck.AskTheTable" : "BLANKINHERITANCE.Deck.NoCharacter"),
+        title: game.i18n.localize(asking ? "BLANKINHERITANCE.Deck.AskTheTable" : "BLANKINHERITANCE.Deck.NoCharacterShort"),
         value: "—",
-        sub: asking ? game.i18n.localize("BLANKINHERITANCE.Deck.AskTheTableSub") : "",
+        sub: game.i18n.localize(asking ? "BLANKINHERITANCE.Deck.AskTheTableSub" : "BLANKINHERITANCE.Deck.NoCharacterSub"),
         tone: "neutral"
       };
   readout.idle = idle;

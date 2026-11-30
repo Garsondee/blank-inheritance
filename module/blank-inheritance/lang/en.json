@@ -247,7 +247,12 @@
       "Journal": "Journal",
       "JournalSub": "Objectives, papers, people and the story so far",
       "Watcher": "Watcher",
-      "WatcherQuiet": "Nothing said yet."
+      "WatcherQuiet": "Nothing said yet.",
+      "NoCharacterShort": "No character yet",
+      "NoCharacterSub": "Your GM assigns one",
+      "BankEmptyTitle": "No character yet",
+      "BankEmptyLeft": "Your skills from Acrobatics to Medicine appear here.",
+      "BankEmptyRight": "Your skills from Nature to Thievery appear here."
     },
     "Equipment": {
       "Title": "Equipment Locker",
