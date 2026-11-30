@@ -46,3 +46,25 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - drain-cleared (log): Drain cleared. The sluice opened and the drain was cleared, though not every freelance came out whole.
 - drain-left (log): Drain left. The water took the room, and the drain was cleared in the morning by another section.
 - left-the-room (log): Left the room. The six went back up the ladder and left the room to the freelances, who took the crates: the Day Board thinks the island ran.
+
+## Tracks
+### Bells {#bells}
+kind: progress
+start: 0
+against: Section Eight 12
+mark: knows the count cold
+- at 12: If the game ends here, it is a tie: Ota calls it a draw, and Mitsu demands a rematch, which is the Canteen's to give.
+- at 13: Section Nine wins: Ota gives them the last round of the next lesson to ring themselves, and Mitsu is a step warmer to whoever scored most: she respects being beaten fairly.
+
+### Daylight {#daylight}
+kind: countdown
+start: 6
+scores: crit 1, success 1, fail 0, critfail -1
+- at 0: It is time to go: Check · The run back, Athletics DC 15, a Hustle across the Slope (Player Core pg. 193), for each recruit not yet back at the stores hatch. A stop made after it makes them late, with no roll.
+
+### Section Four's regard {#regard}
+kind: influence
+start: 0
+- at 2: Reika looks at them.
+- at 4: A seat at Section Four's table, any night.
+- at 6: Reika's help on the net, which is always lawful, because she would rather not disobey on the net.
