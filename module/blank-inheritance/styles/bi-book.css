@@ -499,6 +499,12 @@
 #bi-book .bi-book__luck span { font-style: italic; opacity: 0.85; }
 /* the tracks a page reads (core/book/tracks.mjs), at the top of its Main tab: the count, against a rival, what it has paid */
 #bi-book .bi-lever__track { color: var(--book-ink-2); }
+/* Running now, in the Trackers drawer: the Book's tracks and what is open on the table */
+#bi-book .bi-running { border-left: 4px solid var(--book-ink-2, #6b5a3a); }
+#bi-book .bi-running__rival { font-size: 14px; color: var(--book-ink-2); margin: 0 6px; }
+#bi-book .bi-running__uses { color: var(--book-ink-2); font-size: 14px; }
+#bi-book .bi-running__open { margin: 6px 0; font-size: 15px; }
+#bi-book .bi-running__open i { margin-right: 6px; }
 #bi-book .bi-tracks { display: flex; flex-direction: column; gap: 10px; margin: 0 0 18px; }
 #bi-book .bi-track { padding: 12px 16px; border-radius: 8px; background: var(--book-paper-2); border-left: 4px solid var(--book-ink-2, #6b5a3a); }
 #bi-book .bi-track p { margin: 4px 0; font-size: 15px; }

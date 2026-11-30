@@ -12,7 +12,7 @@
     Nothing here names the check or says what any degree means: some checks give the find away by their name, and the
     meaning is the GM's to say. Must render exactly ONE top-level element.
 --}}
-<div class="bi-check bi-check--player">
+<div class="bi-check bi-check--player{{#if openRoll}} bi-check--open{{/if}}">
     {{#if session}}
     <header class="bi-check__head">
         <span class="bi-deck__grille bi-deck__grille--mini" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -20,6 +20,7 @@
         <span class="bi-deck__screen bi-check__title" title="{{words}}">{{words}}</span>
         {{#if dc}}<span class="bi-deck__chip"><em>{{localize "BLANKINHERITANCE.CheckConsole.Dc"}}</em><b>{{dc}}</b></span>{{/if}}
         {{#if blind}}<span class="bi-check__blind-tag" data-tooltip="{{localize 'BLANKINHERITANCE.CheckConsole.BlindPlayerHint'}}"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.CheckConsole.Blind"}}</span>{{/if}}
+        {{#if openRoll}}<span class="bi-check__mode-tag bi-check__mode-tag--open">{{localize "BLANKINHERITANCE.CheckConsole.OpenRoll"}}{{#if openRoll.first}} · {{localize "BLANKINHERITANCE.CheckConsole.FirstToRoll"}}{{/if}}{{#if openRoll.takenBy}} · {{localize "BLANKINHERITANCE.CheckConsole.TakenByShort"}} {{openRoll.takenBy}}{{/if}}</span>{{else if askedOfMe}}<span class="bi-check__mode-tag">{{localize "BLANKINHERITANCE.CheckConsole.AskedOfYou"}}</span>{{/if}}
     </header>
 
     <section class="bi-deck__cell bi-check__ways bi-check__ways--roll">

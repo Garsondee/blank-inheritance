@@ -86,7 +86,7 @@ import { SOMETHING_ELSE, asksForEnding, endingLogLine, endingsOf, recordEnding }
 import { endSession, registerSessionNotesSettings, saveNotesText, sessionNotes } from "./session-notes.mjs";
 import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, recordEvent, setClockAuto } from "../core/book/state.mjs";
 import { offPageLine } from "../core/check-console.mjs";
-import { feedTrack, spendTrack, trackState, trackView } from "../core/book/tracks.mjs";
+import { feedTrack, moveTrack, spendTrack, trackState, trackUses, trackView, useInWords } from "../core/book/tracks.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
 import { ringMoveFor } from "../core/day-ring.mjs";
@@ -386,6 +386,18 @@ async function allBooks() {
   return out;
 }
 
+/**
+ * How the GM asks a roll from the Book (her word, 2026-11-30: "the option of asking one player, multiple or all of them"):
+ * the chooser (foundry/ask-picker.mjs), in scene by default when the party is split; Shift on the key asks that default at
+ * once.
+ */
+async function askHow(event, { title = "" } = {}) {
+  const here = bookState().here ?? null;
+  const { pickAsk, defaultAsk: plain } = await import("./ask-picker.mjs");
+  return event?.shiftKey ? plain(here) : pickAsk({ here, title });
+}
+const defaultAsk = () => ({ mode: "now", takers: "first", asked: bookState().here ?? null });
+
 /** Every track the Book declares, across every episode (an episode's `## Tracks`, core/book/tracks.mjs), by id. */
 async function bookTracks() {
   const out = new Map();
@@ -425,6 +437,32 @@ async function moveBookTrack(trackId, step) {
     await recordLogEntry({ text, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `track:${track.id}` }).catch(() => {});
   }
   return out;
+}
+
+/**
+ * Running now: what to look out for during normal play, in the Trackers drawer (her word, 2026-11-30: "Do you have ways for me to manually nudge results up and down incase I'm feeling generous or they
+ * do something that might step them backwards? Would it be possible for me to have a screen which keeps track of ongoing
+ * processes so that I'm aware of what to look out for during normal play?"). The Book's tracks, each with its
+ * count, its next threshold and where it comes up; then what is open on the table this moment: a check (how it was asked,
+ * who has rolled), a question (how many have answered). The GM's own trackers follow, as before.
+ */
+async function runningNow(state) {
+  const books = await allBooks();
+  const tracks = [...(await bookTracks()).values()].map((t) => ({ ...trackView(state, t), uses: trackUses(books, t.id).map(useInWords) }));
+  const open = [];
+  const check = currentCheck();
+  if (check) {
+    const words = check.skills.map((s) => wayLabel(s)).join(", ");
+    const rolled = Object.keys(check.rolls ?? {}).length;
+    const how = check.mode === "open" ? `open to anyone${check.takers === "first" ? ", the first to roll" : ""}` : `asked of ${check.asked.length}`;
+    open.push({ icon: "fa-dice-d20", text: `A check: ${words}${Number.isFinite(check.dc) ? `, DC ${check.dc}` : ""}, ${how}; ${rolled} rolled` });
+  }
+  try {
+    const { currentChoicePrompt, choiceRoster } = await import("./choice-prompt.mjs");
+    const prompt = currentChoicePrompt();
+    if (prompt) open.push({ icon: "fa-code-branch", text: `A question: ${prompt.question || "the players' choice"}; ${Object.keys(prompt.picks ?? {}).length} of ${choiceRoster(prompt).length} answered` });
+  } catch { /* no question to read */ }
+  return { tracks, open, any: tracks.length > 0 || open.length > 0 };
 }
 
 /** A page goes live: what it costs its tracks (`costs:` in its front matter), spent once for the page. */
@@ -908,6 +946,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       pickByHand: GMBook.#onPickByHand,
       askRoll: GMBook.#onAskRoll,
       luckThrow: GMBook.#onLuckThrow,
+      bookTrackNudge: GMBook.#onBookTrackNudge,
       askAgainst: GMBook.#onAskAgainst,
       markResult: GMBook.#onMarkResult,
       undoResult: GMBook.#onUndoResult,
@@ -1121,6 +1160,7 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       improvising: await this.#improvContext(),
       people: this.#drawer === "people" ? await this.#peopleContext() : null,
       trackers: this.#drawer === "trackers" ? this.#trackersContext() : null,
+      running: this.#drawer === "trackers" ? await runningNow(state) : null,
       showTabs: !this.#editing && !this.#improvising,
       view,
       // the Luck Throw, when Stagecraft's wheel is there to throw (the UI/UX audit of 2026-11-29, §2.1)
@@ -1711,6 +1751,26 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   /**
+   * The GM moves a track by hand, a point at a time, being generous or stepping it back (her word, 2026-11-30: "Do you have ways for me to manually nudge results up and down incase I'm feeling generous or they
+   * do something that might step them backwards? Would it be possible for me to have a screen which keeps track of ongoing
+   * processes so that I'm aware of what to look out for during normal play?").
+   * Logged, so it is on the record; a threshold reached pays off as if a roll had got there, and stepping back never takes a
+   * payoff back.
+   */
+  static async #onBookTrackNudge(event, target) {
+    const id = target.dataset.track;
+    const delta = Number(target.dataset.delta);
+    if (!id || !Number.isFinite(delta) || !delta) return;
+    const { scene } = await this.#current();
+    const out = await moveBookTrack(id, (s, track) => moveTrack(s, track, delta, { at: Date.now(), scene: bookState().live ?? scene?.id ?? null }));
+    if (out) {
+      const track = (await bookTracks()).get(id);
+      await recordLogEntry({ text: `You gave ${track?.name ?? id} ${delta > 0 ? "+" : ""}${delta} (now ${out.value}).`, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `track:${id}` }).catch(() => {});
+    }
+    this.render();
+  }
+
+  /**
    * A player pushing their luck outside the rules: Stagecraft's prize wheel, through its own chooser (who, and what they
    * ask). Its result comes back on the hook `stagecraft.luckThrow` and goes on the record (foundry/stagecraft-bridge.mjs).
    * Before 2026-11-29 the wheel had no door but a world macro (the UI/UX audit, §2.1; her go the same day).
@@ -1730,13 +1790,17 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const ways = String(target.dataset.ways ?? "").split(",").filter(Boolean);
     if (!scene || !Number.isFinite(dc) || !ways.length) return;
     wrapCheckConsole();
+    const ask = await askHow(event, { title: `${target.dataset.personName ?? ""}: ${target.dataset.against ?? ""} ${dc}` });
+    if (!ask) return;
     await openCheckConsole({
       briefId: `book:${scene.id}`,
       key: `person:${target.dataset.personId}:${target.dataset.against}`,
       source: { kind: "book-person", sceneId: scene.id, personId: target.dataset.personId, name: target.dataset.personName ?? null, against: target.dataset.against ?? null },
       skills: ways,
       dc,
-      asked: bookState().here ?? null
+      asked: ask.asked,
+      mode: ask.mode,
+      takers: ask.takers
     });
     this.render();
   }
@@ -1746,6 +1810,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!lever?.check) return;
     wrapCheckConsole();
     const skills = lever.check.ways.includes("any-skill") ? [...FALLBACK_SKILL_SLUGS] : lever.check.ways;
+    // this card's check already open: it only comes forward, nothing to choose
+    const open = currentCheck();
+    const ask = open?.source?.kind === "book" && open.source.sceneId === scene.id && open.source.leverId === lever.id ? defaultAsk() : await askHow(event, { title: lever.title });
+    if (!ask) return;
     await openCheckConsole({
       briefId: `book:${scene.id}`,
       key: lever.id,
@@ -1754,8 +1822,10 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
       dc: lever.check.dc,
       wayDcs: lever.check.wayDcs ?? null,
       blind: lever.check.blind,
-      // only the players in the scene, when the party is split (bookState().here; null is everyone)
-      asked: bookState().here ?? null
+      // of whom, and how (foundry/ask-picker.mjs): the players picked, in scene by default when the party is split
+      asked: ask.asked,
+      mode: ask.mode,
+      takers: ask.takers
     });
     this.render();
   }

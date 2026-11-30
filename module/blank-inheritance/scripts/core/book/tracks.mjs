@@ -109,3 +109,33 @@ export function parseCosts(raw) {
     return { track: m[1], amount: Number(m[2]) };
   });
 }
+
+/**
+ * Where a track comes up across the Book, so the GM knows what to look out for (her word, 2026-11-30: "Do you have ways for me to manually nudge results up and down incase I'm feeling generous or they
+ * do something that might step them backwards? Would it be possible for me to have a screen which keeps track of ongoing
+ * processes so that I'm aware of what to look out for during normal play?"): every check that feeds it, every
+ * card and page that costs it, every page that reads it, in the Book's order. `books`: [{ episode, scenes }].
+ */
+export function trackUses(books, trackId) {
+  const out = [];
+  for (const { episode, scenes } of books ?? []) {
+    for (const scene of scenes ?? []) {
+      const where = { episode: episode?.id ?? null, sceneId: scene.id, page: scene.title };
+      if ((scene.reads ?? []).includes(trackId)) out.push({ ...where, how: "reads" });
+      for (const c of scene.costs ?? []) if (c.track === trackId) out.push({ ...where, how: "costs", amount: c.amount });
+      for (const l of scene.levers ?? []) {
+        for (const f of l.check?.feeds ?? []) if (f.track === trackId) out.push({ ...where, how: "feeds", card: l.title, once: !!f.once });
+        for (const c of l.costs ?? []) if (c.track === trackId) out.push({ ...where, how: "costs", amount: c.amount, card: l.title });
+      }
+    }
+  }
+  return out;
+}
+
+/** One use, in words: "First Period: Ota's count game feeds it", "The Errand: Shigure-an costs 2", "The Canteen reads it". */
+export function useInWords(u) {
+  const at = u.card ? `${u.page}: ${u.card}` : u.page;
+  if (u.how === "reads") return `${at} reads it`;
+  if (u.how === "costs") return `${at} costs ${u.amount}`;
+  return `${at} feeds it${u.once ? " (once)" : ""}`;
+}

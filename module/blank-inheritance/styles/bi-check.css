@@ -381,6 +381,37 @@
   text-transform: uppercase;
 }
 
+/* How a roll was asked (core/check-console.mjs#ROLL_MODES, 2026-11-30): "Asked of you", or "Open to anyone". */
+.bi-check__mode-tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #2f6b46, #1b4a2d);
+  box-shadow: inset 0 0 0 1px rgb(170 230 190 / 40%);
+  color: #eafff0;
+  font-family: var(--bi-font-plate);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.bi-check__mode-tag--open { background: linear-gradient(180deg, #6b5a22, #463a12); box-shadow: inset 0 0 0 1px rgb(240 215 140 / 40%); color: #fff6da; }
+/* an open roll asks nobody: a player who has not taken it is not "not asked", so their name is not struck */
+.bi-check--open .bi-leds__slot.is-unasked .bi-leds__name { text-decoration: none; color: var(--bi-ns-legend-dim); }
+
+/* The ask chooser (foundry/ask-picker.mjs): how a roll is asked, and of whom. Words at 14 px or more. */
+.bi-ask { display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+.bi-ask__what { margin: 0; font-weight: 600; font-size: 16px; }
+.bi-ask fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.bi-ask__mode { display: flex; align-items: baseline; gap: 8px; font-size: 15px; }
+.bi-ask__mode span { opacity: 0.75; font-size: 14px; }
+.bi-ask__row { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.bi-ask__who { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
+.bi-ask__quick { display: flex; gap: 8px; }
+.bi-ask__quick button { flex: none; width: auto; padding: 2px 12px; font-size: 14px; }
+.bi-ask__takers label { font-size: 15px; }
+
 /* The bank: the DC dial on the silver, the ways in a black cell beside it. */
 .bi-check__bank {
   display: grid;

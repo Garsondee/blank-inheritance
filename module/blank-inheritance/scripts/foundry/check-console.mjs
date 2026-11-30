@@ -35,6 +35,10 @@ import {
   dcBandArcs,
   dcFor,
   dcForRoller,
+  isOpenRoll,
+  mayRoll,
+  opensWindow,
+  takenBy,
   dcDial,
   difficultyOf,
   emptyConsoleState,
@@ -375,6 +379,8 @@ const sameSource = (a, b) => {
  * @param spec.dc      the DC, or null
  * @param spec.wayDcs  a DC of its own for some ways, { slug: dc }
  * @param spec.blind   rolled blind
+ * @param spec.mode    "now" (of spec.asked: the players picked, else everyone) or "open" (anyone may take it: spec.takers
+ *                     "first" or "each"); core/check-console.mjs#ROLL_MODES
  */
 export async function openCheckConsole(spec = {}) {
   if (!game.user?.isGM) return null;
@@ -394,8 +400,11 @@ export async function openCheckConsole(spec = {}) {
     wayDcs: spec.wayDcs ?? null,
     blind: spec.blind === true,
     showDc: spec.showDc ?? spec.blind !== true,
-    // the players in the scene, when the Book says only some of the party are there; everyone otherwise (the UI/UX audit of 2026-11-29, §2.4, and her go the same day: on the Road In pages the six take different roads, and the players on another road got the window too)
-    asked: Array.isArray(spec.asked) && spec.asked.length ? spec.asked : checkRoster(),
+    // the players picked (the split party's `here`, or the ask picker's ticks); everyone otherwise. An open roll asks
+    // nobody: anyone may take it (foundry/ask-picker.mjs)
+    asked: spec.mode === "open" ? [] : Array.isArray(spec.asked) && spec.asked.length ? spec.asked : checkRoster(),
+    mode: spec.mode === "open" ? "open" : "now",
+    takers: spec.takers,
     now: Date.now()
   });
   await serially(() => writeSession(session));
@@ -419,7 +428,11 @@ export async function askForWay(slug, { dc = null } = {}) {
     showCheckConsole();
     return currentCheck();
   }
-  return openCheckConsole({ briefId: null, key: null, source: { kind: "adhoc" }, skills: [slug], dc: Number.isFinite(dc) ? dc : standardDc() });
+  // a new check: how to ask it, and of whom (foundry/ask-picker.mjs; her word, 2026-11-30)
+  const { pickAsk } = await import("./ask-picker.mjs");
+  const ask = await pickAsk({ title: wayLabel(slug) });
+  if (!ask) return null;
+  return openCheckConsole({ briefId: null, key: null, source: { kind: "adhoc" }, skills: [slug], dc: Number.isFinite(dc) ? dc : standardDc(), asked: ask.asked, mode: ask.mode, takers: ask.takers });
 }
 
 /** The DC a check made up on the spot starts at: the standard DC for the party's level (STANDARD_DC at level 1). */
@@ -484,6 +497,11 @@ export function checkRollOptions(session, slug) {
  */
 export async function rollForCheck(session, slug, { actor = game.user?.character ?? null, event = null } = {}) {
   if (!session || !session.skills.includes(slug)) return null;
+  // a player rolls only what is theirs to roll: asked of them now, or open and not yet taken (core/check-console.mjs#mayRoll)
+  if (!game.user?.isGM && !mayRoll(session, game.user?.id)) {
+    ui.notifications?.warn(game.i18n.localize(takenBy(session) ? "BLANKINHERITANCE.CheckConsole.Taken" : "BLANKINHERITANCE.CheckConsole.NotAsked"));
+    return null;
+  }
   if (!actor) {
     ui.notifications?.warn(game.i18n.localize("BLANKINHERITANCE.CheckConsole.NoCharacter"));
     return null;
@@ -652,11 +670,20 @@ export function syncCheckConsoleWindows() {
   if (!session) {
     dismissed = null;
     playerWindow?.closeFromSync();
+    clearOpenRollChip();
     return;
   }
-  // a check asked only of the players in the scene opens nowhere else; the GM's tick on a player's name opens it for them
-  // (the UI/UX audit of 2026-11-29, §2.4: on the Road In pages the players on another road got the window too)
-  if (Array.isArray(session.asked) && !session.asked.includes(game.user?.id) && !session.rolls?.[game.user?.id]) {
+  // an open roll pops up on nobody's screen: it stands as a chip, and its window opens when a player presses it (her word, 2026-11-30: "Sometimes I want to setup a roll for anyone to be able to do, sometimes I'm specifically
+  // asking specific people to roll something now.")
+  if (isOpenRoll(session)) {
+    drawOpenRollChip(session);
+    if (playerWindow?.sessionId === session.id) playerWindow.render({});
+    else if (playerWindow) playerWindow.closeFromSync();
+    return;
+  }
+  clearOpenRollChip();
+  // a roll asked now opens for those it is asked of alone; the GM's tick on a player's name opens it for them
+  if (!opensWindow(session, game.user?.id)) {
     playerWindow?.closeFromSync();
     playerWindow = null;
     return;
@@ -677,6 +704,57 @@ export function syncCheckConsoleWindows() {
     console.error("Blank Inheritance | Could not open the check window:", err);
     if (playerWindow === app) playerWindow = null;
   });
+}
+
+/** Open this player's window on the check standing, as the open roll's chip does. */
+export function openPlayerCheckWindow() {
+  const session = currentCheck();
+  if (!session || game.user?.isGM) return;
+  if (playerWindow?.sessionId === session.id) return playerWindow.bringToFront?.();
+  const app = new CheckPlayerWindow(session.id, `${session.id}:${session.ring ?? 0}`);
+  playerWindow = app;
+  app.render({ force: true }).catch(() => { if (playerWindow === app) playerWindow = null; });
+}
+
+/**
+ * An open roll on a player's screen: a small chip, standing until the GM closes it, never a window in their way. It says
+ * what it is and opens the window on a press; taken by the first, it says by whom.
+ */
+function drawOpenRollChip(session) {
+  let chip = document.getElementById("bi-open-roll");
+  if (!chip) {
+    chip = document.createElement("button");
+    chip.type = "button";
+    chip.id = "bi-open-roll";
+    chip.className = "bi-open-roll";
+    chip.addEventListener("click", () => openPlayerCheckWindow());
+    document.body.append(chip);
+  }
+  const or = game.i18n.localize("BLANKINHERITANCE.CheckConsole.Or");
+  const words = waysInWords(session.skills.map(wayLabel), or);
+  const dc = session.showDc && !session.blind && Number.isFinite(session.dc) ? ` · ${game.i18n.localize("BLANKINHERITANCE.CheckConsole.Dc")} ${session.dc}` : "";
+  const by = takenBy(session);
+  const who = by ? game.users.get(by) : null;
+  const mine = session.rolls?.[game.user?.id];
+  const state = mine ? game.i18n.localize("BLANKINHERITANCE.CheckConsole.ChipRolled")
+    : by ? game.i18n.format("BLANKINHERITANCE.CheckConsole.TakenBy", { name: who?.character?.name ?? who?.name ?? "?" })
+    : game.i18n.localize("BLANKINHERITANCE.CheckConsole.ChipRoll");
+  chip.classList.toggle("is-taken", Boolean(by && !mine));
+  chip.innerHTML = "";
+  const icon = document.createElement("i");
+  icon.className = "fa-solid fa-dice-d20";
+  icon.setAttribute("aria-hidden", "true");
+  const label = document.createElement("span");
+  label.className = "bi-open-roll__what";
+  label.textContent = `${game.i18n.localize("BLANKINHERITANCE.CheckConsole.ChipOpen")}: ${words}${dc}`;
+  const action = document.createElement("span");
+  action.className = "bi-open-roll__state";
+  action.textContent = state;
+  chip.append(icon, label, action);
+}
+
+function clearOpenRollChip() {
+  document.getElementById("bi-open-roll")?.remove();
 }
 
 /**
@@ -931,6 +1009,7 @@ class CheckConsoleWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       session,
       title: ctx.title || waysInWords(session.skills.map(wayLabel), or) || game.i18n.localize("BLANKINHERITANCE.CheckConsole.Title"),
       isAdhoc: session.source?.kind === "adhoc",
+      openRoll: isOpenRoll(session) ? { first: session.takers === "first" } : null,
       level,
       dial: {
         ...dial,
@@ -1148,7 +1227,7 @@ class CheckPlayerWindow extends HandlebarsApplicationMixin(ApplicationV2) {
         attribute: attributeOf(slug),
         // Its own DC, said only when the check says its DC at all and the ways differ.
         dc: showsWayDcs && Number.isFinite(dcForRoller(session, slug, { hasLore: !!actor?.getStatistic?.(slug) })) ? dcForRoller(session, slug, { hasLore: !!actor?.getStatistic?.(slug) }) : null,
-        disabled: !asked || !statistic || Boolean(mine)
+        disabled: !mayRoll(session, me.id) || !statistic
       };
     });
 
@@ -1191,14 +1270,18 @@ class CheckPlayerWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       bank: bankSlots(seats).map((seat) => (seat ? { ...seat, empty: false } : { empty: true })),
       bankKey: bankKey(),
       result,
-      hint
+      hint,
+      // how it was asked: of them now, or open to anyone (first, or each), and taken by whom
+      askedOfMe: !isOpenRoll(session) && asked,
+      openRoll: isOpenRoll(session) ? { first: session.takers === "first", takenBy: takenBy(session) ? (game.users.get(takenBy(session))?.character?.name ?? game.users.get(takenBy(session))?.name ?? null) : null } : null
     };
   }
 
   static async #onRoll(event, target) {
     const session = currentCheck();
     if (!session || session.id !== this.#sessionId) return;
-    if (!session.asked.includes(game.user.id) || session.rolls?.[game.user.id]) return;
+    // theirs to roll: asked of them now, or open and not yet taken (core/check-console.mjs#mayRoll; an open roll asks nobody)
+    if (!mayRoll(session, game.user.id)) return;
     target.disabled = true;
     try {
       await rollForCheck(session, target.dataset.slug, { event });

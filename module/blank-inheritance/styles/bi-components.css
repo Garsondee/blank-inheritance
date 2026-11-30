@@ -12193,3 +12193,32 @@ body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, 
   font-weight: 600;
   font-style: normal;
 }
+
+/* ---------------------------------------------------------------------
+   AN OPEN ROLL'S CHIP (foundry/check-console.mjs#drawOpenRollChip): on a player's screen, outside every window.
+   --------------------------------------------------------------------- */
+/* An open roll on a player's screen: one small chip, standing, never in the way. */
+.bi-open-roll {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 1px solid rgb(240 215 140 / 55%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2b2619, #17140c);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 55%);
+  color: #f3e7c4;
+  font-family: var(--bi-font-plate);
+  font-size: 15px;
+  cursor: pointer;
+}
+.bi-open-roll:hover { border-color: #f0d78c; }
+.bi-open-roll__state { padding-left: 10px; border-left: 1px solid rgb(240 215 140 / 35%); color: #ffe39a; font-weight: 600; }
+.bi-open-roll.is-taken { opacity: 0.8; cursor: default; }
+.bi-open-roll.is-taken .bi-open-roll__state { color: #d9c9a0; }
+

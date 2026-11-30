@@ -58,7 +58,7 @@ const isDc = (dc) => dc !== null && dc !== undefined && dc !== "" && Number.isFi
  * @param o.showDc   the players' windows say the DC
  * @param o.asked    the users it is put to
  */
-export function newSession({ id, briefId = null, key = null, source = null, skills = [], dc = null, wayDcs = null, blind = false, showDc = false, asked = [], now = 0 }) {
+export function newSession({ id, briefId = null, key = null, source = null, skills = [], dc = null, wayDcs = null, blind = false, showDc = false, asked = [], now = 0, mode = "now", takers = "first" }) {
   const set = slugs(skills);
   const value = isDc(dc) ? clampDc(dc) : null;
   const own = cleanWayDcs(wayDcs);
@@ -78,6 +78,9 @@ export function newSession({ id, briefId = null, key = null, source = null, skil
     asked: ids(asked),
     rolls: {},
     ring: 0,
+    // how it was asked (ROLL_MODES): of these players, now; or left open to anyone, the first or each who wants to
+    mode: ROLL_MODES.includes(mode) ? mode : "now",
+    ...(mode === "open" ? { takers: TAKERS.includes(takers) ? takers : "first" } : {}),
     openedAt: Number(now) || 0
   };
 }
@@ -177,6 +180,8 @@ export const ringAgain = (session) => (session ? { ...session, ring: (Number(ses
  */
 export function recordRoll(session, { userId, actorId = null, skill = null, degree = null, total = null, via = "roll", messageId = null, at = 0 } = {}) {
   if (!session || typeof userId !== "string" || !userId) return session;
+  // an open roll for the first to take it: anyone else's roll after that is not this check's (the GM's own hand still is)
+  if (via !== "gm" && takenBy(session) && takenBy(session) !== userId) return session;
   const entry = { skill: SAFE_SLUG.test(String(skill)) ? skill : null, via: via === "gm" ? "gm" : "roll", at: Number(at) || 0 };
   if (typeof actorId === "string" && actorId) entry.actorId = actorId;
   if (typeof messageId === "string" && messageId) entry.messageId = messageId;
@@ -254,6 +259,41 @@ export function offPageLine({ labels = [], dc = null, results = [], or = "or", t
   const ways = labels.length > 1 ? `${labels.slice(0, -1).join(", ")} ${or} ${labels.at(-1)}` : (labels[0] ?? "a check");
   const who = rolled.map((r) => `${r.name ?? "?"}: ${DEGREE_WORDS[r.degree] ?? "rolled"}`).join("; ");
   return `${title ?? "Off the page"}: ${ways}${Number.isFinite(dc) ? `, DC ${dc}` : ""}. ${who}.`;
+}
+
+/**
+ * How a roll is asked (her word, 2026-11-30: "When I ask for a roll I should have the option of asking one player, multiple or all of them.
+ * Sometimes I want to setup a roll for anyone to be able to do, sometimes I'm specifically asking specific people to roll
+ * something now."):
+ *   "now"   of the players picked, one, several or all: only they get the window, and the GM's lights show who still owes it;
+ *   "open"  set up and left standing for anyone to take when they choose, no window popping up on anyone's screen: the first
+ *           to roll ("first"), or each who wants to ("each"). It closes when the GM closes it.
+ */
+export const ROLL_MODES = Object.freeze(["now", "open"]);
+export const TAKERS = Object.freeze(["first", "each"]);
+
+/** Is this roll left open to anyone? (A session from before the modes is a roll asked now.) */
+export const isOpenRoll = (session) => session?.mode === "open";
+
+/** Who has taken an open roll first, when only the first may: their user id, or null. */
+export function takenBy(session) {
+  if (!isOpenRoll(session) || session.takers !== "first") return null;
+  const first = Object.entries(session.rolls ?? {}).sort(([, a], [, b]) => (a.at ?? 0) - (b.at ?? 0))[0];
+  return first ? first[0] : null;
+}
+
+/** May this player roll it now? Asked of them, for a roll asked now; anyone's, for an open one, until the first has taken it. */
+export function mayRoll(session, userId) {
+  if (!session || !userId || session.rolls?.[userId]) return false;
+  if (isOpenRoll(session)) return session.takers !== "first" || !takenBy(session);
+  return (session.asked ?? []).includes(userId);
+}
+
+/** Does it open its window on this player's screen by itself? A roll asked now, for those it is asked of; an open one, never. */
+export function opensWindow(session, userId) {
+  if (!session || !userId) return false;
+  if (isOpenRoll(session)) return false;
+  return (session.asked ?? []).includes(userId) || Boolean(session.rolls?.[userId]);
 }
 
 /** Did everyone asked roll? */

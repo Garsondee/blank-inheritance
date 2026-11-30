@@ -285,7 +285,7 @@
         <div class="bi-tracks" aria-label="The tracks this page reads">
           {{#each view.tracks}}
           <div class="bi-track" data-track="{{id}}">
-            <p class="bi-track__head"><strong>{{name}}</strong> <span class="bi-track__value">{{value}}</span>{{#if against}} <span class="bi-track__against">against {{against.name}}'s {{against.value}}: {{#if (eq against.standing "ahead")}}ahead{{else if (eq against.standing "level")}}level{{else}}behind{{/if}}</span>{{/if}}</p>
+            <p class="bi-track__head"><strong>{{name}}</strong> <span class="bi-track__value">{{value}}</span> <button type="button" class="bi-book__mini" data-action="bookTrackNudge" data-track="{{id}}" data-delta="-1" aria-label="{{name}} down">−</button><button type="button" class="bi-book__mini" data-action="bookTrackNudge" data-track="{{id}}" data-delta="1" aria-label="{{name}} up">+</button>{{#if against}} <span class="bi-track__against">against {{against.name}}'s {{against.value}}: {{#if (eq against.standing "ahead")}}ahead{{else if (eq against.standing "level")}}level{{else}}behind{{/if}}</span>{{/if}}</p>
             {{#each reached}}<p class="bi-track__reached"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> At {{at}}: {{{biProse text}}}</p>{{/each}}
             {{#if next}}<p class="bi-track__next">Next, at {{next.at}}: {{{biProse next.text}}}</p>{{/if}}
             {{#if marks.length}}<p class="bi-track__marks"><i class="fa-solid fa-star" aria-hidden="true"></i> {{{biProse mark}}}: {{#each marks}}{{#unless @first}}, {{/unless}}{{{biProse this}}}{{/each}}</p>{{/if}}
@@ -1077,6 +1077,20 @@
           <h2>Trackers</h2>
           <button type="button" class="bi-book__mini" data-action="drawer" data-drawer="trackers">Close</button>
         </header>
+        {{#if running.any}}
+        <h3 class="bi-book__heading">Running now</h3>
+        {{#each running.tracks}}
+        <div class="bi-trkctl bi-running" data-track="{{id}}">
+          <p class="bi-trkctl__head"><i class="fa-solid fa-arrow-trend-up" aria-hidden="true"></i> <strong>{{name}}</strong> <span class="bi-track__value">{{value}}</span>{{#if against}} <span class="bi-running__rival">against {{against.name}}'s {{against.value}}: {{against.standing}}</span>{{/if}}
+            <button type="button" class="bi-book__mini" data-action="bookTrackNudge" data-track="{{id}}" data-delta="-1" aria-label="{{name}} down">−</button><button type="button" class="bi-book__mini" data-action="bookTrackNudge" data-track="{{id}}" data-delta="1" aria-label="{{name}} up">+</button></p>
+          {{#if next}}<p class="bi-trkctl__line">Next, at {{next.at}}: {{{biProse next.text}}}</p>{{/if}}
+          {{#if marks.length}}<p class="bi-trkctl__line"><i class="fa-solid fa-star" aria-hidden="true"></i> {{{biProse mark}}}: {{#each marks}}{{#unless @first}}, {{/unless}}{{{biProse this}}}{{/each}}</p>{{/if}}
+          <p class="bi-trkctl__line bi-running__uses">{{#if uses.length}}Comes up: {{#each uses}}{{#unless @first}}; {{/unless}}{{{biProse this}}}{{/each}}{{else}}No page feeds, spends or reads it yet.{{/if}}</p>
+        </div>
+        {{/each}}
+        {{#each running.open}}<p class="bi-running__open"><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{{biProse text}}}</p>{{/each}}
+        <h3 class="bi-book__heading">Your trackers</h3>
+        {{/if}}
         {{#each trackers.list}}
         <div class="bi-trkctl {{#if ended}}is-ended{{/if}}">
           <p class="bi-trkctl__head"><i class="fa-solid {{icon}}" aria-hidden="true"></i> <strong>{{name}}</strong> <span class="bi-improv__count">{{label}}</span></p>

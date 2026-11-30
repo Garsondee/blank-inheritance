@@ -41,5 +41,5 @@ test("the DC chip is a key that opens the console against it, for the players in
   const book = readFileSync(path.join(here, "../../module/blank-inheritance/scripts/foundry/book.mjs"), "utf8");
   const ask = book.slice(book.indexOf("static async #onAskAgainst"), book.indexOf("static async #onAskRoll"));
   assert.ok(ask.includes('source: { kind: "book-person",'));
-  assert.ok(ask.includes("asked: bookState().here ?? null"));
+  assert.ok(ask.includes("asked: ask.asked,") && ask.includes("const ask = await askHow(event,"), "asked as the chooser says");
 });

@@ -216,7 +216,9 @@ test("the deck's Ask keys and the Palette ask the table through it, and the admi
   assert.ok(ask, "askForWay is missing");
   assert.match(ask, /if \(open\?\.source\?\.kind === "adhoc" && !Object\.keys\(open\.rolls \?\? \{\}\)\.length\) \{/);
   assert.match(ask, /const next = s\.skills\.includes\(slug\) \? s : toggleSkill\(s, slug\);/);
-  assert.match(ask, /return openCheckConsole\(\{ briefId: null, key: null, source: \{ kind: "adhoc" \}, skills: \[slug\], dc: Number\.isFinite\(dc\) \? dc : standardDc\(\) \}\);/);
+  // a new check asks how, and of whom (foundry/ask-picker.mjs, 2026-11-30)
+  assert.ok(ask.includes("const ask = await pickAsk({ title: wayLabel(slug) });") && ask.includes("if (!ask) return null;"));
+  assert.ok(ask.includes('skills: [slug], dc: Number.isFinite(dc) ? dc : standardDc(), asked: ask.asked, mode: ask.mode, takers: ask.takers });'));
   assert.match(src, /export const standardDc = \(\) => levelDc\(partyLevel\(\)\) \?\? STANDARD_DC;/);
   assert.match(read("scripts", "foundry", "director-bar.mjs"), /import \{ askForWay \} from "\.\/check-console\.mjs";/);
   assert.match(palette, /import \{ askForWay, rosterLores \} from "\.\/check-console\.mjs";/);

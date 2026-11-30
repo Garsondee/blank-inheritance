@@ -39,11 +39,12 @@ test("the Book puts its checks and questions to the players in the live scene", 
   const book = read("foundry", "book.mjs");
   const ask = book.slice(book.indexOf("static async #onAskPlayers"), book.indexOf("static async #onCloseQuestion"));
   assert.ok(ask.includes("asked: bookState().here ?? null"), "the question");
+  // a check: the chooser (foundry/ask-picker.mjs), in scene by default when the party is split (2026-11-30)
   const roll = book.slice(book.indexOf("static async #onAskRoll"), book.indexOf("static async #onMarkResult"));
-  assert.ok(roll.includes("asked: bookState().here ?? null"), "the check");
+  assert.ok(roll.includes("asked: ask.asked,") && book.includes("const here = bookState().here ?? null;") && book.includes("return event?.shiftKey ? plain(here) : pickAsk({ here, title });"), "the check");
   const console_ = read("foundry", "check-console.mjs");
-  assert.ok(console_.includes("asked: Array.isArray(spec.asked) && spec.asked.length ? spec.asked : checkRoster(),"), "the console takes it, else everyone");
-  assert.match(console_, /if \(Array\.isArray\(session\.asked\) && !session\.asked\.includes\(game\.user\?\.id\) && !session\.rolls\?\.\[game\.user\?\.id\]\) \{/, "a player not asked gets no window");
+  assert.ok(console_.includes('asked: spec.mode === "open" ? [] : Array.isArray(spec.asked) && spec.asked.length ? spec.asked : checkRoster(),'), "the console takes it, else everyone; an open roll asks nobody");
+  assert.ok(console_.includes("if (!opensWindow(session, game.user?.id)) {"), "a player not asked gets no window");
   const prompt = read("foundry", "choice-prompt.mjs");
   assert.ok(prompt.includes("if (!promptAsks(prompt, game.user?.id)) return;"), "a player not asked gets no question window");
   assert.ok(prompt.includes(".filter((u) => promptAsks(prompt, u.id))"), "the question waits on those it is put to");

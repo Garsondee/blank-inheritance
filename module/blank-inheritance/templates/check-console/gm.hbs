@@ -23,13 +23,14 @@
     Modifier classes are literal words inside {{#if}} blocks, never a built `--{{x}}` (tier0-architecture's lint).
     Must render exactly ONE top-level element.
 --}}
-<div class="bi-check bi-check--gm">
+<div class="bi-check bi-check--gm{{#if openRoll}} bi-check--open{{/if}}">
     {{#if session}}
     <header class="bi-check__head">
         <span class="bi-deck__grille bi-deck__grille--mini" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.CheckConsole.Legend"}}</span>
         <span class="bi-deck__screen bi-check__title" title="{{title}}">{{title}}</span>
         {{#if session.blind}}<span class="bi-check__blind-tag" data-tooltip="{{localize 'BLANKINHERITANCE.CheckConsole.BlindHint'}}"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> {{localize "BLANKINHERITANCE.CheckConsole.Blind"}}</span>{{/if}}
+        {{#if openRoll}}<span class="bi-check__mode-tag bi-check__mode-tag--open">{{localize "BLANKINHERITANCE.CheckConsole.OpenRoll"}}{{#if openRoll.first}} · {{localize "BLANKINHERITANCE.CheckConsole.FirstToRoll"}}{{else}} · {{localize "BLANKINHERITANCE.CheckConsole.EachWhoWants"}}{{/if}}</span>{{/if}}
         <span class="bi-deck__chip bi-check__count{{#if allIn}} is-done{{/if}}"><em>{{localize "BLANKINHERITANCE.CheckConsole.In"}}</em><b>{{progress}}</b></span>
     </header>
 
