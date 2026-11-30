@@ -155,3 +155,5 @@
 - 2026-11-30 · C161: the playability pass's inventions for Kit Issue, Second Period and The Errand, under her leave to invent for play · added D196 · changed none · removed none
 
 - 2026-11-30 · C161: the playability pass's inventions for The Train Back, Canteen and Flood Tunnel Clearance, under her leave to invent for play · added D197 · changed none · removed none
+
+- 2026-11-30 · C161: the playability pass's inventions for the Mind's Eye and The Road In, under her leave to invent for play · added D198 · changed none · removed none

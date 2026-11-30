@@ -1549,3 +1549,10 @@ topic: table
 from: C161
 in: B1.C1.E1.S9, B1.C1.E1.S10, B1.C1.E1.S11
 status: fixed
+
+## D198 · The playability pass, batch four: what it invents for the Mind's Eye and The Road In
+says: ◇ Under her word of 29 November (C161), from the Paizo Rules and Mechanics Agent's files (reviews/playability/E1/), checked by the Boss, in the plan lines only: both scenes are live and sealed, and the writer's read-aloud is untouched. At the Mind's Eye: the GM invites anybody, before the first glimpse, to put their recruit in one of the day's glimpses as one of the crowd; at the close the table is asked what it noticed that nobody explained, every catch is written down, and the best may earn a hero point; a recruit from elsewhere may say who taught them the rhyme that night; and each player is handed a card of what everybody in Kurose knows (the rhyme and the count, and the Dawnflower recorded and not counted). At The Road In: the causeway gate queue is the six's first time together in the story, and each player says in a line how their recruit looks to the others; each road has one thing to try (helping the seasick knight by Medicine or Sailing Lore, with a salute on a critical success; the smugglers' rule read from the tug; Sense Motive on Banba's counterfoil; the empty stop by Society or Temple Hill Lore; Old Bragga warmed by listening, never by argument; leaving home well, and a letter from home in the first week); a hero point may buy two roads in one morning. And at Intake Medicals, Check · The screen becomes the fourth road to what irregular means, since its success says only that the screen is no part of an ordinary medical. The cold open is not changed: its one idea, a gesture for each of the other old players, meets her D99, and waits for her. Nothing kept back is let out.
+topic: table
+from: C161
+in: B1.C1.E1.S1, B1.C1.E1.S2, B1.C1.E1.S3, B1/the-gallery
+status: fixed

@@ -172,3 +172,23 @@ What went in differently from the files (D197):
 7. **Mitsu's rematch, "name the radio's three bells"** (`S10`). The radio names them aloud, so there is nothing to
    guess. Entered: Mitsu rings them on three glasses, as near as she can, and the six name them from the ring.
 8. **Flood Tunnel had no Pays line** for its hero point swap, so one was added after its Place.
+
+## Mended at the edition: batch four (the Plot Agent, 30 November)
+
+What went in differently from the files (D198):
+
+1. **The cold open's gestures for the other old players** (`S0-cold-open.md`) are not entered. Her D99 asks for a
+   cold open "done entirely by the GM", with one old player prepared beforehand; three more players offered a
+   gesture would change that, so it goes to her first. An idea that touches one of her decisions waits for her word,
+   however small.
+2. **Leaving home, on a critical failure** (`S2-the-road-in.md`): written first as the letter left on the mat, which
+   is the very line fixed on 29 November (every recruit has had their letter since the Induction). Entered as:
+   nobody at home writes. Check a new result against the scene's latest fixes.
+3. **"Who Bragga likes, for the Plot Agent to place"** (`S2`). Placed: he tells any carriage on the causeway train the
+   same, so it is read whenever the six ride it.
+4. **The gate queue as the six's first meeting** (`S2`). Checked: the Induction is out of the story, so the queue is
+   their first time together in it. Entered as a bracket for the GM, not as read-aloud.
+5. **The Mind's Eye's handout** needed a gallery entry, as every handout has: Handout · What everybody in Kurose knows,
+   its words from Rule · The count.
+6. **The open question of the screen's fourth road** (`S3`, from batch one): Check · The screen's success, that the
+   screen is no part of an ordinary medical, is a true road to what irregular means, so the clue now has four.

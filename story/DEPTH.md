@@ -4212,6 +4212,11 @@ and Legal Lore) are ordinary ones.
 his user can see, or a whisper, never the shared screen. Its words: *Go down. Find what is left of it. Pick it up.
 Look back at your friends. Put it in your coat.*
 
+**Handout · What everybody in Kurose knows.** A card for each player, given at the close of the Mind's Eye. Its
+words: *The count is how many of the bells on the hill have rung, read on the wireless at dawn and whenever it
+changes. One for a bad day; three and run home; seven's the red count; twenty's the end. The Dawnflower is
+recorded, and not counted, so the count runs to nineteen.*
+
 **Rule · The count.** How many of the counted bells have rung. Through the night the Bell Office's twenty pens,
 one for each bell, draw every stroke on a strip; at dawn the night's count is read on every kitchen wireless, with
 the weather, and the radio reads it again whenever it changes. The Dawnflower is drawn with the rest, and is
@@ -5079,8 +5084,9 @@ in: every surprise after it needs what it shows (C141).)
 
 (Ways it can go, and what to do.
 - **A player says their recruit was in a glimpse:** in the market crowd, on the ferry, at the Day Board. Let them,
-  as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and
-  no more (Rule · What the table saw). Write it down.
+  as one of the crowd. Their recruit saw what anybody there saw, and knows the public face of whoever was in it,
+  and no more (Rule · What the table saw). Write it down. Offer it before the first glimpse, as an invitation:
+  anybody may put their recruit in one of today's glimpses, as one of the crowd, by saying so when it comes.
 - **A player asks who somebody in a glimpse is.** Only the mayor has a name, because his market shouts it. Anybody
   else is a stranger until met.
 - **The bells question has no easy answer for a recruit.** A made recruit answers for whoever made or kept them. A
@@ -5091,13 +5097,15 @@ in: every surprise after it needs what it shows (C141).)
 in about seven minutes together, then five more glimpses of three and a half to four minutes each, each a stage
 with a picture of its own and its people as cards (D166), and then the six.
 
-- **Levers.** None until the last. Then each player says where their recruit is tonight, and answers one question,
-  once round the table.
+- **Levers.** One at the start: anybody may put their recruit in one of today's glimpses, as one of the crowd.
+  Then none until the last. Then each player says where their recruit is tonight, and answers one question, once
+  round the table. And at the very end, ask the table: what did you notice that nobody explained?
 - **Landings.** Write down each answer about the bells. They are said back to your players twice: tomorrow
   afternoon, when a tea room empties on a three, and in Bell Street, when they have to tell a crowd to do the
   opposite of what everybody was raised to do. An answer of *nobody told me* is a landing too: that recruit is the
   table's newcomer to the bells. Write down where each recruit spent the night, because Scene 2 begins from it,
-  and any glimpse a recruit was in.
+  and any glimpse a recruit was in. *What each player noticed,* at the close: write every catch down, and read it
+  whenever that thing comes back.
 - **Kept back.** Names: nobody in a glimpse is named, except the mayor, whom his market names for him, because a
   face is a stranger until it is met (Rule · What the table saw). How the rift began, and what the nineteen were
   for: a player who asks gets what any child in Kurose would say, nobody knows.
@@ -5106,11 +5114,17 @@ with a picture of its own and its people as cards (D166), and then the six.
 
 - **Knows · The rhyme.** A recruit raised in Kurose knows the rhyme, and so the count, with no roll (Rule · The
   count). One who came from elsewhere knows what they were told when they came, or nothing, and that answer is a
-  landing: Bell Street reads it.
+  landing: Bell Street reads it. A recruit from elsewhere may say who taught them the rhyme tonight, and know it,
+  with no roll; one who says *nobody told me* keeps that landing.
 - **Knows · The letter.** Every recruit has their letter from the Induction, with its date ruled through and the
   red stamp; what they do with it tonight is the player's answer, never a roll.
+- **Handout · What everybody in Kurose knows.** After the scene, a card for each player: the rhyme, and so the
+  count (Rule · The count), that on a three you go home, and that the Dawnflower is recorded and not counted.
+  - **What it does.** Common knowledge, held: the half hour of listening ends with something in the hand, and
+    First Period's count game builds on it.
 - **Pays.** Nothing in the rules. The scene pays the city's common knowledge, and faces before names (Rule · What
-  the table saw).
+  the table saw). A hero point, if you give one, is for the table's best catch at the close (Player Core pg. 405).
+  Nothing in the glimpses is the players' to change, so no hero point is offered for something in the scene here.
 
 ### Scene 2 · The Road In
 
@@ -5318,6 +5332,11 @@ road: a kindness, and nobody looks twice at a lorry with a recruit in the cab. T
 either. Every crate carries the island's stores seal, and breaking one is a matter for the Harbour Court, the
 court the letter names.)
 
+(The gate queue. Every road ends at the causeway gate before eight, so the six are in one queue, in the order they
+arrived, each with something from their road: a seasick knight's thanks, a bell heard, a policeman's look. It is
+the first time the six are together in the story. Ask each player to say, in a line, what their recruit looks like
+to the others in the queue. No roll: it is where the section becomes six people.)
+
 (Ways it can go, and what to do.
 - **Nobody takes the ferry.** Nobody sees the tug, and nobody hears Saba name the Dreamer. The crates are still in
   the water, and the third day still finds them; the tug's captain is a stranger at the yard, and a Tug-Yard Hand
@@ -5350,14 +5369,18 @@ the corridor at home.
 **To run it.** About twenty minutes.
 
 - **Levers.** Each player takes one road, and may ask one question of whoever is beside them. Any number may share
-  a road, and it is played once, for all of them.
+  a road, and it is played once, for all of them. Each road has one thing to try: help the seasick knight, read
+  the tug, read Banba's counterfoil, read the empty stop, warm Old Bragga, or leave home well. At the gate, each
+  player says how their recruit looks to the others in the queue.
 - **Landings.** *Who heard which bell.* The ferry heard the Dreamer, and the lorry heard the Banker. Whoever heard
   the Banker can solve it tonight, in a drain. *Who saw the tug.* It matters at Slack Water, on the third day, at
   the Salt Dogs' yard and at the Point. *Who reported it,* if anybody did: it is in the gate book on the third
   day. *Who was kind to the knight,* or laughed at her: it matters at the tram stop this afternoon. *Whose home is
   in Kurose.* That player is the table's ear for the bells, all Book long. If no recruit lives there, it is
   whoever answered the Mind's Eye's question about the bells from a Kurose upbringing, or a Temple-Hill Child, and
-  failing those whoever chooses to learn.
+  failing those whoever chooses to learn. *How each recruit looked to the others,* in the gate queue: write it
+  down. *Who Bragga likes,* if anybody warmed him: read again whenever the six ride the causeway train, where he
+  tells any carriage the same. *Who left home well:* that person writes to them in the first week.
 
 **The mechanics.** An arrival · level 1 · six players
 
@@ -5378,6 +5401,53 @@ the corridor at home.
 - **Knows · The ear for the bells.** The player whose recruit's home is in Kurose is the table's ear for the
   bells, all Book long. If no recruit lives there, it is whoever answered the Mind's Eye's question about the
   bells from a Kurose upbringing, or a Temple-Hill Child, and failing those whoever chooses to learn.
+- **Check · Helping the knight.** Medicine, standard (15), or Sailing Lore, easy (13) · whoever helps the seasick
+  knight at the rail · in the open. Eyes on the horizon, a dry biscuit, the rail on the lee side. Kindness with no
+  roll is the scene's own lever: this is for a recruit who would help with a skill. Another may Aid: one holds her
+  hat while the other finds her the lee rail (Player Core pg. 408). She gives no name on the ferry, however it
+  goes (D186).
+  - **Critical success.** As a success, and she salutes them, sick or not: one sentence from them at the tram stop
+    takes the blade out of it, as a Hiring-Hall Runner's does.
+  - **Success.** She can stand at the rail, and the recruit counts as kind: the first face she knows at the tram
+    stop.
+  - **Failure.** Kind all the same, and she is sick over the rail. It counts.
+  - **Critical failure.** As a failure.
+- **Check · Reading the tug.** Sailing Lore, easy (13), or Society, hard (17) · whoever saw the tug tip its crates
+  · in the open. Seeing it needs no roll. A Tug-Yard Hand names the tug and its captain with no roll, as above.
+  - **Critical success.** As a success.
+  - **Success.** A tug that tips its cargo off the point and runs is keeping the smugglers' rule: lose the load
+    when a patrol comes round. It names no tug and no gang (D132).
+  - **Failure.** A tug, dumping rubbish, as the gate book will say.
+  - **Critical failure.** As a failure.
+- **Check · Banba's counterfoil.** Perception, standard (15) · whoever watches him keep it, if they are not a
+  Constable's Child · in the open. It is Sense Motive (Player Core pg. 409). Telling him plainly what they saw
+  needs no roll, and he remembers them by name.
+  - **Critical success.** As a success, and he is the kind of policeman who writes everything down, and remembers
+    who was in the cab.
+  - **Success.** He has not finished with that slip.
+  - **Failure.** A policeman doing his job.
+  - **Critical failure.** As a failure.
+- **Check · The empty stop.** Society, easy (13), or Temple Hill Lore, very easy (10) · whoever takes the tram, if
+  they are not of a Tram Family · in the open. It is Recall Knowledge of what everybody on the line knows. What
+  the four who got off were doing is not this scene's to say.
+  - **Critical success.** As a success.
+  - **Success.** The stop for the temples is never empty at that hour.
+  - **Failure.** An empty stop.
+  - **Critical failure.** As a failure.
+- **Check · Warming Bragga.** Diplomacy, DC 16 · whoever listens to him, buys him a tea from the trolley, or asks
+  about the garrison · in the open. It is Make an Impression, against his Will DC (Player Core pg. 199). Arguing
+  never moves him today, as the scene says.
+  - **Critical success.** As a success.
+  - **Success.** He is a step warmer: he is wrong about Bell Street, and he likes the recruit anyway.
+  - **Failure.** He talks on.
+  - **Critical failure.** He says it louder, and the carriage takes sides.
+- **Check · Leaving home.** Diplomacy, standard (15) · a player who would rather roll than say how their recruit
+  leaves · in the open. The player says what the person at home thinks of the letter, and whether their recruit
+  leaves on good terms: good RP is the roll.
+  - **Critical success.** As a success.
+  - **Success.** They leave on good terms, and that person writes to them in the first week.
+  - **Failure.** They leave as they leave, and nobody writes yet.
+  - **Critical failure.** They leave on bad terms, and nobody at home writes.
 - **Person · Saba.** At the ferry's rail, he wants the ferry in on time, and every bell named right.
   - **Asked.** Any bell, he names: the Dreamer is for something arriving, and that will be us. The tug: what a
     deckhand saw, and no more. The end of the world: the hiring hall, for the knights.
@@ -5405,7 +5475,9 @@ the corridor at home.
   - **Roads.** Three: whoever was on the ferry saw them go; a Tug-Yard Hand knows the tug; and Saba, asked, says
     what a deckhand saw.
   - **Points to.** Slack Water on the third day, the Salt Dogs' yard, and the Point.
-- **Pays.** Nothing in the rules. The scene pays knowledge, and faces.
+- **Pays.** Nothing in the rules. The scene pays knowledge, and faces. A hero point may also be offered for
+  something in the scene (the page for the players, Hero points): they were on two roads, changing from the tram
+  to the ferry at the terminal, and the second road's Knows is theirs too, with no roll.
 
 ### Scene 3 · Intake Medicals
 
@@ -5566,8 +5638,9 @@ of the hall, as the scene's picture shows it, and the doctor's desk is beyond it
 - **Handout · The note on the desk.** On the doctor's desk, face up, for whoever looks.
   - **What it does.** A mystery: who T. and S. are, and what its count (six of six, or another) means.
 - **Clue · What irregular means.** The word itself, and the count on the note.
-  - **Roads.** Three: the note on the desk; the six comparing their words, when one heard *clean*; and asking the
-    doctor, who says plainly that he may not tell them.
+  - **Roads.** Four: the note on the desk; the six comparing their words, when one heard *clean*; asking the
+    doctor, who says plainly that he may not tell them; and Check · The screen, whose success says that the screen
+    is no part of an ordinary medical.
   - **Points to.** What irregular means, later in Book One.
 - **Clue · The cuff.** His right cuff is buttoned over nothing.
   - **Roads.** Two: asking him about it; and watching him work left-handed, with no roll.
