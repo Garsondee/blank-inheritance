@@ -106,4 +106,17 @@ test("SHEET and PARTY: orange keys beside the instrument, on a player's deck onl
   assert.ok(left > 64 && left + width < collarLeft, `SHEET spans ${left}-${left + width}; the collar starts at ${collarLeft.toFixed(0)} at y ${top}`);
   assert.equal(px(rule(".bi-orb-deck__sheet--right"), "right"), left, "PARTY mirrors it");
   assert.match(css, /\.bi-deck--player \.bi-orb-deck::before \{ content: none; \}/, "the maker's stamp gives the player's corner up");
+  // Never a dead key (the Boss, 2026-11-30: "make it say so rather than do nothing"): no disabled attribute; a key that
+  // cannot open its sheet looks unavailable and says why when pressed.
+  const keys = orb.slice(orb.indexOf("{{#if sheetKeys}}"), orb.indexOf("{{/if}}", orb.indexOf('data-action="openPartySheet"')));
+  assert.doesNotMatch(keys, /\{\{#unless sheetKeys\.[a-z]+\}\}disabled/);
+  const bar = read("scripts/foundry/player-bar.mjs");
+  for (const say of ["NoCharacterSheet", "NoPartySheet", "PartyHidden"]) assert.match(bar, new RegExp(`ui\\.notifications\\?\\.info\\(game\\.i18n\\.localize\\("BLANKINHERITANCE\\.Deck\\.${say}"\\)\\)`));
+});
+
+test("the ▼ list keeps the keyboard: after a choice re-renders the deck, the focus goes back to the same list", () => {
+  const deck = read("scripts/foundry/deck.mjs");
+  assert.match(deck, /if \(document\.activeElement === list\) refocusPick = list\.dataset\.biPick;/);
+  assert.match(deck, /if \(refocusPick\) \{[\s\S]*?list\.focus\(\{ preventScroll: true \}\);/);
+  assert.match(css, /\.bi-deck-selector__pick select:focus-visible \{ outline: 2px solid var\(--bi-vu-orange\);/, "it shows where the focus is");
 });

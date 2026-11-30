@@ -695,6 +695,9 @@ export function noteRoll(message) {
   readout.timer = setTimeout(() => paintOrbWindow(), ORB_ROLL_HOLD_MS + 50);
 }
 
+/** Which selector's dropdown had the focus when its choice re-rendered the deck (afterDeckRender gives it back). */
+let refocusPick = null;
+
 const STEP_KEYS = Object.freeze({ ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 });
 
 /**
@@ -727,6 +730,13 @@ function flareDayRing(root) {
 export function afterDeckRender(app, { isGM, subjectId, onStep, onPick }) {
   const root = app.element;
   if (!root) return;
+  if (refocusPick) {
+    const list = root.querySelector(`[data-bi-pick="${CSS.escape(refocusPick)}"]`);
+    if (list) {
+      list.focus({ preventScroll: true });
+      refocusPick = null;
+    }
+  }
 
   if (subjectId !== readout.subjectId) {
     readout.lastRoll = null;
@@ -809,7 +819,11 @@ export function afterDeckRender(app, { isGM, subjectId, onStep, onPick }) {
       const list = event.target?.closest?.("[data-bi-pick]");
       if (!list || list.disabled) return;
       const index = Number(list.value);
-      if (Number.isInteger(index) && index >= 0) onPick?.(list.dataset.biPick, index);
+      if (!Number.isInteger(index) || index < 0) return;
+      // The change re-renders the deck and replaces the list: give it the focus back afterwards, so the arrow keys
+      // can keep walking the options (the Boss, 2026-11-30: "keep the ▼ list usable by keyboard").
+      if (document.activeElement === list) refocusPick = list.dataset.biPick;
+      onPick?.(list.dataset.biPick, index);
     });
   }
 

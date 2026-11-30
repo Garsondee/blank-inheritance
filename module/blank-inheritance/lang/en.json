@@ -258,7 +258,10 @@
       "CharacterSheet": "Sheet",
       "CharacterSheetTip": "Your character sheet",
       "PartySheet": "Party",
-      "PartySheetTip": "The party's sheet"
+      "PartySheetTip": "The party's sheet",
+      "NoCharacterSheet": "No character is assigned to you yet, so there is no sheet to open.",
+      "NoPartySheet": "There is no party sheet in this world yet.",
+      "PartyHidden": "The party's sheet is not shared with you."
     },
     "Equipment": {
       "Title": "Equipment Locker",

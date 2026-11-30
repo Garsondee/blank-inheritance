@@ -139,10 +139,13 @@
     {{#if sheetKeys}}
     {{!-- Ingram, 2026-11-30: "a differently coloured and obvious button for players to open their character sheet or
         party sheet". Two keys in the signal orange, either side of the instrument's foot. --}}
-    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--left" data-action="openCharacterSheet" {{#unless sheetKeys.sheet}}disabled{{/unless}}
-        aria-label="{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}" title="{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}">{{localize "BLANKINHERITANCE.Deck.CharacterSheet"}}</button>
-    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--right" data-action="openPartySheet" {{#unless sheetKeys.party}}disabled{{/unless}}
-        aria-label="{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}" title="{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}">{{localize "BLANKINHERITANCE.Deck.PartySheet"}}</button>
+    {{!-- Never disabled: a key that cannot open its sheet says why when pressed, and looks unavailable. --}}
+    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--left{{#unless sheetKeys.sheet}} is-unavailable{{/unless}}" data-action="openCharacterSheet"
+        aria-label="{{#if sheetKeys.sheet}}{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.NoCharacterSheet'}}{{/if}}"
+        title="{{#if sheetKeys.sheet}}{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.NoCharacterSheet'}}{{/if}}">{{localize "BLANKINHERITANCE.Deck.CharacterSheet"}}</button>
+    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--right{{#unless sheetKeys.party}} is-unavailable{{/unless}}" data-action="openPartySheet"
+        aria-label="{{#if sheetKeys.party}}{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}{{else}}{{#if sheetKeys.partyMissing}}{{localize 'BLANKINHERITANCE.Deck.NoPartySheet'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.PartyHidden'}}{{/if}}{{/if}}"
+        title="{{#if sheetKeys.party}}{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}{{else}}{{#if sheetKeys.partyMissing}}{{localize 'BLANKINHERITANCE.Deck.NoPartySheet'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.PartyHidden'}}{{/if}}{{/if}}">{{localize "BLANKINHERITANCE.Deck.PartySheet"}}</button>
     {{/if}}
     <div class="bi-deck-flank bi-deck-flank--right">
         {{#each orb.flanks.right}}

@@ -67,7 +67,8 @@ export class PlayerBar extends CommandBar {
       const party = game.actors?.party ?? null;
       zone.sheetKeys = {
         sheet: Boolean(actor),
-        party: Boolean(party?.testUserPermission?.(game.user, "LIMITED"))
+        party: Boolean(party?.testUserPermission?.(game.user, "LIMITED")),
+        partyMissing: !party
       };
     }
   }
@@ -170,14 +171,21 @@ export class PlayerBar extends CommandBar {
     toggleConsoleWindow();
   }
 
-  /** The character's own sf2e sheet. */
+  /** The character's own sf2e sheet, or why there is none. */
   static #onOpenCharacterSheet() {
-    actorForSeat(PlayerBar.SEAT)?.sheet?.render(true);
+    const actor = actorForSeat(PlayerBar.SEAT);
+    if (actor?.sheet) actor.sheet.render(true);
+    else ui.notifications?.info(game.i18n.localize("BLANKINHERITANCE.Deck.NoCharacterSheet"));
   }
 
-  /** sf2e's party sheet (game.actors.party), where this player may see it. */
+  /**
+   * sf2e's party sheet (game.actors.party), or why it cannot open: the world may have no party actor yet, or this
+   * player may not be allowed to see it (the Boss, 2026-11-30: "make it say so rather than do nothing").
+   */
   static #onOpenPartySheet() {
     const party = game.actors?.party;
-    if (party?.testUserPermission?.(game.user, "LIMITED")) party.sheet?.render(true);
+    if (!party) ui.notifications?.info(game.i18n.localize("BLANKINHERITANCE.Deck.NoPartySheet"));
+    else if (!party.testUserPermission?.(game.user, "LIMITED")) ui.notifications?.info(game.i18n.localize("BLANKINHERITANCE.Deck.PartyHidden"));
+    else party.sheet?.render(true);
   }
 }
