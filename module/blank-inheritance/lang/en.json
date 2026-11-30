@@ -314,33 +314,18 @@
       "Toggle": "Personal comm device",
       "Close": "Close",
       "SessionLog": {
-        "Title": "Session Log",
+        "Title": "Log",
         "Empty": "Nothing recorded yet tonight."
       },
-      "Snake": {
-        "Title": "Snake",
-        "Score": "Score",
-        "GameOver": "Game Over",
-        "Restart": "Restart"
-      },
-      "Pet": {
-        "Title": "Pet",
-        "Fed": "Fed",
-        "Played": "Played",
-        "Feed": "Feed",
-        "Play": "Play",
-        "Mood": {
-          "delighted": "Delighted",
-          "content": "Content",
-          "restless": "Restless",
-          "sulking": "Sulking"
-        }
-      },
-      "Fortune": {
-        "Title": "Fortune",
-        "Prompt": "Draw a fortune.",
-        "Draw": "Draw"
-      }
+      "Setup": "Setup",
+      "Open": "Open the comms device",
+      "OpenWord": "Open",
+      "New": "New",
+      "Queue": "Queue",
+      "NoMessages": "No messages",
+      "Out": "Out",
+      "Net": "Net",
+      "NetSoon": "Net: the intranet (news, rumours, the Directorate's own pages) is reserved here and not built yet."
     },
     "Director": {
       "PanelTitle": "Director's Panel",

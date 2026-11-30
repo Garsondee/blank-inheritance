@@ -34,9 +34,9 @@ const FLOORS = {
   // "ASK" on the keys is drawn in segments since 2026-11-30 (test/tier3-deck-keys-contract.test.mjs).
   // Perception and the saves were round keys with 12px names until 2026-11-30; their windows draw segments, held by
   // test/tier3-save-windows.test.mjs.
-  "bi-deck-pill__label": 14,  // Console, Notes, Journal, Comms, Init, Fight (the GM's row of six keeps 12px until phase 5)
+  "bi-deck-pill__label": 14,  // Console, Notes, Journal, Book, Sound, Find, Demo, Init, Fight: every door at 14px (2026-11-30)
   "bi-deck__legend": 14,      // SKILLS and the other section legends (DOWNTIME's cell keeps a tighter letter-spacing)
-  "bi-deck__engraved": 14,    // LOG and the other engraved plates (the comms head keeps 12px until phase 3 rebuilds it)
+  "bi-deck__engraved": 14,    // LOG and the other engraved plates (the old comms head's 12px plate went with phase 3a)
   "bi-deck-face__key": 14,    // OBJECTIVES / CAST
   "bi-deck-log__entry": 12    // the log's lines: the GM's dense list keeps its own size
 };
@@ -47,9 +47,7 @@ test("every deck legend is set at or above its floor", () => {
     const sizes = sizesFor(cls);
     assert.ok(sizes.length, `no font-size found for .${cls}`);
     for (const s of sizes) {
-      // Measured exceptions (2026-11-30): the comms head until phase 3, the GM's row of six doors until phase 5.
-      const own = /\.bi-deck__pills--six/.test(s.sel) ? 12 : floor;
-      if (s.px < own && !/\.bi-comms__head/.test(s.sel)) low.push(`${s.sel}: ${s.px}px < ${own}px`);
+      if (s.px < floor) low.push(`${s.sel}: ${s.px}px < ${floor}px`);
     }
   }
   assert.deepEqual(low, [], `deck lettering under its floor:\n  ${low.join("\n  ")}`);

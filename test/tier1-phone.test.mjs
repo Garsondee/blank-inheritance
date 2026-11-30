@@ -1,10 +1,6 @@
-// Tier 1 — the personal comm device's pure logic (attic/ideas/entries/phone-app-suite.json).
-//
-// Everything DOM-shaped lives in design/ui/phone.js and isn't unit tested
-// the same way the rest of this project's UI chrome isn't — this file
-// covers the handful of pieces that are genuinely logic: dice, the
-// staggered-alert delay generator, the fortune picker, and the pet's tiny
-// state machine.
+// Tier 1 — the personal comm device's pure logic (core/phone.mjs): dice, the staggered alert delays, and the session
+// log's formatting and filters. The games' logic went with the games on 30 Nov 2026 ("Remove the games"), and a test
+// below holds it gone.
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -13,16 +9,6 @@ import * as phone from "../module/blank-inheritance/scripts/core/phone.mjs";
 import {
   rollDice,
   staggeredAlertDelays,
-  drawFortune,
-  petMood,
-  feedPet,
-  playWithPet,
-  decayPet,
-  decayForElapsed,
-  createSnake,
-  spawnFood,
-  turnSnake,
-  stepSnake,
   formatLogEntriesForDisplay,
   logFilterOptions,
   filterLogEntries
@@ -60,144 +46,6 @@ test("staggeredAlertDelays returns one delay per recipient, sorted, never identi
   // slightly past) the requested window.
   assert.ok(delays[0] >= 0);
   assert.ok(delays.at(-1) <= 100 + delays.length, "de-dup nudging should only push values a few ms past the ceiling");
-});
-
-test("drawFortune honours weights and never returns metadata the UI would need to hide", () => {
-  const pool = [
-    { text: "A dull day.", weight: 9 },
-    { text: "The thing you are looking for is closer than you think.", real: true, weight: 1 }
-  ];
-  assert.equal(drawFortune(pool, () => 0).text, "A dull day.");
-  assert.equal(drawFortune(pool, () => 0.999).text, "The thing you are looking for is closer than you think.");
-  assert.throws(() => drawFortune([]), /empty/);
-});
-
-test("pet mood is derived from the two meters, never stored separately", () => {
-  assert.equal(petMood({ fed: 90, played: 90 }), "delighted");
-  assert.equal(petMood({ fed: 50, played: 50 }), "content");
-  assert.equal(petMood({ fed: 20, played: 20 }), "restless");
-  assert.equal(petMood({ fed: 0, played: 0 }), "sulking");
-});
-
-test("feeding, playing and decay clamp to 0-100 and never mutate the input", () => {
-  const start = Object.freeze({ fed: 90, played: 10 });
-  const fed = feedPet(start, 30);
-  assert.equal(fed.fed, 100, "feeding must clamp at 100, not overflow");
-  assert.equal(start.fed, 90, "the original state must not be mutated");
-
-  const played = playWithPet({ fed: 10, played: 5 }, 30);
-  assert.equal(played.played, 35);
-  assert.equal(played.fed, 10, "playing must not touch the fed meter");
-
-  const decayed = decayPet({ fed: 3, played: 0 }, 10);
-  assert.equal(decayed.fed, 0, "decay must clamp at 0, not go negative");
-  assert.equal(decayed.played, 0);
-});
-
-test("decayForElapsed maps real elapsed time to a rounded meter drop, never touching the real clock itself", () => {
-  const state = { fed: 80, played: 80 };
-  const oneDay = 24 * 3_600_000;
-  const decayed = decayForElapsed(state, oneDay, 0.5);
-  assert.equal(decayed.fed, 68, "24h at 0.5/hour is 12 points");
-  assert.equal(decayed.played, 68);
-
-  assert.deepEqual(decayForElapsed(state, 0), state, "no elapsed time changes nothing");
-  assert.deepEqual(decayForElapsed(state, -5000), state, "a clock that went backwards decays nothing rather than throwing");
-
-  const tiny = decayForElapsed(state, 60_000, 0.5);
-  assert.deepEqual(tiny, state, "a span that rounds to zero points changes nothing");
-});
-
-/* ==================================================================
-   Snake — one of the terminal's apps (design/ui/phone.js paints it;
-   this is all the logic it paints).
-   ================================================================== */
-
-test("createSnake starts a 3-long snake, alive, centred, with food placed off it", () => {
-  const s = createSnake(10, 10, () => 0);
-  assert.equal(s.snake.length, 3);
-  assert.equal(s.alive, true);
-  assert.equal(s.score, 0);
-  assert.deepEqual(s.dir, { x: 1, y: 0 });
-  assert.ok(s.food, "food must be placed");
-  assert.ok(!s.snake.some((p) => p.x === s.food.x && p.y === s.food.y), "food must not spawn on the snake");
-});
-
-test("createSnake rejects a board too small to hold the starting snake sensibly", () => {
-  assert.throws(() => createSnake(4, 4), /too small/);
-});
-
-test("spawnFood never lands on an occupied cell, and returns null on a full board", () => {
-  let call = 0;
-  const scripted = [0.99]; // pick the LAST free cell, to prove it's actually free
-  const random = () => scripted[call++ % scripted.length];
-  const snake = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 2, y: 0 }];
-  const food = spawnFood(snake, 3, 1, random); // only 0 free cells other than... wait, 3x1 board fully occupied
-  assert.equal(food, null, "a fully-occupied board must report null, not crash or overlap");
-
-  const food2 = spawnFood(snake, 5, 1, random);
-  assert.ok(food2);
-  assert.ok(!snake.some((p) => p.x === food2.x && p.y === food2.y));
-});
-
-test("turnSnake ignores a direct reversal but accepts any other heading", () => {
-  const s = createSnake(10, 10, () => 0); // dir {x:1,y:0}
-  const reversed = turnSnake(s, { x: -1, y: 0 });
-  assert.deepEqual(reversed.dir, { x: 1, y: 0 }, "turning straight back into your own neck must be ignored");
-  const turned = turnSnake(s, { x: 0, y: 1 });
-  assert.deepEqual(turned.dir, { x: 0, y: 1 }, "a perpendicular turn must be accepted");
-});
-
-test("stepSnake moves the head and drops the tail when no food is eaten", () => {
-  const s = createSnake(10, 10, () => 0);
-  const before = s.snake.map((p) => ({ ...p }));
-  const after = stepSnake({ ...s, food: { x: -1, y: -1 } }); // food off-board: guaranteed no eat this tick
-  assert.equal(after.snake.length, 3, "length must not change without eating");
-  assert.deepEqual(after.snake[0], { x: before[0].x + 1, y: before[0].y });
-  assert.equal(after.score, 0);
-});
-
-test("stepSnake grows the snake and increments score on eating food", () => {
-  const s = createSnake(10, 10, () => 0);
-  const head = s.snake[0];
-  const foodAhead = { x: head.x + 1, y: head.y };
-  const after = stepSnake({ ...s, food: foodAhead }, () => 0.5);
-  assert.equal(after.snake.length, 4, "eating food must grow the snake by one segment");
-  assert.equal(after.score, 1);
-  assert.notDeepEqual(after.food, foodAhead, "a new food position must be drawn after eating");
-});
-
-test("stepSnake kills the snake on a wall collision", () => {
-  const s = createSnake(10, 10, () => 0);
-  const atRightWall = { ...s, snake: [{ x: 9, y: 5 }, { x: 8, y: 5 }, { x: 7, y: 5 }], dir: { x: 1, y: 0 }, food: { x: -1, y: -1 } };
-  const after = stepSnake(atRightWall);
-  assert.equal(after.alive, false);
-});
-
-test("stepSnake kills the snake on self-collision, but not on vacating its own tail cell", () => {
-  // A snake curled so the next move would hit its own body (not the tail
-  // it is about to vacate) must die. Traces head(5,5) -> (6,5) -> (6,6) ->
-  // (5,6) -> tail(5,7); moving down from the head lands on (5,6), the
-  // THIRD segment, not the tail that is about to move away.
-  const curled = {
-    width: 10, height: 10, dir: { x: 0, y: 1 }, alive: true, score: 0, food: { x: -1, y: -1 },
-    snake: [{ x: 5, y: 5 }, { x: 6, y: 5 }, { x: 6, y: 6 }, { x: 5, y: 6 }, { x: 5, y: 7 }]
-  };
-  const after = stepSnake(curled);
-  assert.equal(after.alive, false, "moving onto an occupied body segment must be fatal");
-
-  // A straight-line snake moving forward must NOT die by "hitting" the
-  // cell its own tail is currently sitting in, since the tail moves away
-  // on the same tick.
-  const straight = { width: 10, height: 10, dir: { x: 1, y: 0 }, alive: true, score: 0, food: { x: -1, y: -1 }, snake: [{ x: 5, y: 5 }, { x: 4, y: 5 }, { x: 3, y: 5 }] };
-  const stillAlive = stepSnake(straight);
-  assert.equal(stillAlive.alive, true, "moving forward must not be treated as colliding with the tail it just vacated");
-});
-
-test("stepSnake on a dead snake is a no-op", () => {
-  const dead = { width: 10, height: 10, dir: { x: 1, y: 0 }, alive: false, score: 3, food: null, snake: [{ x: 1, y: 1 }] };
-  const after = stepSnake(dead);
-  assert.deepEqual(after, dead);
 });
 
 test("formatLogEntriesForDisplay: newest first, HH:MM pulled out of the ISO timestamp", () => {
@@ -273,4 +121,22 @@ test("filterLogEntries: both filters combine (AND, not OR)", () => {
 test("filterLogEntries: a scene filter never matches an entry with no scene context at all", () => {
   assert.equal(filterLogEntries(LOG_ENTRIES, { scene: "" }).length, 4);
   assert.equal(filterLogEntries([{ tag: null, text: "x", context: {} }], { scene: "01. The Road In" }).length, 0);
+});
+
+test("the games are gone, logic and all (Ingram, 2026-11-30: \"Remove the games\")", () => {
+  for (const name of ["drawFortune", "petMood", "feedPet", "playWithPet", "decayPet", "decayForElapsed", "createSnake", "spawnFood", "turnSnake", "stepSnake"]) {
+    assert.equal(phone[name], undefined, `core/phone.mjs still exports ${name}`);
+  }
+});
+
+test("the pager's ticker: who wrote last and their first words in capitals, cut to fit; idle, the device's name and no messages", () => {
+  assert.deepEqual(phone.pagerLines(), { line1: "COMMS", line2: "NO MESSAGES", count: "00", label: "NEW", lit: false });
+  const p = phone.pagerLines({ latest: { from: "Nobu", text: "  your   order is ready, come by the stores before the bell  " }, count: 3 });
+  assert.equal(p.line1, "NOBU");
+  assert.equal(p.line2, "YOUR ORDER IS READY, C", "fourteen segments draw capitals; the line is cut to its 22 cells");
+  assert.deepEqual([p.count, p.lit], ["03", true]);
+  assert.equal(phone.pagerLines({ gm: true }).label, "QUEUE", "the GM's count is what waits");
+  assert.equal(phone.pagerLines({ count: 250 }).count, "99", "two digits, held at 99");
+  assert.equal(phone.pagerLines({ count: -2 }).count, "00");
+  assert.deepEqual([phone.pagerLines({ idle: ["Comms", "No messages"] }).line1, phone.pagerLines({ idle: ["Comms", "No messages"] }).line2], ["COMMS", "NO MESSAGES"], "the idle words come from the language file");
 });

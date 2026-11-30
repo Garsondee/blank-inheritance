@@ -1,25 +1,21 @@
 /**
- * The Radio — the player's own loudness controls, as a phone app.
- * design/audio-system.md §7.2.
+ * SETUP, the comms device's settings app: this person's own loudness controls (the Radio, moved in at Ingram's word
+ * of 30 Nov 2026, "Into SETUP"; design/audio-system.md §7.2), drawn as the round-two gallery's liquid-crystal rows
+ * (design/ui/lcd-gallery/round-2.js#setupScreen): a name, twelve cells, and the level in segments.
  *
- * These three knobs write FOUNDRY'S OWN client settings
- * (core.globalPlaylistVolume / globalAmbientVolume / globalInterfaceVolume),
- * not a private copy: the same numbers the native Playlists sidebar sliders
- * use, so the two can never disagree, and a player who has already set their
- * levels there finds the Radio already agreeing with them.
+ * The three rows write FOUNDRY'S OWN client settings (core.globalPlaylistVolume / globalAmbientVolume /
+ * globalInterfaceVolume), not a private copy: the same numbers the native Playlists sidebar sliders use, so the two can
+ * never disagree, and a player who has already set their levels there finds SETUP already agreeing with them.
  *
- * The GM's faders sit ABOVE these in the chain (foundry/audio-engine.mjs), so
- * both exist at once: the GM balances music against ambience for the table,
- * each player sets how loud the whole thing is for them.
+ * The GM's faders sit ABOVE these in the chain (foundry/audio-engine.mjs), so both exist at once: the GM balances music
+ * against ambience for the table, each player sets how loud the whole thing is for them.
  *
- * Deliberately no track titles. A player's handset is not the place to
- * announce that "The Observer's Theme" just started (doctrine Law 11) — the
- * meter says something is playing, which is all a volume control needs.
+ * OUT, the fourth row, is this person's own output level (what the Radio's needle showed), so "is anything playing?"
+ * has an answer. Deliberately no track titles: the comms device is not the place to announce that a theme just started
+ * (doctrine Law 11); a level is all a volume control needs.
  */
-
 import { foundrySliderToVolume, volumeToFoundrySlider, vuStep } from "../core/audio-mix.mjs";
-import { meterFaceGeometry, vuNeedleDegrees, VU_SCALE, VU_SWEEP_DEG } from "../core/audio-desk.mjs";
-import { vuFace } from "../core/vu-meter.mjs";
+import { segmentSvg } from "../core/segments.mjs";
 import { readMeters } from "./audio-engine.mjs";
 
 const CHANNELS = [
@@ -28,117 +24,124 @@ const CHANNELS = [
   { id: "interface", setting: "globalInterfaceVolume", labelKey: "BLANKINHERITANCE.Audio.Bus.Interface" }
 ];
 
-/** Foundry stores a gain; the knob shows the slider position that produces it. */
-function knobPosition(setting) {
+/** A row's twelve cells: the gallery's bar graph, coarse enough that a shaky hand cannot silence someone by accident. */
+export const SETUP_CELLS = 12;
+
+/** Foundry stores a gain; a row shows the slider position that produces it. */
+function sliderPosition(setting) {
   return volumeToFoundrySlider(game.settings.get("core", setting) ?? 0.5);
 }
 
-const frameFor = (position) => Math.round(Math.min(1, Math.max(0, position)) * 127);
-const percentFor = (position) => `${Math.round(position * 100)}%`;
+const clamp01 = (n) => Math.min(1, Math.max(0, n));
+const litCells = (position) => Math.round(clamp01(position) * SETUP_CELLS);
+const percent = (position) => Math.round(clamp01(position) * 100);
+/** The level in segments: three cells, the unlit ones faint (the deck's number displays). */
+const levelSvg = (position) => segmentSvg(String(percent(position)).padStart(3, " "));
+const cellsMarkup = (lit) => Array.from({ length: SETUP_CELLS }, (_, i) => `<i${i < lit ? ' class="is-on"' : ""}></i>`).join("");
 
-/**
- * The meter's printed face: the SAME scale, geometry and crop the Sound
- * Desk's channel meters use (core/vu-meter.mjs#vuFace +
- * core/audio-desk.mjs#meterFaceGeometry), so the needle lands on the printed
- * numbers and the window shows exactly the drawn part. Rebuilt 2026-09-23:
- * the first Radio meter was a bare orange rectangle with a needle and no
- * scale at all ("the Comms radio panel's meter is a mess").
- */
-function meterMarkup() {
-  const face = vuFace({ min: VU_SCALE.min, max: VU_SCALE.max, danger: VU_SCALE.danger, labelCount: 5, minorPerGap: 2 });
-  const geo = meterFaceGeometry();
-  const ticks = face.ticks
-    .map((t) => `<line class="bi-radio__tick${t.major ? " is-major" : ""}" x1="${t.x1}" y1="${t.y1}" x2="${t.x2}" y2="${t.y2}"></line>`)
-    .join("");
-  const labels = face.labels.map((l) => `<text class="bi-radio__num" x="${l.x}" y="${l.y}">${l.text}</text>`).join("");
+function rowMarkup(channel) {
+  const position = sliderPosition(channel.setting);
+  const name = game.i18n.localize(channel.labelKey);
   return `
-      <div class="bi-radio__meter">
-        <svg class="bi-radio__face" viewBox="${geo.viewBox}" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-          ${face.dangerBand ? `<path class="bi-radio__danger" d="${face.dangerBand}"></path>` : ""}
-          <path class="bi-radio__arc" d="${face.arc}"></path>
-          ${ticks}${labels}
-          <text class="bi-radio__vu" x="${face.pivot.x}" y="${face.pivot.y - 30}">VU</text>
-        </svg>
-        <i class="bi-radio__needle" data-radio-needle style="--needle: ${-VU_SWEEP_DEG / 2}deg; bottom: ${geo.needleBottomPct}%; height: ${geo.needleHeightPct}%"></i>
-        <i class="bi-radio__pivot" style="bottom: ${geo.needleBottomPct}%" aria-hidden="true"></i>
-        <i class="bi-radio__gloss" aria-hidden="true"></i>
-      </div>`;
+    <div class="bi-setup__row" data-channel="${channel.id}">
+      <span class="bi-setup__name">${name}</span>
+      <span class="bi-setup__bar" role="slider" tabindex="0" data-setting="${channel.setting}" aria-label="${name}"
+        aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent(position)}">${cellsMarkup(litCells(position))}</span>
+      <span class="bi-setup__val" data-value-for="${channel.setting}">${levelSvg(position)}</span>
+    </div>`;
 }
 
 export function renderRadio(mount) {
-  // Three knobs side by side, legend above, value below — the north star's
-  // own Mix / Size / Damp row — rather than a list.
-  const knobs = CHANNELS.map((c) => {
-    const position = knobPosition(c.setting);
-    return `
-      <li class="bi-radio__channel" data-channel="${c.id}">
-        <span class="bi-radio__label">${game.i18n.localize(c.labelKey)}</span>
-        <button type="button" class="bi-knob bi-radio__knob" style="--frame: ${frameFor(position)}"
-          data-setting="${c.setting}" aria-label="${game.i18n.localize(c.labelKey)}"></button>
-        <span class="bi-radio__value" data-value-for="${c.setting}">${percentFor(position)}</span>
-      </li>`;
-  }).join("");
-
+  const muted = game.audio.globalMute === true;
   mount.innerHTML = `
-    <div class="bi-radio">
-      ${meterMarkup()}
-      <ul class="bi-radio__channels">${knobs}</ul>
-      <div class="bi-radio__foot">
-        <button type="button" class="bi-comms__action bi-radio__mute" data-radio-mute aria-pressed="${game.audio.globalMute === true}">
-          <i class="bi-radio__mute-lamp" aria-hidden="true"></i>
-          <span data-radio-mute-label>${game.i18n.localize(game.audio.globalMute ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteAll")}</span>
+    <div class="bi-setup">
+      ${CHANNELS.map(rowMarkup).join("")}
+      <div class="bi-setup__row bi-setup__row--out">
+        <span class="bi-setup__name">${game.i18n.localize("BLANKINHERITANCE.Phone.Out")}</span>
+        <span class="bi-setup__bar is-meter" data-setup-meter aria-hidden="true">${cellsMarkup(0)}</span>
+        <span class="bi-setup__val"></span>
+      </div>
+      <div class="bi-setup__foot">
+        <button type="button" class="bi-setup__mute" data-radio-mute aria-pressed="${muted}">
+          <i class="bi-setup__lamp" aria-hidden="true"></i>
+          <span data-radio-mute-label>${game.i18n.localize(muted ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteAll")}</span>
         </button>
-        <p class="bi-radio__note">${game.i18n.localize("BLANKINHERITANCE.Audio.RadioNote")}</p>
+        <p class="bi-setup__note">${game.i18n.localize("BLANKINHERITANCE.Audio.RadioNote")}</p>
       </div>
     </div>`;
 
   const cleanups = [];
+  const on = (el, type, fn, opts) => {
+    el.addEventListener(type, fn, opts);
+    cleanups.push(() => el.removeEventListener(type, fn, opts));
+  };
 
-  for (const knob of mount.querySelectorAll("[data-setting]")) {
-    const setting = knob.dataset.setting;
+  for (const bar of mount.querySelectorAll(".bi-setup__bar[data-setting]")) {
+    const setting = bar.dataset.setting;
     const readout = mount.querySelector(`[data-value-for="${setting}"]`);
-    const onPointerDown = (event) => {
-      event.preventDefault();
-      const startY = event.clientY;
-      const startPosition = knobPosition(setting);
-      let latest = startPosition;
-      const move = (ev) => {
-        // A full turn in 140px of travel: fine enough to set a level, coarse
-        // enough that a shaky hand cannot silence someone by accident.
-        latest = Math.min(1, Math.max(0, startPosition + (startY - ev.clientY) / 140));
-        knob.style.setProperty("--frame", String(frameFor(latest)));
-        if (readout) readout.textContent = percentFor(latest);
-      };
-      const up = async () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
-        await game.settings.set("core", setting, foundrySliderToVolume(latest));
-      };
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
+    let current = sliderPosition(setting);
+    const show = (position) => {
+      current = clamp01(position);
+      const lit = litCells(current);
+      bar.querySelectorAll("i").forEach((cell, i) => cell.classList.toggle("is-on", i < lit));
+      bar.setAttribute("aria-valuenow", String(percent(current)));
+      if (readout) readout.innerHTML = levelSvg(current);
     };
-    knob.addEventListener("pointerdown", onPointerDown);
-    cleanups.push(() => knob.removeEventListener("pointerdown", onPointerDown));
+    const save = () => game.settings.set("core", setting, foundrySliderToVolume(current));
+    /** Where a hand is along the bar, to the cell: the far left is silence, each cell a twelfth. */
+    const at = (clientX) => {
+      const r = bar.getBoundingClientRect();
+      return r.width ? Math.ceil(clamp01((clientX - r.left) / r.width) * SETUP_CELLS) / SETUP_CELLS : current;
+    };
+    on(bar, "pointerdown", (event) => {
+      event.preventDefault();
+      bar.focus();
+      bar.setPointerCapture?.(event.pointerId);
+      show(at(event.clientX));
+      const move = (ev) => show(at(ev.clientX));
+      const up = () => {
+        bar.removeEventListener("pointermove", move);
+        bar.removeEventListener("pointerup", up);
+        save();
+      };
+      bar.addEventListener("pointermove", move);
+      bar.addEventListener("pointerup", up);
+    });
+    on(bar, "wheel", (event) => {
+      event.preventDefault();
+      show(current + (event.deltaY < 0 ? 1 : -1) / SETUP_CELLS);
+      save();
+    }, { passive: false });
+    on(bar, "keydown", (event) => {
+      const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+      if (step) show(current + step / SETUP_CELLS);
+      else if (event.key === "Home") show(0);
+      else if (event.key === "End") show(1);
+      else return;
+      event.preventDefault();
+      save();
+    });
   }
 
   const muteButton = mount.querySelector("[data-radio-mute]");
-  const onMute = () => {
-    game.audio.globalMute = !game.audio.globalMute;
-    muteButton.setAttribute("aria-pressed", String(game.audio.globalMute));
-    const label = muteButton.querySelector("[data-radio-mute-label]");
-    if (label) label.textContent = game.i18n.localize(game.audio.globalMute ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteAll");
-  };
-  muteButton?.addEventListener("click", onMute);
-  cleanups.push(() => muteButton?.removeEventListener("click", onMute));
+  if (muteButton) {
+    on(muteButton, "click", () => {
+      game.audio.globalMute = !game.audio.globalMute;
+      muteButton.setAttribute("aria-pressed", String(game.audio.globalMute));
+      const label = muteButton.querySelector("[data-radio-mute-label]");
+      if (label) label.textContent = game.i18n.localize(game.audio.globalMute ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteAll");
+    });
+  }
 
-  // The needle: this player's own output level, so "is anything playing?" is
-  // answerable without naming what is playing.
-  const needle = mount.querySelector("[data-radio-needle]");
+  // OUT: this person's own output level, so "is anything playing?" is answered; smoothed as the Sound Desk's meters
+  // are (core/audio-mix.mjs#vuStep), and drawn only when a cell changes.
+  const meter = mount.querySelector("[data-setup-meter]");
   let smoothed = -Infinity;
   let last = performance.now();
+  let shown = -1;
   let raf = null;
   const tick = (now) => {
-    if (!needle?.isConnected) {
+    if (!meter?.isConnected) {
       raf = null;
       return;
     }
@@ -146,7 +149,12 @@ export function renderRadio(mount) {
     const loudest = Math.max(levels.music?.rmsDb ?? -Infinity, levels.ambience?.rmsDb ?? -Infinity, levels.stings?.rmsDb ?? -Infinity);
     smoothed = vuStep(smoothed, loudest, now - last);
     last = now;
-    needle.style.setProperty("--needle", `${vuNeedleDegrees(smoothed + 18).toFixed(2)}deg`);
+    // the VU scale's own reading (dB + 18, as the Radio's needle took it): -20 VU is silence, +3 VU every cell lit
+    const lit = Number.isFinite(smoothed) ? litCells((smoothed + 18 + 20) / 23) : 0;
+    if (lit !== shown) {
+      shown = lit;
+      meter.querySelectorAll("i").forEach((cell, i) => cell.classList.toggle("is-on", i < lit));
+    }
     raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);

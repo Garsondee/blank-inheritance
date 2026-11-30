@@ -1,0 +1,83 @@
+// Tier 3 — the comms device, phase 3a of the deck's 1980s build (Ingram, 30 Nov 2026, round two of the LCD design,
+// design/ui/lcd-gallery/round-2.html: comms as "a physical module on top of the UI which can be opened up"; "Remove
+// the games"; Radio "Into SETUP"). Closed, a pager over the deck's top right, where the hotbar's right half was;
+// opened, the device lifts into the middle of the space above the deck (her rule of 2026-09-23) with its lid up.
+//
+// What this holds: the pager is a constant part of the deck and opens the device; the device's lid is a liquid-crystal
+// screen on the deck's crystal tokens (so PHOSPHOR turns it green), its base the app keys and CLOSE; the apps are SETUP,
+// NET (greyed, never a dead key) and the GM's LOG, the games gone everywhere; the floating phone button and the deck's
+// Comms pills are gone, as the pager does their work.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const moduleRoot = path.join(here, "..", "module", "blank-inheritance");
+const read = (...parts) => readFileSync(path.join(moduleRoot, ...parts), "utf8");
+const css = read("styles", "bi-components.css");
+const bar = read("scripts", "foundry", "command-bar.mjs");
+const phone = read("scripts", "foundry", "phone.mjs");
+const pager = read("templates", "console", "deck", "deck-comms.hbs");
+const device = read("templates", "console", "phone.hbs");
+const rule = (selector) => {
+  const at = css.indexOf(`\n${selector} {`);
+  assert.ok(at >= 0, `no "${selector}" rule`);
+  return css.slice(at, css.indexOf("}", at) + 1);
+};
+
+test("the pager is one of the deck's constant parts, over its top right, and opens the device", () => {
+  assert.match(bar, /comms: \{ template: `\$\{TEMPLATE_ROOT\}\/deck\/deck-comms\.hbs`, templates: PARTIAL_PATHS \}/);
+  assert.match(bar, /layout\.comms = deckCommsFor\(\{ seat \}\);/);
+  assert.match(pager, /<button type="button" class="bi-pager__pusher" data-action="openComms"/, "OPEN, the pusher on its right side");
+  assert.match(pager, /<button type="button" class="bi-pager__ticker" data-action="openComms"/, "the ticker itself opens it too");
+  assert.match(pager, /\{\{biSeg comms\.line1 "fourteen"\}\}[\s\S]*\{\{biSeg comms\.line2 "fourteen"\}\}/);
+  assert.match(pager, /\{\{biSeg comms\.count\}\}/);
+  assert.match(pager, /class="bi-pager\{\{#if comms\.open\}\} is-out\{\{\/if\}\}/, "it lifts out while the device is open");
+  const placed = rule(".bi-pager");
+  assert.match(placed, /position: absolute;/);
+  assert.match(placed, /right: 36px;/);
+  assert.match(placed, /top: -104px;/, "over the deck's top edge, as the display stands over its left");
+  assert.match(rule(".bi-pager.is-out"), /pointer-events: none;/);
+  assert.match(phone, /foundry\.applications\.instances\.get\("bi-command-bar"\)\?\.render\(\{ parts: \["comms"\] \}\);/, "opening and closing redraw the pager");
+});
+
+test("the device opens with its lid up: a liquid-crystal screen on the deck's crystal tokens, the base with the app keys and CLOSE", () => {
+  assert.match(device, /<div class="bi-comms__lid">[\s\S]*<div class="bi-comms__screen">\s*<div class="bi-comms__main" data-app-mount><\/div>/);
+  assert.match(device, /<div class="bi-comms__hinge" aria-hidden="true">/);
+  assert.match(device, /<button type="button" class="bi-comms__close" data-action="toggle"/, "CLOSE puts it down");
+  assert.match(device, /data-action="switchApp" data-app-id="\{\{this\.id\}\}"/);
+  assert.doesNotMatch(device, /bi-phone-btn/, "the floating phone button is gone: the pager on the deck opens the device");
+  assert.match(rule(".bi-comms__screen"), /background: radial-gradient\(120% 140% at 30% 0%, var\(--bi-lcd-hi\), var\(--bi-lcd\) 55%, var\(--bi-lcd-lo\)\);/, "PHOSPHOR turns it green with the rest");
+  assert.match(rule(".bi-comms__main"), /color: var\(--bi-lcd-ink\);/);
+  assert.match(css, /\.bi-comms:not\(\.is-open\) \.bi-comms__lid \{ transform: perspective\(900px\) rotateX\(-64deg\); \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.bi-comms__lid \{ transition: none; \} \}/);
+});
+
+test("the apps: SETUP and NET for everyone, the GM's LOG first; NET is greyed and says why, never a dead key", () => {
+  assert.match(phone, /const GM_APPS = \[SESSION_LOG_APP, SETUP_APP, NET_APP\];/);
+  assert.match(phone, /const PLAYER_APPS = \[SETUP_APP, NET_APP\];/);
+  assert.match(phone, /const SETUP_APP = \{ id: "setup", labelKey: "BLANKINHERITANCE\.Phone\.Setup", faIcon: "fa-solid fa-sliders", render: renderRadio \};/, "Radio, into SETUP");
+  assert.match(phone, /if \(app\?\.soon\) \{\n\s*ui\.notifications\?\.info\(game\.i18n\.localize\("BLANKINHERITANCE\.Phone\.NetSoon"\)\);\n\s*return;/);
+  assert.match(device, /\{\{#if this\.soon\}\} aria-disabled="true" data-tooltip="\{\{localize this\.soonKey\}\}"\{\{\/if\}\}/);
+  assert.doesNotMatch(device, /\sdisabled[\s>]/, "a disabled button takes no hand, so its reason could never show");
+  const lang = JSON.parse(read("lang", "en.json")).BLANKINHERITANCE.Phone;
+  for (const key of ["Setup", "Net", "NetSoon", "Open", "OpenWord", "New", "Queue", "NoMessages", "Out"]) assert.ok(lang[key], `the string Phone.${key}`);
+});
+
+test("the games are gone, everywhere (Ingram, 2026-11-30: \"Remove the games\")", () => {
+  assert.doesNotMatch(phone, /renderSnake|renderPet|renderFortune|SNAKE_APP|PET_APP|FORTUNE_APP|petState|registerPetSettings/);
+  assert.doesNotMatch(phone.replace(/^\/\*\*[\s\S]*?\*\//, ""), /Snake|Fortune/, "nothing past the header's record still speaks of them");
+  assert.doesNotMatch(read("scripts", "blank-inheritance.mjs"), /registerPetSettings/);
+  assert.doesNotMatch(css, /\.bi-(snake|pet|fortune)\b/);
+  const lang = JSON.parse(read("lang", "en.json")).BLANKINHERITANCE.Phone;
+  for (const key of ["Snake", "Pet", "Fortune"]) assert.equal(lang[key], undefined, `Phone.${key} is still in the language file`);
+});
+
+test("the deck's Comms pills are gone on both seats: the pager does their work", () => {
+  for (const file of ["deck-ident.hbs", "deck-director.hbs"]) {
+    assert.doesNotMatch(read("templates", "console", "deck", file), /data-action="openComms"/, `${file} still has a Comms pill`);
+  }
+});

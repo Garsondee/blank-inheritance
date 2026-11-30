@@ -4584,67 +4584,7 @@
 .bi-media__viewer-body img { max-width: 100%; max-height: 100%; object-fit: contain; box-shadow: 0 10px 40px rgb(0 0 0 / 70%); }
 .bi-media__viewer-body .bi-doc { max-height: 100%; overflow-y: auto; max-width: 640px; }
 
-/* =====================================================================
-   SNAKE — a grid game is allowed to be a grid; "not pixelated" was about
-   the OS chrome, not about a game whose whole point is a grid. Rendered
-   in the chassis's own phosphor/steel palette, not sprite tiles.
-   ===================================================================== */
-.bi-snake { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 10px; padding: 16px; }
-.bi-snake__hud { display: flex; gap: 20px; align-items: baseline; }
-.bi-snake__board {
-  display: grid;
-  background: var(--bi-steel-900);
-  box-shadow: var(--bi-bevel-down), 0 0 0 1px var(--bi-brass-shadow);
-  border-radius: 3px;
-}
-.bi-snake__cell { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%); }
-.bi-snake__cell--snake { background: var(--bi-phosphor); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 25%), 0 0 4px var(--bi-phosphor); }
-.bi-snake__cell--head { background: #d8ffe8; }
-.bi-snake__cell--food { background: var(--bi-amber); border-radius: 50%; box-shadow: 0 0 6px var(--bi-amber); }
-.bi-snake__overlay {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  background: rgb(4 6 5 / 78%);
-  font-family: var(--bi-font-display);
-  color: var(--bi-bone);
-  text-align: center;
-  gap: 10px;
-}
-.bi-snake__overlay[hidden] { display: none; }
-.bi-snake__board-wrap { position: relative; }
 
-/* =====================================================================
-   PET — kept, per the user's explicit request, redrawn to match: a small
-   hand-drawn SVG creature in the same phosphor-line idiom the main dome's
-   own HUD already uses, instead of a pixel sprite.
-   ===================================================================== */
-.bi-pet { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 14px; }
-.bi-pet__stage {
-  width: 160px;
-  height: 160px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: radial-gradient(circle, var(--bi-phosphor-bed) 0%, #060a06 80%);
-  box-shadow: inset 0 0 30px rgb(0 0 0 / 70%), 0 0 0 1px var(--bi-brass-shadow);
-}
-.bi-pet__svg { width: 100px; height: 100px; animation: bi-pet-bob 3.4s ease-in-out infinite; }
-@keyframes bi-pet-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-@media (prefers-reduced-motion: reduce) { .bi-pet__svg { animation: none; } }
-.bi-pet__mood { font-family: var(--bi-font-display); font-size: 15px; letter-spacing: 0.1em; color: var(--bi-phosphor); text-shadow: 0 0 8px currentColor; }
-.bi-pet__meters { display: flex; gap: 20px; }
-.bi-pet__meter-col { display: flex; flex-direction: column; align-items: center; gap: 5px; }
-.bi-pet__meter-label { font-family: var(--bi-font-legend); font-size: 9px; letter-spacing: 0.12em; color: var(--bi-bone-dim); }
-.bi-pet__meter-track { width: 100px; height: 6px; background: var(--bi-steel-900); box-shadow: var(--bi-bevel-down); border-radius: 3px; overflow: hidden; }
-.bi-pet__meter-fill { height: 100%; background: linear-gradient(90deg, var(--bi-phosphor), color-mix(in srgb, var(--bi-phosphor) 55%, black)); }
-/* Every mood's own eyes/mouth path is picked in JS (foundry/phone.mjs) and
-   drawn with the SAME two strokes — the mood word beneath does the reading,
-   the face is texture. */
-.bi-pet__svg { color: var(--bi-phosphor); }
-.bi-pet__svg path { fill: none; }
-.bi-pet__svg path:first-child { stroke: var(--bi-phosphor-dim); }
 
 /* A row of .bi-term-key buttons under an app's own content — Pet's Feed/Play,
    and anything else that wants the same simple footer. */
@@ -4704,19 +4644,6 @@
 .bi-demo-runner__exit { align-self: flex-start; background: none; border: none; color: var(--bi-ns-ink-soft); text-decoration: underline; cursor: pointer; padding: 0; }
 .bi-demo-runner__error { color: var(--bi-vu-red, #ff4d4d); margin: 0; }
 
-/* =====================================================================
-   FORTUNE — campy flavour text, one key, no state worth persisting.
-   ===================================================================== */
-.bi-fortune { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; gap: 18px; padding: 24px; text-align: center; }
-.bi-fortune__text {
-  margin: 0;
-  max-width: 34ch;
-  font-family: var(--bi-font-display);
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--bi-bone);
-  text-shadow: 0 0 10px rgb(255 255 255 / 12%);
-}
 
 /* =====================================================================
    Shared small chrome: a generic key + section header used by more than
@@ -7512,16 +7439,9 @@
    apart while "Gear" and "Notes" stood 14px apart. */
 .bi-deck__pills--tight { justify-content: space-evenly; gap: 0px; }
 .bi-deck__pills--tight .bi-deck-pill__cap { width: 32px; }
-/* Six doors (the GM's row): each pill held to 42px, its name at 12px and ellipsised if a translation runs long. A row
-   of four (the player's, since Spells and Gear went to the display's keys) names its doors at 14px, whole: the deck's
-   one type, 2026-11-30 (at 14px, Console and Comms touched in the row of six, which phase 5 rebuilds). */
-.bi-deck__pills--six .bi-deck-pill { max-width: 42px; }
-.bi-deck__pills--six .bi-deck-pill__label {
-  max-width: 42px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 12px;
-}
+/* Every door row names its doors at the deck's 14px, whole: the player's three (Spells and Gear went to the display's
+   keys, Comms to the pager) and the GM's five (measured live on 2026-11-30: 10.5px or more between names; the row of
+   six had held 12px until Comms went to the pager). */
 /* Every pill row stands clear of the plate's bottom screws too. */
 .bi-deck-shoulder > .bi-deck__pills { padding-left: 5px; padding-right: 5px; }
 /* ...and above them: the labels ended at y 189 of 196, on the screws' line (y 179-191); now they end at 178. */
@@ -9466,6 +9386,7 @@
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100vh - var(--bi-bar-height, 0px) - 72px);
   display: flex;
+  flex-direction: column;
   transform: translate(-50%, -46%) scale(0.97);
   opacity: 0;
   visibility: hidden;
@@ -9487,285 +9408,232 @@
 }
 @media (prefers-reduced-motion: reduce) { .bi-comms, .bi-comms.is-open { transition: none; } }
 
-.bi-comms__device {
-  box-sizing: border-box;
+/* The device, open (phase 3a, 30 Nov 2026; design/ui/lcd-gallery/round-2.html): a steel lid whose liquid-crystal
+   screen the current app draws into, three hinge barrels, and a steel base with the app keys and CLOSE. The lid flips
+   up as the device lifts into place, and folds as it goes (no motion under reduced motion). */
+.bi-comms__lid {
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 10px 16px 14px;
-  border-radius: 18px;
-  color: var(--bi-ns-ink);
-  font-family: var(--bi-font-plate);
-  background:
-    linear-gradient(180deg, #08090a 0 3px, rgb(255 255 255 / 62%) 3px 4px, rgb(255 255 255 / 0%) 4px),
-    var(--bi-screw-a) 8px 10px / 12px 12px no-repeat,
-    var(--bi-screw-b) calc(100% - 8px) 10px / 12px 12px no-repeat,
-    var(--bi-screw-b) 8px calc(100% - 8px) / 12px 12px no-repeat,
-    var(--bi-screw-a) calc(100% - 8px) calc(100% - 8px) / 12px 12px no-repeat,
-    linear-gradient(0deg, rgb(48 38 24 / 16%) 0, rgb(48 38 24 / 0%) 26px),
-    var(--bi-wear-scratch) -80px -30px / 560px 280px,
-    var(--bi-wear-grime) -40px -200px / 420px 420px,
-    var(--bi-grain-brushed),
-    linear-gradient(180deg, var(--bi-ns-silver-hi) 0%, var(--bi-ns-silver) 40%, var(--bi-ns-silver-lo) 100%);
-  box-shadow:
-    0 0 0 1px rgb(0 0 0 / 70%),
-    0 0 0 4px #17181a,
-    0 0 0 5px rgb(255 255 255 / 12%),
-    0 24px 60px rgb(0 0 0 / 60%),
-    inset 0 -2px 0 rgb(0 0 0 / 25%);
+  transform-origin: 50% 100%;
+  transition: transform 260ms var(--bi-ease-servo, ease-out) 40ms;
 }
-
-.bi-comms__head {
-  flex: none;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 22px;
-  padding: 0 14px;
-}
-.bi-comms__head .bi-deck__engraved { font-size: 12px; }
-/* The live lamp: lit whenever the handset is up. */
-.bi-comms__led {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff3dc, var(--bi-vu-orange) 60%);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 55%), 0 0 7px rgb(255 138 31 / 85%);
-}
-.bi-comms__channel {
+.bi-comms:not(.is-open) .bi-comms__lid { transform: perspective(900px) rotateX(-64deg); }
+@media (prefers-reduced-motion: reduce) { .bi-comms__lid { transition: none; } }
+.bi-comms__lidcase,
+.bi-comms__basecase {
+  position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  text-align: right;
-  font-family: var(--bi-font-readout);
-  font-size: 12px;
-  color: var(--bi-ns-ink-soft);
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 40%) 0%, rgb(255 255 255 / 0%) 24%, rgb(0 0 0 / 0%) 70%, rgb(0 0 0 / 16%) 100%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 5%) 0 1px, rgb(0 0 0 / 2.5%) 1px 2px),
+    linear-gradient(90deg, #aeb5bb 0%, #dfe3e6 18%, #f3f5f6 46%, #e2e6e9 72%, #a9b0b6 100%);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+  filter: drop-shadow(0 0 10px rgb(0 0 0 / 55%));
+}
+.bi-comms__lidcase { display: flex; flex-direction: column; padding: 18px 14px 12px; }
+.bi-comms__screw {
+  position: absolute;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 9%, #ccd1d5 30%, #8a9197 66%, #4f555b 100%);
+  box-shadow: 0 0 0 0.8px rgb(0 0 0 / 45%), 0 0.8px 0 0.8px rgb(255 255 255 / 55%);
+}
+.bi-comms__screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 3.5px; height: 1px; background: #3b4045; transform: rotate(-35deg); }
+.bi-comms__screw.is-tl { left: 6px; top: 6px; }
+.bi-comms__screw.is-tr { right: 6px; top: 6px; }
+.bi-comms__screw.is-bl { left: 6px; bottom: 6px; }
+.bi-comms__screw.is-br { right: 6px; bottom: 6px; }
+/* the earpiece: a slot in the lid's top rim, clear of the screws and of the screen */
+.bi-comms__earpiece {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 64px;
+  height: 6px;
+  transform: translateX(-50%);
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, #1b1e21 0 3px, #4a5055 3px 5px);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 70%), 0 1px 0 rgb(255 255 255 / 60%);
+}
+.bi-comms__gasket {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  padding: 4px;
+  background: linear-gradient(180deg, #08090a, #23262a);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+/* the liquid crystal: the deck's own tokens, so PHOSPHOR turns it green with the rest */
+.bi-comms__screen {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  background: radial-gradient(120% 140% at 30% 0%, var(--bi-lcd-hi), var(--bi-lcd) 55%, var(--bi-lcd-lo));
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 30%), inset 0 -1px 0 rgb(255 255 255 / 30%);
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+.bi-comms__screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(158deg, rgb(255 255 255 / 20%) 0%, rgb(255 255 255 / 5%) 26%, transparent 38%);
+}
+body.bi-phosphor .bi-comms__screen { box-shadow: inset 0 2px 6px rgb(0 0 0 / 60%), inset 0 -1px 0 rgb(255 255 255 / 8%); }
+body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, rgb(255 255 255 / 12%) 0%, rgb(255 255 255 / 3%) 24%, transparent 36%); }
+.bi-comms__main {
+  flex: 1 1 auto;
+  min-height: 236px;
+  min-width: 0;
+  overflow-y: auto;
+  color: var(--bi-lcd-ink);
+  font-family: var(--bi-font-condensed);
+  font-size: 14px;
+  font-weight: 600;
+}
+/* the hinge: three steel barrels between lid and base */
+.bi-comms__hinge { flex: none; height: 12px; display: flex; justify-content: space-between; padding: 0 56px; }
+.bi-comms__hinge i {
+  width: 70px;
+  height: 12px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #6f767c 0%, #e8ebed 35%, #c3c8cc 60%, #5e656b 100%);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+}
+/* the base: the lip, engraved COMMS ... CLOSE, over the app keys */
+.bi-comms__base { position: relative; flex: none; display: flex; }
+.bi-comms__basecase { display: flex; flex-direction: column; gap: 8px; padding: 10px 16px 14px; }
+.bi-comms__antenna {
+  position: absolute;
+  z-index: 3;
+  left: 22px;
+  top: -16px;
+  width: 7px;
+  height: 18px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #121416, #3b4045 45%, #121416);
+}
+.bi-comms__lip { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+.bi-comms__grille {
+  flex: 1 1 auto;
+  height: 8px;
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #2a2e32 0 2px, transparent 2px 6px);
+  opacity: 0.55;
 }
 .bi-comms__close {
   appearance: none;
   flex: none;
-  box-sizing: border-box;
-  width: 22px;
-  height: 22px;
   min-height: 0;
+  height: auto;
   margin: 0;
-  padding: 0;
+  padding: 2px 4px;
   border: none;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 15px;
-  line-height: 1;
-  color: var(--bi-ns-cap);
+  background: none;
   cursor: pointer;
-  transition: none;
-  background: radial-gradient(circle at 50% 30%, #4a4d51 0%, #26282b 48%, #101113 100%);
-  box-shadow: 0 0 0 2px #d9dee0, 0 0 0 3px rgb(0 0 0 / 30%), 0 2px 4px rgb(0 0 0 / 45%);
 }
-.bi-comms__close:hover { box-shadow: 0 0 0 2px #d9dee0, 0 0 0 3px rgb(0 0 0 / 30%), 0 0 10px rgb(255 138 31 / 60%); }
-.bi-comms__close:active { transform: translateY(1px); }
-
-/* The screen: a black phosphor window milled into the silver. Content that
-   is genuinely long (the whole evening's log) scrolls INSIDE the screen —
-   the device itself never grows past the space it was given. */
-.bi-comms__screen {
-  flex: 1 1 auto;
-  min-height: 300px;
-  display: flex;
-  border-radius: 12px;
-  padding: 6px;
-  background: linear-gradient(180deg, #a6aeb2 0%, #bcc3c7 100%);
-  box-shadow: inset 0 2px 5px rgb(0 0 0 / 40%), inset 0 -1px 0 rgb(255 255 255 / 55%);
-}
-.bi-comms__main {
-  flex: 1 1 auto;
-  min-width: 0;
-  min-height: 0;
-  overflow: auto;
-  border-radius: 8px;
-  color: #ffc98a;
-  background:
-    repeating-linear-gradient(0deg, rgb(255 184 102 / 3%) 0 1px, transparent 1px 3px),
-    radial-gradient(120% 80% at 50% 0%, #1a1c1e 0%, #0b0c0d 70%);
-  box-shadow: inset 0 1px 4px rgb(0 0 0 / 95%), inset 0 0 0 1px rgb(0 0 0 / 60%);
-}
-
-/* One hardware key per app, in a row under the screen. The lit key is the
-   app on screen. */
-.bi-comms__keys {
-  flex: none;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: 8px;
-  padding: 2px 10px 0;
-}
+.bi-comms__close:hover .bi-deck__engraved { color: #1a1d1f; text-shadow: 0 0 6px rgb(255 138 31 / 70%); }
+.bi-comms__close:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
+.bi-comms__apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .bi-comms__key {
   appearance: none;
-  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
   min-width: 0;
-  height: 46px;
   min-height: 0;
-  margin: 0;
-  padding: 5px 4px 4px;
-  border: 1px solid #3d4044;
-  border-radius: 9px;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  justify-items: center;
-  align-items: center;
-  gap: 2px;
-  color: var(--bi-ns-legend);
-  font-family: var(--bi-font-plate);
-  font-size: 10.5px;
-  line-height: 1;
-  cursor: pointer;
-  transition: none;
-  background: linear-gradient(180deg, #3a3c40 0%, #27292c 50%, #1c1d20 100%);
-  box-shadow: 0 3px 0 #0b0c0d, 0 4px 6px rgb(0 0 0 / 55%), inset 0 1px 0 rgb(255 255 255 / 12%);
-}
-.bi-comms__key i { font-size: 15px; color: #9aa1a5; }
-.bi-comms__key span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bi-comms__key:hover { border-color: rgb(255 138 31 / 70%); }
-.bi-comms__key:hover i { color: var(--bi-ns-cap); }
-.bi-comms__key:active { transform: translateY(2px); box-shadow: 0 1px 0 #0b0c0d, 0 2px 3px rgb(0 0 0 / 55%), inset 0 1px 3px rgb(0 0 0 / 60%); }
-.bi-comms__key[aria-pressed="true"] {
-  transform: translateY(2px);
-  border-color: var(--bi-vu-orange);
-  box-shadow: 0 1px 0 #0b0c0d, inset 0 -2px 0 var(--bi-vu-orange), inset 0 1px 3px rgb(0 0 0 / 55%), 0 0 10px rgb(255 138 31 / 35%);
-}
-.bi-comms__key[aria-pressed="true"] i { color: var(--bi-vu-bright); text-shadow: 0 0 6px rgb(255 138 31 / 70%); }
-.bi-comms__key:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
-
-/* A small dark key for an action inside an app's screen (Mute) — the deck's
-   own .bi-deck-map family, sized for a hand. */
-.bi-comms__action {
-  appearance: none;
-  box-sizing: border-box;
-  height: 26px;
-  min-height: 0;
+  height: 30px;
   margin: 0;
   padding: 0 12px;
-  border: 1px solid #3d4044;
-  border-radius: 6px;
-  display: inline-flex;
+  border: none;
+  display: flex;
   align-items: center;
-  gap: 7px;
-  color: var(--bi-ns-legend);
-  font-family: var(--bi-font-plate);
-  font-size: 11.5px;
-  white-space: nowrap;
-  flex: none;
+  justify-content: center;
+  gap: 8px;
+  background: linear-gradient(180deg, #f6f7f8, #c5cace 45%, #8f969c);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
   cursor: pointer;
   transition: none;
-  background: linear-gradient(180deg, #35373b, #1c1d20);
-  box-shadow: 0 2px 0 #0b0c0d, 0 3px 4px rgb(0 0 0 / 55%);
 }
-.bi-comms__action:hover { border-color: rgb(255 138 31 / 80%); }
-.bi-comms__action:active { transform: translateY(1px); box-shadow: 0 1px 0 #0b0c0d; }
+.bi-comms__keycap {
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  background: linear-gradient(180deg, #30343a 0%, #15171b 48%, #07080a 100%);
+  clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px);
+}
+.bi-comms__keycap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(255 255 255 / 16%) 0%, rgb(255 255 255 / 4%) 42%, transparent 46%); }
+.bi-comms__keytext { font: 700 14px/1 var(--bi-font-condensed); letter-spacing: normal; text-transform: none; color: #eef1f3; white-space: nowrap; }
+.bi-comms__keylamp { flex: none; width: 7px; height: 7px; border-radius: 50%; background: #2e3236; box-shadow: inset 0 1px 1px rgb(0 0 0 / 70%); }
+.bi-comms__key:hover .bi-comms__keytext { color: #ffcf8a; text-shadow: 0 0 6px rgb(255 138 31 / 70%); }
+.bi-comms__key:active .bi-comms__keycap { background: linear-gradient(180deg, #0b0c0e, #16181b 60%, #24272b); }
+.bi-comms__key[aria-pressed="true"] .bi-comms__keylamp { background: var(--bi-vu-orange); box-shadow: 0 0 6px var(--bi-vu-orange); }
+.bi-comms__key.is-soon { cursor: help; }
+.bi-comms__key.is-soon .bi-comms__keytext { color: #8b939b; }
+.bi-comms__key.is-soon:hover .bi-comms__keytext { color: #aab2b9; text-shadow: none; }
+.bi-comms__key:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
 
-/* The whole evening's log, on the handset's screen. */
-.bi-comms__log { list-style: none; margin: 0; padding: 8px 12px; display: grid; gap: 1px; }
+/* The whole evening's log, on the device's liquid crystal, in its own ink at the deck's 14px (phase 3a). */
+.bi-comms__log { list-style: none; margin: 0; padding: 12px 16px; display: grid; gap: 4px; }
 .bi-comms__log-row {
   display: grid;
-  grid-template-columns: 42px auto minmax(0, 1fr) auto;
+  grid-template-columns: 48px auto minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 8px;
-  padding: 4px 2px;
-  font-family: var(--bi-font-readout);
-  font-size: 12.5px;
-  line-height: 1.35;
-  color: #e9b67c;
-  box-shadow: inset 0 -1px 0 rgb(255 184 102 / 7%);
+  gap: 10px;
+  padding: 3px 0;
+  font: 600 14px/1.3 var(--bi-font-condensed);
+  color: var(--bi-lcd-ink);
+  box-shadow: inset 0 -1px 0 var(--bi-lcd-ghost);
 }
-.bi-comms__log-row time { color: #8d6a43; font-size: 11.5px; }
-.bi-comms__log-row b { font-weight: normal; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--bi-vu-orange); }
+.bi-comms__log-row time { font-variant-numeric: tabular-nums; opacity: 0.8; }
+.bi-comms__log-row b { font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
 .bi-comms__log-row:not(:has(b)) span { grid-column: 2 / 4; }
-.bi-comms__log-row em { font-style: normal; font-family: var(--bi-font-plate); font-size: 10px; color: #7d8387; white-space: nowrap; }
-.bi-comms__log-row.is-empty { display: block; color: #8c6a45; }
+.bi-comms__log-row em { font-style: normal; opacity: 0.7; white-space: nowrap; }
+.bi-comms__log-row.is-empty { display: block; opacity: 0.75; box-shadow: none; }
 
-/* --- The Radio (a Comms app, every seat) -------------------------------
-   Rebuilt 2026-09-23 ("the Comms radio panel's meter is a mess"): the meter
-   is now a real VU face — the Sound Desk's own printed scale and crop — and
-   the three levels are three knobs side by side, the north star's own
-   Mix / Size / Damp row. */
-.bi-radio { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 16px 18px 14px; }
-.bi-radio__meter {
-  position: relative;
-  align-self: center;
-  width: min(340px, 100%);
-  height: 204px;
-  border-radius: 8px;
-  overflow: hidden;
-  background: radial-gradient(90% 120% at 50% 110%, var(--bi-vu-hot) 0%, var(--bi-vu-bright) 35%, var(--bi-vu-orange) 65%, var(--bi-vu-deep) 100%);
-  box-shadow: 0 0 0 2px #0a0b0c, 0 0 0 3px rgb(255 255 255 / 12%), inset 0 6px 14px rgb(0 0 0 / 30%), inset 0 -8px 18px rgb(110 30 0 / 40%), 0 0 22px rgb(255 128 20 / 25%);
+/* --- SETUP, the comms device's settings (phase 3a, 2026-11-30) -------------------------------------------------
+   Her loudness controls (the Radio, moved in: "Into SETUP"), as the round-two gallery's liquid-crystal rows
+   (foundry/radio-app.mjs): a name, twelve cells to press or drag along (or the wheel, or the arrow keys), the level in
+   segments; OUT, the output level; mute. Drawn in the crystal's own tokens, so PHOSPHOR turns it green. */
+.bi-setup { display: flex; flex-direction: column; gap: 10px; padding: 16px 20px 14px; }
+.bi-setup__row { display: grid; grid-template-columns: 118px minmax(0, 1fr) 46px; align-items: center; gap: 14px; }
+.bi-setup__name { font: 700 14px/1 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bi-lcd-ink); white-space: nowrap; }
+.bi-setup__bar { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 3px; height: 18px; cursor: pointer; touch-action: none; }
+.bi-setup__bar i { background: var(--bi-lcd-ghost); }
+.bi-setup__bar i.is-on { background: var(--bi-lcd-ink); filter: var(--bi-lcd-glow); }
+.bi-setup__bar:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 3px; }
+.bi-setup__bar.is-meter { cursor: default; }
+.bi-setup__val { display: block; height: 16px; justify-self: end; }
+.bi-setup__foot { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
+.bi-setup__mute {
+  appearance: none;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 0;
+  height: 28px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1.5px solid var(--bi-lcd-ink);
+  background: none;
+  color: var(--bi-lcd-ink);
+  font: 700 14px/1 var(--bi-font-condensed);
+  cursor: pointer;
 }
-.bi-radio__face { position: absolute; inset: 0; width: 100%; height: 100%; }
-.bi-radio__arc { fill: none; stroke: var(--bi-vu-ink); stroke-width: 1.6; }
-.bi-radio__tick { stroke: var(--bi-vu-ink); stroke-width: 1.1; stroke-linecap: round; }
-.bi-radio__tick.is-major { stroke-width: 2; }
-.bi-radio__danger { fill: var(--bi-vu-red); opacity: 0.9; }
-.bi-radio__num,
-.bi-radio__vu {
-  fill: var(--bi-vu-ink);
-  font-family: var(--bi-font-condensed);
-  font-weight: 700;
-  font-size: 12px;
-  text-anchor: middle;
-  dominant-baseline: central;
-}
-.bi-radio__vu { font-size: 14px; letter-spacing: 0.1em; }
-/* bottom/height are written inline from core/audio-desk.mjs#meterFaceGeometry
-   so the needle pivots on the printed face's own pivot. */
-.bi-radio__needle {
-  position: absolute;
-  left: calc(50% - 1px);
-  width: 2px;
-  border-radius: 2px 2px 0 0;
-  background: linear-gradient(180deg, #120803, #3b2210);
-  transform-origin: 50% 100%;
-  transform: rotate(var(--needle, -48deg));
-  transition: transform 60ms linear;
-}
-.bi-radio__pivot {
-  position: absolute;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  margin: 0 0 -7px -7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 32%, #ffffff 0%, #cfd4d7 42%, #6a7175 100%);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 65%);
-}
-.bi-radio__gloss {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(170deg, rgb(255 255 255 / 30%) 0%, rgb(255 255 255 / 0%) 38%);
-}
-.bi-radio__channels { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-.bi-radio__channel { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.bi-radio__knob { --bi-knob-size: 54px; cursor: ns-resize; }
-.bi-radio__label { font-family: var(--bi-font-plate); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: #c9cfd2; }
-.bi-radio__value { font-family: var(--bi-font-readout); font-size: 13px; color: var(--bi-vu-bright); }
-.bi-radio__foot { display: flex; align-items: center; gap: 12px; }
-.bi-radio__mute-lamp {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #3a2a1a;
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 60%);
-}
-.bi-radio__mute[aria-pressed="true"] { border-color: rgb(212 38 29 / 70%); }
-.bi-radio__mute[aria-pressed="true"] .bi-radio__mute-lamp { background: var(--bi-vu-red); box-shadow: 0 0 0 1px rgb(0 0 0 / 60%), 0 0 7px rgb(212 38 29 / 90%); }
-.bi-radio__note { flex: 1 1 auto; margin: 0; font-size: 11px; line-height: 1.35; color: #8d9397; }
+.bi-setup__mute:hover { background: var(--bi-lcd-ghost); }
+.bi-setup__mute:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
+.bi-setup__lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--bi-lcd-ghost); box-shadow: inset 0 0 0 1px var(--bi-lcd-ink); }
+.bi-setup__mute[aria-pressed="true"] .bi-setup__lamp { background: var(--bi-lcd-ink); filter: var(--bi-lcd-glow); }
+.bi-setup__note { flex: 1 1 auto; margin: 0; font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); opacity: 0.75; }
 
 @media (prefers-reduced-motion: reduce) {
-  .bi-desk__needle, .bi-radio__needle { transition: none; }
+  .bi-desk__needle { transition: none; }
 }
 
 /* A cue link inside enriched text (a journal page, a chat message, a scene
@@ -11994,6 +11862,164 @@
 body.bi-phosphor .bi-deck-save__lcd { box-shadow: inset 0 2px 6px rgb(0 0 0 / 60%), inset 0 -1px 0 rgb(255 255 255 / 8%); }
 body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg, rgb(255 255 255 / 13%) 0%, rgb(255 255 255 / 3%) 24%, transparent 36%); }
 
+/* --- The comms device, closed: the pager on the deck (phase 3a, 2026-11-30) -----------------------------------
+   Over the deck's top right, where the hotbar's right half was, as the display stands over the left: a steel case
+   with its antenna and two hinge barrels, an OPEN pusher on its right side, a two-line liquid-crystal ticker and the
+   orange count (NEW, or the GM's QUEUE) on black glass, and a lip engraved COMMS ... OPEN. It lifts out while the
+   device is open (templates/console/deck/deck-comms.hbs). */
+.bi-pager {
+  position: absolute;
+  right: 36px;
+  top: -104px;
+  width: 404px;
+  height: 102px;
+  z-index: 4;
+  filter: drop-shadow(0 0 10px rgb(0 0 0 / 55%)) drop-shadow(0 0 2px rgb(0 0 0 / 50%));
+  transition: opacity 160ms ease-out, transform 180ms var(--bi-ease-servo, ease-out);
+}
+.bi-pager.is-out { opacity: 0; transform: translateY(14px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .bi-pager { transition: none; } }
+.bi-pager__case {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 42%) 0%, rgb(255 255 255 / 0%) 22%, rgb(0 0 0 / 0%) 70%, rgb(0 0 0 / 14%) 100%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 5%) 0 1px, rgb(0 0 0 / 2.5%) 1px 2px),
+    linear-gradient(90deg, #aeb5bb 0%, #dfe3e6 18%, #f3f5f6 46%, #e2e6e9 72%, #a9b0b6 100%);
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
+}
+.bi-pager__screw {
+  position: absolute;
+  z-index: 6;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0 9%, #ccd1d5 30%, #8a9197 66%, #4f555b 100%);
+  box-shadow: 0 0 0 0.8px rgb(0 0 0 / 45%), 0 0.8px 0 0.8px rgb(255 255 255 / 55%);
+}
+.bi-pager__screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 3px; height: 1px; background: #3b4045; transform: rotate(-35deg); }
+.bi-pager__screw.is-tl { left: 4px; top: 4px; }
+.bi-pager__screw.is-tr { right: 4px; top: 4px; }
+.bi-pager__screw.is-bl { left: 4px; bottom: 4px; }
+.bi-pager__screw.is-br { right: 4px; bottom: 4px; }
+.bi-pager__gasket {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 8px;
+  height: 64px;
+  background: linear-gradient(180deg, #08090a, #23262a);
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+}
+.bi-pager__face {
+  position: absolute;
+  inset: 1.5px;
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  box-sizing: border-box;
+  background: linear-gradient(180deg, var(--bi-glass-hi), var(--bi-glass) 40%, var(--bi-glass-lo));
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+.bi-pager__ticker {
+  appearance: none;
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: auto;
+  margin: 0;
+  padding: 7px 10px;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  background: radial-gradient(120% 140% at 30% 0%, var(--bi-lcd-hi), var(--bi-lcd) 55%, var(--bi-lcd-lo));
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 28%), inset 0 -1px 0 rgb(255 255 255 / 30%);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+  cursor: pointer;
+}
+.bi-pager__ticker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 6%) 26%, transparent 38%); }
+body.bi-phosphor .bi-pager__ticker { box-shadow: inset 0 2px 6px rgb(0 0 0 / 60%), inset 0 -1px 0 rgb(255 255 255 / 8%); }
+body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, rgb(255 255 255 / 13%) 0%, rgb(255 255 255 / 3%) 24%, transparent 36%); }
+.bi-pager__line { display: block; height: 13px; }
+.bi-pager__line .bi-seg { max-width: 100%; }
+.bi-pager__ticker:hover { filter: drop-shadow(0 0 3px rgb(255 138 31 / 60%)); }
+.bi-pager__ticker:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
+/* the count: orange glass, its segments the display's own orange, its legend beside it */
+.bi-pager__count {
+  flex: none;
+  width: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: rgb(255 138 31 / 22%);
+  box-shadow: inset 0 0 12px rgb(0 0 0 / 70%);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+.bi-pager__num { display: block; height: 28px; }
+.bi-pager__count .bi-seg__s { fill: rgb(255 138 31 / 11%); }
+.bi-pager__count .bi-seg__s.is-on { fill: #ffcf8a; filter: drop-shadow(0 0 0.8px #ff8a1f) drop-shadow(0 0 2.4px rgb(255 138 31 / 75%)); }
+.bi-pager__lbl { font: 700 14px/1 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: #c98a4e; writing-mode: vertical-rl; transform: rotate(180deg); }
+.bi-pager__lip { position: absolute; left: 22px; right: 22px; bottom: 9px; height: 16px; display: flex; align-items: center; gap: 12px; }
+.bi-pager__grille { flex: 1 1 auto; height: 7px; border-radius: 2px; background: repeating-linear-gradient(90deg, #2a2e32 0 2px, transparent 2px 6px); opacity: 0.55; }
+.bi-pager__antenna {
+  position: absolute;
+  z-index: -1;
+  left: 34px;
+  top: -14px;
+  width: 7px;
+  height: 18px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(90deg, #121416, #3b4045 45%, #121416);
+}
+.bi-pager__hinge {
+  position: absolute;
+  z-index: -1;
+  top: -5px;
+  width: 54px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #6f767c 0%, #e8ebed 40%, #c3c8cc 60%, #5e656b 100%);
+}
+.bi-pager__hinge.is-a { left: 92px; }
+.bi-pager__hinge.is-b { right: 92px; }
+.bi-pager__led {
+  position: absolute;
+  z-index: 6;
+  right: 18px;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #6b7074, #26292c);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 55%);
+}
+.bi-pager.is-lit .bi-pager__led { background: radial-gradient(circle at 35% 30%, #fff3dc, var(--bi-vu-orange) 55%, var(--bi-vu-ember)); box-shadow: 0 0 0 1px rgb(0 0 0 / 55%), 0 0 6px rgb(255 138 31 / 85%); }
+.bi-pager__pusher {
+  appearance: none;
+  position: absolute;
+  right: -8px;
+  top: 26px;
+  width: 11px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0 3px 3px 0;
+  background: linear-gradient(180deg, #5a6167 0%, #c7ccd0 18%, #f7f8f9 38%, #c3c8cc 62%, #6f767c 100%);
+  box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%);
+  cursor: pointer;
+  transition: none;
+}
+.bi-pager__pusher:hover { box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%), 0 0 6px rgb(255 138 31 / 70%); }
+.bi-pager__pusher:active { transform: translateX(-2px); }
+.bi-pager__pusher:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
+
 /* --- The deck's one type --------------------------------------------------
    Ingram, 2026-11-30: "Examine every use of text in the UI and let's do a pass to bring some more consistency to font
    choice / size and use of bold / italics and capitals." Measured on the deck the same day: four faces (Rajdhani,
@@ -12048,8 +12074,8 @@ body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg,
 }
 /* The places a role is set smaller, each because its space cannot hold 14px, measured on the deck on 2026-11-30:
    a selector's two-line screen, 65px wide, at 12.5px ("Frame Modification" whole; "Investigation" was cut before);
-   the GM's row of six pills at 12px (Console and Comms touched at 14px), and the GM's chips in a shoulder's 15px
-   header, until phase 5 rebuilds the GM's deck; the comms head's plate until phase 3 rebuilds the comms. */
+   and the GM's chips in a shoulder's 15px header, until phase 5 rebuilds the GM's deck. (The GM's row of six doors at
+   12px and the old comms head's 12px plate went with phase 3a.) */
 .bi-deck-selector__name {
   font-family: var(--bi-font-condensed);
   font-size: 12.5px;

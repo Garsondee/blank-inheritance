@@ -61,7 +61,7 @@
             <span>{{director.total}}</span>
         </button>
     </div>
-    <div class="bi-deck__pills bi-deck__pills--tight bi-deck__pills--six">
+    <div class="bi-deck__pills bi-deck__pills--tight">
         <span class="bi-deck-pill">
             <button type="button" class="bi-deck-pill__cap" data-action="openRunner" aria-label="{{localize 'BLANKINHERITANCE.Deck.Runner'}}"
                 data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Runner'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.RunnerSub'}}"></button>
@@ -82,11 +82,7 @@
                 data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Console'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.ConsoleSub'}}"></button>
             <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Console"}}</span>
         </span>
-        <span class="bi-deck-pill">
-            <button type="button" class="bi-deck-pill__cap" data-action="openComms" aria-label="{{localize 'BLANKINHERITANCE.Deck.Comms'}}"
-                data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Comms'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.CommsSub'}}"></button>
-            <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Comms"}}</span>
-        </span>
+        {{!-- Comms went to the pager over the deck's top right, which opens the device (phase 3a, 2026-11-30). --}}
         <span class="bi-deck-pill">
             <button type="button" class="bi-deck-pill__cap" data-action="openDemo" aria-label="{{localize 'BLANKINHERITANCE.Deck.Demo'}}"
                 data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Demo'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.DemoSub'}}"></button>

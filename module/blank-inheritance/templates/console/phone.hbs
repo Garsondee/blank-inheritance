@@ -1,45 +1,50 @@
 {{!--
-    The personal comm device — rebuilt 2026-09-23 as a hand-held FIELD SET
-    (Ingram: "make the comms panel end up in the middle of the screen. Having
-    it overlap everything is a bad use of space. Rethink the comms UI/UX
-    entirely"). It used to be a 94%-wide slab rising from the bottom edge over
-    the deck; it is now one compact device, the deck's own materials (a silver
-    chassis held by screws, a black phosphor screen), floating in the middle of
-    the space between the session rail and the deck and never covering either.
+    The comms device, open (phase 3a of the deck's 1980s build, 30 Nov 2026; design/ui/lcd-gallery/round-2.html, as
+    Ingram chose it: "a physical module on top of the UI which can be opened up"). Closed, it sits on the deck as the
+    pager (templates/console/deck/deck-comms.hbs); opened, it lifts into the middle of the space above the deck (her rule
+    of 2026-09-23: "end up in the middle of the screen", never over everything) and its lid flips up.
 
-    Button + device are ONE mounted chassis (this file's single root), so a
-    re-render can never leave the toggle and the panel disagreeing about
-    open/closed. The screen's content (data-app-mount) is deliberately EMPTY
-    here — foundry/phone.mjs#_onRender fills it imperatively (Snake's game
-    loop cannot go through a Handlebars re-render every tick).
+    The lid is a liquid-crystal screen the current app draws into (data-app-mount, filled by foundry/phone.mjs#_onRender:
+    an app paints imperatively); PHOSPHOR turns it green with the rest of the deck's crystal. The base carries the app
+    keys and CLOSE. NET is reserved for the intranet and not built: its key is greyed, and on a hand or a press it says
+    why (never a dead key). MSG, the messages,
+    comes with phase 3b. Escape, CLOSE, or the pager put it down.
 --}}
 <div class="bi-phone-standalone">
-    <button type="button" class="bi-phone-btn" data-action="toggle" aria-pressed="{{open}}"
-        aria-label="{{localize 'BLANKINHERITANCE.Phone.Toggle'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Phone.Toggle'}}">
-        <i class="fa-solid fa-mobile-screen-button bi-phone-btn__glyph"></i>
-    </button>
-
     <section class="bi-comms{{#if open}} is-open{{/if}}" role="dialog" aria-label="{{localize 'BLANKINHERITANCE.Deck.Comms'}}" {{#unless open}}aria-hidden="true"{{/unless}}>
-        <div class="bi-comms__device">
-            <header class="bi-comms__head">
-                <span class="bi-deck__grille bi-deck__grille--mini" aria-hidden="true"><i></i><i></i><i></i></span>
-                <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Deck.Comms"}}</span>
-                <span class="bi-comms__led" aria-hidden="true"></span>
-                <span class="bi-comms__channel">{{#if currentApp}}<i class="{{currentApp.faIcon}}" aria-hidden="true"></i> {{localize currentApp.labelKey}}{{/if}}</span>
-                <button type="button" class="bi-comms__close" data-action="toggle" aria-label="{{localize 'BLANKINHERITANCE.Phone.Close'}}"
-                    data-tooltip="{{localize 'BLANKINHERITANCE.Phone.Close'}}">&times;</button>
-            </header>
-            <div class="bi-comms__screen">
-                <div class="bi-comms__main" data-app-mount></div>
+        <div class="bi-comms__lid">
+            <div class="bi-comms__lidcase">
+                <i class="bi-comms__screw is-tl" aria-hidden="true"></i><i class="bi-comms__screw is-tr" aria-hidden="true"></i>
+                <span class="bi-comms__earpiece" aria-hidden="true"></span>
+                <div class="bi-comms__gasket">
+                    <div class="bi-comms__screen">
+                        <div class="bi-comms__main" data-app-mount></div>
+                    </div>
+                </div>
             </div>
-            <nav class="bi-comms__keys" aria-label="{{localize 'BLANKINHERITANCE.Phone.Toggle'}}">
-                {{#each apps}}
-                <button type="button" class="bi-comms__key" data-action="switchApp" data-app-id="{{this.id}}" aria-pressed="{{this.current}}">
-                    <i class="{{this.faIcon}}" aria-hidden="true"></i>
-                    <span>{{localize this.labelKey}}</span>
-                </button>
-                {{/each}}
-            </nav>
+        </div>
+        <div class="bi-comms__hinge" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="bi-comms__base">
+            <i class="bi-comms__antenna" aria-hidden="true"></i>
+            <div class="bi-comms__basecase">
+                <i class="bi-comms__screw is-bl" aria-hidden="true"></i><i class="bi-comms__screw is-br" aria-hidden="true"></i>
+                <div class="bi-comms__lip">
+                    <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Deck.Comms"}}</span>
+                    <span class="bi-comms__grille" aria-hidden="true"></span>
+                    <button type="button" class="bi-comms__close" data-action="toggle" aria-label="{{localize 'BLANKINHERITANCE.Phone.Close'}}"
+                        data-tooltip="{{localize 'BLANKINHERITANCE.Phone.Close'}}"><span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Phone.Close"}}</span></button>
+                </div>
+                <nav class="bi-comms__apps" aria-label="{{localize 'BLANKINHERITANCE.Phone.Toggle'}}">
+                    {{#each apps}}
+                    <button type="button" class="bi-comms__key{{#if this.soon}} is-soon{{/if}}" data-action="switchApp" data-app-id="{{this.id}}"
+                        aria-pressed="{{this.current}}"{{#if this.soon}} aria-disabled="true" data-tooltip="{{localize this.soonKey}}"{{/if}}>
+                        <i class="bi-comms__keycap" aria-hidden="true"></i>
+                        <span class="bi-comms__keytext">{{localize this.labelKey}}</span>
+                        <i class="bi-comms__keylamp" aria-hidden="true"></i>
+                    </button>
+                    {{/each}}
+                </nav>
+            </div>
         </div>
     </section>
 </div>

@@ -14,7 +14,7 @@
 
 import { consoleLayout, resolveMode, SEATS } from "../core/console-model.mjs";
 import { actorForSeat, rollInitiative } from "./rolls.mjs";
-import { togglePhone } from "./phone.mjs";
+import { deckCommsFor, togglePhone } from "./phone.mjs";
 import { toggleNotebook } from "./notebook.mjs";
 import { toggleJournal } from "./journal.mjs";
 import { deckObjectivesFor, openObjective, seenSoon, shoulderFighting, shoulderNow, toggleShoulder } from "./objectives-deck.mjs";
@@ -139,7 +139,9 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
     right: { template: `${TEMPLATE_ROOT}/track-right.hbs`, templates: PARTIAL_PATHS },
     // The display, the 1980s glass panel where the hotbar was (2026-11-30): absolutely placed over the left of the
     // deck, so it joins no track. Constant, like the others.
-    display: { template: `${TEMPLATE_ROOT}/deck/deck-display.hbs`, templates: PARTIAL_PATHS }
+    display: { template: `${TEMPLATE_ROOT}/deck/deck-display.hbs`, templates: PARTIAL_PATHS },
+    // The comms device, closed: the pager over the deck's top right (phase 3a, 2026-11-30). Constant, like the others.
+    comms: { template: `${TEMPLATE_ROOT}/deck/deck-comms.hbs`, templates: PARTIAL_PATHS }
   };
 
   /** The actor the last render showed, so the instrument knows whose rolls to read out. */
@@ -206,6 +208,7 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
     }
     // The display reads the same subject: a player's character, or the GM's selected token (foundry/display.mjs).
     layout.display = deckDisplayFor(actor, { seat, deckMode: mode });
+    layout.comms = deckCommsFor({ seat });
     return layout;
   }
 

@@ -191,3 +191,25 @@ no harm". She prefers "to keep the group together": when a player is missing, Th
 She tells me before the session (to the Boss, or to me: "!watcher Dae's player is away tonight"). I play the PC as its
 player would by its sheet and what I've read of their play; I spend no consumables if I possibly can, and say so in the
 Plan channel. The players' guide's line belongs to the Book and Plot Agents to change (sent to the Boss).
+
+## 10. Comms: answering players' messages in character (agreed 30 November; not built yet)
+
+With the CSS / Style Agent (its proposal and the agreement: shared notes, `interface-agent/casio/PHASE-3-COMMS.md`).
+Players message characters in the world from the deck's comms device; the GM or The Watcher answers as that character.
+- **Her answers:** players may send any time (held until a GM is online); The Watcher answers only while a session
+  runs, or when she says; messages stay in the device and the session log, never the chat; Radio moves into SETUP;
+  contacts are chosen with her: nobody is contactable until she says (first proposed: Nobu the quartermaster and the
+  machine shop's crew chiefs, for gear and Frame requests).
+- **The keeper** is the active GM's client (`game.users.activeGM?.isSelf`): The Watcher keeps the store only when it is
+  the only GM in, and never writes it while she keeps it.
+- **Waking:** ring the doorbell from the module hook `blank-inheritance.commsMessage` ({message, thread}), never the raw
+  socket, with a per-message key; before a retry, check the thread is still waiting in `api.commsQueue()`. Enemy turns
+  come first.
+- **Reading:** `api.commsQueue()` (my own copy, kept current by `blank-inheritance.commsQueue`); per thread the
+  contact `{actorId, personId, name, img}` (personId for `plot.mjs brief`), members `{userId, name, characterId,
+  characterName}`, and context (the world's day and time, the active scene, whether a session runs);
+  `api.commsThread(id, {limit})` for a long history.
+- **Answering:** `api.commsReply({thread, text, replyTo})` (refused on the keeper if a GM is replying or has answered);
+  `api.commsTyping({thread, on})` (expires after about 90 s unless renewed); `api.commsDraft({thread, text})` to the
+  GMs only. In voice, from that person's brief only, never the GM's notes; players see only the character's name.
+- My side (the ring in `watcher-helpers.js`) waits for the API, which the Style Agent will announce with its hook payloads.

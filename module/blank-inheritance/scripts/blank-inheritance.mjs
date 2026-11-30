@@ -81,7 +81,7 @@ import {
   registerEquipmentSocket
 } from "./foundry/equipment-state.mjs";
 import { openEquipmentPanel, refreshEquipmentPanel } from "./foundry/equipment-panel.mjs";
-import { mountPhone, refreshPhoneLog, registerPetSettings } from "./foundry/phone.mjs";
+import { mountPhone, refreshPhoneLog } from "./foundry/phone.mjs";
 import { createDemoMacroIfMissing, mountDemoRunner, toggleDemoRunner } from "./foundry/demo-runner.mjs";
 import { createTravelTestMacroIfMissing, placeTestFixturesOnWesternEdge } from "./foundry/travel-test-fixtures.mjs";
 import { mountConsoleWindow, refreshConsoleWindow } from "./foundry/console-window.mjs";
@@ -402,7 +402,6 @@ Hooks.once("init", () => {
   // The phone's Pet app. Client-scoped on purpose -- "purely textural, zero
   // mechanical weight" per the idea entry, so it is genuinely each player's
   // (and the GM's) own, never a world setting the whole table watches change.
-  registerPetSettings();
 
   // The session rail's evening (start, end, and whether to show it at all).
   // Client-scoped: the GM's own clock on the GM's own machine.

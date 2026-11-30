@@ -133,12 +133,16 @@ test("Comms is a compact device floating between the rail and the deck — never
   assert.match(phone, /capture: true/);
 });
 
-test("the Radio's meter is a real printed VU face on the Sound Desk's own scale (regression: 'the meter is a mess')", () => {
+test("SETUP, the comms device's settings: the Radio's three levels as liquid-crystal rows on Foundry's own settings, and OUT (phase 3a, 2026-11-30)", () => {
+  // Ingram, 30 Nov: Radio "Into SETUP"; drawn as the round-two gallery's rows. (Its analog meter was rebuilt on
+  // 2026-09-23 because "the meter is a mess"; OUT now answers "is anything playing?" on the crystal.)
   const radio = read("scripts", "foundry", "radio-app.mjs");
-  assert.match(radio, /vuFace\(\{ min: VU_SCALE\.min, max: VU_SCALE\.max/);
-  assert.match(radio, /meterFaceGeometry\(\)/, "the same crop the Sound Desk uses, so the needle lands on the printed scale");
-  assert.match(radio, /needleBottomPct/);
-  assert.match(rule(components, ".bi-radio__channels"), /grid-template-columns:\s*repeat\(3,/, "three knobs side by side");
+  for (const setting of ["globalPlaylistVolume", "globalAmbientVolume", "globalInterfaceVolume"]) assert.match(radio, new RegExp(`setting: "${setting}"`));
+  assert.match(radio, /role="slider" tabindex="0" data-setting=/, "each row is a slider a hand, the wheel or a key can set");
+  assert.match(radio, /game\.settings\.set\("core", setting, foundrySliderToVolume\(current\)\)/, "it writes Foundry's own client volume, as the Playlists sliders do");
+  assert.match(radio, /readMeters\(\)/, "OUT reads this person's own output level");
+  assert.doesNotMatch(radio, /vuFace|bi-radio__knob/, "no analog meter or knobs on the liquid crystal");
+  assert.match(rule(components, ".bi-setup__bar"), /grid-template-columns:\s*repeat\(12,/, "twelve cells, as the gallery drew them");
 });
 
 test("every surface that shows a log line shows the same local 24-hour time (regression: 03:35 PM on the deck, 14:35 in the Console)", () => {
@@ -155,7 +159,7 @@ test("every surface that shows a log line shows the same local 24-hour time (reg
 
 test("the Director's doors fit their shoulder with room to spare (regression: the fourth pill was cropped)", () => {
   const pills = (directorTemplate.match(/class="bi-deck-pill__cap"/g) ?? []).length;
-  assert.equal(pills, 6, "Script, Sound, Find, Console, Comms, Demo");
+  assert.equal(pills, 5, "Script, Sound, Find, Console, Demo: Comms went to the pager over the deck (phase 3a, 2026-11-30)");
   // A row this dense narrows its own caps past the base 44px (a more
   // specific rule under .bi-deck__pills--tight, which the template actually
   // carries) — read THAT width, not the base one every other pill row uses.
@@ -170,7 +174,7 @@ test("the Director's doors fit their shoulder with room to spare (regression: th
   const playerPills = (identTemplate.match(/class="bi-deck-pill__cap"/g) ?? []).length;
   // and six since the Journal joined (2026-10-04, design/objectives.md): 231 of 252 px, still inside the row. Four
   // since 2026-11-30: Spells and Gear went to the display's keys, which open sf2e's own sheet at them.
-  assert.equal(playerPills, 4, "Sheet, Notes, Journal, Comms");
+  assert.equal(playerPills, 3, "Console, Notes, Journal: Comms went to the pager over the deck (phase 3a, 2026-11-30)");
   assert.match(identTemplate, /class="bi-deck__pills bi-deck__pills--tight"/, "five pills must use the tight row");
   assert.ok(playerPills * cap + (playerPills - 1) * gap <= room, `${playerPills} pills need ${playerPills * cap + (playerPills - 1) * gap}px; the shoulder has ${room}px`);
 });
