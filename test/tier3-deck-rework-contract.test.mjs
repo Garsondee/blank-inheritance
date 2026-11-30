@@ -203,10 +203,15 @@ test("any log entry, from anywhere, repaints the deck's log and the rail (regres
   assert.match(listener[0], /refreshSessionRail\(\)/);
 });
 
-test("the central display carries more: annunciators on the face, AC/speed/level round the collar's foot, and flank keys", () => {
+// AC, speed and level were engraved round the collar's foot until round three (Ingram, 2026-11-30: "an engraving area not a
+// display area"): now they are the readout's own line, always on a player's deck (whose conditions are the display's
+// lamps), and on the GM's when no condition is lit.
+test("the central display carries more: annunciators on the face, AC/speed/level in its readout, and flank keys", () => {
   assert.match(orbTemplate, /bi-orb__ann-lamp[^"]*" data-kind="hero"/);
   assert.match(orbTemplate, /bi-orb__ann-lamp[^"]*" data-kind="dying"/);
-  assert.match(orbTemplate, /href="#bi-orb-caption-under"/);
+  const deck = read("scripts", "foundry", "deck.mjs");
+  assert.match(deck, /const statsLine = overview\s*\? \[\s*`\$\{game\.i18n\.localize\("BLANKINHERITANCE\.Deck\.AC"\)\} \$\{overview\.defenses\.ac\.value\}`,\s*`\$\{overview\.defenses\.speed\.value\} \$\{game\.i18n\.localize\("BLANKINHERITANCE\.Deck\.Feet"\)\}`,/);
+  assert.match(deck, /sub: seat === "director" && conditionText \? `\$\{conditionText\}\$\{moreConditions \? ` \+\$\{moreConditions\}` : ""\}` : statsLine,/);
   assert.match(orbTemplate, /orb\.keys\.initiative\.action/);
   assert.match(orbTemplate, /orb\.keys\.turn\.action/);
 });

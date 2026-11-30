@@ -19,16 +19,17 @@ const rule = (css, selector) => {
 };
 const px = (body, prop) => Number(body.match(new RegExp(`(?:^|[;\\s])${prop}:\\s*([\\d.]+)px`))?.[1]);
 
-test("02: the save windows and the pill stand at least 7px apart in their column", () => {
-  // The flank holds two of the save windows (2026-11-30: in the round keys' places, the names now inside them) and the
-  // Init / Fight pill. Before C158 the names touched the keys and the pill; the windows have no names to touch, and the
-  // column now starts below the spine's top screws, so what is held is the space between the three.
-  const flank = rule(components, ".bi-deck-flank");
-  const column = 196 - px(flank, "top") - px(flank, "bottom");
-  const win = px(rule(components, ".bi-deck-save"), "height");
-  const pill = 24;
-  const gap = (column - (2 * win + pill)) / 2;
-  assert.ok(gap >= 7, `each gap is at least 7px (${gap}px)`);
+test("02: the save windows and the keys under them stand at least 7px apart", async () => {
+  // Each flank holds two of the save windows (2026-11-30: in the round keys' places, the names now inside them) and the
+  // Init / turn key, and on a player's deck SHEET or PARTY beside it. Before C158 the names touched the keys and the
+  // pill. Since round three (2026-11-30) the windows stand where core/save-windows.mjs puts them, shaped to the orb, and
+  // the keys in the band under them: what is held is the space between the rows, and under the lower one.
+  const { SAVE_WINDOW_LAYOUT } = await import("../module/blank-inheritance/scripts/core/save-windows.mjs");
+  const [[, upperEnd], [lowerTop, lowerEnd]] = SAVE_WINDOW_LAYOUT.rows;
+  assert.ok(lowerTop - upperEnd >= 7, `the rows stand ${lowerTop - upperEnd}px apart`);
+  // the keys are the membrane keypad's since round three: one strip a side, its top the keys' top
+  const keys = px(rule(components, ".bi-membrane"), "top");
+  assert.ok(keys - lowerEnd >= 7, `the keypad stands ${keys - lowerEnd}px under the lower windows`);
 });
 
 test("03: the sidebar's strip is not framed as a box, and no bright rule runs down beside it", () => {

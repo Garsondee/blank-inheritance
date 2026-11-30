@@ -29,7 +29,6 @@ const KEYS = Object.freeze({
   Everyone: "BLANKINHERITANCE.Comms.Everyone",
   ByWatcher: "BLANKINHERITANCE.Comms.ByWatcher",
   ByGm: "BLANKINHERITANCE.Comms.ByGm",
-  New: "BLANKINHERITANCE.Comms.New",
   NewThread: "BLANKINHERITANCE.Comms.NewThread",
   PickPerson: "BLANKINHERITANCE.Comms.PickPerson",
   NoOthers: "BLANKINHERITANCE.Comms.NoOthers",
@@ -184,10 +183,13 @@ export function renderMessages(mount) {
     }).join("");
     const counts = $("[data-msg-counts]");
     if (counts) {
-      // one count, a pager's NEW: messages to characters still to be answered (one being typed is still to be)
+      // one count: messages to characters still to be answered (one being typed is still to be). No word beside it, as on
+      // the pager (Ingram, 2026-11-30: "Remove the word 'NEW' - we don't want expanding LCD display areas that makes no
+      // sense"); what it counts is said under a hand.
       const c = queueCountsHere();
       const n = Math.min(99, c.waiting + c.replying);
-      counts.innerHTML = `<span class="bi-msg__count"><span class="bi-msg__countnum">${segmentSvg(String(n).padStart(2, "0"))}</span><span class="bi-msg__countlbl">${esc(L("New"))}</span></span>`;
+      const tip = esc(game.i18n.localize(game.user?.isGM ? "BLANKINHERITANCE.Phone.CountTipGm" : "BLANKINHERITANCE.Phone.CountTip"));
+      counts.innerHTML = `<span class="bi-msg__count" role="img" aria-label="${n} ${tip}" data-tooltip="${tip}"><span class="bi-msg__countnum">${segmentSvg(String(n).padStart(2, "0"))}</span></span>`;
     }
   };
 

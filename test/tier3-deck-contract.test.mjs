@@ -17,7 +17,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { DECK_REFERENCE } from "../module/blank-inheritance/scripts/core/deck-layout.mjs";
-import { ORB_BEZEL, ORB_ENGRAVING, ORB_FACE, QUARTER_GLYPHS } from "../module/blank-inheritance/scripts/core/orb-geometry.mjs";
+import { ORB_BEZEL, ORB_FACE, QUARTER_GLYPHS } from "../module/blank-inheritance/scripts/core/orb-geometry.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const moduleRoot = path.resolve(here, "..", "module", "blank-inheritance");
@@ -200,11 +200,24 @@ test("the bezel's kanji are in the bundled fonts' vocabulary, so no player sees 
   assert.match(rule(components, ".bi-orb__glyph"), /font-family:\s*var\(--bi-font-gothic\)/);
 });
 
-test("the collar's engraved caption sits in the rim band — clear of the bezel, inside the collar's edge", () => {
-  const bezelEdge = (px("--bi-orb-bezel") / px("--bi-orb-collar")) * 50;
-  assert.ok(ORB_ENGRAVING.radius >= bezelEdge, "the caption's baseline runs under the bezel");
-  assert.ok(ORB_ENGRAVING.radius + ORB_ENGRAVING.size <= 50, "the caption's letters run off the collar's edge");
-  assert.ok(ORB_ENGRAVING.toDeg - ORB_ENGRAVING.fromDeg < 180, "the caption arc wraps past the collar's shoulders");
+// Round three (Ingram, 2026-11-30): "we write text along the bottom and top of the display but this is an engraving area
+// not a display area. It makes no sense that text here would change, so that info needs to be in the circular display or
+// elsewhere instead."
+test("the collar's rim carries no changing words: the day or the round is the dial's date window, in the glass above the needle's reach", () => {
+  const orbTemplate = readFileSync(path.join(moduleRoot, "templates", "console", "deck", "deck-orb.hbs"), "utf8").replace(/\{\{!--[\s\S]*?--\}\}/g, "");
+  assert.doesNotMatch(orbTemplate, /bi-orb__engraving|<textPath|orb\.engraving/, "nothing is engraved round the collar");
+  assert.doesNotMatch(deckAdapter, /engraving: \{|ORB_ENGRAVING|arcPathUnder/, "the deck builds no engraving");
+  assert.match(orbTemplate, /<div class="bi-orb__date" data-orb-date data-tooltip="\{\{orb\.bezel\.caption\}\}"><span class="bi-orb__line">\{\{orb\.bezel\.when\}\}<\/span><\/div>/);
+  // in the glass, where the needle never reaches: its tip stops (radius + major tick) above the pivot
+  const date = rule(components, ".bi-orb__date");
+  const bottom = ((percent(date, "top") + percent(date, "height")) / 100) * ORB_FACE.size;
+  const reach = ORB_FACE.pivotY - ORB_FACE.radius - ORB_FACE.majorTick;
+  assert.ok(bottom < reach, `the date window ends at ${bottom} of the face's ${ORB_FACE.size} units; the needle reaches ${reach}`);
+  // and its top corners inside the glass's circle
+  const corner = Math.hypot(percent(date, "width") / 2, 50 - percent(date, "top"));
+  assert.ok(corner < 49, `the date window's top corners stand ${corner}% from the glass's centre, past its edge`);
+  // the day's words still light when the quarter turns, now on the window
+  assert.match(components, /\.bi-orb--flare \.bi-orb__date \.bi-orb__line \{ animation: bi-orb-date-flare 3\.6s ease-out 1; \}/);
 });
 
 /* ---------------------------------------------------------------- */

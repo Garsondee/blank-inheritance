@@ -226,15 +226,20 @@ test("in character only, and the table's thread can be written to first (round t
   assert.doesNotMatch(app, /\$\{m\.text\}|\$\{m\.from\?\.name\}|\$\{r\.title\}/, "nothing a player typed reaches the page unescaped");
 });
 
-test("the GM's device: one count, NEW; who typed a reply; the Watcher's draft; Mark read or Mark unread, never the word queue", () => {
-  // a pager's word for what is still to be answered (one being typed is still to be); REPLYING and ANSWERED went
+test("the GM's device: one count, no word beside it; who typed a reply; the Watcher's draft; Mark read or Mark unread, never the word queue", () => {
+  // what is still to be answered (one being typed is still to be); REPLYING and ANSWERED went. No word beside the count,
+  // as on the pager (Ingram, 2026-11-30: "Remove the word 'NEW' - we don't want expanding LCD display areas that makes
+  // no sense"): what it counts is said under a hand, in the pager's own words.
   assert.match(app, /const n = Math\.min\(99, c\.waiting \+ c\.replying\);/);
-  assert.match(app, /<span class="bi-msg__countlbl">\$\{esc\(L\("New"\)\)\}<\/span>/);
+  assert.doesNotMatch(app, /bi-msg__countlbl|L\("New"\)/, "no NEW beside the count");
+  assert.match(app, /const tip = esc\(game\.i18n\.localize\(game\.user\?\.isGM \? "BLANKINHERITANCE\.Phone\.CountTipGm" : "BLANKINHERITANCE\.Phone\.CountTip"\)\);/);
+  assert.match(app, /<span class="bi-msg__count" role="img" aria-label="\$\{n\} \$\{tip\}" data-tooltip="\$\{tip\}">/);
   assert.doesNotMatch(app, /ToAnswer|"Replying"|"Answered"|BackToQueue|MarkAnswered/);
   assert.match(app, /const by = game\.user\.isGM && m\.by \? ` · \$\{L\(m\.by === "watcher" \? "ByWatcher" : "ByGm"\)\}` : "";/);
   assert.match(app, /const draft = draftIn\(view\.open\);/);
   assert.match(app, /data-msg-settle="\$\{thread\.state === "waiting" \? "answered" : "waiting"\}">\$\{esc\(L\(thread\.state === "waiting" \? "MarkRead" : "MarkUnread"\)\)\}/);
-  assert.deepEqual([lang.Comms.MarkRead, lang.Comms.MarkUnread, lang.Comms.New], ["Mark read", "Mark unread", "New"]);
+  assert.deepEqual([lang.Comms.MarkRead, lang.Comms.MarkUnread], ["Mark read", "Mark unread"]);
+  assert.equal(lang.Comms.New, undefined, "the NEW word is gone from the language file");
   assert.doesNotMatch(JSON.stringify(lang.Comms) + JSON.stringify(lang.Phone), /queue/i, "never the word, on the device or the pager");
   assert.match(app, /commsTyping\(\{ thread: thread\.id, on: true, by: "gm" \}\);/, "a GM typing as the character makes the Watcher stand aside");
   assert.match(app, /return mark\.by === "watcher" \? L\("WatcherTyping"\) : L\("GmTyping"\);/);
@@ -261,7 +266,7 @@ test("MSG on the crystal: the crystal's own tokens (PHOSPHOR turns it green), th
   assert.doesNotMatch(block, /#[0-9a-f]{3,8}\b|rgb\(/i, "colours only from the crystal's tokens");
   const dimmed = [...block.matchAll(/([^{}]+)\{[^}]*opacity: ([\d.]+)/g)].filter(([, sel]) => !/::placeholder/.test(sel));
   assert.deepEqual(dimmed.map(([, sel]) => sel.trim()), [], "an LCD's ink is on or off");
-  assert.match(block, /\.bi-msg__countlbl \{ font: 700 14px\/1 var\(--bi-font-condensed\); letter-spacing: 0\.14em; text-transform: uppercase;/, "LEGEND");
+  assert.doesNotMatch(block, /\.bi-msg__countlbl/, "no word beside the count (round three: \"Remove the word 'NEW'\")");
 });
 
 test("regression (seen in the pictures, 30 Nov): MSG's names are its own, and its keys say how they are laid out; no head (round three)", () => {

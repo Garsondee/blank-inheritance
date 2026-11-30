@@ -21,19 +21,30 @@ const px = (body, prop) => Number(body.match(new RegExp(`(?:^|[;\\s])${prop}:\\s
 const PLATE = 196;
 const SCREW_TOP = PLATE - 5 - 12; // the bottom screws' top edge: y 179
 
-test("the flank columns end above the spine's bottom screws, and fit their keys with room between", () => {
-  const flank = rule(".bi-deck-flank");
-  const top = px(flank, "top");
-  const bottom = px(flank, "bottom");
-  assert.ok(PLATE - bottom < SCREW_TOP, `the column ends at ${PLATE - bottom}, above the screws at ${SCREW_TOP}`);
-  // Two save windows (2026-11-30, in the round keys' places; each the height a key and its name took) and the pill.
-  const win = px(rule(".bi-deck-save"), "height");
-  const cap = px(rule(".bi-deck-flank__key .bi-deck-pill__cap"), "height");
-  const spare = PLATE - top - bottom - (2 * win + cap);
-  assert.ok(spare >= 12, `at least 12px left to space the column (${spare}px)`);
-  assert.match(rule(".bi-deck-flank__key .bi-deck-pill__label"), /position:\s*absolute;\s*inset:\s*0;/, "the key's name is on its cap");
-  // A grid put "Init" and its <b>+0</b> on two lines (shipped in ae0b4945, found and mended the same day): one row.
-  assert.match(rule(".bi-deck-flank__key .bi-deck-pill__label"), /display:\s*flex;/);
+// Round three (Ingram, 2026-11-30): the old keys were "the ugliest and least 'integrated' and least 'object' looking
+// buttons"; of ten designs she chose "membrane keypad".
+test("the spine's keys are the membrane keypad: one strip a side under the windows, clear of the edges, the screws and the collar", () => {
+  assert.match(rule(".bi-deck-flank"), /inset:\s*0;[\s\S]*pointer-events:\s*none;/, "the flank spans the plate and takes no hand itself");
+  const strip = rule(".bi-membrane");
+  const top = px(strip, "top"), height = px(strip, "height"), pad = px(strip, "padding"), gap = px(strip, "gap");
+  assert.ok(SCREW_TOP - (top + height) >= 7, `the strip ends at ${top + height}, ${SCREW_TOP - (top + height)}px above the screws at ${SCREW_TOP}`);
+  assert.equal(px(rule(".bi-deck-flank--left .bi-membrane"), "left"), 9, "9 in from the plate's left edge");
+  assert.equal(px(rule(".bi-deck-flank--right .bi-membrane"), "right"), 9, "and 9 in from its right");
+  // a player's strip holds two keys; its top corner nearest the collar (310 across, centred at x 255, y 35) 7 or more from it
+  const key = rule(".bi-membrane__key");
+  const right = 9 + pad + 2 * px(key, "width") + gap + pad;
+  const fromCollar = Math.hypot(255 - right, 35 - top) - 155;
+  assert.ok(fromCollar >= 7, `the strip's top corner stands ${fromCollar.toFixed(1)}px from the collar`);
+  assert.ok(px(key, "height") + 2 * pad <= height, "the keys sit inside their strip");
+  // the names are printed, so fixed: INIT's short name, the turn key the seat's own; what either would do now, and Init's
+  // modifier, are for the orb's window under a hand
+  const orb = readFileSync(path.join(root, "templates", "console", "deck", "deck-orb.hbs"), "utf8");
+  const deckCode = readFileSync(path.join(root, "scripts", "foundry", "deck.mjs"), "utf8");
+  assert.match(orb, /data-preview-sub="\{\{orb\.keys\.initiative\.previewSub\}\}">\{\{orb\.keys\.initiative\.label\}\}<\/button>/);
+  assert.match(orb, /data-preview-sub="\{\{orb\.keys\.turn\.previewSub\}\}">\{\{orb\.keys\.turn\.name\}\}<\/button>/);
+  assert.doesNotMatch(orb, /<b>\{\{orb\.keys\.initiative\.modLabel\}\}<\/b>/, "no modifier printed on the key");
+  assert.match(deckCode, /name: game\.i18n\.localize\(seat === "director" \? "BLANKINHERITANCE\.Deck\.Turn\.Fight" : "BLANKINHERITANCE\.Deck\.Turn\.End"\),/);
+  assert.match(deckCode, /const PRESSABLE = "[^"]*\.bi-membrane__key[^"]*";/, "a key dimples when pressed");
 });
 
 test("a shoulder's row of doors ends above the plate's bottom screws, spaced evenly", () => {
@@ -93,26 +104,25 @@ test("every selector has its dropdown under its keys, and choosing turns the kno
   assert.equal(carried, 4, "lore, action, strike and downtime each carry their options");
 });
 
-test("SHEET and PARTY: orange keys beside the instrument, on a player's deck only, clear of the flanks and the collar", () => {
+test("SHEET and PARTY: orange keys in the keypad beside the instrument, on a player's deck only, never dead", () => {
   const orb = read("templates/console/deck/deck-orb.hbs");
-  assert.match(orb, /\{\{#if sheetKeys\}\}[\s\S]*data-action="openCharacterSheet"[\s\S]*data-action="openPartySheet"[\s\S]*\{\{\/if\}\}/);
+  // SHEET in the left strip beside INIT, PARTY in the right beside the turn key, each a player's only
+  assert.match(orb, /\{\{#if sheetKeys\}\}\s*<button type="button" class="bi-membrane__key bi-membrane__key--nav\{\{#unless sheetKeys\.sheet\}\} is-unavailable\{\{\/unless\}\}" data-action="openCharacterSheet"/);
+  assert.match(orb, /\{\{#if sheetKeys\}\}\s*<button type="button" class="bi-membrane__key bi-membrane__key--nav\{\{#unless sheetKeys\.party\}\} is-unavailable\{\{\/unless\}\}" data-action="openPartySheet"/);
+  assert.ok(orb.indexOf('data-action="openCharacterSheet"') < orb.indexOf("bi-orb__glass"), "SHEET is in the left strip");
+  assert.ok(orb.indexOf('data-action="openPartySheet"') > orb.indexOf("bi-deck-flank--right"), "PARTY is in the right strip");
   assert.match(read("scripts/foundry/player-bar.mjs"), /zone\.sheetKeys = \{/);
-  assert.doesNotMatch(read("scripts/foundry/director-bar.mjs"), /sheetKeys/, "the GM's deck has its engraving there instead");
-  const key = rule(".bi-orb-deck__sheet");
-  assert.match(key, /background:[^;]*--bi-vu-orange/, "the signal orange: no other key on the deck wears it");
-  const width = px(key, "width"), height = px(key, "height"), bottom = px(key, "bottom");
-  const left = px(rule(".bi-orb-deck__sheet--left"), "left");
-  // The spine is 438 wide; its flanks end at 64 and begin at 374; the collar (310 across, its foot 6px inside the
-  // 196px plate) is a circle centred at x 219, y 35.
-  const top = PLATE - bottom - height;
-  const collarLeft = 219 - Math.sqrt(155 ** 2 - (top - 35) ** 2);
-  assert.ok(left > 64 && left + width < collarLeft, `SHEET spans ${left}-${left + width}; the collar starts at ${collarLeft.toFixed(0)} at y ${top}`);
-  assert.equal(px(rule(".bi-orb-deck__sheet--right"), "right"), left, "PARTY mirrors it");
+  assert.doesNotMatch(read("scripts/foundry/director-bar.mjs"), /sheetKeys/, "the GM's strips hold one key each");
+  assert.match(rule(".bi-membrane__key--nav"), /background:[^;]*--bi-vu-orange/, "the signal orange: no other key on the deck wears it");
   assert.match(css, /\.bi-deck--player \.bi-orb-deck::before \{ content: none; \}/, "the maker's stamp gives the player's corner up");
   // Never a dead key (the Boss, 2026-11-30: "make it say so rather than do nothing"): no disabled attribute; a key that
   // cannot open its sheet looks unavailable and says why when pressed.
-  const keys = orb.slice(orb.indexOf("{{#if sheetKeys}}"), orb.indexOf("{{/if}}", orb.indexOf('data-action="openPartySheet"')));
-  assert.doesNotMatch(keys, /\{\{#unless sheetKeys\.[a-z]+\}\}disabled/);
+  for (const action of ["openCharacterSheet", "openPartySheet"]) {
+    const at = orb.indexOf(`data-action="${action}"`);
+    const tag = orb.slice(orb.lastIndexOf("<button", at), orb.indexOf(">", orb.indexOf("title=", at)) + 1);
+    assert.doesNotMatch(tag, /disabled/, `${action} is never disabled`);
+  }
+  assert.match(rule(".bi-membrane__key.is-unavailable"), /filter: grayscale\(1\); opacity: 0\.55;/);
   const bar = read("scripts/foundry/player-bar.mjs");
   for (const say of ["NoCharacterSheet", "NoPartySheet", "PartyHidden"]) assert.match(bar, new RegExp(`ui\\.notifications\\?\\.info\\(game\\.i18n\\.localize\\("BLANKINHERITANCE\\.Deck\\.${say}"\\)\\)`));
 });

@@ -18,6 +18,31 @@ test("a defence's window: its short name, its modifier large, sf2e's DC beneath"
   assert.deepEqual(Object.values(DEFENCE_SHORT), ["PER", "FORT", "REF", "WILL"]);
 });
 
+// Round three (Ingram, 2026-11-30): "Watch the alignment of elements in the LCD displays around the round one." Every
+// window's DC is a four-cell field, so all four end on one column.
+test("the DC is a fixed four-cell field: a one-digit DC keeps an unlit cell", () => {
+  assert.equal(saveWindow({ slug: "will", label: "Will", modLabel: "-1", dc: 9 }).low, "DC 9");
+  assert.equal(saveWindow({ slug: "will", label: "Will", modLabel: "+12", dc: 22 }).low, "DC22");
+});
+
+test("the four windows' places and outlines: shaped to the orb on the 510 spine, mirrored, the lower ones wider", async () => {
+  const { saveWindowShapes, SAVE_WINDOW_LAYOUT } = await import("../module/blank-inheritance/scripts/core/save-windows.mjs");
+  const shapes = saveWindowShapes();
+  assert.equal(shapes.left.length, 2);
+  assert.equal(shapes.right.length, 2);
+  for (const i of [0, 1]) {
+    const l = shapes.left[i], r = shapes.right[i];
+    assert.equal(l.left, SAVE_WINDOW_LAYOUT.margin, "the left windows stand the margin in");
+    assert.equal(Math.round((r.left + r.width) * 100) / 100, SAVE_WINDOW_LAYOUT.spine - SAVE_WINDOW_LAYOUT.margin, "the right windows mirror them");
+    assert.equal(l.width, r.width);
+    assert.equal(l.top, SAVE_WINDOW_LAYOUT.rows[i][0]);
+    assert.equal(l.height, SAVE_WINDOW_LAYOUT.rows[i][1] - SAVE_WINDOW_LAYOUT.rows[i][0]);
+    for (const s of ["s0", "s1", "s2", "s4"]) assert.match(l.clip[s], /^polygon\(\d/, `${s} is a clip-path polygon`);
+  }
+  assert.ok(shapes.left[1].width > shapes.left[0].width, "the lower window reaches in under the orb's curve");
+  assert.ok(Object.isFrozen(shapes) && Object.isFrozen(shapes.left[0]), "fixed geometry, worked out once");
+});
+
 test("with no DC from sf2e the lower line stays empty: never 10 + the modifier worked out here (Law 1)", () => {
   assert.equal(saveWindow({ slug: "will", label: "Will", modLabel: "+4", dc: null }).low, "");
   assert.equal(saveWindow({ slug: "will", label: "Will", modLabel: "+4" }).low, "");

@@ -15,8 +15,6 @@
  */
 
 import {
-  arcPath,
-  arcPathUnder,
   askTheTable,
   dialPoint,
   lampPositions,
@@ -37,8 +35,6 @@ import {
   DETENT_RADIUS,
   ORB_ANNUNCIATORS,
   ORB_BEZEL,
-  ORB_ENGRAVING,
-  ORB_ENGRAVING_UNDER,
   ORB_FACE,
   ORB_FACE_TYPE,
   QUARTER_GLYPHS
@@ -56,11 +52,13 @@ import { currentEntries, localClock } from "./session-log.mjs";
 import { directorState } from "./audio-director.mjs";
 import { leftDrawerEdge } from "./drawer-edge.mjs";
 import { fixedNumber, segmentSvg } from "../core/segments.mjs";
-import { SAVE_ROLL_HOLD_MS, saveRollReadout, saveWindow } from "../core/save-windows.mjs";
+import { SAVE_ROLL_HOLD_MS, saveRollReadout, saveWindow, saveWindowShapes } from "../core/save-windows.mjs";
 import { placeDisplayHotbar } from "./display.mjs";
 import { DOSSIER_TAGS } from "../core/display.mjs";
 
 const MODULE_ID = "blank-inheritance";
+/** The four save windows' places and outlines on the spine: fixed geometry, worked out once. */
+const SAVE_WINDOW_SHAPES = saveWindowShapes();
 
 // The deck's segment displays (core/segments.mjs, 2026-11-30): {{biSeg text}} draws seven segments, {{biSeg text
 // "fourteen"}} fourteen. The markup is built from our own polygons, never from what a user typed, so it is safe as-is.
@@ -273,6 +271,14 @@ function bezelFor(actor, { mode, canAdvance }) {
       glyph: ACTION_GLYPHS[i],
       ...glyphPoint(slice.midDeg)
     }));
+    // Whose turn it is, beside the round: the one fact every seat at the table wants at the top of the instrument in a
+    // fight, in the dial's date window (engraved round the collar until round three, 2026-11-30: "an engraving area not
+    // a display area"). Law 11: a player's never names a hidden combatant, or one whose name the table has not been
+    // shown (sf2e's own playersCanSeeName).
+    const roundLine = [
+      game.i18n.format("BLANKINHERITANCE.Deck.RoundN", { round: game.combat?.round ?? 0 }),
+      turnNameForViewer(game.combat)
+    ].filter(Boolean).join(" · ");
     return {
       ...common,
       kind: "actions",
@@ -296,14 +302,8 @@ function bezelFor(actor, { mode, canAdvance }) {
             };
           })
         : [],
-      // Whose turn it is, engraved beside the round: the one fact every seat
-      // at the table wants at the top of the instrument in a fight. Law 11:
-      // a player's collar never names a hidden combatant, or one whose name
-      // the table has not been shown (sf2e's own playersCanSeeName).
-      caption: [
-        game.i18n.format("BLANKINHERITANCE.Deck.RoundN", { round: game.combat?.round ?? 0 }),
-        turnNameForViewer(game.combat)
-      ].filter(Boolean).join(" · ")
+      caption: roundLine,
+      when: roundLine
     };
   }
 
@@ -315,6 +315,7 @@ function bezelFor(actor, { mode, canAdvance }) {
   const nextIndex = (quarterIndex(ring.quarter) + 1) % 4;
   const next = quarterAt(nextIndex);
   const nextTitle = game.i18n.localize("BLANKINHERITANCE.Deck.NextQuarter");
+  const day = game.i18n.format(dayLabelKey(ring.day, "BLANKINHERITANCE.Console.Ring.Day"), { day: ring.day });
   return {
     ...common,
     kind: "day",
@@ -340,7 +341,10 @@ function bezelFor(actor, { mode, canAdvance }) {
           previewSub: game.i18n.localize(next.labelKey)
         }]
       : [],
-    caption: aside ?? `${game.i18n.format(dayLabelKey(ring.day, "BLANKINHERITANCE.Console.Ring.Day"), { day: ring.day })} · ${game.i18n.localize(ring.quarterLabelKey)}`,
+    // The dial's date window says which day (or the live page's own words); the quarter is the ring's lit arc and its
+    // kanji, so it is not said twice. `caption` keeps both, for the window's tooltip and a screen reader.
+    caption: aside ?? `${day} · ${game.i18n.localize(ring.quarterLabelKey)}`,
+    when: aside ?? day,
     aside: Boolean(aside)
   };
 }
@@ -383,13 +387,22 @@ export function deckOrbFor(actor, { mode, seat = "player", canAdvance = false, c
     .join(", ");
   const moreConditions = Math.max(0, (overview?.conditions?.length ?? 0) - 3);
   const asking = !overview && seat === "director";
+  // The armour class, speed and level were engraved round the collar's foot until round three (Ingram, 2026-11-30:
+  // "this is an engraving area not a display area. It makes no sense that text here would change"): they are the
+  // readout's own line now. A player's conditions are the display's lamps, so on a player's deck the line is always
+  // these three; the GM's, whose display does not show the creature in hand, still puts what is wrong first.
+  const statsLine = overview
+    ? [
+        `${game.i18n.localize("BLANKINHERITANCE.Deck.AC")} ${overview.defenses.ac.value}`,
+        `${overview.defenses.speed.value} ${game.i18n.localize("BLANKINHERITANCE.Deck.Feet")}`,
+        overview.identity.level != null ? game.i18n.format("BLANKINHERITANCE.Deck.LevelN", { level: overview.identity.level }) : null
+      ].filter(Boolean).join(" · ")
+    : "";
   const idle = overview
     ? {
         title: overview.identity.name,
         value: `${hp.value}/${hp.max}${hp.temp ? ` +${hp.temp}` : ""}`,
-        sub: conditionText
-          ? `${conditionText}${moreConditions ? ` +${moreConditions}` : ""}`
-          : [overview.identity.className, overview.identity.level != null ? game.i18n.format("BLANKINHERITANCE.Deck.LevelN", { level: overview.identity.level }) : null].filter(Boolean).join(" · "),
+        sub: seat === "director" && conditionText ? `${conditionText}${moreConditions ? ` +${moreConditions}` : ""}` : statsLine,
         tone: hp.tier === "critical" || hp.tier === "down" ? "bad" : "neutral"
       }
     : {
@@ -436,14 +449,9 @@ export function deckOrbFor(actor, { mode, seat = "player", canAdvance = false, c
   });
   const initiativeLabel = game.i18n.localize("BLANKINHERITANCE.Deck.Initiative");
   const initiativeShort = game.i18n.localize("BLANKINHERITANCE.Deck.InitShort");
-
-  const under = overview
-    ? [
-        `${game.i18n.localize("BLANKINHERITANCE.Deck.AC")} ${overview.defenses.ac.value}`,
-        `${overview.defenses.speed.value} ${game.i18n.localize("BLANKINHERITANCE.Deck.Feet")}`,
-        overview.identity.level != null ? game.i18n.format("BLANKINHERITANCE.Deck.LevelN", { level: overview.identity.level }) : null
-      ].filter(Boolean).join("  ·  ")
-    : "";
+  // Each window in its place, shaped to the orb (core/save-windows.mjs#saveWindowShapes); a missing defence keeps its
+  // window, blank.
+  const flank = (defences, shapes) => defences.map((entry, i) => ({ win: saveWindow(entry), shape: shapes[i] }));
 
   return {
     subject: overview ? { id: actor.id, name: overview.identity.name } : null,
@@ -455,7 +463,7 @@ export function deckOrbFor(actor, { mode, seat = "player", canAdvance = false, c
     needle: { from, to },
     readout: idle,
     annunciators,
-    flanks: { left: checks.left.defences.map(saveWindow), right: checks.right.defences.map(saveWindow) },
+    flanks: { left: flank(checks.left.defences, SAVE_WINDOW_SHAPES.left), right: flank(checks.right.defences, SAVE_WINDOW_SHAPES.right) },
     keys: {
       initiative: {
         ...initiative,
@@ -468,20 +476,16 @@ export function deckOrbFor(actor, { mode, seat = "player", canAdvance = false, c
       },
       turn: {
         ...turn,
+        // its printed name is the seat's own and never changes (round three, the membrane keypad: a printed word cannot
+        // change); what it would do now (Fight, Begin, Next; End Turn) is its label, for the orb's window and a reader
+        name: game.i18n.localize(seat === "director" ? "BLANKINHERITANCE.Deck.Turn.Fight" : "BLANKINHERITANCE.Deck.Turn.End"),
         label: game.i18n.localize(turn.labelKey),
         previewTitle: game.i18n.localize(turn.labelKey),
         previewValue: facts.started ? game.i18n.format("BLANKINHERITANCE.Deck.RoundN", { round: game.combat?.round ?? 0 }) : "—",
         previewSub: game.i18n.localize(turn.hintKey)
       }
     },
-    bezel: bezelFor(actor, { mode, canAdvance }),
-    engraving: {
-      arc: arcPath(ORB_ENGRAVING.radius, ORB_ENGRAVING.fromDeg, ORB_ENGRAVING.toDeg),
-      size: ORB_ENGRAVING.size,
-      underArc: arcPathUnder(ORB_ENGRAVING_UNDER.radius, ORB_ENGRAVING_UNDER.spanDeg),
-      underSize: ORB_ENGRAVING_UNDER.size,
-      under
-    }
+    bezel: bezelFor(actor, { mode, canAdvance })
   };
 }
 
@@ -687,8 +691,10 @@ function lightKeyForRoll(flags) {
 
 /**
  * A save window shows the roll just made with it, its total and its degree in segments, for SAVE_ROLL_HOLD_MS, then
- * goes back to its modifier (round two of the LCD design, 2026-11-30); a critical success walks a marching line round
- * it (data-roll="crit"). Decoration only: a re-render that replaces the window simply drops it early.
+ * goes back to its modifier (round two of the LCD design, 2026-11-30). A critical success lights its crystal green,
+ * flashing like a Casio's Illuminator (data-roll="crit"); a critical failure's segments flicker and fail
+ * (data-roll="fumble"); both inside the crystal (Ingram, 2026-11-30: "Keep any crit effects 'INSIDE' of the LCD
+ * display"). Decoration only: a re-render that replaces the window simply drops it early.
  */
 const saveIdle = new WeakMap();
 const saveTimers = new WeakMap();
@@ -819,7 +825,7 @@ export function afterDeckRender(app, { isGM, subjectId, onStep, onPick }) {
     // the release; .is-fired keeps a key that just rolled lit for a moment,
     // so the hand knows which key fired. Both are pure decoration: a
     // re-render that replaces the key simply drops them.
-    const PRESSABLE = ".bi-deck-key, .bi-deck-save, .bi-deck-map, .bi-deck-pill__cap, .bi-deck-log__more";
+    const PRESSABLE = ".bi-deck-key, .bi-deck-save, .bi-deck-map, .bi-deck-pill__cap, .bi-membrane__key, .bi-deck-log__more";
     root.addEventListener("pointerdown", (event) => {
       const key = event.target?.closest?.(PRESSABLE);
       if (!key || key.disabled || !root.contains(key)) return;

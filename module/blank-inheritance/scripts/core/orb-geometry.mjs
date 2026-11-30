@@ -53,23 +53,12 @@ export const ORB_BEZEL = Object.freeze({
   glyphBackingRadius: 3.7
 });
 
-/**
- * The caption engraved round the top of the silver collar (the day, or the
- * round), in the collar's own 100-unit viewBox drawn at --bi-orb-collar. The
- * baseline sits just outside the bezel so the letters rise into the collar's
- * rim band; `size` is the letter height in those units.
+/*
+ * The collar carried two engravings until round three (2026-11-30): the day or the round round its top, the subject's
+ * AC, speed and level round its foot. Ingram: "this is an engraving area not a display area. It makes no sense that
+ * text here would change, so that info needs to be in the circular display or elsewhere instead." The day or the round
+ * is the dial's date window now, and the three numbers the readout's own line (foundry/deck.mjs); the rim is bare.
  */
-export const ORB_ENGRAVING = Object.freeze({ radius: 46.4, fromDeg: -62, toDeg: 62, size: 3.3 });
-
-/**
- * The second engraving, round the BOTTOM of the collar (2026-09-23): the
- * subject's armour class, speed and level — the three numbers a GM asks for
- * most that the instrument did not otherwise show. Set on
- * core/deck-layout.mjs#arcPathUnder, so its letters rise inward from the
- * collar's outer rim; the baseline therefore sits near the rim and the
- * letters' tops stop short of the bezel (tested).
- */
-export const ORB_ENGRAVING_UNDER = Object.freeze({ radius: 49.3, spanDeg: 100, size: 3.1 });
 
 /**
  * Two annunciators printed on the dial face either side of the pivot, in the

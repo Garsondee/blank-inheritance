@@ -25,7 +25,8 @@ import { SKILL_ATTRIBUTES } from "./skills.mjs";
  * faceplate's top edge — the one part of the deck that breaks its own line.
  */
 export const DECK_REFERENCE = Object.freeze({
-  width: 1664,
+  // 1736 since round three (2026-11-30, "B. 72px wider"): the spine's 72 (bi-tokens.css)
+  width: 1736,
   faceplate: 196,
   crown: 120
 });
@@ -135,39 +136,6 @@ export function dialPoint(deg, radius, size = 100) {
   const c = size / 2;
   const rad = (Number(deg) * Math.PI) / 180;
   return { x: round(c + radius * Math.sin(rad)), y: round(c - radius * Math.cos(rad)) };
-}
-
-/**
- * An open circular arc as SVG path data, for text engraved along a curve.
- * Clockwise from `fromDeg` to `toDeg` (same angle convention as dialPoint), so
- * text on an arc across the top reads left to right. A sweep of 180 degrees or
- * more sets the large-arc flag; a zero or negative sweep is refused, because
- * it would draw nothing and the text on it would silently vanish.
- */
-export function arcPath(radius, fromDeg, toDeg, size = 100) {
-  if (!(radius > 0)) throw new Error(`arcPath: radius must be positive, got ${radius}`);
-  if (!(toDeg > fromDeg)) throw new Error(`arcPath: toDeg must be greater than fromDeg, got ${fromDeg}..${toDeg}`);
-  const a = dialPoint(fromDeg, radius, size);
-  const b = dialPoint(toDeg, radius, size);
-  const large = toDeg - fromDeg >= 180 ? 1 : 0;
-  return `M ${a.x} ${a.y} A ${radius} ${radius} 0 ${large} 1 ${b.x} ${b.y}`;
-}
-
-/**
- * An arc along the BOTTOM of a dial, drawn right-to-left through six o'clock
- * so that text set on it reads upright and left-to-right — the collar's lower
- * engraving. `centreDeg` is where the text is centred (180 is straight down)
- * and `spanDeg` how much of the rim it may use. Text on this path rises
- * TOWARD the centre, so its baseline radius is the outer edge of the band it
- * sits in, not the inner. Refused for a span of zero or more than a half
- * turn, both of which would lay the text on a path that is not the bottom.
- */
-export function arcPathUnder(radius, spanDeg, centreDeg = 180, size = 100) {
-  if (!(radius > 0)) throw new Error(`arcPathUnder: radius must be positive, got ${radius}`);
-  if (!(spanDeg > 0 && spanDeg < 180)) throw new Error(`arcPathUnder: spanDeg must be between 0 and 180, got ${spanDeg}`);
-  const a = dialPoint(centreDeg + spanDeg / 2, radius, size);
-  const b = dialPoint(centreDeg - spanDeg / 2, radius, size);
-  return `M ${a.x} ${a.y} A ${radius} ${radius} 0 0 0 ${b.x} ${b.y}`;
 }
 
 /**

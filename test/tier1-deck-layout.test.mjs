@@ -9,8 +9,6 @@ import {
   DECK_REFERENCE,
   MAX_LAMPS,
   BANK_COLUMNS,
-  arcPath,
-  arcPathUnder,
   askTheTable,
   deckFit,
   rightClaim,
@@ -35,13 +33,6 @@ test("dialPoint measures from straight up, clockwise, on the same convention as 
   assert.deepEqual(dialPoint(90, 40), { x: 90, y: 50 }, "90 degrees is three o'clock");
   assert.deepEqual(dialPoint(180, 40), { x: 50, y: 90 });
   assert.deepEqual(dialPoint(-90, 40), { x: 10, y: 50 });
-});
-
-test("arcPath draws a clockwise arc between two dial angles, for text engraved along a curve", () => {
-  assert.equal(arcPath(40, -90, 90), "M 10 50 A 40 40 0 1 1 90 50", "a half circle over the top sets the large-arc flag");
-  assert.equal(arcPath(40, -45, 45), "M 21.72 21.72 A 40 40 0 0 1 78.28 21.72");
-  assert.throws(() => arcPath(40, 30, 30), /toDeg must be greater/);
-  assert.throws(() => arcPath(0, -10, 10), /radius must be positive/);
 });
 
 test("variantShort keeps only the leading modifier of an sf2e strike variant label", () => {
@@ -248,18 +239,6 @@ test("selectorState with one option points straight up, and with none selects no
 /*  2026-09-23 additions: the collar's lower engraving, the face's   */
 /*  annunciator lamps, and the Director's ask-the-table banks        */
 /* ---------------------------------------------------------------- */
-
-test("arcPathUnder runs right-to-left through six o'clock so its text reads upright", () => {
-  const d = arcPathUnder(49.3, 100);
-  const [, x1, y1, x2, y2] = /^M ([\d.]+) ([\d.]+) A [\d.]+ [\d.]+ 0 0 0 ([\d.]+) ([\d.]+)$/.exec(d).map(Number);
-  assert.ok(x1 < 50 && x2 > 50, "starts left of centre and ends right of it");
-  assert.ok(y1 > 50 && y2 > 50, "both ends are in the lower half");
-  assert.equal(y1, y2, "symmetric about six o'clock");
-  assert.match(d, / 0 0 0 /, "sweep flag 0 — anticlockwise, so the letters face inward and read left to right");
-  assert.throws(() => arcPathUnder(49, 0), /spanDeg/);
-  assert.throws(() => arcPathUnder(49, 200), /spanDeg/);
-  assert.throws(() => arcPathUnder(0, 90), /radius/);
-});
 
 test("lampPositions centres a row of annunciator lamps and lights the first N", () => {
   const lamps = lampPositions(1, 3, { centreX: 58, y: 125, pitch: 8.5 });

@@ -26,13 +26,20 @@
     Reflex and Will right: since 2026-11-30 as liquid-crystal windows in the
     round keys' places (core/save-windows.mjs; Ingram chose them in round two of
     the LCD design), each its short name, its modifier and its DC in segments.
+
+    Round three (2026-11-30, her F1 and sketch; "B. 72px wider"): the spine is
+    72 wider and each window is shaped to the orb, its inner edge on the
+    collar's curve (core/save-windows.mjs#saveWindowShapes), clear of the
+    plate's edges and screws; its fields are fixed, so every window's lines
+    align. The words once engraved round the collar ("an engraving area not a
+    display area") are the dial's date window and the readout's own line.
 --}}
 <div class="bi-orb-deck" data-bezel="{{orb.bezel.kind}}"{{#if orb.bezel.aside}} data-aside="1"{{/if}} data-tier="{{orb.hp.tier}}"{{#unless orb.subject}} data-empty="1"{{/unless}}{{#if orb.asking}} data-asking="1"{{/if}}>
     <div class="bi-deck-flank bi-deck-flank--left">
         {{#each orb.flanks.left}}
-        <div class="bi-deck-defence{{#unless this}} bi-deck-defence--blank{{/unless}}">
-            {{#if this}}
-            <button type="button" class="bi-deck-save{{#if this.ask}} bi-deck-save--ask{{/if}}" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
+        <div class="bi-deck-defence{{#unless this.win}} bi-deck-defence--blank{{/unless}}" style="left: {{this.shape.left}}px; top: {{this.shape.top}}px; width: {{this.shape.width}}px; height: {{this.shape.height}}px; --s0: {{this.shape.clip.s0}}; --s1: {{this.shape.clip.s1}}; --s2: {{this.shape.clip.s2}}; --s4: {{this.shape.clip.s4}};">
+            {{#with this.win}}
+            <button type="button" class="bi-deck-save" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
                 aria-label="{{this.label}} {{#if this.ask}}{{localize 'BLANKINHERITANCE.Deck.Ask'}}{{else}}{{this.modLabel}}{{#if this.dc}}, DC {{this.dc}}{{/if}}{{/if}}"
                 data-preview-title="{{this.label}}" data-preview-value="{{#if this.ask}}{{localize 'BLANKINHERITANCE.Deck.Ask'}}{{else}}{{this.modLabel}}{{/if}}" data-preview-sub="{{#if this.ask}}{{localize 'BLANKINHERITANCE.Deck.AskTheTableSub'}}{{else}}{{this.rankLabel}}{{/if}}">
                 <span class="bi-deck-save__lcd" aria-hidden="true">
@@ -42,16 +49,24 @@
                 </span>
             </button>
             {{else}}
-            <span class="bi-deck-save bi-deck-save--blank" aria-hidden="true"><span class="bi-deck-save__lcd"><span class="bi-deck-save__big">{{biSeg "--"}}</span></span></span>
-            {{/if}}
+            <span class="bi-deck-save bi-deck-save--blank" aria-hidden="true"><span class="bi-deck-save__lcd"><span class="bi-deck-save__big">{{biSeg " --"}}</span></span></span>
+            {{/with}}
         </div>
         {{/each}}
-        <span class="bi-deck-pill bi-deck-flank__key">
-            <button type="button" class="bi-deck-pill__cap" data-action="{{orb.keys.initiative.action}}" {{#if orb.keys.initiative.disabled}}disabled{{/if}}
+        {{!-- The membrane keypad (Ingram, 2026-11-30, from the ten designs: "I like membrane keypad most"): one printed strip
+              a side under the windows, its keys embossed in it, their names printed on and fixed; what a key would do now,
+              and Init's modifier, show in the orb's window under a hand. SHEET (a player's only) beside INIT, in the signal
+              orange; never disabled, it says why when it cannot open its sheet. --}}
+        <div class="bi-membrane{{#unless sheetKeys}} is-single{{/unless}}">
+            <button type="button" class="bi-membrane__key" data-action="{{orb.keys.initiative.action}}" {{#if orb.keys.initiative.disabled}}disabled{{/if}}
                 aria-label="{{orb.keys.initiative.label}} {{orb.keys.initiative.modLabel}}"
-                data-preview-title="{{orb.keys.initiative.previewTitle}}" data-preview-value="{{orb.keys.initiative.previewValue}}" data-preview-sub="{{orb.keys.initiative.previewSub}}"></button>
-            <span class="bi-deck-pill__label">{{orb.keys.initiative.label}}{{#if orb.keys.initiative.modLabel}} <b>{{orb.keys.initiative.modLabel}}</b>{{/if}}</span>
-        </span>
+                data-preview-title="{{orb.keys.initiative.previewTitle}}" data-preview-value="{{orb.keys.initiative.previewValue}}" data-preview-sub="{{orb.keys.initiative.previewSub}}">{{orb.keys.initiative.label}}</button>
+            {{#if sheetKeys}}
+            <button type="button" class="bi-membrane__key bi-membrane__key--nav{{#unless sheetKeys.sheet}} is-unavailable{{/unless}}" data-action="openCharacterSheet"
+                aria-label="{{#if sheetKeys.sheet}}{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.NoCharacterSheet'}}{{/if}}"
+                title="{{#if sheetKeys.sheet}}{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.NoCharacterSheet'}}{{/if}}">{{localize "BLANKINHERITANCE.Deck.CharacterSheet"}}</button>
+            {{/if}}
+        </div>
     </div>
 
     <div class="bi-orb">
@@ -104,6 +119,10 @@
                 <circle class="bi-orb__ann-lamp{{#if this.lit}} is-lit{{/if}}" data-kind="dying" cx="{{this.cx}}" cy="{{this.cy}}" r="{{../orb.annunciators.lampRadius}}"></circle>
                 {{/each}}
             </svg>
+            {{!-- The date window (round three, 2026-11-30: the collar's rim is "an engraving area not a display area"), set in
+                  the dial above the scale like a watch's, where the needle never reaches: which day it is, or in a fight the
+                  round and whose turn; the full words, the quarter too, under a hand. --}}
+            <div class="bi-orb__date" data-orb-date data-tooltip="{{orb.bezel.caption}}"><span class="bi-orb__line">{{orb.bezel.when}}</span></div>
             <div class="bi-orb__needle" style="--needle: {{orb.needle.from}}deg" data-needle-to="{{orb.needle.to}}"></div>
             <div class="bi-orb__pivot" aria-hidden="true"></div>
             <div class="bi-orb__window" data-orb-window data-mode="idle" data-tone="{{orb.readout.tone}}" aria-live="polite">
@@ -127,35 +146,15 @@
             {{/each}}
         </svg>
 
-        {{!-- Engraved round the collar: a light copy a hair lower, then the ink, so the letters read as cut into the metal. The top reads the day or the round; the foot, the subject's AC, speed and level. --}}
-        <svg class="bi-orb__engraving" viewBox="0 0 100 100" role="img" aria-label="{{orb.bezel.caption}}" focusable="false">
-            <path id="bi-orb-caption-arc" d="{{orb.engraving.arc}}" fill="none"></path>
-            <path id="bi-orb-caption-under" d="{{orb.engraving.underArc}}" fill="none"></path>
-            <text class="bi-orb__caption bi-orb__caption--light" font-size="{{orb.engraving.size}}" transform="translate(0 0.28)" aria-hidden="true"><textPath href="#bi-orb-caption-arc" startOffset="50%">{{orb.bezel.caption}}</textPath></text>
-            <text class="bi-orb__caption" font-size="{{orb.engraving.size}}" aria-hidden="true"><textPath href="#bi-orb-caption-arc" startOffset="50%">{{orb.bezel.caption}}</textPath></text>
-            {{#if orb.engraving.under}}
-            <text class="bi-orb__caption bi-orb__caption--light" font-size="{{orb.engraving.underSize}}" transform="translate(0 0.28)" aria-hidden="true"><textPath href="#bi-orb-caption-under" startOffset="50%">{{orb.engraving.under}}</textPath></text>
-            <text class="bi-orb__caption" font-size="{{orb.engraving.underSize}}"><textPath href="#bi-orb-caption-under" startOffset="50%">{{orb.engraving.under}}</textPath></text>
-            {{/if}}
-        </svg>
+        {{!-- The collar's rim carries no words since round three (2026-11-30): an engraving never changes, so the day or the
+              round went to the dial's date window, and the AC, speed and level to the readout's own line. --}}
     </div>
 
-    {{#if sheetKeys}}
-    {{!-- Ingram, 2026-11-30: "a differently coloured and obvious button for players to open their character sheet or
-        party sheet". Two keys in the signal orange, either side of the instrument's foot. --}}
-    {{!-- Never disabled: a key that cannot open its sheet says why when pressed, and looks unavailable. --}}
-    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--left{{#unless sheetKeys.sheet}} is-unavailable{{/unless}}" data-action="openCharacterSheet"
-        aria-label="{{#if sheetKeys.sheet}}{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.NoCharacterSheet'}}{{/if}}"
-        title="{{#if sheetKeys.sheet}}{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.NoCharacterSheet'}}{{/if}}">{{localize "BLANKINHERITANCE.Deck.CharacterSheet"}}</button>
-    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--right{{#unless sheetKeys.party}} is-unavailable{{/unless}}" data-action="openPartySheet"
-        aria-label="{{#if sheetKeys.party}}{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}{{else}}{{#if sheetKeys.partyMissing}}{{localize 'BLANKINHERITANCE.Deck.NoPartySheet'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.PartyHidden'}}{{/if}}{{/if}}"
-        title="{{#if sheetKeys.party}}{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}{{else}}{{#if sheetKeys.partyMissing}}{{localize 'BLANKINHERITANCE.Deck.NoPartySheet'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.PartyHidden'}}{{/if}}{{/if}}">{{localize "BLANKINHERITANCE.Deck.PartySheet"}}</button>
-    {{/if}}
     <div class="bi-deck-flank bi-deck-flank--right">
         {{#each orb.flanks.right}}
-        <div class="bi-deck-defence{{#unless this}} bi-deck-defence--blank{{/unless}}">
-            {{#if this}}
-            <button type="button" class="bi-deck-save{{#if this.ask}} bi-deck-save--ask{{/if}}" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
+        <div class="bi-deck-defence{{#unless this.win}} bi-deck-defence--blank{{/unless}}" style="left: {{this.shape.left}}px; top: {{this.shape.top}}px; width: {{this.shape.width}}px; height: {{this.shape.height}}px; --s0: {{this.shape.clip.s0}}; --s1: {{this.shape.clip.s1}}; --s2: {{this.shape.clip.s2}}; --s4: {{this.shape.clip.s4}};">
+            {{#with this.win}}
+            <button type="button" class="bi-deck-save" data-action="rollCheck" data-slug="{{this.slug}}" data-label="{{this.label}}"
                 aria-label="{{this.label}} {{#if this.ask}}{{localize 'BLANKINHERITANCE.Deck.Ask'}}{{else}}{{this.modLabel}}{{#if this.dc}}, DC {{this.dc}}{{/if}}{{/if}}"
                 data-preview-title="{{this.label}}" data-preview-value="{{#if this.ask}}{{localize 'BLANKINHERITANCE.Deck.Ask'}}{{else}}{{this.modLabel}}{{/if}}" data-preview-sub="{{#if this.ask}}{{localize 'BLANKINHERITANCE.Deck.AskTheTableSub'}}{{else}}{{this.rankLabel}}{{/if}}">
                 <span class="bi-deck-save__lcd" aria-hidden="true">
@@ -165,15 +164,22 @@
                 </span>
             </button>
             {{else}}
-            <span class="bi-deck-save bi-deck-save--blank" aria-hidden="true"><span class="bi-deck-save__lcd"><span class="bi-deck-save__big">{{biSeg "--"}}</span></span></span>
-            {{/if}}
+            <span class="bi-deck-save bi-deck-save--blank" aria-hidden="true"><span class="bi-deck-save__lcd"><span class="bi-deck-save__big">{{biSeg " --"}}</span></span></span>
+            {{/with}}
         </div>
         {{/each}}
-        <span class="bi-deck-pill bi-deck-flank__key">
-            <button type="button" class="bi-deck-pill__cap" data-action="{{orb.keys.turn.action}}" {{#if orb.keys.turn.disabled}}disabled{{/if}}
+        {{!-- The right-hand strip: PARTY (a player's only) beside the turn key, whose printed name is the seat's own and
+              fixed (Fight on the GM's deck, End Turn on a player's); what it would do now is the orb's window's, under a
+              hand. --}}
+        <div class="bi-membrane{{#unless sheetKeys}} is-single{{/unless}}">
+            {{#if sheetKeys}}
+            <button type="button" class="bi-membrane__key bi-membrane__key--nav{{#unless sheetKeys.party}} is-unavailable{{/unless}}" data-action="openPartySheet"
+                aria-label="{{#if sheetKeys.party}}{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}{{else}}{{#if sheetKeys.partyMissing}}{{localize 'BLANKINHERITANCE.Deck.NoPartySheet'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.PartyHidden'}}{{/if}}{{/if}}"
+                title="{{#if sheetKeys.party}}{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}{{else}}{{#if sheetKeys.partyMissing}}{{localize 'BLANKINHERITANCE.Deck.NoPartySheet'}}{{else}}{{localize 'BLANKINHERITANCE.Deck.PartyHidden'}}{{/if}}{{/if}}">{{localize "BLANKINHERITANCE.Deck.PartySheet"}}</button>
+            {{/if}}
+            <button type="button" class="bi-membrane__key" data-action="{{orb.keys.turn.action}}" {{#if orb.keys.turn.disabled}}disabled{{/if}}
                 aria-label="{{orb.keys.turn.label}}"
-                data-preview-title="{{orb.keys.turn.previewTitle}}" data-preview-value="{{orb.keys.turn.previewValue}}" data-preview-sub="{{orb.keys.turn.previewSub}}"></button>
-            <span class="bi-deck-pill__label">{{orb.keys.turn.label}}</span>
-        </span>
+                data-preview-title="{{orb.keys.turn.previewTitle}}" data-preview-value="{{orb.keys.turn.previewValue}}" data-preview-sub="{{orb.keys.turn.previewSub}}">{{orb.keys.turn.name}}</button>
+        </div>
     </div>
 </div>

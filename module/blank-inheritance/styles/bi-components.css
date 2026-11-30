@@ -7598,84 +7598,109 @@
   text-shadow: 0 1px 0 rgb(255 255 255 / 55%);
   pointer-events: none;
 }
-.bi-orb-deck::before { content: "Instrument\A Mk II · 0719"; left: 72px; text-align: left; }
+/* On the GM's deck the maker's stamp stands beside the INIT strip, 8 clear of it (round three). */
+.bi-orb-deck::before { content: "Instrument\A Mk II · 0719"; left: 78px; text-align: left; }
 /* On a player's deck that corner carries the SHEET key instead. */
 .bi-deck--player .bi-orb-deck::before { content: none; }
 
-/* SHEET and PARTY (Ingram, 2026-11-30: "a differently coloured and obvious button for players to open their character
-   sheet or party sheet"): the only keys on the deck in the signal orange, either side of the instrument's foot, on a
-   player's deck only. Measured in authored px: 62 wide at x 70 and 306, y 166 to 188, clear of the flank columns
-   (which end at x 64 and begin at 374) and of the collar's curve at that height (x 136 to 302 at y 166). */
-.bi-orb-deck__sheet {
-  appearance: none;
+/* --- The spine's keys: the membrane keypad ----------------------------------
+   Ingram, 2026-11-30, round three: the old INIT, FIGHT, SHEET and PARTY keys were "the ugliest and least 'integrated'
+   and least 'object' looking buttons"; of the ten designs (design/ui/lcd-gallery/round-3-buttons.html) she chose the
+   tenth, "I like membrane keypad most". One printed strip a side, in the band under the windows (y 142 to 172 of the
+   510 spine: 7 under the windows, 7 above the bottom screws, 9 in from the plate's edge, its inner top corner 7 from
+   the collar), its keys embossed in it: INIT and the turn key outward in the strip's own dark print, SHEET and PARTY
+   (a player's only: "a differently coloured and obvious button") inward in the signal orange. The names are printed,
+   so they never change; Init's modifier and what the turn key would do now show in the orb's window under a hand. The
+   GM's strips hold one key each. */
+.bi-membrane {
   position: absolute;
-  bottom: 8px;
-  z-index: 3;
+  top: 142px;
+  height: 30px;
   box-sizing: border-box;
-  width: 62px;
-  height: 22px;
+  width: max-content;
+  padding: 3px;
+  display: flex;
+  gap: 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #2a2d31, #1b1d20);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 60%), 0 2px 4px rgb(0 0 0 / 40%), inset 0 0 0 1px rgb(255 255 255 / 10%);
+}
+.bi-deck-flank--left .bi-membrane { left: 9px; }
+.bi-deck-flank--right .bi-membrane { right: 9px; }
+.bi-membrane__key {
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  width: 55px;
+  height: 24px;
   min-height: 0;
   margin: 0;
   padding: 0;
-  border: 1px solid #5a2a06;
-  border-radius: 6px;
-  background: linear-gradient(180deg, var(--bi-vu-bright), var(--bi-vu-orange) 55%, var(--bi-vu-deep));
-  box-shadow: 0 2px 0 #3a1a04, 0 3px 6px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 240 210 / 70%);
-  color: var(--bi-vu-ink);
+  border: none;
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #3b4047, #24272c);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), inset 0 -1px 0 rgb(0 0 0 / 55%), 0 0 0 1px rgb(0 0 0 / 40%);
+  color: #f1f3f4;
   font-family: var(--bi-font-condensed);
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: normal;
   text-transform: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: none;
 }
-.bi-orb-deck__sheet--left { left: 70px; }
-.bi-orb-deck__sheet--right { right: 70px; }
-.bi-orb-deck__sheet:hover { box-shadow: 0 2px 0 #3a1a04, 0 0 10px rgb(255 138 31 / 70%), inset 0 1px 0 rgb(255 240 210 / 80%); }
-.bi-orb-deck__sheet:active,
-.bi-orb-deck__sheet.is-pressed { transform: translateY(1px); box-shadow: 0 1px 0 #3a1a04, inset 0 2px 3px rgb(0 0 0 / 35%); }
-.bi-orb-deck__sheet:focus-visible { outline: 2px solid var(--bi-ns-ink); outline-offset: 2px; }
-/* Unavailable (no character yet, no party sheet in the world, or not shared): greyed, but still pressable, and
-   pressing says why (2026-11-30). */
-.bi-orb-deck__sheet.is-unavailable { filter: grayscale(1); opacity: 0.55; }
+.bi-membrane__key--nav {
+  background: linear-gradient(180deg, #ffb35c, var(--bi-vu-orange) 60%, #d8660e);
+  box-shadow: inset 0 1px 0 rgb(255 240 210 / 60%), inset 0 -1px 0 rgb(90 30 0 / 55%), 0 0 0 1px rgb(0 0 0 / 40%);
+  color: var(--bi-vu-ink);
+}
+.bi-membrane__key:hover:not(:disabled) { filter: brightness(1.14); }
+/* pressed, the embossed key dimples into the strip */
+.bi-membrane__key:active:not(:disabled),
+.bi-membrane__key.is-pressed { transform: translateY(1px); box-shadow: inset 0 1px 2px rgb(0 0 0 / 60%), 0 0 0 1px rgb(0 0 0 / 40%); }
+.bi-membrane__key:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
+/* a key that cannot act now: INIT with nothing to roll for, the turn key off your turn */
+.bi-membrane__key:disabled { cursor: default; opacity: 0.45; }
+/* SHEET or PARTY unavailable (no character yet, no party sheet in the world, or not shared): greyed, but still
+   pressable, and pressing says why (2026-11-30) */
+.bi-membrane__key.is-unavailable { filter: grayscale(1); opacity: 0.55; }
 .bi-orb-deck[data-empty] .bi-orb__needle { opacity: 0.35; }
 
 .bi-deck-flank {
   position: absolute;
-  /* Ingram, 2026-11-30, the player's deck "very badly messed up": the Init and End Turn names (the GM's Init and Fight
-     too) sat on the spine's bottom screws (12px, 6px in from each corner, y 179-191). The column now ends at 176.
-     2026-11-30, the save windows: their square corners covered half of the TOP corner screws (y 6-18), which the round
-     keys had cleared, so the column starts at 20. */
-  top: 20px;
-  bottom: 20px;
-  width: 64px;
+  /* Round three (Ingram, 2026-11-30, F1 and her sketch: the windows "have no space around them to breath and they don't
+     really conform to the rest of the physical object and they overlap screws"; "B. 72px wider"): each flank spans the
+     plate, and every window and key in it stands where it is put, shaped to the orb and clear of the plate's edges, its
+     screws and the collar. The flank takes no hand itself, so the orb's bezel keys under it still do. Before: a 64px
+     column from y 20 to 176, its windows 2px from the edge and the orb, their corners on the top screws. */
+  inset: 0;
   z-index: 3;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
+  pointer-events: none;
 }
-.bi-deck-flank--left  { left: 0; }
-.bi-deck-flank--right { right: 0; }
+.bi-deck-flank > * { pointer-events: auto; }
 
 /* --- Perception and the saves: liquid-crystal windows -------------------
    Ingram, 2026-11-30, round two of the LCD design (design/ui/lcd-gallery/round-2.html): "the windows replace the round
    keys". Each is a pane of black glass with the blue hairline and a liquid crystal set into it, showing the defence's
-   short name, its modifier large and its DC beneath, all in segments (core/segments.mjs, core/save-windows.mjs).
-   Pressed, it rolls, as the round key did; a roll made with it shows its total and degree for a few seconds
-   (foundry/deck.mjs#showSaveRoll), and a critical success walks a marching line round it. Each is 58 tall in the
-   flank's column, which starts below the spine's top screws (y 20) and ends above the bottom ones (y 176): two
-   windows and the Init / Fight pill leave 8px between each (C158's breathing room). */
-.bi-deck-defence { position: relative; display: flex; flex-direction: column; align-items: center; }
+   short name, its modifier large and its DC, all in segments (core/segments.mjs, core/save-windows.mjs). Pressed, it
+   rolls, as the round key did; a roll made with it shows its total and degree for a few seconds
+   (foundry/deck.mjs#showSaveRoll), and a critical success walks a marching line round it.
+   Round three, as she drew it: each window's place, size and outline are core/save-windows.mjs#saveWindowShapes, set
+   inline (--s0 the window, --s1 its blue line, --s2 its black glass, --s4 its crystal), the upper windows narrow and
+   the lower ones reaching in under the orb's curve, every inner edge 7px from the collar, 9px in from the plate's
+   edge, 6px below the top screws, 8px between the two rows (C158's breathing room), 15px above the keys' band. */
+.bi-deck-defence { position: absolute; display: block; }
 .bi-deck-save {
   appearance: none;
   position: relative;
   box-sizing: border-box;
   display: block;
-  width: 60px;
-  height: 58px;
+  width: 100%;
+  height: 100%;
   min-height: 0;
   margin: 0;
   padding: 0;
@@ -7683,20 +7708,21 @@
   cursor: pointer;
   transition: none;
   background: linear-gradient(180deg, var(--bi-glass-hi), var(--bi-glass) 40%, var(--bi-glass-lo));
-  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  clip-path: var(--s0);
 }
-/* the blue line, whole round the cut corners: a blue octagon under an inset one of black glass */
+/* the blue line, whole round the cut corners and the curve: the window's outline in blue under an inset one of black
+   glass */
 .bi-deck-save::before,
 .bi-deck-save::after { content: ""; position: absolute; pointer-events: none; }
-.bi-deck-save::before { inset: 1px; background: rgb(91 127 214 / 75%); clip-path: polygon(5.4px 0, calc(100% - 5.4px) 0, 100% 5.4px, 100% calc(100% - 5.4px), calc(100% - 5.4px) 100%, 5.4px 100%, 0 calc(100% - 5.4px), 0 5.4px); }
-.bi-deck-save::after { inset: 2px; background: linear-gradient(180deg, var(--bi-glass-hi), var(--bi-glass) 40%, var(--bi-glass-lo)); clip-path: polygon(4.8px 0, calc(100% - 4.8px) 0, 100% 4.8px, 100% calc(100% - 4.8px), calc(100% - 4.8px) 100%, 4.8px 100%, 0 calc(100% - 4.8px), 0 4.8px); }
+.bi-deck-save::before { inset: 1px; background: rgb(91 127 214 / 75%); clip-path: var(--s1); }
+.bi-deck-save::after { inset: 2px; background: linear-gradient(180deg, var(--bi-glass-hi), var(--bi-glass) 40%, var(--bi-glass-lo)); clip-path: var(--s2); }
 .bi-deck-save__lcd {
   position: absolute;
   z-index: 1;
   inset: 4px;
   display: block;
   background: radial-gradient(120% 140% at 30% 0%, var(--bi-lcd-hi), var(--bi-lcd) 55%, var(--bi-lcd-lo));
-  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+  clip-path: var(--s4);
   box-shadow: inset 0 2px 5px rgb(0 0 0 / 28%), inset 0 -1px 0 rgb(255 255 255 / 30%);
 }
 /* the polariser's sheen, and the light bounced back up off the glass */
@@ -7709,11 +7735,20 @@
     linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 6%) 26%, transparent 38%),
     linear-gradient(0deg, rgb(255 255 255 / 8%), transparent 30%);
 }
-.bi-deck-save__name { position: absolute; left: 4px; top: 3px; height: 11px; }
-.bi-deck-save__big { position: absolute; right: 4px; top: 15px; height: 22px; }
-.bi-deck-save__dc { position: absolute; right: 4px; bottom: 2px; height: 10px; }
-/* the GM asks the table: ASK stands in the middle of the crystal, not right-aligned like a number */
-.bi-deck-save--ask .bi-deck-save__big { right: 50%; transform: translateX(50%); }
+/* The fields (round three, 2026-11-30: "Watch the alignment of elements in the LCD displays around the round one"): the
+   name at the crystal's outer edge on the first line, the DC beside it, the modifier large below. The DC and the
+   modifier are fixed fields (four cells and three, core/save-windows.mjs#saveWindow) that END on one column, 73px in
+   from the crystal's outer edge, on all four windows; the right-hand windows mirror the left about the orb. A roll's
+   degree (five cells at most) and ASK end on the same column. */
+.bi-deck-save__name { position: absolute; top: 3px; height: 11px; }
+.bi-deck-save__dc { position: absolute; top: 4px; height: 10px; }
+.bi-deck-save__big { position: absolute; top: 17px; height: 22px; }
+.bi-deck-flank--left .bi-deck-save__name { left: 3px; }
+.bi-deck-flank--right .bi-deck-save__name { right: 3px; }
+.bi-deck-flank--left .bi-deck-save__dc,
+.bi-deck-flank--left .bi-deck-save__big { left: 73px; transform: translateX(-100%); }
+.bi-deck-flank--right .bi-deck-save__dc,
+.bi-deck-flank--right .bi-deck-save__big { right: 73px; transform: translateX(100%); }
 /* segments: every one drawn, the unlit ones as a liquid crystal's faint ghost */
 .bi-seg { display: block; height: 100%; width: auto; overflow: visible; }
 /* Foundry's hotbar numbers in segments (foundry/display.mjs#dressHotbar, round three): hidden here, shown only in the
@@ -7725,30 +7760,63 @@
 .bi-deck-defence:has(> .bi-deck-save:hover) { filter: drop-shadow(0 0 1.5px var(--bi-vu-orange)) drop-shadow(0 0 7px rgb(255 138 31 / 55%)); }
 .bi-deck-save:active .bi-deck-save__lcd,
 .bi-deck-save.is-pressed .bi-deck-save__lcd { transform: translateY(1px); filter: brightness(0.93); }
+/* a roll made with the window turns its own blue line orange while it shows; nothing is drawn outside the window
+   (Ingram, 2026-11-30: "Keep any crit effects 'INSIDE' of the LCD display for it to look good please") */
 .bi-deck-save.is-fired::before,
 .bi-deck-save[data-roll]::before { background: var(--bi-vu-orange); }
-.bi-deck-defence:has(> .bi-deck-save.is-fired),
-.bi-deck-defence:has(> .bi-deck-save[data-roll]) { filter: drop-shadow(0 0 4px rgb(255 138 31 / 60%)); }
 .bi-deck-defence:has(> .bi-deck-save:focus-visible) { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
 .bi-deck-save--blank { cursor: default; opacity: 0.45; }
 /* a creature without that defence keeps the window, blank, and it neither glows nor presses */
 .bi-deck-defence--blank { pointer-events: none; }
-.bi-deck-defence:has(> .bi-deck-save[data-roll="crit"])::after {
+/* A critical success lights the crystal from behind, as a Casio's Illuminator does (her photo of a G-Shock, 30 Nov: "You
+   could have it flash green like this"): three flashes, then lit for the roll's hold, the segments dark on the light.
+   It is the crystal's own light, clipped to its outline. */
+.bi-deck-save[data-roll="crit"] .bi-deck-save__lcd { animation: bi-save-illuminate 8s linear 1 forwards; }
+.bi-deck-save[data-roll="crit"] .bi-seg__s.is-on { fill: #06241e; filter: none; }
+.bi-deck-save[data-roll="crit"] .bi-seg__s:not(.is-on) { fill: rgb(6 36 30 / 9%); }
+@keyframes bi-save-illuminate {
+  0%, 3.9%, 8%, 11.9%, 16%, 100% {
+    background: radial-gradient(120% 140% at 50% 40%, #c8fff2, #6ff0d2 50%, #2cc4a4);
+    box-shadow: inset 0 0 10px rgb(255 255 255 / 45%), inset 0 0 3px rgb(0 60 50 / 40%);
+  }
+  4%, 7.9%, 12%, 15.9% {
+    background: radial-gradient(120% 140% at 30% 0%, var(--bi-lcd-hi), var(--bi-lcd) 55%, var(--bi-lcd-lo));
+    box-shadow: inset 0 2px 5px rgb(0 0 0 / 28%), inset 0 -1px 0 rgb(255 255 255 / 30%);
+  }
+}
+/* A critical failure: the crystal fails (her word, 30 Nov: "Crit fail could be LCD segments flickering and failing"): the
+   lit segments stutter, unevenly, then every third of them in a cell dies to a trace, and a dark bleed spreads in from
+   the crystal's corner, as a cracked liquid crystal's does. All inside the crystal, and gone with the roll. */
+.bi-deck-save[data-roll="fumble"] .bi-seg__s.is-on { animation: bi-save-flicker 8s linear 1 forwards; }
+.bi-deck-save[data-roll="fumble"] .bi-seg__s:nth-child(3n + 2 of .is-on) { animation-name: bi-save-fail; }
+.bi-deck-save[data-roll="fumble"] .bi-seg__s:nth-child(3n + 1 of .is-on) { animation-delay: -0.17s; }
+.bi-deck-save[data-roll="fumble"] .bi-deck-save__lcd::before {
   content: "";
   position: absolute;
-  inset: -3px;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
-  background:
-    repeating-linear-gradient(90deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) top / 100% 1.5px no-repeat,
-    repeating-linear-gradient(90deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) bottom / 100% 1.5px no-repeat,
-    repeating-linear-gradient(180deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) left / 1.5px 100% no-repeat,
-    repeating-linear-gradient(180deg, var(--bi-vu-orange) 0 5px, transparent 5px 9px) right / 1.5px 100% no-repeat;
-  filter: drop-shadow(0 0 2px var(--bi-vu-orange));
-  animation: bi-save-march 0.9s linear infinite;
+  background: radial-gradient(65% 75% at 94% 100%, rgb(20 24 16 / 72%), rgb(20 24 16 / 32%) 45%, transparent 76%);
+  opacity: 0;
+  animation: bi-save-bleed 8s ease-out 1 forwards;
 }
-@keyframes bi-save-march { to { background-position: 9px 0, -9px 100%, 0 -9px, 100% 9px; } }
+@keyframes bi-save-flicker {
+  0%, 2.9%, 5%, 8.9%, 10%, 14.9%, 17%, 100% { opacity: 1; }
+  3%, 4.9% { opacity: 0.15; }
+  9%, 9.9% { opacity: 0.3; }
+  15%, 16.9% { opacity: 0.1; }
+}
+@keyframes bi-save-fail {
+  0%, 1.9%, 6%, 7.9%, 12%, 13.9% { opacity: 1; }
+  2%, 5.9%, 8%, 11.9% { opacity: 0.1; }
+  14%, 100% { opacity: 0.12; }
+}
+@keyframes bi-save-bleed { 0%, 15% { opacity: 0; } 40%, 100% { opacity: 1; } }
+/* without motion, each lands at once on how it ends: lit, or failed */
 @media (prefers-reduced-motion: reduce) {
-  .bi-deck-defence:has(> .bi-deck-save[data-roll="crit"])::after { animation: none; }
+  .bi-deck-save[data-roll] .bi-deck-save__lcd,
+  .bi-deck-save[data-roll] .bi-deck-save__lcd::before,
+  .bi-deck-save[data-roll] .bi-seg__s { animation-duration: 0.01s; animation-delay: 0s; }
 }
 
 /* --- The central instrument ---------------------------------------------- */
@@ -7903,7 +7971,9 @@
   12%, 36%     { stroke: #ffb04a; filter: drop-shadow(0 0 1px rgb(255 138 31 / 90%)); }
   100%         { stroke: #d9b46a; filter: drop-shadow(0 0 0.5px rgb(0 0 0 / 90%)); }
 }
-@keyframes bi-orb-engraving-flare {
+/* the day's words light with the arc when the quarter turns: on the date window since round three (they were the
+   collar's engraving) */
+@keyframes bi-orb-date-flare {
   0%, 48% { filter: drop-shadow(0 0 1.5px rgb(255 150 40 / 100%)) drop-shadow(0 0 4px rgb(255 120 20 / 80%)); }
   100%    { filter: none; }
 }
@@ -7925,7 +7995,7 @@
 .bi-orb--flare .bi-orb__glyph[data-state="current"] { animation: bi-orb-glyph-flare 3.6s ease-out 1; }
 .bi-orb--flare .bi-orb__glyph-backing[data-state="current"] { animation: bi-orb-plate-flare 3.6s ease-out 1; }
 .bi-orb--flare .bi-orb__notch[data-kind="major"] { animation: bi-orb-index-flare 3.6s ease-out 1; }
-.bi-orb--flare .bi-orb__engraving { animation: bi-orb-engraving-flare 3.6s ease-out 1; }
+.bi-orb--flare .bi-orb__date .bi-orb__line { animation: bi-orb-date-flare 3.6s ease-out 1; }
 
 /* The shock rings: two orange rings struck off the bezel, the second a beat
    behind the first. Same box and centre as the bezel; never takes a press. */
@@ -7960,7 +8030,7 @@
   .bi-orb--flare .bi-orb__glyph[data-state="current"],
   .bi-orb--flare .bi-orb__glyph-backing[data-state="current"],
   .bi-orb--flare .bi-orb__notch[data-kind="major"],
-  .bi-orb--flare .bi-orb__engraving,
+  .bi-orb--flare .bi-orb__date .bi-orb__line,
   .bi-orb--flare .bi-orb__glass,
   .bi-orb--flare .bi-orb__flare,
   .bi-orb--flare .bi-orb__flare::after { animation: none; }
@@ -8146,26 +8216,27 @@
     linear-gradient(205deg, rgb(255 255 255 / 12%) 0%, rgb(255 255 255 / 0%) 42%);
 }
 
-/* Engraved round the top of the collar: the day, or the round. The arc and the
-   letter height are core/orb-geometry.mjs's ORB_ENGRAVING, in the collar's own
-   100-unit box. */
-.bi-orb__engraving {
+/* The dial's date window (round three, 2026-11-30: the collar's rim is "an engraving area not a display area. It makes
+   no sense that text here would change"): which day it is, or in a fight the round and whose turn, in the readout's own
+   glass and type, above the scale like a watch's date window. The needle never reaches it: its tip stops 46 units down
+   the face's 200, and the window ends at 39. */
+.bi-orb__date {
   position: absolute;
-  inset: 0;
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
+  z-index: 2;
+  left: 50%;
+  top: 10%;
+  width: 54%;
+  height: 9.5%;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  padding: 0 7px;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, rgb(16 7 2 / 90%), rgb(34 14 4 / 94%));
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 85%), 0 1px 0 rgb(255 225 180 / 50%);
 }
-.bi-orb__caption {
-  font-family: var(--bi-font-plate);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-anchor: middle;
-  fill: #3a3f43;
-}
-.bi-orb__caption--light { fill: rgb(255 255 255 / 75%); }
+.bi-orb__date .bi-orb__line { font-family: var(--bi-font-condensed); font-size: 14px; font-weight: 700; line-height: 1; color: #f3c490; }
 
 /* The bezel is also a set of keys. In a fight each quarter of it is one action
    (tap to mark it spent); in theatre of the mind the Director's deck carries
@@ -8641,28 +8712,7 @@
 .bi-deck-map--crit .bi-deck-map__label { color: #ffb3a6; }
 .bi-deck-map .bi-deck__jewel { width: 7px; height: 7px; }
 
-/* --- The flank keys: Initiative and Turn (2026-09-23) --------------------- */
-
-/* The flank key's name is printed on its own cap (2026-11-30), not under it: the column then fits two full-size round
-   keys, their names and this key above the screws, with room between them. */
-.bi-deck-flank__key { position: relative; margin-top: 0; }
-.bi-deck-flank__key .bi-deck-pill__cap { width: 56px; height: 20px; }
-.bi-deck-flank__key .bi-deck-pill__label {
-  position: absolute;
-  inset: 0;
-  /* one row: a grid would put "Init" and its <b>+0</b> on two lines */
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  pointer-events: none;
-  text-shadow: 0 1px 0 rgb(255 255 255 / 55%);
-  white-space: nowrap;
-}
-.bi-deck-flank__key:has(.bi-deck-pill__cap:disabled) .bi-deck-pill__label { opacity: 0.5; }
-.bi-deck-flank__key:has(.bi-deck-pill__cap:active) .bi-deck-pill__label,
-.bi-deck-flank__key:has(.bi-deck-pill__cap.is-pressed) .bi-deck-pill__label { transform: translateY(1px); }
-.bi-deck-flank__key .bi-deck-pill__label b { font-family: var(--bi-font-readout); font-weight: normal; color: #7a4a12; }
+/* The flank keys, Initiative and Turn (2026-09-23), are the membrane keypad's since round three (see "The spine's keys"). */
 
 /* --- Asking the table (the Director with nothing selected) --------------- */
 
@@ -9523,7 +9573,6 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-msg__counts { display: flex; flex-direction: column; gap: 5px; padding-bottom: 8px; box-shadow: inset 0 -1px 0 var(--bi-lcd-ghost); }
 .bi-msg__count { display: flex; align-items: center; gap: 8px; }
 .bi-msg__countnum { display: block; flex: none; height: 20px; }
-.bi-msg__countlbl { font: 700 14px/1 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bi-lcd-ink); white-space: nowrap; }
 .bi-msg__threads { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
 .bi-msg__thread {
   appearance: none;
@@ -11470,7 +11519,7 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 
 /* the day ring while the live page stands outside the story's clock (C159): dimmed, and its words are the page's own */
 .bi-orb-deck[data-aside="1"] .bi-orb__arc, .bi-orb-deck[data-aside="1"] .bi-orb__glyphs { opacity: 0.35; animation: none; }
-.bi-orb-deck[data-aside="1"] .bi-orb__caption { font-style: italic; }
+.bi-orb-deck[data-aside="1"] .bi-orb__date .bi-orb__line { font-style: italic; }
 
 /* The Watcher's plan log on the deck's Watcher face (foundry/watcher-lamp.mjs; Ingram, 2026-11-28): each creature's
    latest plan, GM-only, in the face's own type and tans. */
@@ -12114,7 +12163,7 @@ body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, 
 .bi-deck-map__label,
 .bi-display__keytext,
 .bi-display__choice,
-.bi-orb-deck__sheet {
+.bi-membrane__key {
   font-family: var(--bi-font-condensed);
   font-size: 14px;
   font-weight: 700;
