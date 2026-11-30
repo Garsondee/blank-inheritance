@@ -34,6 +34,14 @@ Whoever comes from home. Their letter is where they left it last night, as their
 ask: Who at home has an opinion about the letter, and what is it?
 gets: A card the player names: who they are, and what they think of the letter. Nothing is rolled.
 
+### Do · Leaving home {#leaving-home}
+check: Diplomacy DC 15
+gets: For a player who would rather roll than say how their recruit leaves, in the open. The player says what the person at home thinks of the letter, and whether their recruit leaves on good terms: good RP is the roll.
+crit: As a success. [+left-home-well]
+success: They leave on good terms, and that person writes to them in the first week. [+left-home-well]
+fail: They leave as they leave, and nobody writes yet.
+critfail: They leave on bad terms, and nobody at home writes.
+
 ## People
 ### Somebody with an opinion {#home-opinion}
 here: At home, behind the paper screens: the footstep that stops in the corridor. The player names them.

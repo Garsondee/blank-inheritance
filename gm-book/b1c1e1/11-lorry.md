@@ -46,6 +46,14 @@ gets: Only if a recruit insists, or comes back to the lorry at the causeway gate
 The seal is broken, and that is now a matter for the Harbour Court. The sergeant writes the recruit's name on his counterfoil beside the slip, and asks them about it when he crosses to the island. Nobody learns what the grey paste is.
 mark: A recruit opened a crate. [+opened-a-crate]
 
+### Look · Banba's counterfoil {#banbas-counterfoil}
+check: Perception DC 15
+gets: Whoever watches him keep it, if they are not a Constable's Child (who knows with no roll), in the open. It is Sense Motive (Player Core pg. 409). Telling him plainly what they saw needs no roll, and he remembers them by name.
+crit: As a success, and he is the kind of policeman who writes everything down, and remembers who was in the cab.
+success: He has not finished with that slip.
+fail: A policeman doing his job.
+critfail: As a failure.
+
 ## People
 ### Sergeant Banba {#banba}
 here: At the checkpoint, reading the slip; he keeps the counterfoil.

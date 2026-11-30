@@ -36,11 +36,20 @@ ask: What did the people who raised you tell you to do when the bells ring three
 each: yes
 - Somebody told me | Say what you were told to do when the bells ring three. | Write their answer in the record of the six. [+bells-answered]
 - Nobody told me | Nobody ever told you. | This recruit is the table's newcomer to the bells, and Bell Street reads it. [+newcomer-to-the-bells]
-Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is "Somebody told me", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, "Nobody told me" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.
+Once round the table: each player picks, then says the answer in their own words. Answered, never rolled. A recruit raised in Kurose knows the rhyme, and so the count, with no roll; one from elsewhere knows what they were told when they came, or nothing. A recruit from elsewhere may say who taught them the rhyme tonight, and know it, with no roll; one who says *nobody told me* keeps that landing. A made recruit answers for whoever made or kept them. A mitflit recruit may answer for the hills, where the bells are other people's. A hidden recruit may answer for the world they came from, or for the story they tell. Each of those is "Somebody told me", so no choice on the players' screen marks a made, mitflit or hidden recruit. Every answer is a landing, "Nobody told me" included. Each answer is said back to the table twice: tomorrow afternoon, when a tea room empties on a three, and in Bell Street, which names who picked what.
 
 ### Do · Write it down {#write-it-down}
 tool: record-of-the-six
 gets: Where each recruit spent the night, any glimpse they were in, and their answer about the bells, in the record of the six.
+
+### Talk · What did you notice? {#noticed}
+ask: What did you notice today that nobody explained?
+tool: record-of-the-six
+gets: At the very end, ask the whole table. Write every catch down, and read it whenever that thing comes back. A hero point, if you give one, is for the table's best catch (Player Core pg. 405). Nothing in the glimpses is the players' to change, so no hero point is offered for something in the scene here.
+
+### Give · What everybody in Kurose knows {#everybody-knows}
+handout: what-everybody-in-kurose-knows
+gets: After the scene, a card for each player: the rhyme, and so the count (Rule · The count), that on a three you go home, and that the Dawnflower is recorded and not counted. Common knowledge, held: the half hour of listening ends with something in the hand, and First Period's count game builds on it.
 
 ## If they
 - ask about the rift or the nineteen: Nobody knows, which is what any child in Kurose would say.
@@ -50,7 +59,7 @@ gets: Where each recruit spent the night, any glimpse they were in, and their an
 ## Landings
 ### The six are found {#found}
 looks like: Every player has said where their recruit is tonight, and answered about the bells.
-becomes: Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name.
+becomes: Each answer is in the record of the six, with where each recruit spent the night and any glimpse they were in, and each newcomer to the bells is marked by name. So is what each player noticed, read again whenever that thing comes back.
 told: Then it is morning.
 
 ### Somebody is away {#away}

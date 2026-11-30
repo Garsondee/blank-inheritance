@@ -34,6 +34,14 @@ The point: The train's road: an old soldier tells the carriage the city's versio
 ask: What do you ask the old soldier?
 gets: The Directorate: a foreign army in the harbour, which shot a woman in Bell Street last spring and called it a séance. Pressed, he only says it louder: he served in the garrison, and he knows. Nobody argues him round today.
 
+### Talk · Warming Bragga {#warm-bragga}
+check: Diplomacy DC 16
+gets: Whoever listens to him, buys him a tea from the trolley, or asks about the garrison, in the open. It is Make an Impression, against his Will DC (Player Core pg. 199). Arguing never moves him today. Whoever he likes, he tells any carriage the same whenever the six ride the causeway train.
+crit: As a success. [bragga +1]
+success: He is a step warmer: he is wrong about Bell Street, and he likes the recruit anyway. [bragga +1]
+fail: He talks on.
+critfail: He says it louder, and the carriage takes sides.
+
 ## People
 ### Old Bragga {#bragga}
 here: In the carriage, telling Bell Street as he knows it; the carriage is felt by its noise.

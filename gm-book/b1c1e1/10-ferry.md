@@ -44,6 +44,22 @@ ask: What do you ask the seasick knight?
 gets: Why she came: to be there when it ends, and to fight it, as every freelance on the ferry did; she came a year ago. Where she is going: wherever the deckhand points her, the hiring hall, to be paid for a job across the water, and then to her tram stop. Her name: she is too busy being sick to give it.
 Kindness to a seasick stranger opens her: whoever showed it is the first face she knows at the tram stop this afternoon (the landing Kind to the knight). Her card keeps the name the seasick knight all morning: she gives hers only at the tram stop.
 
+### Do · Helping the knight {#help-the-knight}
+check: Medicine DC 15; Sailing Lore DC 13
+gets: For a recruit who would help her with a skill, in the open: eyes on the horizon, a dry biscuit, the rail on the lee side. Kindness with no roll is Ask the knight. Another may Aid: one holds her hat while the other finds her the lee rail (Player Core pg. 408). She gives no name on the ferry, however it goes (D186).
+crit: As a success, and she salutes them, sick or not: one sentence from them at the tram stop takes the blade out of it, as a Hiring-Hall Runner's does. [+met-the-knight]
+success: She can stand at the rail, and the recruit counts as kind: the first face she knows at the tram stop. [+met-the-knight]
+fail: Kind all the same, and she is sick over the rail. It counts. [+met-the-knight]
+critfail: As a failure. [+met-the-knight]
+
+### Look · Reading the tug {#read-the-tug}
+check: Sailing Lore DC 13; Society DC 17
+gets: Whoever saw the tug tip its crates, in the open. Seeing it needs no roll. A Tug-Yard Hand names the tug and its captain with no roll.
+crit: As a success.
+success: A tug that tips its cargo off the point and runs is keeping the smugglers' rule: lose the load when a patrol comes round. It names no tug and no gang (D132).
+fail: A tug, dumping rubbish, as the gate book will say.
+critfail: As a failure.
+
 ## People
 ### Saba {#saba}
 here: At the rail, naming every bell and the harbour.

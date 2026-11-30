@@ -263,6 +263,8 @@ The hall, while they wait. The queue is the scene's clock: one recruit is behind
 
 What the hall pays later. Who lied on the form, and what, and whether Mr. Seki queried it: a query is the first thing the archive beside the registry shows in Chapter Four, where anything taken goes in Mr. Seki's book. Who got the sun stamp: Mr. Seki likes them, and in the second queue, grey with worry, he comes to them first. Who took Mitsu's dare, and whether they blinked: at Assembly her dare is aimed at whoever did not. Who Ren showed a line to: at Assembly his napkin comes to them first. Who told Lark they had met a Lance pilot: the first name in her book. Who heard of Section Four: at Assembly the gap in Section Four's row means something to them at once. Who went last, and saw the note written. Who Mitsu saw at the desk, if anybody: she says so when it suits her. Write each down.
 
+What irregular means has four roads: the note on the desk; the six comparing their words, when one heard *clean*; asking the doctor, who says plainly that he may not tell them; and the screen's check behind the screen, whose success says that the screen is no part of an ordinary medical. It is answered later in Book One, in Chapter Four.
+
 A Night-Ward Orderly knows the drill of a medical queue from the inside, finds the doctor's desk without being shown, and is the one he talks to as one of the trade.
 
 A hero point may be offered for something in the scene (the page for the players, Hero points): a nurse in the queue staff from the recruit's own home town, who lets slip one thing (the whisper's success, with no roll), or holds the queue so that their recruit goes last.

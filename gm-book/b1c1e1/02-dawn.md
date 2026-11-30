@@ -12,6 +12,8 @@ cast: tanuma, bag-woman, skipping-girl
 The point: The first of six glimpses of Kurose on the day before the six report, the way a show opens: the city from high above, the count read out at dawn, and the rhyme that teaches it. Nobody plays yet.
 
 ## Open
+Before the first glimpse, offer the table one invitation: anybody may put their recruit in one of today's glimpses, as one of the crowd, by saying so when it comes (in the market crowd, on the ferry, at the Day Board). Their recruit saw what anybody there saw, and knows the public face of whoever was in it, and no more (Rule · What the table saw). Write it down: it goes in the record of the six at The six.
+
 After the titles, put the From Up Here painting (the landing scene) on the screen: it is the Mind's Eye's first picture, and the first four paragraphs are read over it.
 
 > Morning comes to Kurose from the sea.

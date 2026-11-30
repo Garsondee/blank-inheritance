@@ -34,8 +34,13 @@ The point: The tram's road: nobody gets on at the stop for the temples, and four
 
 ## Levers
 ### Look · The empty stop {#the-stop}
-gets: Whoever takes the tram sees nobody get on at the stop for the temples, and four people get off who have not slept.
+check: Society DC 13; Temple Hill Lore DC 10
+gets: Whoever takes the tram sees nobody get on at the stop for the temples, and four people get off who have not slept. The roll is for whoever is not of a Tram Family, in the open: Recall Knowledge of what everybody on the line knows. What the four who got off were doing is not this scene's to say.
 A Tram Family recruit knows, with no roll, that the stop is never empty at that hour.
+crit: As a success.
+success: The stop for the temples is never empty at that hour.
+fail: An empty stop.
+critfail: As a failure.
 
 ## Secrets
 - Who the four at the temple stop are. The Dreamer has just rung, so the hill's people have stayed up the hill to listen, and nobody boards there. The four who get off are people from the city who heard it too, and have not slept, and have come up to listen with them.

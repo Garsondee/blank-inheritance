@@ -1,0 +1,202 @@
+{
+  "pages": [
+    {
+      "id": "b1c1e1s1-dawn",
+      "levers": [],
+      "consoles": []
+    },
+    {
+      "id": "b1c1e1s1-close",
+      "levers": [
+        {
+          "id": "tonight",
+          "label": "Talk: Where they are tonight",
+          "check": null
+        },
+        {
+          "id": "the-bells",
+          "label": "Choice: The bells",
+          "check": null
+        },
+        {
+          "id": "write-it-down",
+          "label": "Do: Write it down",
+          "check": null
+        },
+        {
+          "id": "noticed",
+          "label": "Talk: What did you notice?",
+          "check": null
+        },
+        {
+          "id": "everybody-knows",
+          "label": "Give: What everybody in Kurose knows",
+          "check": null
+        }
+      ],
+      "consoles": []
+    },
+    {
+      "id": "b1c1e1s2-roads",
+      "levers": [
+        {
+          "id": "which-road",
+          "label": "Choice: Which road",
+          "check": null
+        },
+        {
+          "id": "gate-queue",
+          "label": "Talk: The gate queue",
+          "check": null
+        }
+      ],
+      "consoles": []
+    },
+    {
+      "id": "b1c1e1s2-ferry",
+      "levers": [
+        {
+          "id": "ask-saba",
+          "label": "Talk: Ask the deckhand",
+          "check": null
+        },
+        {
+          "id": "ask-the-knight",
+          "label": "Talk: Ask the knight",
+          "check": null
+        },
+        {
+          "id": "help-the-knight",
+          "label": "Do: Helping the knight",
+          "check": [
+            "MedicineDC 15",
+            "Sailing LoreDC 13"
+          ]
+        },
+        {
+          "id": "read-the-tug",
+          "label": "Look: Reading the tug",
+          "check": [
+            "Sailing LoreDC 13",
+            "SocietyDC 17"
+          ]
+        }
+      ],
+      "consoles": [
+        {
+          "id": "help-the-knight",
+          "blind": false,
+          "ways": "15 Medicine 13 Sailing Lore"
+        },
+        {
+          "id": "read-the-tug",
+          "blind": false,
+          "ways": "13 Sailing Lore 17 Society"
+        }
+      ]
+    },
+    {
+      "id": "b1c1e1s2-lorry",
+      "levers": [
+        {
+          "id": "ask-banba",
+          "label": "Talk: Ask the sergeant",
+          "check": null
+        },
+        {
+          "id": "ask-the-driver",
+          "label": "Talk: Ask the driver",
+          "check": null
+        },
+        {
+          "id": "open-a-crate",
+          "label": "Do: A recruit opens a crate",
+          "check": null
+        },
+        {
+          "id": "banbas-counterfoil",
+          "label": "Look: Banba's counterfoil",
+          "check": [
+            "PerceptionDC 15"
+          ]
+        }
+      ],
+      "consoles": [
+        {
+          "id": "banbas-counterfoil",
+          "blind": false,
+          "ways": "15 Perception"
+        }
+      ]
+    },
+    {
+      "id": "b1c1e1s2-tram",
+      "levers": [
+        {
+          "id": "the-stop",
+          "label": "Look: The empty stop",
+          "check": [
+            "SocietyDC 13",
+            "Temple Hill LoreDC 10"
+          ]
+        }
+      ],
+      "consoles": [
+        {
+          "id": "the-stop",
+          "blind": false,
+          "ways": "13 Society 10 Temple Hill Lore"
+        }
+      ]
+    },
+    {
+      "id": "b1c1e1s2-train",
+      "levers": [
+        {
+          "id": "ask-bragga",
+          "label": "Talk: Ask the old soldier",
+          "check": null
+        },
+        {
+          "id": "warm-bragga",
+          "label": "Talk: Warming Bragga",
+          "check": [
+            "DiplomacyDC 16"
+          ]
+        }
+      ],
+      "consoles": [
+        {
+          "id": "warm-bragga",
+          "blind": false,
+          "ways": "16 Diplomacy"
+        }
+      ]
+    },
+    {
+      "id": "b1c1e1s2-home",
+      "levers": [
+        {
+          "id": "the-opinion",
+          "label": "Talk: Somebody with an opinion",
+          "check": null
+        },
+        {
+          "id": "leaving-home",
+          "label": "Do: Leaving home",
+          "check": [
+            "DiplomacyDC 15"
+          ]
+        }
+      ],
+      "consoles": [
+        {
+          "id": "leaving-home",
+          "blind": false,
+          "ways": "15 Diplomacy"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
