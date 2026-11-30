@@ -10,13 +10,13 @@
  * The GM's faders sit ABOVE these in the chain (foundry/audio-engine.mjs), so both exist at once: the GM balances music
  * against ambience for the table, each player sets how loud the whole thing is for them.
  *
- * OUT, the fourth row, is this person's own output level (what the Radio's needle showed), so "is anything playing?"
- * has an answer. Deliberately no track titles: the comms device is not the place to announce that a theme just started
+ * Ingram, 30 Nov, round three: "Mute all sound should just be 'Mute Sound' and the labelling is completely unrequired";
+ * and of OUT, the output meter that stood as a fourth row, "it does nothing": so three rows and the one key, nothing
+ * else. Deliberately no track titles: the comms device is not the place to announce that a theme just started
  * (doctrine Law 11); a level is all a volume control needs.
  */
-import { foundrySliderToVolume, volumeToFoundrySlider, vuStep } from "../core/audio-mix.mjs";
+import { foundrySliderToVolume, volumeToFoundrySlider } from "../core/audio-mix.mjs";
 import { segmentSvg } from "../core/segments.mjs";
-import { readMeters } from "./audio-engine.mjs";
 
 const CHANNELS = [
   { id: "music", setting: "globalPlaylistVolume", labelKey: "BLANKINHERITANCE.Audio.Bus.Music" },
@@ -56,17 +56,11 @@ export function renderRadio(mount) {
   mount.innerHTML = `
     <div class="bi-setup">
       ${CHANNELS.map(rowMarkup).join("")}
-      <div class="bi-setup__row bi-setup__row--out">
-        <span class="bi-setup__name">${game.i18n.localize("BLANKINHERITANCE.Phone.Out")}</span>
-        <span class="bi-setup__bar is-meter" data-setup-meter aria-hidden="true">${cellsMarkup(0)}</span>
-        <span class="bi-setup__val"></span>
-      </div>
       <div class="bi-setup__foot">
         <button type="button" class="bi-setup__mute" data-radio-mute aria-pressed="${muted}">
           <i class="bi-setup__lamp" aria-hidden="true"></i>
-          <span data-radio-mute-label>${game.i18n.localize(muted ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteAll")}</span>
+          <span data-radio-mute-label>${game.i18n.localize(muted ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteSound")}</span>
         </button>
-        <p class="bi-setup__note">${game.i18n.localize("BLANKINHERITANCE.Audio.RadioNote")}</p>
       </div>
     </div>`;
 
@@ -129,38 +123,9 @@ export function renderRadio(mount) {
       game.audio.globalMute = !game.audio.globalMute;
       muteButton.setAttribute("aria-pressed", String(game.audio.globalMute));
       const label = muteButton.querySelector("[data-radio-mute-label]");
-      if (label) label.textContent = game.i18n.localize(game.audio.globalMute ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteAll");
+      if (label) label.textContent = game.i18n.localize(game.audio.globalMute ? "BLANKINHERITANCE.Audio.Unmute" : "BLANKINHERITANCE.Audio.MuteSound");
     });
   }
-
-  // OUT: this person's own output level, so "is anything playing?" is answered; smoothed as the Sound Desk's meters
-  // are (core/audio-mix.mjs#vuStep), and drawn only when a cell changes.
-  const meter = mount.querySelector("[data-setup-meter]");
-  let smoothed = -Infinity;
-  let last = performance.now();
-  let shown = -1;
-  let raf = null;
-  const tick = (now) => {
-    if (!meter?.isConnected) {
-      raf = null;
-      return;
-    }
-    const levels = readMeters();
-    const loudest = Math.max(levels.music?.rmsDb ?? -Infinity, levels.ambience?.rmsDb ?? -Infinity, levels.stings?.rmsDb ?? -Infinity);
-    smoothed = vuStep(smoothed, loudest, now - last);
-    last = now;
-    // the VU scale's own reading (dB + 18, as the Radio's needle took it): -20 VU is silence, +3 VU every cell lit
-    const lit = Number.isFinite(smoothed) ? litCells((smoothed + 18 + 20) / 23) : 0;
-    if (lit !== shown) {
-      shown = lit;
-      meter.querySelectorAll("i").forEach((cell, i) => cell.classList.toggle("is-on", i < lit));
-    }
-    raf = requestAnimationFrame(tick);
-  };
-  raf = requestAnimationFrame(tick);
-  cleanups.push(() => {
-    if (raf) cancelAnimationFrame(raf);
-  });
 
   return () => {
     for (const fn of cleanups) fn();

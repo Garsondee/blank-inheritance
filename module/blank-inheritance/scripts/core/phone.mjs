@@ -86,16 +86,17 @@ export const PAGER_COUNT_MAX = 99;
 /**
  * The closed device's two-line liquid-crystal ticker and its count (phase 3 of the deck's 1980s build): who wrote last
  * and their first words, or the device's name and "NO MESSAGES". Fourteen segments draw capitals, so the lines are
- * upper-cased and cut to fit. `latest`: { from, text } or null; `count`: unread (a player) or waiting (the GM).
+ * upper-cased and cut to fit. `latest`: { from, text } or null; `count`: new messages (a player), or messages to
+ * characters still to be answered (the GM). Round three (30 Nov): the count stands alone in a small square, with no
+ * word written beside it, so the ticker holds more of the message.
  */
-export function pagerLines({ latest = null, count = 0, gm = false, width = 22, idle = ["COMMS", "NO MESSAGES"] } = {}) {
-  const fit = (text) => String(text ?? "").replace(/\s+/g, " ").trim().toUpperCase().slice(0, width);
+export function pagerLines({ latest = null, count = 0, width = 26, idle = ["COMMS", "NO MESSAGES"] } = {}) {
+  const fit = (text) => String(text ?? "").replace(/\s+/g, " ").trim().toUpperCase().slice(0, width).trimEnd();
   const n = Math.max(0, Math.min(PAGER_COUNT_MAX, Math.trunc(Number(count) || 0)));
   return {
     line1: fit(latest ? latest.from : idle[0]),
     line2: fit(latest ? latest.text : idle[1]),
     count: String(n).padStart(2, "0"),
-    label: gm ? "QUEUE" : "NEW",
     lit: n > 0
   };
 }

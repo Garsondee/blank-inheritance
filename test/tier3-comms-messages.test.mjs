@@ -98,8 +98,13 @@ test("a player's copy says nothing of who typed a character's reply; drafts and 
   assert.match(fn(comms, "onThread"), /if \(!game\.user\.isGM\) return;/);
 });
 
-test("the keeper checks every send: a member of the thread, a character's voice only for a GM, the time from the server", () => {
+test("the keeper checks every send: in character only, a member of the thread, a character's voice only for a GM, the time from the server", () => {
   const send = fn(comms, "keeperSend");
+  // her word, 30 Nov: "remove the ability to send messages out of character ... this is only for in character communication"
+  assert.match(send, /if \(user\.isGM && !asContact\) return \{ ok: false, reason: "in-character" \};\s*if \(!user\.isGM && !user\.character\) return \{ ok: false, reason: "no-character" \};/);
+  assert.match(send, /const voice = "in-character";/);
+  assert.match(send, /: \{ userId: user\.id, as: "character", name: user\.character\.name, actorId: user\.character\.id \};/, "a player as their own character");
+  assert.doesNotMatch(send, /as: "player"|as: "gm"/, "nobody as themselves");
   assert.match(send, /if \(!user\.isGM && thread\.kind !== "everyone" && !thread\.members\.includes\(user\.id\)\) return \{ ok: false, reason: "not-member" \};/);
   assert.match(send, /if \(!user\.isGM\) return \{ ok: false, reason: "not-gm" \};/);
   assert.match(send, /replyRefusal\(thread, \{ text: clean\.text, by, typing: typing\[thread\.id\], now: now\(\) \}\)/);
@@ -135,7 +140,7 @@ test("comms starts with the module: registered at init, started at ready once th
   const ready = entry.slice(entry.indexOf("mountPhone();"), entry.indexOf("mountPhone();") + 500);
   assert.match(ready, /await startComms\(\);/);
   assert.match(fn(comms, "startComms"), /game\.socket\.on\(SOCKET, \(payload\) => onSocket\(payload\)\);/);
-  assert.match(fn(comms, "startComms"), /if \(isKeeper\(\)\) \{\s*await loadFromDisk\(\);\s*announceKeeper\(\);\s*\} else \{\s*await syncFromKeeper\(\);\s*await flushOutbox\(\);\s*\}/);
+  assert.match(fn(comms, "startComms"), /if \(isKeeper\(\)\) \{\s*await loadFromDisk\(\);\s*await seedFirstContacts\(\)\.catch\([^;]+\);\s*announceKeeper\(\);\s*\} else \{\s*await syncFromKeeper\(\);\s*await flushOutbox\(\);\s*\}/);
 });
 
 test("the store: module storage, one file a world, which the deploy never touches", () => {
@@ -162,11 +167,21 @@ test("no GM online: a player's message waits on their own screen and goes once a
   assert.match(app, /\$\("\[data-msg-note\]"\)\.textContent = waiting \? L\("Waiting", \{ n: waiting \}\) : "";/, "the screen says so");
 });
 
-test("contacts: nobody until Ingram says; only a GM adds them; kept through a story reset", () => {
+test("contacts: Nobu and the crew chiefs first (her word, 30 Nov), offered once by the keeper; only a GM adds or removes; kept through a story reset", () => {
   assert.match(comms, /game\.settings\.register\(MODULE_ID, CONTACTS_SETTING, \{\s*scope: "world", config: false, type: Array, default: \[\],/);
+  assert.match(comms, /game\.settings\.register\(MODULE_ID, SEEDED_SETTING, \{ scope: "world", config: false, type: Array, default: \[\] \}\);/);
   assert.match(admin, /commsContacts: "who in the world can be messaged on the comms device, chosen with Ingram \(30 Nov 2026\): never reset with the story",/);
+  assert.match(admin, /commsContactsSeeded: "which of the first contacts \(Nobu and the crew chiefs\) were offered, so one she removed stays removed",/);
+  const seed = fn(comms, "seedFirstContacts");
+  assert.match(seed, /if \(!isKeeper\(\)\) return;/, "one screen writes it");
+  // each person's actor id is fixed before the actor exists (the sync's deriveFoundryId of the people id, the NPC Agent's
+  // word of 30 Nov): a first contact carries it from the start
+  assert.match(seed, /FIRST_CONTACTS\.map\(async \(p\) => \[p\.personId, await deriveFoundryId\(p\.personId\)\]\)/);
+  assert.match(seed, /const seed = seedContacts\(contacts, seeded, \{ actorFor \}\);\s*const linked = linkContactActors\(seed\.contacts, actorFor\);/);
+  // a synced NPC carries its data id, which is its people id, as its source id: a contact finds its actor by it
+  assert.match(fn(comms, "actorForPerson"), /game\.actors\?\.find\(\(a\) => a\.getFlag\?\.\(MODULE_ID, "sourceId"\) === personId\)/);
   assert.match(fn(comms, "setCommsContacts"), /if \(!game\.user\.isGM\) return;/);
-  assert.match(app, /if \(!event\.target\.closest\?\.\("\[data-msg-drop\]"\) \|\| !game\.user\.isGM\) return;/);
+  assert.match(app, /if \(!event\.target\.closest\?\.\("\[data-msg-drop\]"\) \|\| !gm\) return;/);
   assert.match(app, /const personId = actor\.getFlag\?\.\("blank-inheritance", "sourceId"\) \?\? null;/, "the Watcher reads the person's whole brief before speaking");
   assert.match(fn(comms, "resolveThread"), /const contact = contactById\(target\.contactId\);\s*if \(!contact\) return null;/, "a player cannot write to someone who is not a contact");
 });
@@ -179,7 +194,8 @@ test("the session log: every message, one entry, tag comms, subject thread:<id>"
 
 test("MSG is the first app on both seats, and a message redraws the pager on the deck", () => {
   assert.match(phone, /const MSG_APP = \{ id: "msg", labelKey: "BLANKINHERITANCE\.Phone\.Msg", faIcon: "fa-solid fa-comments", render: renderMessages \};/);
-  assert.match(phone, /const feed = pagerFeedHere\(\);\s*return \{\s*open: phoneIsOpen\(\),\s*\.\.\.pagerLines\(\{ gm, idle, latest: feed\.latest, count: feed\.count \}\),/);
+  assert.match(phone, /const feed = pagerFeedHere\(\);\s*return \{\s*open: phoneIsOpen\(\),\s*\.\.\.pagerLines\(\{ idle, latest: feed\.latest, count: feed\.count \}\),/);
+  assert.match(phone, /countTip: game\.i18n\.localize\(gm \? "BLANKINHERITANCE\.Phone\.CountTipGm" : "BLANKINHERITANCE\.Phone\.CountTip"\)/, "what the count counts, on a hand over it, never the word queue");
   assert.match(phone, /onCommsChange\(\(\) => \{\s*foundry\.applications\.instances\.get\("bi-command-bar"\)\?\.render\(\{ parts: \["comms"\] \}\);\s*\}\);/);
   assert.doesNotMatch(phone, /refreshApp\("msg"\)/, "a remount would wipe a half-written message");
   assert.equal(lang.Phone.Msg, "Messages");
@@ -194,32 +210,39 @@ test("MSG keeps a half-written message: it repaints its lists, never the compose
   assert.match(app, /if \(!target\) return ui\.notifications\?\.warn\(game\.i18n\.localize\(REFUSED\["no-thread"\]\)\);/, "nowhere to send says so, never nothing");
 });
 
-test("regressions found live on 30 Nov: the table's thread can be written to first; a thread keeps its own voice", () => {
-  // Everyone had no start, so its first message went nowhere, silently
-  const starts = app.match(/add\(\{ id: EVERYONE_THREAD, title: L\("Everyone"\), kind: "everyone", fresh: [^}]+, start: \{ kind: "everyone" \} \}\);/g) ?? [];
-  assert.equal(starts.length, 2, "on both seats");
-  // the voice chosen at the table carried into a character's thread, so the GM wrote "As GM" there and no replying
-  // mark went out; now each thread keeps its own, and a new one opens on its first voice
-  assert.match(app, /const chosen = view\.voices\[view\.open\];\s*view\.voice = voices\.some\(\(v\) => v\.id === chosen\) \? chosen : voices\[0\]\?\.id \?\? null;/);
-  assert.match(app, /view\.voices\[view\.open\] = el\.dataset\.msgVoice;/);
+test("in character only, and the table's thread can be written to first (round three; and a regression found live on 30 Nov)", () => {
+  // Everyone had no start, so its first message went nowhere, silently; the GM does not write there (in character only)
+  assert.match(app, /add\(\{ id: EVERYONE_THREAD, title: L\("Everyone"\), kind: "everyone", fresh: fresh\(EVERYONE_THREAD\), start: \{ kind: "everyone" \}, writable \}\);/);
+  // her word: "remove the ability to send messages out of character": no voices, no "As myself", no "As GM"
+  assert.doesNotMatch(app, /voicesFor|data-msg-voice|AsMyself|AsGm|InCharacterAs|view\.voice/);
+  assert.match(app, /answer = await sendMessage\(\{ target, text: text\.value, voice: "in-character", asContact: gm, by: "gm" \}\);/);
+  assert.match(app, /compose\.hidden = !row\?\.writable;/, "a GM reads the table's and the players' threads without writing in them");
+  assert.match(app, /if \(!gm && !game\.user\.character\) cannot\.textContent = L\("NoCharacter"\);/, "a player with no character is told why they cannot write");
+  // in character, the device names people by their characters
+  assert.match(app, /return user\?\.character\?\.name \?\? user\?\.name \?\? "";/);
   assert.match(app, /event\.target === text && event\.key === "Enter" && !event\.shiftKey/);
   assert.match(app, /maxlength="600"/);
   assert.match(app, /const esc = \(s\) => foundry\.utils\.escapeHTML\(String\(s \?\? ""\)\);/, "a message is text, never HTML");
   assert.doesNotMatch(app, /\$\{m\.text\}|\$\{m\.from\?\.name\}|\$\{r\.title\}/, "nothing a player typed reaches the page unescaped");
 });
 
-test("the GM's device: the three counts, who typed a reply, the Watcher's draft, AS the character or AS GM, and settling a thread", () => {
-  assert.match(app, /\[\["waiting", "ToAnswer"\], \["replying", "Replying"\], \["answered", "Answered"\]\]/);
+test("the GM's device: one count, NEW; who typed a reply; the Watcher's draft; Mark read or Mark unread, never the word queue", () => {
+  // a pager's word for what is still to be answered (one being typed is still to be); REPLYING and ANSWERED went
+  assert.match(app, /const n = Math\.min\(99, c\.waiting \+ c\.replying\);/);
+  assert.match(app, /<span class="bi-msg__countlbl">\$\{esc\(L\("New"\)\)\}<\/span>/);
+  assert.doesNotMatch(app, /ToAnswer|"Replying"|"Answered"|BackToQueue|MarkAnswered/);
   assert.match(app, /const by = game\.user\.isGM && m\.by \? ` · \$\{L\(m\.by === "watcher" \? "ByWatcher" : "ByGm"\)\}` : "";/);
   assert.match(app, /const draft = draftIn\(view\.open\);/);
-  assert.match(app, /\[\{ id: "contact", label: L\("AsName", \{ name \}\) \}, \{ id: "gm", label: L\("AsGm"\) \}\]/);
-  assert.match(app, /data-msg-settle="\$\{to\}"/);
+  assert.match(app, /data-msg-settle="\$\{thread\.state === "waiting" \? "answered" : "waiting"\}">\$\{esc\(L\(thread\.state === "waiting" \? "MarkRead" : "MarkUnread"\)\)\}/);
+  assert.deepEqual([lang.Comms.MarkRead, lang.Comms.MarkUnread, lang.Comms.New], ["Mark read", "Mark unread", "New"]);
+  assert.doesNotMatch(JSON.stringify(lang.Comms) + JSON.stringify(lang.Phone), /queue/i, "never the word, on the device or the pager");
   assert.match(app, /commsTyping\(\{ thread: thread\.id, on: true, by: "gm" \}\);/, "a GM typing as the character makes the Watcher stand aside");
+  assert.match(app, /return mark\.by === "watcher" \? L\("WatcherTyping"\) : L\("GmTyping"\);/);
 });
 
 test("every string MSG shows is in the language file", () => {
   const keys = [...app.matchAll(/"BLANKINHERITANCE\.Comms\.([A-Za-z.]+)"/g)].map((m) => m[1]);
-  assert.ok(keys.length >= 40);
+  assert.ok(keys.length >= 30);
   const missing = keys.filter((k) => typeof k.split(".").reduce((o, p) => o?.[p], lang.Comms) !== "string");
   assert.deepEqual(missing, []);
 });
@@ -241,7 +264,7 @@ test("MSG on the crystal: the crystal's own tokens (PHOSPHOR turns it green), th
   assert.match(block, /\.bi-msg__countlbl \{ font: 700 14px\/1 var\(--bi-font-condensed\); letter-spacing: 0\.14em; text-transform: uppercase;/, "LEGEND");
 });
 
-test("regression (seen in the pictures, 30 Nov): MSG's names are its own, and its keys say how they are laid out", () => {
+test("regression (seen in the pictures, 30 Nov): MSG's names are its own, and its keys say how they are laid out; no head (round three)", () => {
   // the September Console prototype's MESSAGING block shared seven names (.bi-msg, __list, __thread, __text, __send,
   // __empty): its `.bi-msg__thread { flex: 1; flex-direction: column }` made each thread row a tall block with its lamp
   // over its name, and its `.bi-msg__list { width: 220px }` wrapped every message early
@@ -249,17 +272,15 @@ test("regression (seen in the pictures, 30 Nov): MSG's names are its own, and it
   const end = css.indexOf("/* --- SETUP, the comms device's settings");
   const outside = (css.slice(0, start) + css.slice(end)).replace(/\/\*[\s\S]*?\*\//g, "");
   assert.deepEqual([...outside.matchAll(/(^|\n)\s*([^{}\n]*\.bi-msg[^{}\n]*)\{/g)].map((m) => m[2].trim()), [], "no other rule names MSG's classes");
-  // Foundry's own `button` rule centres a button's content in a flex box: a row says it is a row, from the left; a
-  // voice is a block, so a long character's name ends in an ellipsis rather than losing both ends
+  // Foundry's own `button` rule centres a button's content in a flex box: a row says it is a row, from the left
   assert.match(css, /\.bi-msg__thread \{\s*appearance: none;\s*flex: none;\s*display: flex;\s*flex-direction: row;\s*justify-content: flex-start;/);
-  assert.match(css, /\.bi-msg__voice \{ display: block; flex: 0 1 auto; min-width: 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis;/);
-  // the GM's long thread names get the whole first line, the key under them beside the state it changes (measured live:
-  // beside both lines, the key left the name 199px)
-  assert.match(css, /\.bi-msg__head \{ display: grid; grid-template-columns: minmax\(0, 1fr\) auto;/);
-  assert.match(css, /\.bi-msg__title \{ grid-column: 1 \/ -1; grid-row: 1;/);
-  assert.match(css, /\.bi-msg__settle \{ grid-column: 2; grid-row: 2;/);
-  // the short voices never give way to a long name (flex shrank "As myself" with it, measured live)
-  assert.match(css, /\.bi-msg__voice\[data-msg-voice="as-myself"\],\s*\.bi-msg__voice\[data-msg-voice="gm"\] \{ flex-shrink: 0; \}/);
+  // her word (round three): "we have a way to select messages on the left but then repeat the title at the top": no
+  // head; and no voices, in character only
+  assert.doesNotMatch(css.slice(start, end).replace(/\/\*[\s\S]*?\*\//g, ""), /\.bi-msg__(head|title|kind|voice|voices)\b/);
+  assert.doesNotMatch(app, /data-msg-head|bi-msg__head/);
+  // the GM's character threads name the character and whom they are with, on two lines
+  assert.match(css, /\.bi-msg__thread\.is-two \{ height: 40px; \}/);
+  assert.match(css, /\.bi-msg__keys \{ display: flex; align-items: center; justify-content: space-between; gap: 8px; \}/);
   assert.doesNotMatch(app, /role="listitem"|role="list"/, "a thread is a button a screen reader can press");
   assert.match(app, /aria-current="true"/);
 });

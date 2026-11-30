@@ -133,14 +133,16 @@ test("Comms is a compact device floating between the rail and the deck — never
   assert.match(phone, /capture: true/);
 });
 
-test("SETUP, the comms device's settings: the Radio's three levels as liquid-crystal rows on Foundry's own settings, and OUT (phase 3a, 2026-11-30)", () => {
-  // Ingram, 30 Nov: Radio "Into SETUP"; drawn as the round-two gallery's rows. (Its analog meter was rebuilt on
-  // 2026-09-23 because "the meter is a mess"; OUT now answers "is anything playing?" on the crystal.)
+test("SETUP, the comms device's settings: the Radio's three levels as liquid-crystal rows on Foundry's own settings, and Mute sound (phase 3a; round three, 2026-11-30)", () => {
+  // Ingram, 30 Nov: Radio "Into SETUP"; drawn as the round-two gallery's rows. Round three, her word the same evening:
+  // "Mute all sound should just be 'Mute Sound' and the labelling is completely unrequired"; OUT "does nothing", so goes.
   const radio = read("scripts", "foundry", "radio-app.mjs");
   for (const setting of ["globalPlaylistVolume", "globalAmbientVolume", "globalInterfaceVolume"]) assert.match(radio, new RegExp(`setting: "${setting}"`));
   assert.match(radio, /role="slider" tabindex="0" data-setting=/, "each row is a slider a hand, the wheel or a key can set");
   assert.match(radio, /game\.settings\.set\("core", setting, foundrySliderToVolume\(current\)\)/, "it writes Foundry's own client volume, as the Playlists sliders do");
-  assert.match(radio, /readMeters\(\)/, "OUT reads this person's own output level");
+  assert.doesNotMatch(radio, /readMeters|data-setup-meter|Phone\.Out|RadioNote|bi-setup__note/, "no OUT and no explanatory line");
+  assert.match(radio, /"BLANKINHERITANCE\.Audio\.MuteSound"/);
+  assert.equal(JSON.parse(read("lang", "en.json")).BLANKINHERITANCE.Audio.MuteSound, "Mute sound");
   assert.doesNotMatch(radio, /vuFace|bi-radio__knob/, "no analog meter or knobs on the liquid crystal");
   assert.match(rule(components, ".bi-setup__bar"), /grid-template-columns:\s*repeat\(12,/, "twelve cells, as the gallery drew them");
 });

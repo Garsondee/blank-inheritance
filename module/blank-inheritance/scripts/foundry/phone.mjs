@@ -266,8 +266,9 @@ export function deckCommsFor({ seat } = {}) {
   const feed = pagerFeedHere();
   return {
     open: phoneIsOpen(),
-    ...pagerLines({ gm, idle, latest: feed.latest, count: feed.count }),
-    labelKey: gm ? "BLANKINHERITANCE.Phone.Queue" : "BLANKINHERITANCE.Phone.New"
+    ...pagerLines({ idle, latest: feed.latest, count: feed.count }),
+    // what the count counts, on a hand over it: never "queue" (her word, 30 Nov: "don't use that word here")
+    countTip: game.i18n.localize(gm ? "BLANKINHERITANCE.Phone.CountTipGm" : "BLANKINHERITANCE.Phone.CountTip")
   };
 }
 

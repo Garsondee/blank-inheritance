@@ -9486,9 +9486,11 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-comms__log-row em { font-style: normal; opacity: 0.7; white-space: nowrap; }
 .bi-comms__log-row.is-empty { display: block; opacity: 0.75; box-shadow: none; }
 
-/* --- MSG, the comms device's messages (phase 3b, 2026-11-30) ---------------------------------------------------
-   On the lid's liquid crystal (foundry/comms-app.mjs): the threads on the left, the open thread and the compose line
-   on the right; the GM's three counts in segments, one to a row. In the crystal's own tokens, so PHOSPHOR turns it
+/* --- MSG, the comms device's messages (phase 3b, 2026-11-30; simplified at her word, round three) ----------------
+   On the lid's liquid crystal (foundry/comms-app.mjs): the threads on the left, the open thread's messages and the
+   compose line on the right, with no head (the left names the open thread: "duplication of information"); the GM's
+   one count, NEW, in segments; the GM's character threads two lines (the character, and whom they are with); a
+   typing line under the messages; the GM's Mark read / Mark unread beside Send. In the crystal's own tokens, so PHOSPHOR turns it
    green; the deck's one type, 14px in its three roles (LEGEND for the counts' names and a thread's title, KEY for what
    is pressed, SCREEN for the words), and no dimmed text: an LCD's ink is on or off, and ink at 70% fell to about
    4.3:1 on the crystal. Foundry's own `button` rule centres a button's content and lays it out as a flex box, so each
@@ -9521,7 +9523,10 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
   text-align: left;
   cursor: pointer;
 }
-.bi-msg__thread span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-msg__names { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.bi-msg__who,
+.bi-msg__sub { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-msg__thread.is-two { height: 40px; }
 .bi-msg__thread:hover { background: var(--bi-lcd-ghost); }
 .bi-msg__thread.is-open { background: var(--bi-lcd-ink); color: var(--bi-lcd-hi); }
 .bi-msg__thread:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
@@ -9530,7 +9535,6 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-msg__sidekeys { display: flex; }
 .bi-msg__sidekey,
 .bi-msg__send,
-.bi-msg__voice,
 .bi-msg__remove,
 .bi-msg__settle {
   appearance: none;
@@ -9547,23 +9551,19 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 }
 .bi-msg__sidekey:hover,
 .bi-msg__send:hover,
-.bi-msg__voice:hover,
 .bi-msg__remove:hover,
 .bi-msg__settle:hover { background: var(--bi-lcd-ghost); }
-.bi-msg__voice.is-on { background: var(--bi-lcd-ink); color: var(--bi-lcd-hi); }
 .bi-msg__sidekey:focus-visible,
 .bi-msg__send:focus-visible,
-.bi-msg__voice:focus-visible,
 .bi-msg__remove:focus-visible,
 .bi-msg__settle:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
 .bi-msg__main { display: flex; flex-direction: column; min-width: 0; min-height: 0; padding: 12px 16px 10px 14px; gap: 8px; }
-/* the head in two lines: the thread's name (LEGEND) across the whole first, so a long name ("Test contact · Console
-   test player A") is never squeezed by the key; its kind and state (SCREEN) under it, with the GM's key beside the
-   state it changes */
-.bi-msg__head { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; align-items: center; min-width: 0; }
-.bi-msg__settle { grid-column: 2; grid-row: 2; flex: none; }
-.bi-msg__title { grid-column: 1 / -1; grid-row: 1; font: 700 14px/1.2 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bi-lcd-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.bi-msg__kind { grid-column: 1; grid-row: 2; font: 600 14px/1.2 var(--bi-font-condensed); color: var(--bi-lcd-ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bi-msg__settle { flex: none; }
+/* a pane's name (CONTACTS, Write to), LEGEND, where a thread has none */
+.bi-msg__panehead { margin: 0 0 2px; font: 700 14px/1.2 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: var(--bi-lcd-ink); }
+/* someone typing in a character's thread: a messaging device's own line */
+.bi-msg__typing { margin: 0; font: 600 14px/1.2 var(--bi-font-condensed); color: var(--bi-lcd-ink); }
+.bi-msg__typing:empty { display: none; }
 .bi-msg__list { flex: 1 1 auto; min-height: 96px; max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 .bi-msg__msg { display: flex; flex-direction: column; gap: 2px; padding-left: 10px; box-shadow: inset 2px 0 0 var(--bi-lcd-ghost); }
 .bi-msg__msg.is-mine { box-shadow: inset 2px 0 0 var(--bi-lcd-ink); }
@@ -9589,13 +9589,8 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 }
 .bi-msg__text::placeholder { color: var(--bi-lcd-ink); opacity: 0.72; }
 .bi-msg__text:focus { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; box-shadow: none; }
-.bi-msg__keys { display: flex; align-items: center; gap: 8px; }
-.bi-msg__voices { flex: 1 1 auto; display: flex; gap: 6px; min-width: 0; }
-/* a block, not Foundry's centred flex box, so a long character's name ends in an ellipsis; the short voices never
-   give way to it (flex shrinks every key by its size, and took "As myself" down with a long name, seen 30 Nov) */
-.bi-msg__voice { display: block; flex: 0 1 auto; min-width: 0; max-width: 240px; overflow: hidden; text-overflow: ellipsis; line-height: 23px; text-align: center; }
-.bi-msg__voice[data-msg-voice="as-myself"],
-.bi-msg__voice[data-msg-voice="gm"] { flex-shrink: 0; }
+.bi-msg__keys { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.bi-msg__keysleft { display: flex; gap: 6px; min-width: 0; }
 .bi-msg__note { margin: 0; font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); }
 .bi-msg__note:empty { display: none; }
 .bi-msg__contact { display: flex; align-items: center; justify-content: space-between; gap: 10px; font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); }
@@ -9612,7 +9607,6 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-setup__bar i { background: var(--bi-lcd-ghost); }
 .bi-setup__bar i.is-on { background: var(--bi-lcd-ink); filter: var(--bi-lcd-glow); }
 .bi-setup__bar:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 3px; }
-.bi-setup__bar.is-meter { cursor: default; }
 .bi-setup__val { display: block; height: 16px; justify-self: end; }
 .bi-setup__foot { display: flex; align-items: center; gap: 14px; margin-top: 4px; }
 .bi-setup__mute {
@@ -9635,7 +9629,6 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-setup__mute:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
 .bi-setup__lamp { width: 8px; height: 8px; border-radius: 50%; background: var(--bi-lcd-ghost); box-shadow: inset 0 0 0 1px var(--bi-lcd-ink); }
 .bi-setup__mute[aria-pressed="true"] .bi-setup__lamp { background: var(--bi-lcd-ink); filter: var(--bi-lcd-glow); }
-.bi-setup__note { flex: 1 1 auto; margin: 0; font: 600 14px/1.3 var(--bi-font-condensed); color: var(--bi-lcd-ink); opacity: 0.75; }
 
 @media (prefers-reduced-motion: reduce) {
   .bi-desk__needle { transition: none; }
@@ -12010,10 +12003,14 @@ body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, 
 .bi-pager__line .bi-seg { max-width: 100%; }
 .bi-pager__ticker:hover { filter: drop-shadow(0 0 3px rgb(255 138 31 / 60%)); }
 .bi-pager__ticker:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
-/* the count: orange glass, its segments the display's own orange, its legend beside it */
+/* the count: a small square of orange glass, its two digits centred (her word, round three: "Queue sideways looks
+   silly ... make the box with the 00 in it smaller and square"), so the ticker has the room */
 .bi-pager__count {
   flex: none;
-  width: 92px;
+  align-self: stretch;
+  /* square: the face's inner height (the gasket's 64px, less 1.5px inset and 5px padding each way), as wide; set, as
+     no shared rule may use aspect-ratio (test/tier3-theme-contract.test.mjs) */
+  width: 51px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -12022,10 +12019,9 @@ body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, 
   box-shadow: inset 0 0 12px rgb(0 0 0 / 70%);
   clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
 }
-.bi-pager__num { display: block; height: 28px; }
+.bi-pager__num { display: block; height: 24px; }
 .bi-pager__count .bi-seg__s { fill: rgb(255 138 31 / 11%); }
 .bi-pager__count .bi-seg__s.is-on { fill: #ffcf8a; filter: drop-shadow(0 0 0.8px #ff8a1f) drop-shadow(0 0 2.4px rgb(255 138 31 / 75%)); }
-.bi-pager__lbl { font: 700 14px/1 var(--bi-font-condensed); letter-spacing: 0.14em; text-transform: uppercase; color: #c98a4e; writing-mode: vertical-rl; transform: rotate(180deg); }
 .bi-pager__lip { position: absolute; left: 22px; right: 22px; bottom: 9px; height: 16px; display: flex; align-items: center; gap: 12px; }
 .bi-pager__grille { flex: 1 1 auto; height: 7px; border-radius: 2px; background: repeating-linear-gradient(90deg, #2a2e32 0 2px, transparent 2px 6px); opacity: 0.55; }
 .bi-pager__antenna {

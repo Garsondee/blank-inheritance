@@ -7,8 +7,38 @@ import assert from "node:assert/strict";
 
 import {
   COMMS_TEXT_MAX, COMMS_TYPING_MS, EVERYONE_THREAD, afterMessage, cleanText, forPlayer, isTyping, logLine, newThread,
-  pagerFeed, queueCounts, queueOf, recipientsFor, replyRefusal, settleThread, shownState, threadIdFor
+  pagerFeed, queueCounts, queueOf, recipientsFor, replyRefusal, settleThread, shownState, threadIdFor,
+  FIRST_CONTACTS, seedContacts, linkContactActors
 } from "../module/blank-inheritance/scripts/core/comms.mjs";
+
+test("the first contacts, her word of 30 Nov (\"Nobu, crew chiefs first\"): Nobu and the six crew chiefs, by DEPTH.md's people ids", () => {
+  assert.deepEqual(FIRST_CONTACTS.map((c) => c.personId), ["nobu", "gribble", "little-dragon", "tomo", "moss", "sachi", "marrow"]);
+  assert.deepEqual(FIRST_CONTACTS.map((c) => c.name), ["Nobu", "Gribble", "Little Dragon", "Tomo", "Moss", "Sachi", "Chief Marrow"]);
+});
+
+test("the first contacts are offered once: each joins with its people id, one already there is not doubled, one removed stays removed", () => {
+  const first = seedContacts([], []);
+  assert.deepEqual(first.added.map((c) => c.id), FIRST_CONTACTS.map((c) => `c-${c.personId}`));
+  assert.ok(first.added.every((c) => c.personId && c.actorId === null && c.img === null), "no actor yet: the people id is what the Watcher reads");
+  assert.equal(first.seeded.length, 7);
+  const removed = first.contacts.filter((c) => c.personId !== "tomo");
+  const again = seedContacts(removed, first.seeded);
+  assert.deepEqual([again.added.length, again.contacts.length], [0, 6], "Tomo, removed by the GM, is never put back");
+  const dropped = [{ id: "c-x", name: "Nobu", personId: "nobu", actorId: "A9", img: null }];
+  const seeded = seedContacts(dropped, []);
+  assert.equal(seeded.contacts.filter((c) => c.personId === "nobu").length, 1, "Nobu dropped in by hand is not doubled");
+  const withActor = seedContacts([], [], { actorFor: (p) => (p === "gribble" ? { id: "G1", img: "gribble.webp" } : null) });
+  assert.deepEqual(withActor.added.find((c) => c.personId === "gribble"), { id: "c-gribble", name: "Gribble", personId: "gribble", actorId: "G1", img: "gribble.webp" });
+});
+
+test("a contact with no actor takes the one the world makes for them later, by its people id", () => {
+  const { contacts } = seedContacts([], []);
+  const later = linkContactActors(contacts, (p) => (p === "nobu" ? { id: "N1", img: "nobu.webp" } : null));
+  assert.equal(later.changed, true);
+  assert.deepEqual(later.contacts.find((c) => c.personId === "nobu"), { id: "c-nobu", name: "Nobu", personId: "nobu", actorId: "N1", img: "nobu.webp" });
+  assert.equal(linkContactActors(later.contacts, () => ({ id: "Z", img: null })).contacts.find((c) => c.personId === "nobu").actorId, "N1", "an actor already linked stays");
+  assert.equal(linkContactActors(contacts, () => null).changed, false);
+});
 
 const NOBU = { id: "c-nobu", actorId: "A1", personId: "nobu", name: "Nobu", img: null };
 const world = () => newThread({ id: "w.c-nobu.uA", kind: "world", members: ["uA"], contact: NOBU, at: 1000 });

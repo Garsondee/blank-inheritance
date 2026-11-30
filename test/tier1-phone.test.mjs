@@ -130,12 +130,13 @@ test("the games are gone, logic and all (Ingram, 2026-11-30: \"Remove the games\
 });
 
 test("the pager's ticker: who wrote last and their first words in capitals, cut to fit; idle, the device's name and no messages", () => {
-  assert.deepEqual(phone.pagerLines(), { line1: "COMMS", line2: "NO MESSAGES", count: "00", label: "NEW", lit: false });
+  // round three (her word, 30 Nov): the count stands alone in a small square, no word beside it, so the ticker is wider
+  assert.deepEqual(phone.pagerLines(), { line1: "COMMS", line2: "NO MESSAGES", count: "00", lit: false });
   const p = phone.pagerLines({ latest: { from: "Nobu", text: "  your   order is ready, come by the stores before the bell  " }, count: 3 });
   assert.equal(p.line1, "NOBU");
-  assert.equal(p.line2, "YOUR ORDER IS READY, C", "fourteen segments draw capitals; the line is cut to its 22 cells");
+  assert.equal(p.line2, "YOUR ORDER IS READY, COME", "fourteen segments draw capitals; the line is cut to its 26 cells, with no space left hanging");
   assert.deepEqual([p.count, p.lit], ["03", true]);
-  assert.equal(phone.pagerLines({ gm: true }).label, "QUEUE", "the GM's count is what waits");
+  assert.equal("label" in phone.pagerLines({ gm: true }), false, "no word beside the count, never \"queue\"");
   assert.equal(phone.pagerLines({ count: 250 }).count, "99", "two digits, held at 99");
   assert.equal(phone.pagerLines({ count: -2 }).count, "00");
   assert.deepEqual([phone.pagerLines({ idle: ["Comms", "No messages"] }).line1, phone.pagerLines({ idle: ["Comms", "No messages"] }).line2], ["COMMS", "NO MESSAGES"], "the idle words come from the language file");

@@ -1,18 +1,20 @@
 /**
- * MSG, the comms device's messages app (phase 3b, 30 Nov 2026), drawn on the lid's liquid crystal: the threads on the
- * left, the open thread and the compose line on the right (round two of the LCD design, design/ui/lcd-gallery/
- * round-2.js#commsOpen, as she chose it). foundry/comms.mjs keeps and carries the messages; this only shows and asks.
+ * MSG, the comms device's messages app (phase 3b, 30 Nov 2026; simplified at her word the same evening, round three),
+ * drawn on the lid's liquid crystal: the threads on the left, the open thread's messages and the compose line on the
+ * right. foundry/comms.mjs keeps and carries the messages; this only shows and asks.
  *
- * A player: the table (everyone), each contact (whom Ingram has made contactable), each player thread, and "+ a
- * player". The compose switch: IN CHARACTER (their character's name) or AS MYSELF. With no GM online a message waits
- * on their screen and says so.
- * The GM: the queue's three counts (TO ANSWER, REPLYING, ANSWERED), every thread, who typed a character's reply ("by
- * the Watcher"), the Watcher's draft as it is written, the switch AS <the character> or AS GM, a key on a world thread
- * that marks it answered or hands it back to the queue, and CONTACTS, where an actor dropped in becomes contactable
- * ("Characters who are contactable should be a decision we make together").
+ * Ingram, 30 Nov: "something a bit simpler with less elements"; "remove the ability to send messages out of character
+ * ... this is only for in character communication"; a real pager's words; never "queue" here ("it's a queue for you to
+ * deal with"); and no "duplication of information": a thread chosen on the left is not titled again on the right.
  *
- * The app paints its own lists when a message comes, and never redraws the compose line, so a half-written message
- * and its caret survive every arrival.
+ * A player writes as their character: to the table (Everyone), to each person in the world she has made contactable,
+ * and to other characters ("+ New"). The GM writes only as a character in the world, in that character's thread, and
+ * reads the rest; one count, NEW, is what is still to be answered; "Mark read" and "Mark unread" say whether a thread
+ * still wants an answer (the Watcher answers what is unread); the Watcher's draft shows as it is written, and "by the
+ * Watcher" on the GM's copy of its replies. CONTACTS: an actor dropped in becomes contactable.
+ *
+ * The app paints its own lists when a message comes and never redraws the compose line, so a half-written message and
+ * its caret survive every arrival; each thread keeps its own half-written message.
  */
 import { EVERYONE_THREAD, threadIdFor } from "../core/comms.mjs";
 import {
@@ -25,40 +27,29 @@ import { segmentSvg } from "../core/segments.mjs";
 /** Every string MSG shows, named in full (the architecture test reads literal keys). */
 const KEYS = Object.freeze({
   Everyone: "BLANKINHERITANCE.Comms.Everyone",
-  InCharacter: "BLANKINHERITANCE.Comms.InCharacter",
-  AsThemselves: "BLANKINHERITANCE.Comms.AsThemselves",
   ByWatcher: "BLANKINHERITANCE.Comms.ByWatcher",
   ByGm: "BLANKINHERITANCE.Comms.ByGm",
-  KindWorld: "BLANKINHERITANCE.Comms.KindWorld",
-  KindPlayers: "BLANKINHERITANCE.Comms.KindPlayers",
-  KindEveryone: "BLANKINHERITANCE.Comms.KindEveryone",
-  ToAnswer: "BLANKINHERITANCE.Comms.ToAnswer",
-  Replying: "BLANKINHERITANCE.Comms.Replying",
-  Answered: "BLANKINHERITANCE.Comms.Answered",
-  WatcherReplying: "BLANKINHERITANCE.Comms.WatcherReplying",
-  GmReplying: "BLANKINHERITANCE.Comms.GmReplying",
-  LineBusy: "BLANKINHERITANCE.Comms.LineBusy",
-  AsName: "BLANKINHERITANCE.Comms.AsName",
-  AsGm: "BLANKINHERITANCE.Comms.AsGm",
-  InCharacterAs: "BLANKINHERITANCE.Comms.InCharacterAs",
-  AsMyself: "BLANKINHERITANCE.Comms.AsMyself",
+  New: "BLANKINHERITANCE.Comms.New",
+  NewThread: "BLANKINHERITANCE.Comms.NewThread",
+  PickPerson: "BLANKINHERITANCE.Comms.PickPerson",
+  NoOthers: "BLANKINHERITANCE.Comms.NoOthers",
   Contacts: "BLANKINHERITANCE.Comms.Contacts",
-  ContactsHint: "BLANKINHERITANCE.Comms.ContactsHint",
-  NewPlayer: "BLANKINHERITANCE.Comms.NewPlayer",
-  PickPlayer: "BLANKINHERITANCE.Comms.PickPlayer",
-  NoPlayers: "BLANKINHERITANCE.Comms.NoPlayers",
-  Compose: "BLANKINHERITANCE.Comms.Compose",
-  ComposeHint: "BLANKINHERITANCE.Comms.ComposeHint",
+  MessageTo: "BLANKINHERITANCE.Comms.MessageTo",
+  ReplyAs: "BLANKINHERITANCE.Comms.ReplyAs",
   Send: "BLANKINHERITANCE.Comms.Send",
   NoMessagesYet: "BLANKINHERITANCE.Comms.NoMessagesYet",
+  NoCharacter: "BLANKINHERITANCE.Comms.NoCharacter",
+  Typing: "BLANKINHERITANCE.Comms.Typing",
+  WatcherTyping: "BLANKINHERITANCE.Comms.WatcherTyping",
+  GmTyping: "BLANKINHERITANCE.Comms.GmTyping",
   Drafting: "BLANKINHERITANCE.Comms.Drafting",
   Waiting: "BLANKINHERITANCE.Comms.Waiting",
+  MarkRead: "BLANKINHERITANCE.Comms.MarkRead",
+  MarkUnread: "BLANKINHERITANCE.Comms.MarkUnread",
   Remove: "BLANKINHERITANCE.Comms.Remove",
   RemoveShort: "BLANKINHERITANCE.Comms.RemoveShort",
   NoContacts: "BLANKINHERITANCE.Comms.NoContacts",
-  DropActor: "BLANKINHERITANCE.Comms.DropActor",
-  MarkAnswered: "BLANKINHERITANCE.Comms.MarkAnswered",
-  BackToQueue: "BLANKINHERITANCE.Comms.BackToQueue"
+  DropActor: "BLANKINHERITANCE.Comms.DropActor"
 });
 /** The keeper's refusals, each to its sentence. */
 const REFUSED = Object.freeze({
@@ -70,6 +61,8 @@ const REFUSED = Object.freeze({
   "answered": "BLANKINHERITANCE.Comms.Refused.answered",
   "gm-replying": "BLANKINHERITANCE.Comms.Refused.gmReplying",
   "not-world": "BLANKINHERITANCE.Comms.Refused.notWorld",
+  "in-character": "BLANKINHERITANCE.Comms.Refused.inCharacter",
+  "no-character": "BLANKINHERITANCE.Comms.Refused.noCharacter",
   "no-gm": "BLANKINHERITANCE.Comms.Refused.noGm",
   "no-answer": "BLANKINHERITANCE.Comms.Refused.noAnswer",
   "not-keeper": "BLANKINHERITANCE.Comms.Refused.notKeeper",
@@ -78,16 +71,22 @@ const REFUSED = Object.freeze({
 });
 const L = (key, data) => (data ? game.i18n.format(KEYS[key], data) : game.i18n.localize(KEYS[key]));
 const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
-const userName = (id) => game.users.get(id)?.name ?? "";
+/** A person as the device names them: in character, their character's name (their own name only without one). */
+const nameOf = (userId) => {
+  const user = game.users.get(userId);
+  return user?.character?.name ?? user?.name ?? "";
+};
 
 /**
- * This screen's choice: which thread is open, a new one being started, the voice, the GM's contacts pane, and each
- * thread's half-written message and chosen voice (so a reply begun in one thread is never sent to another, and a
- * character's thread opens in character, whatever was chosen at the table: found live, 30 Nov).
+ * This screen's choice: which thread is open, a new one being started, the GM's contacts pane or a player's "+ New",
+ * and each thread's half-written message (so a reply begun in one thread is never sent to another).
  */
-const view = { open: EVERYONE_THREAD, start: null, voice: null, pane: null, drafts: {}, voices: {} };
+const view = { open: EVERYONE_THREAD, start: null, pane: null, drafts: {} };
 
-/** The threads this person sees, as the list draws them: id, title, kind, whether something is new. */
+/**
+ * The threads this person sees, as the list draws them: id, name (and, on the GM's character threads, the character
+ * they are with, on a second line), kind, whether something is new, and whether this person can write in it.
+ */
 function threadList() {
   const me = game.user.id;
   const gm = game.user.isGM;
@@ -96,91 +95,67 @@ function threadList() {
   const rows = [];
   const add = (row) => { if (!rows.some((r) => r.id === row.id)) rows.push(row); };
   const fresh = (id) => (messagesOf(id).filter((m) => m.from?.userId !== me).at(-1)?.at ?? 0) > (seen[id] ?? 0);
-  const titleOf = (t) => {
-    if (t.kind === "everyone") return L("Everyone");
-    if (t.kind === "world") return gm ? `${t.contact?.name ?? ""} · ${t.members.map(userName).join(", ")}` : t.contact?.name ?? "";
-    return t.members.filter((id) => gm || id !== me).map(userName).join(", ");
-  };
+  const others = (t) => t.members.filter((id) => gm || id !== me).map(nameOf).join(", ");
   if (gm) {
-    const order = (t) => (t.state === "waiting" ? 0 : 1);
-    for (const t of [...held].sort((a, b) => order(a) - order(b) || (a.waitingSince ?? a.lastAt) - (b.waitingSince ?? b.lastAt)))
-      add({ id: t.id, title: titleOf(t), kind: t.kind, state: t.state, fresh: t.state === "waiting" });
-    add({ id: EVERYONE_THREAD, title: L("Everyone"), kind: "everyone", fresh: false, start: { kind: "everyone" } });
+    // the GM writes only as a character in the world: those threads first, what still wants an answer at the top
+    const order = (t) => (t.kind !== "world" ? 2 : t.state === "waiting" ? 0 : 1);
+    for (const t of [...held].sort((a, b) => order(a) - order(b) || (a.waitingSince ?? a.lastAt) - (b.waitingSince ?? b.lastAt))) {
+      if (t.kind === "world") add({ id: t.id, title: t.contact?.name ?? "", sub: others(t), kind: "world", fresh: t.state === "waiting", writable: true, contact: t.contact?.name ?? "" });
+      else add({ id: t.id, title: t.kind === "everyone" ? L("Everyone") : others(t), kind: t.kind, fresh: false, writable: false });
+    }
+    add({ id: EVERYONE_THREAD, title: L("Everyone"), kind: "everyone", fresh: false, writable: false });
     return rows;
   }
-  // the table's thread is there before anyone writes in it: its first message starts it (found live, 30 Nov: with no
-  // start it could never be written to first)
-  add({ id: EVERYONE_THREAD, title: L("Everyone"), kind: "everyone", fresh: fresh(EVERYONE_THREAD), start: { kind: "everyone" } });
+  const writable = Boolean(game.user.character);
+  // the table's thread is there before anyone writes in it: its first message starts it (found live, 30 Nov)
+  add({ id: EVERYONE_THREAD, title: L("Everyone"), kind: "everyone", fresh: fresh(EVERYONE_THREAD), start: { kind: "everyone" }, writable });
   for (const c of commsContacts()) {
     const id = threadIdFor({ kind: "world", contactId: c.id, userIds: [me] });
-    add({ id, title: c.name, kind: "world", fresh: fresh(id), start: { kind: "world", contactId: c.id } });
+    add({ id, title: c.name, kind: "world", fresh: fresh(id), start: { kind: "world", contactId: c.id }, writable });
   }
-  for (const t of held.filter((t) => t.kind === "players")) add({ id: t.id, title: titleOf(t), kind: "players", fresh: fresh(t.id) });
+  for (const t of held.filter((t) => t.kind === "players")) add({ id: t.id, title: others(t), kind: "players", fresh: fresh(t.id), writable });
   return rows;
 }
 
+/** A message's line above its words: who and when (and, on a GM's copy of a character's reply, who typed it). */
 function metaLine(m) {
   const time = localClock(new Date(m.at).toISOString());
-  const voice = m.voice === "in-character" ? L("InCharacter") : L("AsThemselves");
   const by = game.user.isGM && m.by ? ` · ${L(m.by === "watcher" ? "ByWatcher" : "ByGm")}` : "";
-  return `${esc(m.from?.name)} · ${esc(time)} · ${esc(voice)}${by}`;
+  return `${esc(m.from?.name)} · ${esc(time)}${by}`;
 }
 
-/**
- * The open thread's head: its name, its kind, and (a world thread) where it stands; for the GM, the key that marks it
- * answered or hands it back to the queue.
- */
-function headOf(row, thread) {
-  const kind = L(row?.kind === "world" ? "KindWorld" : row?.kind === "players" ? "KindPlayers" : "KindEveryone");
-  let state = "";
-  let settle = "";
-  if (row?.kind === "world" && thread) {
-    const typing = typingIn(thread.id);
-    if (game.user.isGM) {
-      state = typing ? L(typing.by === "watcher" ? "WatcherReplying" : "GmReplying") : thread.state === "waiting" ? L("ToAnswer") : L("Answered");
-      const to = thread.state === "waiting" ? "answered" : "waiting";
-      settle = `<button type="button" class="bi-msg__settle" data-msg-settle="${to}">${esc(L(to === "answered" ? "MarkAnswered" : "BackToQueue"))}</button>`;
-    } else if (typing) state = L("LineBusy");
-  }
-  // the GM's world thread says only where it stands: its title already names the character, and beside the key "in
-  // the world · the Watcher is replying" lost its last word (seen 30 Nov)
-  const line = settle && state ? state : `${kind}${state ? ` · ${state}` : ""}`;
-  return `<span class="bi-msg__title" data-tooltip="${esc(row?.title ?? "")}">${esc(row?.title ?? "")}</span><span class="bi-msg__kind">${esc(line)}</span>${settle}`;
-}
-
-/** The voices this person may use in this thread, the first the default. */
-function voicesFor(row, thread) {
-  if (game.user.isGM) {
-    const name = thread?.contact?.name ?? commsContacts().find((c) => c.id === row?.start?.contactId)?.name;
-    return row?.kind === "world" && name ? [{ id: "contact", label: L("AsName", { name }) }, { id: "gm", label: L("AsGm") }] : [{ id: "gm", label: L("AsGm") }];
-  }
-  const character = game.user.character?.name;
-  const ic = character ? [{ id: "in-character", label: L("InCharacterAs", { name: character }) }] : [];
-  const me = { id: "as-myself", label: L("AsMyself") };
-  return row?.kind === "world" ? [...ic, me] : [me, ...ic];
+/** Who is typing in a thread, as this person may know it: a character typing for a player; who for a GM. */
+function typingLine(row, thread) {
+  const mark = thread ? typingIn(thread.id) : null;
+  if (!mark || row?.kind !== "world") return "";
+  if (!game.user.isGM) return L("Typing", { name: row.title });
+  if (mark.userId === game.user.id) return "";
+  return mark.by === "watcher" ? L("WatcherTyping") : L("GmTyping");
 }
 
 export function renderMessages(mount) {
+  const gm = game.user.isGM;
   mount.innerHTML = `
     <div class="bi-msg">
       <div class="bi-msg__side">
-        ${game.user.isGM ? `<div class="bi-msg__counts" data-msg-counts></div>` : ""}
+        ${gm ? `<div class="bi-msg__counts" data-msg-counts></div>` : ""}
         <div class="bi-msg__threads" data-msg-threads></div>
         <div class="bi-msg__sidekeys">
-          ${game.user.isGM ? `<button type="button" class="bi-msg__sidekey" data-msg-contacts>${esc(L("Contacts"))}</button>` : `<button type="button" class="bi-msg__sidekey" data-msg-new>${esc(L("NewPlayer"))}</button>`}
+          ${gm ? `<button type="button" class="bi-msg__sidekey" data-msg-contacts>${esc(L("Contacts"))}</button>` : `<button type="button" class="bi-msg__sidekey" data-msg-new>${esc(L("NewThread"))}</button>`}
         </div>
       </div>
       <div class="bi-msg__main">
-        <div class="bi-msg__head" data-msg-head></div>
         <div class="bi-msg__list" data-msg-list></div>
+        <p class="bi-msg__typing" data-msg-typing></p>
         <div class="bi-msg__compose" data-msg-compose>
-          <textarea class="bi-msg__text" rows="2" maxlength="600" data-msg-text aria-label="${esc(L("Compose"))}" placeholder="${esc(L("ComposeHint"))}"></textarea>
+          <textarea class="bi-msg__text" rows="2" maxlength="600" data-msg-text></textarea>
           <div class="bi-msg__keys">
-            <span class="bi-msg__voices" role="radiogroup" data-msg-voices></span>
+            <span class="bi-msg__keysleft" data-msg-settle-slot></span>
             <button type="button" class="bi-msg__send" data-msg-send>${esc(L("Send"))}</button>
           </div>
           <p class="bi-msg__note" data-msg-note></p>
         </div>
+        <p class="bi-msg__note" data-msg-cannot></p>
       </div>
     </div>`;
   const $ = (sel) => mount.querySelector(sel);
@@ -198,30 +173,33 @@ export function renderMessages(mount) {
 
   const paintSide = () => {
     const rows = threadList();
-    if (!rows.some((r) => r.id === view.open) && !view.start) view.open = rows[0]?.id ?? EVERYONE_THREAD;
+    if (!rows.some((r) => r.id === view.open) && !view.start) openThread(rows[0]?.id ?? EVERYONE_THREAD);
     // plain buttons: a list-item role would hide from a screen reader that they can be pressed
     $("[data-msg-threads]").innerHTML = rows.map((r) => {
       const open = r.id === view.open && !view.pane;
+      const label = [r.title, r.sub].filter(Boolean).join(" · ");
       return `
-      <button type="button" class="bi-msg__thread${open ? " is-open" : ""}${r.fresh ? " is-fresh" : ""}"${open ? ' aria-current="true"' : ""} data-msg-thread="${esc(r.id)}" data-tooltip="${esc(r.title)}">
-        <i class="bi-msg__lamp" aria-hidden="true"></i><span>${esc(r.title)}</span></button>`;
+      <button type="button" class="bi-msg__thread${r.sub ? " is-two" : ""}${open ? " is-open" : ""}${r.fresh ? " is-fresh" : ""}"${open ? ' aria-current="true"' : ""} data-msg-thread="${esc(r.id)}" data-tooltip="${esc(label)}">
+        <i class="bi-msg__lamp" aria-hidden="true"></i><span class="bi-msg__names"><span class="bi-msg__who">${esc(r.title)}</span>${r.sub ? `<span class="bi-msg__sub">${esc(r.sub)}</span>` : ""}</span></button>`;
     }).join("");
     const counts = $("[data-msg-counts]");
     if (counts) {
+      // one count, a pager's NEW: messages to characters still to be answered (one being typed is still to be)
       const c = queueCountsHere();
-      counts.innerHTML = [["waiting", "ToAnswer"], ["replying", "Replying"], ["answered", "Answered"]].map(([k, key]) =>
-        `<span class="bi-msg__count"><span class="bi-msg__countnum">${segmentSvg(String(Math.min(99, c[k])).padStart(2, "0"))}</span><span class="bi-msg__countlbl">${esc(L(key))}</span></span>`).join("");
+      const n = Math.min(99, c.waiting + c.replying);
+      counts.innerHTML = `<span class="bi-msg__count"><span class="bi-msg__countnum">${segmentSvg(String(n).padStart(2, "0"))}</span><span class="bi-msg__countlbl">${esc(L("New"))}</span></span>`;
     }
   };
 
   const paintMain = () => {
     const compose = $("[data-msg-compose]");
+    const cannot = $("[data-msg-cannot]");
+    cannot.textContent = "";
+    $("[data-msg-typing]").textContent = "";
     if (view.pane === "contacts") return paintContacts();
     if (view.pane === "pick") return paintPicker();
-    compose.hidden = false;
-    const row = rowOf(view.open) ?? (view.start ? { id: view.open, title: view.start.title ?? "", kind: view.start.kind, start: view.start } : null);
+    const row = rowOf(view.open) ?? (view.start ? { id: view.open, title: view.start.title ?? "", kind: view.start.kind, start: view.start, writable: true } : null);
     const thread = threadOf(view.open);
-    $("[data-msg-head]").innerHTML = headOf(row, thread);
     const list = messagesOf(view.open);
     const draft = draftIn(view.open);
     $("[data-msg-list]").innerHTML = (list.length ? list.map((m) => `
@@ -231,21 +209,28 @@ export function renderMessages(mount) {
       + (draft ? `<div class="bi-msg__msg is-draft"><span class="bi-msg__meta">${esc(L("Drafting"))}</span><span class="bi-msg__body">${esc(draft.text)}</span></div>` : "");
     const listEl = $("[data-msg-list]");
     listEl.scrollTop = listEl.scrollHeight;
-    const voices = voicesFor(row, thread);
-    const chosen = view.voices[view.open];
-    view.voice = voices.some((v) => v.id === chosen) ? chosen : voices[0]?.id ?? null;
-    $("[data-msg-voices]").innerHTML = voices.map((v) => `
-      <button type="button" class="bi-msg__voice${v.id === view.voice ? " is-on" : ""}" role="radio" aria-checked="${v.id === view.voice}" data-msg-voice="${esc(v.id)}">${esc(v.label)}</button>`).join("");
+    $("[data-msg-typing]").textContent = typingLine(row, thread);
+    // in character only: a player with no character, or a GM outside a character's thread, reads without writing
+    compose.hidden = !row?.writable;
+    if (!gm && !game.user.character) cannot.textContent = L("NoCharacter");
+    text.placeholder = gm ? L("ReplyAs", { name: row?.contact ?? row?.title ?? "" }) : L("MessageTo", { name: row?.title ?? "" });
+    text.setAttribute("aria-label", text.placeholder);
+    // the GM's key on a character's thread: whether it still wants an answer (the Watcher answers what is unread)
+    const slot = $("[data-msg-settle-slot]");
+    slot.innerHTML = gm && thread?.kind === "world"
+      ? `<button type="button" class="bi-msg__settle" data-msg-settle="${thread.state === "waiting" ? "answered" : "waiting"}">${esc(L(thread.state === "waiting" ? "MarkRead" : "MarkUnread"))}</button>`
+      : "";
     const waiting = outbox().length;
     $("[data-msg-note]").textContent = waiting ? L("Waiting", { n: waiting }) : "";
     if (list.length && document.querySelector(".bi-comms.is-open")) markSeen(view.open);
   };
 
+  const paneHead = (key) => `<p class="bi-msg__panehead">${esc(L(key))}</p>`;
+
   const paintContacts = () => {
     $("[data-msg-compose]").hidden = true;
-    $("[data-msg-head]").innerHTML = `<span class="bi-msg__title">${esc(L("Contacts"))}</span><span class="bi-msg__kind">${esc(L("ContactsHint"))}</span>`;
     const contacts = commsContacts();
-    $("[data-msg-list]").innerHTML = `
+    $("[data-msg-list]").innerHTML = `${paneHead("Contacts")}
       ${contacts.length ? contacts.map((c) => `<div class="bi-msg__contact"><span>${esc(c.name)}</span><button type="button" class="bi-msg__remove" data-msg-remove="${esc(c.id)}" aria-label="${esc(L("Remove", { name: c.name }))}">${esc(L("RemoveShort"))}</button></div>`).join("")
         : `<p class="bi-msg__empty">${esc(L("NoContacts"))}</p>`}
       <div class="bi-msg__drop" data-msg-drop>${esc(L("DropActor"))}</div>`;
@@ -253,11 +238,11 @@ export function renderMessages(mount) {
 
   const paintPicker = () => {
     $("[data-msg-compose]").hidden = true;
-    $("[data-msg-head]").innerHTML = `<span class="bi-msg__title">${esc(L("NewPlayer"))}</span><span class="bi-msg__kind">${esc(L("PickPlayer"))}</span>`;
-    const others = game.users.filter((u) => !u.isGM && u.id !== game.user.id);
-    $("[data-msg-list]").innerHTML = others.length
-      ? others.map((u) => `<button type="button" class="bi-msg__thread" data-msg-pick="${esc(u.id)}"><i class="bi-msg__lamp" aria-hidden="true"></i><span>${esc(u.name)}</span></button>`).join("")
-      : `<p class="bi-msg__empty">${esc(L("NoPlayers"))}</p>`;
+    // other characters, by their characters' names: this is in character
+    const others = game.users.filter((u) => !u.isGM && u.id !== game.user.id && u.character);
+    $("[data-msg-list]").innerHTML = paneHead("PickPerson") + (others.length
+      ? others.map((u) => `<button type="button" class="bi-msg__thread" data-msg-pick="${esc(u.id)}"><i class="bi-msg__lamp" aria-hidden="true"></i><span class="bi-msg__names"><span class="bi-msg__who">${esc(u.character.name)}</span></span></button>`).join("")
+      : `<p class="bi-msg__empty">${esc(L("NoOthers"))}</p>`);
   };
 
   const paint = () => {
@@ -265,12 +250,12 @@ export function renderMessages(mount) {
     paintMain();
   };
 
-  // a GM typing as the character marks the thread replying (renewed while they type), so the Watcher stands aside
+  // a GM typing as the character marks the thread (renewed while they type), so the Watcher stands aside
   let lastTyping = 0;
   const onInput = () => {
     view.drafts[view.open] = text.value;
     const thread = threadOf(view.open);
-    if (!game.user.isGM || view.voice !== "contact" || thread?.kind !== "world") return;
+    if (!gm || thread?.kind !== "world") return;
     const t = Date.now();
     if (text.value && t - lastTyping > 30_000) {
       lastTyping = t;
@@ -290,14 +275,11 @@ export function renderMessages(mount) {
     const target = thread ? { threadId: thread.id } : (row?.start ?? view.start);
     if (sending || !text.value.trim()) return;
     if (!target) return ui.notifications?.warn(game.i18n.localize(REFUSED["no-thread"]));
-    const gmContact = game.user.isGM && view.voice === "contact";
     sending = true;
     let answer;
     try {
-      answer = await sendMessage({
-        target, text: text.value, voice: game.user.isGM ? (gmContact ? "in-character" : "as-myself") : view.voice,
-        asContact: gmContact, by: "gm"
-      });
+      // always in character: a player as their character, a GM as the thread's character
+      answer = await sendMessage({ target, text: text.value, voice: "in-character", asContact: gm, by: "gm" });
     } finally {
       sending = false;
     }
@@ -325,10 +307,6 @@ export function renderMessages(mount) {
       view.start = null;
       return paint();
     }
-    if (el.dataset.msgVoice) {
-      view.voices[view.open] = el.dataset.msgVoice;
-      return paintMain();
-    }
     if ("msgSend" in el.dataset) return send();
     if ("msgContacts" in el.dataset) {
       view.pane = view.pane === "contacts" ? null : "contacts";
@@ -341,7 +319,7 @@ export function renderMessages(mount) {
     if (el.dataset.msgPick) {
       const other = el.dataset.msgPick;
       openThread(threadIdFor({ kind: "players", userIds: [game.user.id, other] }));
-      view.start = { kind: "players", userIds: [other], title: userName(other) };
+      view.start = { kind: "players", userIds: [other], title: nameOf(other) };
       view.pane = null;
       return paint();
     }
@@ -368,7 +346,7 @@ export function renderMessages(mount) {
     if (event.target.closest?.("[data-msg-drop]")) event.preventDefault();
   };
   const onDrop = async (event) => {
-    if (!event.target.closest?.("[data-msg-drop]") || !game.user.isGM) return;
+    if (!event.target.closest?.("[data-msg-drop]") || !gm) return;
     event.preventDefault();
     const data = foundry.applications.ux.TextEditor.implementation.getDragEventData(event);
     if (data?.type !== "Actor") return;

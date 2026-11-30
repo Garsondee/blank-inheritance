@@ -64,7 +64,12 @@ test("the apps: MSG first for everyone (phase 3b), then the GM's LOG, SETUP and 
   assert.match(device, /\{\{#if this\.soon\}\} aria-disabled="true" data-tooltip="\{\{localize this\.soonKey\}\}"\{\{\/if\}\}/);
   assert.doesNotMatch(device, /\sdisabled[\s>]/, "a disabled button takes no hand, so its reason could never show");
   const lang = JSON.parse(read("lang", "en.json")).BLANKINHERITANCE.Phone;
-  for (const key of ["Setup", "Net", "NetSoon", "Open", "OpenWord", "New", "Queue", "NoMessages", "Out"]) assert.ok(lang[key], `the string Phone.${key}`);
+  for (const key of ["Setup", "Net", "NetSoon", "Open", "OpenWord", "CountTip", "CountTipGm", "NoMessages"]) assert.ok(lang[key], `the string Phone.${key}`);
+  // round three (her word, 30 Nov): no word beside the pager's count, and never "queue"; OUT gone from SETUP
+  for (const gone of ["Queue", "New", "Out"]) assert.equal(lang[gone], undefined, `Phone.${gone} is still in the language file`);
+  assert.doesNotMatch(pager, /bi-pager__lbl/);
+  assert.match(pager, /<span class="bi-pager__count" role="img" aria-label="\{\{comms\.count\}\} \{\{comms\.countTip\}\}" data-tooltip="\{\{comms\.countTip\}\}">/);
+  assert.match(rule(".bi-pager__count"), /width: 51px;/, "a small square, its two digits centred");
 });
 
 test("the games are gone, everywhere (Ingram, 2026-11-30: \"Remove the games\")", () => {

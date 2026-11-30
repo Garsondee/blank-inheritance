@@ -21,8 +21,9 @@
  */
 import {
   COMMS_TYPING_MS, EVERYONE_THREAD, afterMessage, cleanText, forPlayer, newThread, pagerFeed, queueCounts, queueOf,
-  recipientsFor, replyRefusal, settleThread, threadIdFor, logLine
+  recipientsFor, replyRefusal, seedContacts, linkContactActors, settleThread, threadIdFor, logLine, FIRST_CONTACTS
 } from "../core/comms.mjs";
+import { deriveFoundryId } from "../core/ids.mjs";
 import { findWatcherUser } from "../core/watcher-lamp.mjs";
 import { ensureDirectory, fetchModuleJson, writeStorageJson } from "./io.mjs";
 import { recordLogEntry } from "./session-log.mjs";
@@ -35,6 +36,8 @@ const STORE_DIR = "comms";
 export const CONTACTS_SETTING = "commsContacts";
 export const OUTBOX_SETTING = "commsOutbox";
 export const SEEN_SETTING = "commsSeen";
+/** The people ids the first contacts were offered for, so one the GM removed is never put back (world, kept). */
+export const SEEDED_SETTING = "commsContactsSeeded";
 export const MESSAGE_HOOK = `${MODULE_ID}.commsMessage`;
 export const QUEUE_HOOK = `${MODULE_ID}.commsQueue`;
 
@@ -65,6 +68,7 @@ export function registerComms() {
   });
   game.settings.register(MODULE_ID, OUTBOX_SETTING, { scope: "client", config: false, type: Array, default: [] });
   game.settings.register(MODULE_ID, SEEN_SETTING, { scope: "client", config: false, type: Object, default: {} });
+  game.settings.register(MODULE_ID, SEEDED_SETTING, { scope: "world", config: false, type: Array, default: [] });
   CONFIG.queries ??= {};
   CONFIG.queries[QUERY] = (data, { user } = {}) => keeperRequest(data, user);
 }
@@ -79,12 +83,37 @@ export async function startComms() {
   Hooks.on("userConnected", (user, connected) => onUserConnected(user, connected));
   if (isKeeper()) {
     await loadFromDisk();
+    await seedFirstContacts().catch((err) => console.error("Blank Inheritance | the first contacts could not be set:", err));
     announceKeeper();
   } else {
     await syncFromKeeper();
     await flushOutbox();
   }
   setInterval(expireTyping, 15_000);
+}
+
+/** A person's actor, if the world has one: a synced NPC carries its data id, which is its people id, as its source id. */
+function actorForPerson(personId) {
+  const actor = game.actors?.find((a) => a.getFlag?.(MODULE_ID, "sourceId") === personId);
+  return actor ? { id: actor.id, img: actor.img ?? null } : null;
+}
+
+/**
+ * The keeper offers the first contacts once (core/comms.mjs#FIRST_CONTACTS: "Nobu, crew chiefs first", Ingram, 30 Nov),
+ * each with the people id the Watcher reads, and links any contact to an actor the world has made for them since.
+ */
+async function seedFirstContacts() {
+  if (!isKeeper()) return;
+  // each person's actor id is fixed before the actor exists: the sync makes it deriveFoundryId(<people id>) (core/ids.mjs,
+  // keepId; the NPC Agent, 30 Nov), so a first contact carries it from the start and meets its actor when the sync makes it
+  const fixed = Object.fromEntries(await Promise.all(FIRST_CONTACTS.map(async (p) => [p.personId, await deriveFoundryId(p.personId)])));
+  const actorFor = (personId) => (fixed[personId] ? { id: fixed[personId], img: game.actors?.get(fixed[personId])?.img ?? null } : actorForPerson(personId));
+  const contacts = game.settings.get(MODULE_ID, CONTACTS_SETTING) ?? [];
+  const seeded = game.settings.get(MODULE_ID, SEEDED_SETTING) ?? [];
+  const seed = seedContacts(contacts, seeded, { actorFor });
+  const linked = linkContactActors(seed.contacts, actorFor);
+  if (seed.added.length || linked.changed) await game.settings.set(MODULE_ID, CONTACTS_SETTING, linked.contacts);
+  if (seed.seeded.length !== seeded.length) await game.settings.set(MODULE_ID, SEEDED_SETTING, seed.seeded);
 }
 
 /** The keeper is ready: every other screen hears it, and one that waited asks for its threads and sends its outbox. */
@@ -183,20 +212,19 @@ function keeperSend(data, user) {
   if (!user.isGM && thread.kind !== "everyone" && !thread.members.includes(user.id)) return { ok: false, reason: "not-member" };
   const asContact = Boolean(data.asContact);
   const by = data.by === "watcher" ? "watcher" : "gm";
+  // in character only (Ingram, 30 Nov: "this is only for in character communication"): a GM writes as the thread's
+  // character, a player as their own character, and nobody as themselves
+  if (user.isGM && !asContact) return { ok: false, reason: "in-character" };
+  if (!user.isGM && !user.character) return { ok: false, reason: "no-character" };
   if (asContact) {
     if (!user.isGM) return { ok: false, reason: "not-gm" };
     const reason = replyRefusal(thread, { text: clean.text, by, typing: typing[thread.id], now: now() });
     if (reason) return { ok: false, reason };
   }
-  const voice = data.voice === "in-character" ? "in-character" : "as-myself";
-  const character = user.character ?? null;
+  const voice = "in-character";
   const from = asContact
     ? { userId: user.id, as: "character", name: thread.contact?.name ?? "", actorId: thread.contact?.actorId ?? null }
-    : user.isGM
-      ? { userId: user.id, as: "gm", name: user.name }
-      : voice === "in-character" && character
-        ? { userId: user.id, as: "character", name: character.name, actorId: character.id }
-        : { userId: user.id, as: "player", name: user.name };
+    : { userId: user.id, as: "character", name: user.character.name, actorId: user.character.id };
   const message = {
     id: foundry.utils.randomID(16), thread: thread.id, at: now(), from, voice, text: clean.text,
     replyTo: typeof data.replyTo === "string" ? data.replyTo : null, ...(asContact ? { by } : {})

@@ -20,6 +20,55 @@ export const COMMS_TYPING_MS = 90_000;
 /** The everyone thread's id: there is one. */
 export const EVERYONE_THREAD = "everyone";
 
+/**
+ * The first people who can be messaged: Ingram's word of 30 Nov 2026, "Nobu, crew chiefs first", so players can ask
+ * their quartermaster and their machine's crew chief for new equipment or a changed Frame. Names and people ids are
+ * DEPTH.md's (the ledger's cards): Nobu, the quartermaster; the crew chiefs, one to each pilot, "Gribble, Little Dragon,
+ * Tomo, Moss and Sachi, with Chief Marrow for whoever was made to wait" (Book One, Episode One, the machine shop). The
+ * people id is what the Watcher reads (plot.mjs brief) before it answers as them.
+ */
+export const FIRST_CONTACTS = Object.freeze([
+  Object.freeze({ personId: "nobu", name: "Nobu" }),
+  Object.freeze({ personId: "gribble", name: "Gribble" }),
+  Object.freeze({ personId: "little-dragon", name: "Little Dragon" }),
+  Object.freeze({ personId: "tomo", name: "Tomo" }),
+  Object.freeze({ personId: "moss", name: "Moss" }),
+  Object.freeze({ personId: "sachi", name: "Sachi" }),
+  Object.freeze({ personId: "marrow", name: "Chief Marrow" })
+]);
+
+/**
+ * The contacts after offering the first ones: each person not offered before (`seeded`, their people ids) joins, unless
+ * already a contact; every one offered is remembered, so a contact the GM removed is never put back. `actorFor(personId)`
+ * names an actor for them if the world has one ({ id, img }), else null. Pure: { contacts, seeded, added }.
+ */
+export function seedContacts(contacts = [], seeded = [], { first = FIRST_CONTACTS, actorFor = () => null } = {}) {
+  const have = new Set(contacts.map((c) => c?.personId).filter(Boolean));
+  const offered = new Set(seeded);
+  const added = [];
+  for (const p of first) {
+    if (offered.has(p.personId)) continue;
+    offered.add(p.personId);
+    if (have.has(p.personId)) continue;
+    const actor = actorFor(p.personId);
+    added.push({ id: `c-${p.personId}`, name: p.name, personId: p.personId, actorId: actor?.id ?? null, img: actor?.img ?? null });
+  }
+  return { contacts: [...contacts, ...added], seeded: [...offered], added };
+}
+
+/** A contact with no actor yet takes one the world now has for their people id ({ id, img }), else stays as it is. */
+export function linkContactActors(contacts = [], actorFor = () => null) {
+  let changed = false;
+  const out = contacts.map((c) => {
+    if (c?.actorId || !c?.personId) return c;
+    const actor = actorFor(c.personId);
+    if (!actor) return c;
+    changed = true;
+    return { ...c, actorId: actor.id, img: c.img ?? actor.img ?? null };
+  });
+  return { contacts: out, changed };
+}
+
 /** A thread's id, the same every time for the same people, so the first message starts it and the rest join it. */
 export function threadIdFor({ kind, contactId = null, userIds = [] } = {}) {
   if (kind === "everyone") return EVERYONE_THREAD;
