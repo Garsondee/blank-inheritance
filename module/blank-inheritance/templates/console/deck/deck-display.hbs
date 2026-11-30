@@ -17,10 +17,14 @@
     core/display.mjs decides what lights; foundry/display.mjs reads sf2e; the case's measures place the hotbar
     (placeDisplayHotbar). PHOSPHOR (phase 4), the pusher on the case's right side with no legend ("Phosphor doesn't
     need a label"), turns every liquid crystal on the deck green; the orange glass stays orange.
+
+    The GM's glass (phase 5, as round two drew it): TRACK, the default, the episode's tracks as bars with their counts
+    and the check in progress (ROLLS IN); PARTY, the lamps lit on each character at the table; and MACRO. Under the
+    glass, four lamp keys that light by themselves (COMMS, WATCHER, ROLLS, TRACKS) and two F keys.
 --}}
-<div class="bi-display" data-mode="{{display.mode}}" role="group" aria-label="{{localize 'BLANKINHERITANCE.Display.Label'}}">
+<div class="bi-display" data-mode="{{display.mode}}" data-seat="{{display.seat}}" role="group" aria-label="{{localize 'BLANKINHERITANCE.Display.Label'}}">
     <button type="button" class="bi-display__pusher" data-action="displayMode"
-        aria-label="{{localize 'BLANKINHERITANCE.Display.ModeTip'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.ModeTip'}}"></button>
+        aria-label="{{display.modeTip}}" data-tooltip="{{display.modeTip}}"></button>
     <button type="button" class="bi-display__pusher bi-display__pusher--set{{#if display.isSet}} is-on{{/if}}" data-action="displaySet"
         aria-pressed="{{#if display.isSet}}true{{else}}false{{/if}}"
         aria-label="{{localize 'BLANKINHERITANCE.Display.SetTip'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.SetTip'}}"></button>
@@ -95,11 +99,54 @@
                     <span class="bi-display__none">{{biSeg "NO CHARACTER" "fourteen"}}</span>
                     {{/if}}
                     {{/if}}
+                    {{#if display.isTrack}}
+                    <div class="bi-display__tracks" role="list" aria-label="{{localize 'BLANKINHERITANCE.Display.Tracks'}}">
+                        {{#each display.tracks}}
+                        <span class="bi-dtrack{{#if this.near}} is-near{{/if}}" role="listitem" data-tooltip="{{this.tooltip}}" data-tooltip-direction="UP">
+                            <span class="bi-dtrack__name">{{biSeg this.short "fourteen"}}</span>
+                            <span class="bi-dtrack__bars" aria-hidden="true">{{#each this.cells}}<i{{#if this}} class="is-on"{{/if}}></i>{{/each}}</span>
+                            <span class="bi-dtrack__num">{{biSeg this.label "fourteen"}}</span>
+                        </span>
+                        {{else}}
+                        <span class="bi-display__none">{{biSeg "NO TRACKS" "fourteen"}}</span>
+                        {{/each}}
+                    </div>
+                    <span class="bi-display__rule" aria-hidden="true"></span>
+                    <div class="bi-display__rolls{{#if display.rolls}} is-open{{/if}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.RollsInTip'}}">
+                        <span class="bi-display__rollsnum">{{biSeg display.rollsLabel "fourteen"}}</span>
+                        <span class="bi-gauge__lbl">{{localize "BLANKINHERITANCE.Display.RollsIn"}}</span>
+                    </div>
+                    {{/if}}
+                    {{#if display.isParty}}
+                    <div class="bi-display__party" role="list" aria-label="{{localize 'BLANKINHERITANCE.Display.Party'}}">
+                        {{#each display.party}}
+                        <span class="bi-dpc" role="listitem">
+                            <span class="bi-dpc__name" data-tooltip="{{this.tooltip}}" data-tooltip-direction="UP">{{biSeg this.short "fourteen"}}</span>
+                            <span class="bi-dpc__lamps">
+                                {{#each this.lamps}}
+                                <span class="bi-cond bi-cond--mini is-lit" data-tone="{{this.tone}}"{{#if this.tooltip}} data-tooltip="{{this.tooltip}}" data-tooltip-direction="UP"{{/if}}>
+                                    {{#if this.icon}}{{biLamp this.icon}}{{else}}<span class="bi-cond__plus" aria-hidden="true">+</span>{{/if}}
+                                    {{#if this.value}}<span class="bi-cond__val">{{biSeg this.value}}</span>{{/if}}
+                                </span>
+                                {{/each}}
+                                {{#if this.clear}}<span class="bi-dpc__clear">{{biSeg "CLEAR" "fourteen"}}</span>{{/if}}
+                                {{#if this.moreLabel}}<span class="bi-dpc__more">{{biSeg this.moreLabel "fourteen"}}</span>{{/if}}
+                            </span>
+                        </span>
+                        {{else}}
+                        <span class="bi-display__none">{{biSeg "NO PARTY" "fourteen"}}</span>
+                        {{/each}}
+                    </div>
+                    {{/if}}
                 </div>
                 <span class="bi-display__modes" aria-hidden="true">{{#each display.modes}}<span class="bi-display__mode{{#if this.on}} is-on{{/if}}"><i></i>{{this.label}}</span>{{/each}}</span>
                 <div class="bi-display__keys">
                     {{#each display.sheetKeys}}
                     <button type="button" class="bi-display__key" data-action="openSheetTab" data-tab="{{this.tab}}" aria-label="{{this.label}}"><i class="bi-display__keycap" aria-hidden="true"></i><span class="bi-display__keytext">{{this.label}}</span></button>
+                    {{/each}}
+                    {{#each display.lampKeys}}
+                    <button type="button" class="bi-display__key bi-display__lampkey{{#if this.lit}} is-lit{{/if}}" data-action="gmLamp" data-lamp="{{this.id}}"
+                        aria-label="{{this.tip}}" data-tooltip="{{this.tip}}"><i class="bi-display__keycap" aria-hidden="true"></i><i class="bi-display__keylamp" aria-hidden="true"></i><span class="bi-display__keytext">{{this.text}}</span>{{#if this.small}}<span class="bi-display__ftag">{{biSeg this.small "fourteen"}}</span>{{/if}}</button>
                     {{/each}}
                     {{#each display.fKeys}}
                     <button type="button" class="bi-display__key bi-display__fkey{{#if this.empty}} is-empty{{/if}}{{#if this.setting}} is-setting{{/if}}" data-action="fKey" data-slot="{{this.slot}}"

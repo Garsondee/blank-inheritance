@@ -75,8 +75,8 @@ export const SHEET_KEYS = Object.freeze([
   Object.freeze({ id: "effects", tab: "effects", labelKey: "BLANKINHERITANCE.Display.Effects" })
 ]);
 
-/** The glass's faces, as printed beside the window: CHAR and MACRO are each person's own choice (a client setting);
- *  SET shows only while an F key is being programmed (phase 2b). */
+/** A player's glass's faces, as printed beside the window: CHAR and MACRO are each person's own choice (a client
+ *  setting); SET shows only while an F key is being programmed (phase 2b). The GM's are SEAT_MODES.director. */
 export const DISPLAY_MODES = Object.freeze(["char", "macro", "set"]);
 
 /**
@@ -236,13 +236,111 @@ export function bulkGauge({ value, encumberedAfter, max } = {}, { w = 56, h = 32
 }
 
 /**
- * Which face the display shows: the one the user chose, except that the GM's deck with nothing selected shows her
- * macros (there is no character to read until the Boss's phase 5 gives the GM's display its own faces).
+ * The faces each seat's glass turns through with MODE (round two of the LCD design, as she chose it: round-2.js
+ * instrument()): a player's CHAR, the default, and MACRO; the GM's TRACK, the default, PARTY and MACRO (phase 5,
+ * 2026-11-30). SET shows only while an F key is being programmed; a player's legend names it, as drawn.
  */
-export function displayModeFor({ seat, hasSubject, stored } = {}) {
-  if (stored === "macro") return "macro";
-  if (seat === "director" && !hasSubject) return "macro";
-  return "char";
+export const SEAT_MODES = Object.freeze({
+  player: Object.freeze(["char", "macro"]),
+  director: Object.freeze(["track", "party", "macro"])
+});
+export const modesFor = (seat) => SEAT_MODES[seat === "director" ? "director" : "player"];
+/** The faces printed beside the glass: the GM's three, a player's CHAR, MACRO and SET. */
+export const legendModesFor = (seat) => (seat === "director" ? modesFor(seat) : DISPLAY_MODES);
+
+/** Which face the display shows: the one this person chose, if their seat has it, else the seat's first. */
+export function displayModeFor({ seat, stored } = {}) {
+  const modes = modesFor(seat);
+  return modes.includes(stored) ? stored : modes[0];
+}
+
+/** MODE pressed: the seat's next face, and round again after the last. */
+export function nextDisplayMode(seat, current) {
+  const modes = modesFor(seat);
+  return modes[(modes.indexOf(current) + 1) % modes.length];
+}
+
+/** The GM's F keys: two, beside the four lamp keys (as drawn); a player has three beside the five sheet keys. */
+export const GM_F_KEYS = 2;
+
+/** A name as a segment display prints it: its first word, in capitals, at most `max` letters. */
+export function segmentWord(name, max = 8) {
+  return String(name ?? "").trim().split(/\s+/)[0].toUpperCase().replace(/[^A-Z0-9-]/g, "").slice(0, max);
+}
+
+/** A track's bar has a cell a point, up to this many; a longer track is drawn to scale in as many. */
+export const TRACK_CELLS = 13;
+
+/**
+ * TRACK's rows (the GM's glass): each track the episode declares, as core/book/tracks.mjs#trackView reads it (with
+ * its declared `thresholds`), as a bar of its points (a countdown from its start, a count up to its last payoff or its
+ * rival), its count over that top, and whether its next payoff is a step away or reached: what lights the TRACKS lamp
+ * (Ingram, 2026-11-30: "a screen which keeps track of ongoing processes so that I'm aware of what to look out for").
+ */
+export function trackRows(views = []) {
+  return views.filter((v) => v?.id).map((v) => {
+    const value = Number.isFinite(Number(v.value)) ? Number(v.value) : 0;
+    const ats = (v.thresholds ?? []).map((h) => Number(h?.at)).filter(Number.isFinite);
+    const top = Math.max(1, value, v.kind === "countdown" ? Number(v.start) || 0 : Math.max(0, ...ats, Number(v.against?.value) || 0));
+    const count = Math.min(TRACK_CELLS, top);
+    const next = v.next && Number.isFinite(Number(v.next.at)) ? Number(v.next.at) : null;
+    return {
+      id: v.id,
+      short: segmentWord(String(v.id).replace(/-/g, " ")),
+      name: v.name ?? v.id,
+      kind: v.kind ?? "progress",
+      value,
+      top,
+      cells: barCells(top > count ? (value / top) * count : value, count),
+      label: `${value}/${top}`,
+      next,
+      nextText: v.next?.text ?? null,
+      near: next != null && Math.abs(next - value) <= 1,
+      against: v.against ?? null
+    };
+  });
+}
+
+/**
+ * ROLLS IN (TRACK's right side and the ROLLS lamp): of the seats asked (everyone at the table when nobody was named),
+ * how many have rolled, from the check console's lights (foundry/check-console.mjs#cardLights). Null with no check open.
+ */
+export function rollsIn(lights = []) {
+  const seats = lights.filter((l) => l && !l.empty);
+  if (!seats.length) return null;
+  const asked = seats.some((s) => s.asked) ? seats.filter((s) => s.asked) : seats;
+  const done = asked.filter((s) => s.state && s.state !== "waiting").length;
+  return { done, of: asked.length, label: `${done}/${asked.length}`, all: done >= asked.length };
+}
+
+/**
+ * PARTY (the GM's glass): each character at the table with only the lamps lit on them, as CHAR lights them, or CLEAR;
+ * `members`: [{ id, name, conditions }] (sf2e's conditions, read as CHAR reads them). Six at most, as drawn.
+ */
+export function partyRows(members = [], { max = 6, lamps = 5 } = {}) {
+  return members.filter((m) => m?.name).slice(0, max).map((m) => {
+    const lit = conditionLamps(m.conditions ?? []).filter((l) => l.lit);
+    const shown = lit.slice(0, lamps);
+    const more = lit.length - shown.length + lit.reduce((n, l) => n + (l.wild ? l.more ?? 0 : 0), 0);
+    return { id: m.id ?? null, short: segmentWord(m.name), name: m.name, lamps: shown, more, clear: lit.length === 0 };
+  });
+}
+
+/**
+ * The GM's four lamp keys (as drawn: COMMS, WATCHER, ROLLS, TRACKS), each lit by itself, none of them a lever (her
+ * rule of ten levers counts only what she must work by hand): COMMS while messages wait for an answer (the count),
+ * WATCHER while the live-play agent is at work, ROLLS while a check is open (how many are in), TRACKS while a track's
+ * next payoff is a step away or reached.
+ */
+export const GM_LAMPS = Object.freeze(["comms", "watcher", "rolls", "tracks"]);
+export function gmLamps({ queue = 0, watcher = false, rolls = null, tracksNear = false } = {}) {
+  const n = Math.max(0, Math.min(99, Math.trunc(Number(queue) || 0)));
+  return [
+    { id: "comms", lit: n > 0, small: n > 0 ? String(n).padStart(2, "0") : null },
+    { id: "watcher", lit: Boolean(watcher), small: null },
+    { id: "rolls", lit: Boolean(rolls), small: rolls?.label ?? null },
+    { id: "tracks", lit: Boolean(tracksNear), small: null }
+  ];
 }
 
 /**

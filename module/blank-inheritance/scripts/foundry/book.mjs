@@ -394,6 +394,20 @@ async function bookTracks() {
 }
 
 /**
+ * The tracks running now, as the Book declares them: the episode the table is in (its `## Tracks`), and any other
+ * track that has moved (its count is in the Book's state), so a story never set still shows what is running. For the
+ * GM's TRACK face on the deck's display (phase 5 of the 1980s deck, 30 Nov 2026), which reads their counts from
+ * bookState() as they move: what is running, without a strip of its own in the Book. Read only.
+ */
+export async function storyTrackDefs() {
+  const state = bookState();
+  const story = await loadEpisode(state.story ?? (await loadIndex()).episodes?.[0]?.id ?? null);
+  const own = story?.episode?.tracks ?? [];
+  const running = [...(await bookTracks()).values()].filter((t) => state.tracks?.[t.id] && !own.some((o) => o.id === t.id));
+  return [...own, ...running];
+}
+
+/**
  * Move a track by a pure step (core/book/tracks.mjs: feedTrack, spendTrack), on the acting GM's screen alone (a second GM's
  * screen, the Watcher's, would count it twice). Each threshold it crosses is a notice and a log line; its payoff line is
  * already on the live page's record (the step put it there). Her word, 2026-11-30: "it records the results, then this

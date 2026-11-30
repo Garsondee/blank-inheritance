@@ -6,8 +6,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import {
-  BANK, CONDITIONS, DISPLAY_MODES, F_KEY_SLOTS, LAMP_ICONS, PERSISTENT, SET_PAGE_SIZE, SHEET_KEYS, barCells, bulkGauge,
-  conditionLamps, displayModeFor, fKeyName, fKeys, focusGauge, lampIconSvg, plainRule, setChoices, setPage, shieldGauge
+  BANK, CONDITIONS, DISPLAY_MODES, F_KEY_SLOTS, GM_F_KEYS, GM_LAMPS, LAMP_ICONS, PERSISTENT, SEAT_MODES, SET_PAGE_SIZE, SHEET_KEYS,
+  TRACK_CELLS, barCells, bulkGauge, conditionLamps, displayModeFor, fKeyName, fKeys, focusGauge, gmLamps, lampIconSvg,
+  legendModesFor, nextDisplayMode, partyRows, plainRule, rollsIn, segmentWord, setChoices, setPage, shieldGauge, trackRows
 } from "../module/blank-inheritance/scripts/core/display.mjs";
 
 const c = (slug, extra = {}) => ({ slug, name: slug, value: NaN, damageType: null, rule: "", ...extra });
@@ -71,11 +72,58 @@ test("the gauges: focus a cell a point, the shield in eight and raised or not, B
   assert.equal(bulkGauge({ value: 1, encumberedAfter: 0, max: 0 }), null);
 });
 
-test("the mode: CHAR by default, MACRO when chosen, and the GM's deck with nothing selected shows her macros", () => {
-  assert.equal(displayModeFor({ seat: "player", hasSubject: true }), "char");
-  assert.equal(displayModeFor({ seat: "player", hasSubject: true, stored: "macro" }), "macro");
-  assert.equal(displayModeFor({ seat: "director", hasSubject: false }), "macro");
-  assert.equal(displayModeFor({ seat: "director", hasSubject: true }), "char");
+test("the faces: a player's CHAR then MACRO; the GM's TRACK, PARTY and MACRO (phase 5, as round two drew them); MODE goes round", () => {
+  assert.deepEqual(SEAT_MODES.player, ["char", "macro"]);
+  assert.deepEqual(SEAT_MODES.director, ["track", "party", "macro"]);
+  assert.equal(displayModeFor({ seat: "player" }), "char");
+  assert.equal(displayModeFor({ seat: "player", stored: "macro" }), "macro");
+  assert.equal(displayModeFor({ seat: "player", stored: "track" }), "char", "a player's glass has no TRACK");
+  assert.equal(displayModeFor({ seat: "director" }), "track", "the GM's default");
+  assert.equal(displayModeFor({ seat: "director", stored: "char" }), "track", "the GM's old CHAR becomes TRACK");
+  assert.equal(displayModeFor({ seat: "director", stored: "party" }), "party");
+  assert.deepEqual(["track", "party", "macro"].map((m) => nextDisplayMode("director", m)), ["party", "macro", "track"]);
+  assert.deepEqual(["char", "macro"].map((m) => nextDisplayMode("player", m)), ["macro", "char"]);
+  assert.deepEqual(legendModesFor("director"), ["track", "party", "macro"]);
+  assert.deepEqual(legendModesFor("player"), DISPLAY_MODES);
+  assert.equal(GM_F_KEYS, 2, "two F keys beside the four lamp keys, as drawn");
+});
+
+test("TRACK's rows: a bar a point up to the last payoff (or the rival), a countdown from its start, and a payoff a step away lights", () => {
+  const bells = { id: "bells", name: "Bells", kind: "progress", value: 11, start: 0, against: { name: "Section Eight", value: 12 }, thresholds: [{ at: 12, text: "a tie" }, { at: 13, text: "a win" }], next: { at: 12, text: "a tie" } };
+  const daylight = { id: "daylight", name: "Daylight", kind: "countdown", value: 4, start: 6, thresholds: [{ at: 0, text: "time to go" }], next: { at: 0, text: "time to go" } };
+  const [b, d] = trackRows([bells, daylight]);
+  assert.deepEqual([b.short, b.label, b.cells.length, b.cells.filter(Boolean).length, b.near], ["BELLS", "11/13", 13, 11, true]);
+  assert.deepEqual([d.short, d.label, d.cells.length, d.cells.filter(Boolean).length, d.near], ["DAYLIGHT", "4/6", 6, 4, false]);
+  assert.equal(trackRows([{ ...daylight, value: 1 }])[0].near, true, "one step from its payoff");
+  const long = trackRows([{ id: "regard", kind: "influence", value: 20, thresholds: [{ at: 26 }], next: { at: 26 } }])[0];
+  assert.deepEqual([long.cells.length, long.cells.filter(Boolean).length, long.label], [TRACK_CELLS, 10, "20/26"], "a longer track drawn to scale");
+  assert.deepEqual(trackRows([{ id: "x", kind: "progress", value: null, start: 0 }])[0].label, "0/1", "nothing moved yet");
+  assert.equal(segmentWord("Section Four's regard"), "SECTION");
+  assert.equal(segmentWord("section-four regard".replace(/-/g, " ")), "SECTION");
+});
+
+test("ROLLS IN: of the seats asked (everyone when nobody was named), how many have rolled; nothing open, nothing", () => {
+  assert.equal(rollsIn([]), null);
+  assert.deepEqual(rollsIn([{ asked: true, state: "success" }, { asked: true, state: "waiting" }, { asked: false, state: "waiting" }, { empty: true }]), { done: 1, of: 2, label: "1/2", all: false });
+  assert.equal(rollsIn([{ asked: false, state: "rolled" }, { asked: false, state: "crit" }]).label, "2/2", "nobody named: the whole table");
+});
+
+test("PARTY: each character with only the lamps lit on them, CLEAR when none, the rest counted; six at most", () => {
+  const rows = partyRows([
+    { id: "a", name: "Console test player A (character)", conditions: [{ slug: "frightened", value: 2 }, { slug: "blinded" }, { slug: "deafened" }] },
+    { id: "b", name: "Console test player B (character)", conditions: [] }
+  ]);
+  assert.deepEqual(rows.map((r) => [r.short, r.lamps.map((l) => l.short), r.more, r.clear]), [["CONSOLE", ["FEAR", "BLIND"], 1, false], ["CONSOLE", [], 0, true]]);
+  assert.equal(rows[0].lamps[0].value, 2);
+  assert.equal(partyRows(Array.from({ length: 8 }, (_, i) => ({ id: String(i), name: `P${i}` }))).length, 6);
+});
+
+test("the GM's lamp keys light by themselves: COMMS with the queue's count, WATCHER, ROLLS with how many are in, TRACKS", () => {
+  assert.deepEqual(GM_LAMPS, ["comms", "watcher", "rolls", "tracks"]);
+  assert.deepEqual(gmLamps().map((l) => l.lit), [false, false, false, false], "nothing waiting, nothing lit");
+  const lit = gmLamps({ queue: 2, watcher: true, rolls: { label: "3/6", all: false }, tracksNear: true });
+  assert.deepEqual(lit.map((l) => [l.id, l.lit, l.small]), [["comms", true, "02"], ["watcher", true, null], ["rolls", true, "3/6"], ["tracks", true, null]]);
+  assert.equal(gmLamps({ queue: 250 })[0].small, "99");
 });
 
 test("the sheet keys open sf2e's own tabs, and a rule is read as plain text with its links' labels kept", () => {

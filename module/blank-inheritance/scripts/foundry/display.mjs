@@ -16,11 +16,17 @@
  * person's macros. SET is this screen's state only: a reload ends it.
  */
 import {
-  bulkGauge, CONDITIONS, conditionLamps, DISPLAY_MODES, displayModeFor, F_KEY_SLOTS, fKeys, focusGauge, lampIconSvg,
-  plainRule, setChoices, setPage, SHEET_KEYS, shieldGauge
+  bulkGauge, CONDITIONS, conditionLamps, displayModeFor, F_KEY_SLOTS, fKeys, focusGauge, GM_F_KEYS, gmLamps, lampIconSvg,
+  legendModesFor, nextDisplayMode, partyRows, plainRule, rollsIn, setChoices, setPage, SHEET_KEYS, shieldGauge, trackRows
 } from "../core/display.mjs";
 import { actionListFor, actionRows } from "../core/deck-actions.mjs";
+import { normalizeBookState } from "../core/book/state.mjs";
+import { trackView } from "../core/book/tracks.mjs";
+import { checkIsStale } from "../core/check-console.mjs";
 import { actionRegistryFor, sf2eCondition } from "./rolls.mjs";
+import { cardLights, checkRoster, currentCheck } from "./check-console.mjs";
+import { onCommsChange, queueCountsHere } from "./comms.mjs";
+import { deckWatcherFor } from "./watcher-lamp.mjs";
 
 const MODULE_ID = "blank-inheritance";
 export const DISPLAY_MODE_SETTING = "deckDisplayMode";
@@ -34,6 +40,22 @@ function applyPhosphor(on) {
 
 /** SET while an F key is being programmed on this screen: { slot, page }, or null. */
 let setting = null;
+/** The tracks of the episode the table is in (foundry/book.mjs#storyTrackDefs), read once and again when the Book's
+ *  state changes; their counts are read from that state at every draw. GM screens only. */
+let trackDefs = [];
+
+async function loadTrackDefs() {
+  if (!game.user?.isGM) return;
+  try {
+    // imported when wanted: the Book is the GM's, and large
+    const { storyTrackDefs } = await import("./book.mjs");
+    trackDefs = await storyTrackDefs();
+  } catch (err) {
+    console.warn("Blank Inheritance | The deck could not read the Book's tracks:", err);
+    trackDefs = [];
+  }
+  redrawDisplay();
+}
 /** The F keys' macros as last drawn, so a hotbar render redraws the display only when they changed. */
 let drawnKeys = "";
 
@@ -81,7 +103,69 @@ export function registerDisplay() {
   };
   Hooks.on("updateMacro", onMacro);
   Hooks.on("deleteMacro", onMacro);
+  // the GM's faces and lamps (phase 5) follow the Book's tracks, the open check and the comms queue
+  const onSetting = (doc) => {
+    if (!game.user?.isGM) return;
+    if (doc?.key === `${MODULE_ID}.bookState`) loadTrackDefs();
+    else if (doc?.key === `${MODULE_ID}.checkConsole`) redrawDisplay();
+  };
+  Hooks.on("updateSetting", onSetting);
+  Hooks.on("createSetting", onSetting);
+  Hooks.once("ready", () => {
+    if (!game.user?.isGM) return;
+    loadTrackDefs();
+    onCommsChange(() => redrawDisplay());
+  });
 }
+
+/** The open check, unless it was left standing past an evening (core/check-console.mjs#checkIsStale). */
+function liveCheck() {
+  const session = currentCheck();
+  return session && !checkIsStale(session, Date.now()) ? session : null;
+}
+
+/** A track's tooltip: its full name and count, its rival, and its next payoff. Escaped: it is shown as HTML. */
+function trackTooltip(row) {
+  const esc = foundry.utils.escapeHTML;
+  const against = row.against ? `<br>${esc(game.i18n.format("BLANKINHERITANCE.Display.TrackAgainst", { name: row.against.name ?? "", value: row.against.value }))}` : "";
+  const next = row.next != null ? `<br>${esc(game.i18n.format("BLANKINHERITANCE.Display.TrackNext", { at: row.next }))}${row.nextText ? ` ${esc(row.nextText)}` : ""}` : "";
+  return `<strong>${esc(row.name)} ${row.value}</strong>${against}${next}`;
+}
+
+/**
+ * The GM's faces (phase 5, round two of the LCD design as she chose it): TRACK, the episode's tracks as bars and the
+ * check in progress; PARTY, the lit lamps on each character at the table; and the four lamp keys that light by
+ * themselves (COMMS, WATCHER, ROLLS, TRACKS).
+ */
+function gmFaces() {
+  let state = null;
+  try { state = normalizeBookState(game.settings.get(MODULE_ID, "bookState")); } catch { state = null; }
+  const tracks = trackRows(state ? trackDefs.map((d) => ({ ...trackView(state, d), thresholds: d.thresholds ?? [] })) : [])
+    .map((row) => ({ ...row, tooltip: trackTooltip(row) }));
+  const session = liveCheck();
+  const rolls = rollsIn(session ? cardLights(session) : []);
+  const members = checkRoster().map((id) => game.users.get(id)?.character).filter(Boolean)
+    .map((actor) => ({ id: actor.id, name: actor.name, conditions: conditionsOf(actor) }));
+  const esc = foundry.utils.escapeHTML;
+  const party = partyRows(members).map((row) => ({
+    ...row,
+    tooltip: `<strong>${esc(row.name)}</strong>${row.clear ? `<br>${esc(game.i18n.localize("BLANKINHERITANCE.Display.PartyClear"))}` : ""}`,
+    lamps: row.lamps.map((lamp) => ({ ...lamp, tooltip: lampTooltip(lamp) })),
+    moreLabel: row.more ? `+${row.more}` : null
+  }));
+  const queue = queueCountsHere();
+  const lamps = gmLamps({ queue: queue.waiting + queue.replying, watcher: Boolean(deckWatcherFor()?.lit), rolls, tracksNear: tracks.some((t) => t.near) })
+    .map((lamp) => ({ ...lamp, text: game.i18n.localize(LAMP_KEYS[lamp.id][0]), tip: game.i18n.localize(LAMP_KEYS[lamp.id][1]) }));
+  return { tracks, rolls, rollsLabel: rolls?.label ?? "--", party, lamps };
+}
+
+/** The lamp keys' names and tips, each named in full (the architecture test reads literal keys). */
+const LAMP_KEYS = Object.freeze({
+  comms: ["BLANKINHERITANCE.Display.LampComms", "BLANKINHERITANCE.Display.LampCommsTip"],
+  watcher: ["BLANKINHERITANCE.Display.LampWatcher", "BLANKINHERITANCE.Display.LampWatcherTip"],
+  rolls: ["BLANKINHERITANCE.Display.LampRolls", "BLANKINHERITANCE.Display.LampRollsTip"],
+  tracks: ["BLANKINHERITANCE.Display.LampTracks", "BLANKINHERITANCE.Display.LampTracksTip"]
+});
 
 /** The conditions on an actor, as core/display.mjs#conditionLamps reads them: sf2e's own names, values and rules. */
 function conditionsOf(actor) {
@@ -142,8 +226,9 @@ function choicesFor(actor, { deckMode, slot } = {}) {
 
 /** What the display shows for this seat and subject (the deck's actor: a player's character, or the GM's token). */
 export function deckDisplayFor(actor, { seat, deckMode = "theatre" } = {}) {
+  const gm = seat === "director";
   const stored = game.settings.get(MODULE_ID, DISPLAY_MODE_SETTING);
-  const mode = setting ? "set" : displayModeFor({ seat, hasSubject: Boolean(actor), stored });
+  const mode = setting ? "set" : displayModeFor({ seat, stored });
   const sys = actor?.system ?? {};
   const bulk = actor?.inventory?.bulk ?? null;
   const slots = fKeySlots();
@@ -162,32 +247,56 @@ export function deckDisplayFor(actor, { seat, deckMode = "theatre" } = {}) {
     const tag = keys.find((k) => k.slot === setting.slot)?.tag ?? "F1";
     set = { ...page, head: `SET ${tag}`, pageLabel: `${page.page + 1}/${page.pages}`, first: page.page === 0, last: page.page >= page.pages - 1 };
   }
+  const faces = gm ? gmFaces() : null;
   return {
     mode,
+    seat: gm ? "director" : "player",
+    modeTip: game.i18n.localize(gm ? "BLANKINHERITANCE.Display.ModeTipGm" : "BLANKINHERITANCE.Display.ModeTip"),
     isChar: mode === "char",
     isSet: mode === "set",
+    isTrack: mode === "track",
+    isParty: mode === "party",
     hasSubject: Boolean(actor),
-    lamps: conditionLamps(conditionsOf(actor)).map((lamp) => ({ ...lamp, tooltip: lampTooltip(lamp), moreLabel: lamp.more ? `+${lamp.more}` : null })),
-    focus: focusGauge(sys.resources?.focus),
-    shield: shieldGauge(sys.attributes?.shield),
-    bulk: bulk ? bulkGauge({ value: bulk.value?.normal ?? 0, encumberedAfter: bulk.encumberedAfter, max: bulk.max }) : null,
-    sheetKeys: SHEET_KEYS.map((key) => ({ ...key, label: game.i18n.localize(key.labelKey) })),
-    fKeys: keys,
+    lamps: gm ? [] : conditionLamps(conditionsOf(actor)).map((lamp) => ({ ...lamp, tooltip: lampTooltip(lamp), moreLabel: lamp.more ? `+${lamp.more}` : null })),
+    focus: gm ? null : focusGauge(sys.resources?.focus),
+    shield: gm ? null : shieldGauge(sys.attributes?.shield),
+    bulk: !gm && bulk ? bulkGauge({ value: bulk.value?.normal ?? 0, encumberedAfter: bulk.encumberedAfter, max: bulk.max }) : null,
+    // the GM's keys under the glass are the four lamps and two F keys, as drawn; a player's the five sheet keys and three
+    sheetKeys: gm ? [] : SHEET_KEYS.map((key) => ({ ...key, label: game.i18n.localize(key.labelKey) })),
+    lampKeys: faces?.lamps ?? [],
+    fKeys: gm ? keys.slice(0, GM_F_KEYS) : keys,
+    tracks: faces?.tracks ?? [],
+    rolls: faces?.rolls ?? null,
+    rollsLabel: faces?.rollsLabel ?? "--",
+    party: faces?.party ?? [],
     set,
     phosphor: Boolean(game.settings.get(MODULE_ID, PHOSPHOR_SETTING)),
-    modes: DISPLAY_MODES.map((id) => ({ id, label: id.toUpperCase(), on: id === mode }))
+    modes: legendModesFor(gm ? "director" : "player").map((id) => ({ id, label: id.toUpperCase(), on: id === mode }))
   };
 }
 
-/** MODE: turn the glass between CHAR and MACRO (the setting's onChange re-renders the deck); in SET, back out of it. */
+/** MODE: turn the glass to the seat's next face (the setting's onChange re-renders the deck); in SET, back out of it. */
 export async function toggleDisplayMode() {
   if (setting) {
     setting = null;
     redrawDisplay();
     return;
   }
-  const now = game.settings.get(MODULE_ID, DISPLAY_MODE_SETTING);
-  await game.settings.set(MODULE_ID, DISPLAY_MODE_SETTING, now === "macro" ? "char" : "macro");
+  const seat = game.user?.isGM ? "director" : "player";
+  const now = displayModeFor({ seat, stored: game.settings.get(MODULE_ID, DISPLAY_MODE_SETTING) });
+  await game.settings.set(MODULE_ID, DISPLAY_MODE_SETTING, nextDisplayMode(seat, now));
+}
+
+/** A face chosen straight away (the GM's TRACKS lamp key opens TRACK). */
+export async function showDisplayFace(mode) {
+  setting = null;
+  await game.settings.set(MODULE_ID, DISPLAY_MODE_SETTING, mode);
+  redrawDisplay();
+}
+
+/** ROLLS: the open check's window, if a check is open (the key says so otherwise, never a dead key). */
+export function rollsOpen() {
+  return Boolean(liveCheck());
 }
 
 /** PHOSPHOR: the liquid crystal green, or back (the setting's onChange does the rest). */

@@ -14,13 +14,17 @@
 
 import { consoleLayout, resolveMode, SEATS } from "../core/console-model.mjs";
 import { actorForSeat, rollInitiative } from "./rolls.mjs";
-import { deckCommsFor, togglePhone } from "./phone.mjs";
+import { deckCommsFor, phoneIsOpen, togglePhone } from "./phone.mjs";
+import { showCheckConsole } from "./check-console.mjs";
 import { toggleNotebook } from "./notebook.mjs";
 import { toggleJournal } from "./journal.mjs";
 import { deckObjectivesFor, openObjective, seenSoon, shoulderFighting, shoulderNow, toggleShoulder } from "./objectives-deck.mjs";
 import { openConsoleTab, toggleConsoleWindow } from "./console-window.mjs";
 import { afterDeckRender, deckBankFor, deckChecksFor, deckOrbFor, fitDeck, toggleActionPip } from "./deck.mjs";
-import { chooseForFKey, deckDisplayFor, openSheetAt, pageSet, pressFKey, toggleDisplayMode, togglePhosphor, toggleSet, wireFKeyDrops } from "./display.mjs";
+import {
+  chooseForFKey, deckDisplayFor, openSheetAt, pageSet, pressFKey, rollsOpen, showDisplayFace, toggleDisplayMode, togglePhosphor,
+  toggleSet, wireFKeyDrops
+} from "./display.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -119,7 +123,8 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
       fKey: CommandBar.#onFKey,
       setPage: CommandBar.#onSetPage,
       setChoose: CommandBar.#onSetChoose,
-      displayPhosphor: CommandBar.#onDisplayPhosphor
+      displayPhosphor: CommandBar.#onDisplayPhosphor,
+      gmLamp: CommandBar.#onGmLamp
     }
   };
 
@@ -276,6 +281,25 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
   /** PHOSPHOR, on the display's right side: the deck's liquid crystal green, or back (phase 4). */
   static #onDisplayPhosphor() {
     togglePhosphor();
+  }
+
+  /**
+   * The GM's lamp keys under the glass (phase 5): each lights by itself and, pressed, opens what it watches; none of
+   * them changes the game. COMMS the comms device; WATCHER its face on the left shoulder; ROLLS the open check's window
+   * (or says none is open: never a dead key); TRACKS the TRACK face.
+   */
+  static async #onGmLamp(_event, target) {
+    const lamp = target.dataset.lamp;
+    if (lamp === "comms") {
+      if (!phoneIsOpen()) togglePhone();
+    } else if (lamp === "watcher") {
+      await toggleShoulder("other");
+    } else if (lamp === "rolls") {
+      if (rollsOpen()) showCheckConsole();
+      else ui.notifications?.info(game.i18n.localize("BLANKINHERITANCE.Display.NoCheck"));
+    } else if (lamp === "tracks") {
+      await showDisplayFace("track");
+    }
   }
 
   /** SET's ▲ and ▼. */
