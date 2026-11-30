@@ -184,7 +184,71 @@
       }
     ],
     "notThreads": [],
-    "notes": null
+    "notes": null,
+    "tracks": [
+      {
+        "id": "bells",
+        "name": "Bells",
+        "kind": "progress",
+        "start": 0,
+        "against": {
+          "name": "Section Eight",
+          "value": 12
+        },
+        "mark": "knows the count cold",
+        "thresholds": [
+          {
+            "at": 12,
+            "text": "If the game ends here, it is a tie: Ota calls it a draw, and Mitsu demands a rematch, which is the Canteen's to give."
+          },
+          {
+            "at": 13,
+            "text": "Section Nine wins: Ota gives them the last round of the next lesson to ring themselves, and Mitsu is a step warmer to whoever scored most: she respects being beaten fairly."
+          }
+        ],
+        "line": 51
+      },
+      {
+        "id": "daylight",
+        "name": "Daylight",
+        "kind": "countdown",
+        "start": 6,
+        "scores": {
+          "crit": 1,
+          "success": 1,
+          "fail": 0,
+          "critfail": -1
+        },
+        "thresholds": [
+          {
+            "at": 0,
+            "text": "It is time to go: Check · The run back, Athletics DC 15, a Hustle across the Slope (Player Core pg. 193), for each recruit not yet back at the stores hatch. A stop made after it makes them late, with no roll."
+          }
+        ],
+        "line": 59
+      },
+      {
+        "id": "regard",
+        "name": "Section Four's regard",
+        "kind": "influence",
+        "start": 0,
+        "thresholds": [
+          {
+            "at": 2,
+            "text": "Reika looks at them."
+          },
+          {
+            "at": 4,
+            "text": "A seat at Section Four's table, any night."
+          },
+          {
+            "at": 6,
+            "text": "Reika's help on the net, which is always lawful, because she would rather not disobey on the net."
+          }
+        ],
+        "line": 65
+      }
+    ]
   },
   "scenes": [
     {

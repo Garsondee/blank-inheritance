@@ -61,6 +61,8 @@ export function emptyBookState() {
     story: null,
     haunts: {},
     clocks: {},
+    // the Book's tracks (core/book/tracks.mjs): counts that run across pages and sessions and fill by themselves
+    tracks: {},
     met: {},
     attitudeLog: [],
     attitudeRequests: []

@@ -178,6 +178,40 @@ that Lore rolls it untrained, as the rules allow for Recall Knowledge (`foundry/
 way's DC goes onto its roll, so the dice cards show the DC and the degree. The words: `blind` (or `secret`), and
 `texture` or `matters`.
 
+**Tracks** are counts that run across pages and sessions and fill by themselves (her word, 30 November 2026: "any levers
+which you can effectively fully automate ... we can have more things that we track IF they are the sort of thing you can
+automate"; they add no lever, so they do not count against the ten a page). A track is declared once, in an episode's
+`_episode.md`, under `## Tracks`, and any page of any episode may use it (`core/book/tracks.mjs`):
+
+```markdown
+## Tracks
+### Bells {#bells}
+kind: progress
+start: 0
+against: Section Eight 12
+mark: knows the count cold
+- at 13: Section Nine wins: Ota gives them the last round of the next lesson to ring themselves.
+```
+
+`kind:` is `progress` (GM Core's Victory Points), `influence` or `countdown` (a time limit counted down); `start:` its
+first count (Daylight 6); `scores:` its own table if not GM Core's (`scores: crit 1, success 1, fail 0, critfail -1`);
+`against:` a rival's fixed total, shown beside the count; `mark:` what a player who rolls a critical success into it is
+marked (Bells' "knows the count cold"); and each `- at N:` the payoff line put on the live page, once, when the count
+reaches or passes N either way. It moves three ways:
+
+- **A check feeds it** as the check closes: `check: Perception DC 15; Religion DC 15, feeds bells` adds every roller's
+  degree; `feeds daylight once` counts the best degree once (a group's one plan, First Period's route).
+- **A card costs it** as the GM ticks the card (it happened), and gives it back unticked: `costs: daylight 2` on the
+  card (Shigure-an). Ticking twice never spends twice.
+- **A page costs it** as it goes live: `costs: daylight 1` in its front matter (the tram).
+
+A page that reads a track shows it at the top of its Main tab, with its rival, what it has paid, the next threshold and
+who is marked: `reads: bells` in its front matter (the Canteen reads Bells; the third day reads who knows the count cold).
+A card that feeds or costs one says so, with the count now. Nothing else shows it: no strip of its own. A threshold
+reached is a notice and a session-log line too. The counts are the Book's own state (`bookState.tracks`), on the admin
+panel's reset list with it; only the acting GM's screen moves them, so a second GM's screen never counts a roll twice.
+The build refuses a page that feeds, costs or reads a track no episode declares.
+
 A choice made by each player (`each: yes`) records who picked what, so a later Because names them: "Because Aiko and
 Ren went to the workshop: +2 on the panels."
 

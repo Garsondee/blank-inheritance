@@ -7,6 +7,7 @@
  * on strings.
  */
 
+import { parseCosts } from "./tracks.mjs";
 import { QUARTER_IDS } from "../day-ring.mjs";
 import { parseRooms, placeRooms, RoomsParseError } from "./rooms.mjs";
 
@@ -20,15 +21,19 @@ const SCENE_SECTIONS = new Set(["because", "open", "levers", "people", "secrets"
 /** What a page can do to an objective (design/objectives.md): give it, tick, reveal or strike out one of its parts, close it. */
 export const OBJECTIVE_ACTS = Object.freeze(["give", "tick", "reveal", "strike", "close"]);
 const OBJECTIVE_LINE = /^(Give|Tick|Reveal|Strike|Close)\s+([a-z0-9][a-z0-9-]*)(?:\/([a-z0-9][a-z0-9-]*))?(?:\s+@([a-z0-9][a-z0-9-]*))?:\s+(.+)$/;
-const EPISODE_SECTIONS = new Set(["threads", "flags", "not threads", "notes"]);
+const EPISODE_SECTIONS = new Set(["threads", "flags", "not threads", "notes", "tracks"]);
+// a track's fields (core/book/tracks.mjs; her word, 2026-11-30: "we can have more things that we track IF they are the sort of
+// thing you can automate"); its thresholds are bullets, "- at 13: what it pays"
+const TRACK_KEYS = new Set(["kind", "start", "scores", "against", "mark"]);
+const TRACK_KINDS = ["progress", "influence", "countdown"];
 
-const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "clock", "handout", "departure", "tool", "stakes", "after", "note", "room"]);
+const LEVER_KEYS = new Set(["who", "gets", "check", ...OUTCOME_KEYS, "only if", "ask", "each", "encounter", "clock", "handout", "departure", "tool", "stakes", "after", "note", "room", "costs"]);
 const PERSON_KEYS = new Set(["is", "short", "here", "wants", "opens", "voice", "tells", "pushed", "never", "start", "dc", "called", "npc", "faction", "portrait", "knows", "next", "arrival", "true name", "known when", "comes on", "goes off", "room", "played by"]);
 /** How someone comes on the stage the first time they are brought on (foundry/stage.mjs's stings); after that, quietly. */
 export const ARRIVALS = Object.freeze(["quiet", "announced", "splash"]);
 const LANDING_KEYS = new Set(["looks like", "becomes", "told", "next", "room"]);
 const THREAD_KEYS = new Set(["ask", "answers", "not", "status"]);
-const FRONT_LIST_KEYS = new Set(["shape", "cast"]);
+const FRONT_LIST_KEYS = new Set(["shape", "cast", "reads"]);
 
 export class BookParseError extends Error {
   constructor(file, line, message) {
@@ -127,9 +132,17 @@ export function parseCheck(raw, where = { file: "?", line: 0 }) {
     return { label: m[1].trim(), ways, dc: Number(m[2]) };
   });
   const words = new Set((tail[2] ?? "").split(",").map((s) => s.trim().toLowerCase()).filter(Boolean));
+  // a track it feeds as it closes (core/book/tracks.mjs): "feeds bells", each roller's degree; "feeds daylight once", the best
+  const feeds = [];
+  for (const w of [...words]) {
+    const f = w.match(/^feeds\s+([a-z0-9][a-z0-9-]*)(\s+once)?$/);
+    if (!f) continue;
+    feeds.push({ track: f[1], once: Boolean(f[2]) });
+    words.delete(w);
+  }
   for (const w of words) {
     if (w === "each" || w === "group") throw new BookParseError(where.file, where.line, `"${w}" is not needed: every player already picks one way and rolls it; for several ways at their own DCs, write "Society DC 15; Old Kurose Lore DC 13"`);
-    if (!CHECK_WORDS.includes(w)) throw new BookParseError(where.file, where.line, `"${w}" is not a check word (blind, texture, matters)`);
+    if (!CHECK_WORDS.includes(w)) throw new BookParseError(where.file, where.line, `"${w}" is not a check word (blind, texture, matters, feeds <track>, feeds <track> once)`);
   }
   const dc = groups[0].dc;
   const ways = [...new Set(groups.flatMap((g) => g.ways))];
@@ -140,6 +153,7 @@ export function parseCheck(raw, where = { file: "?", line: 0 }) {
     label: groups.map((g) => g.label).join("; "),
     dc,
     ...(groups.length > 1 ? { groups, wayDcs } : {}),
+    ...(feeds.length ? { feeds } : {}),
     blind: words.has("blind") || words.has("secret"),
     weight: words.has("matters") ? "matters" : words.has("texture") ? "texture" : null
   };
@@ -340,6 +354,8 @@ function parseLever(block, file) {
   // the old plot's departure cards read a scene brief that left with it (D154); the UI/UX audit of 2026-11-29, §2.9
   if (f.values.departure) throw new BookParseError(file, f.lines.departure, `"departure:" read an old scene brief, which went with the old plot: put the scenes on offer to The City with the Book's Let them choose`);
   if (f.values.tool) lever.tool = f.values.tool;
+  // what it costs a track when the GM ticks it (core/book/tracks.mjs): "costs: daylight 2"
+  if (f.values.costs) lever.costs = costsOf(f.values.costs, file, f.lines.costs);
   // the room it belongs to, on a page with ## Rooms (design/stagecraft/rooms.md §8.3)
   if (f.values.room) lever.room = f.values.room;
   if (f.values.handout) {
@@ -494,6 +510,9 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
     cast: front.cast ?? [],
     next: front.next ?? null,
     status: front.status ?? "drafted",
+    // the tracks this page shows (core/book/tracks.mjs#trackView), and what going live here costs them
+    ...(front.reads?.length ? { reads: front.reads } : {}),
+    ...(front.costs ? { costs: costsOf(front.costs, file, 1) } : {}),
     point: null,
     because: [],
     open: { read: [], notes: [], flow: [], say: [] },
@@ -510,7 +529,7 @@ export function parseScene(source, { file = "scene.md", order = null } = {}) {
   };
   for (const key of Object.keys(front)) {
     // "rig only": a page still on the line, which the build keeps out of the live Book (tools/book/build.mjs).
-    if (!["id", "title", "shape", "minutes", "where", "when", "clock", "backdrop", "sound", "cast", "next", "status", "rig only"].includes(key)) {
+    if (!["id", "title", "shape", "minutes", "where", "when", "clock", "backdrop", "sound", "cast", "next", "status", "rig only", "reads", "costs"].includes(key)) {
       throw new BookParseError(file, 1, `"${key}" is not a front matter field of a scene`);
     }
   }
@@ -616,7 +635,8 @@ export function parseEpisode(source, { file = "_episode.md" } = {}) {
     threads: [],
     flags: [],
     notThreads: [],
-    notes: null
+    notes: null,
+    tracks: []
   };
   for (const p of paragraphs(preamble)) {
     const m = p.text.match(/^The point:\s*(.+)$/i);
@@ -644,8 +664,54 @@ export function parseEpisode(source, { file = "_episode.md" } = {}) {
       });
     } else if (name === "not threads") episode.notThreads = bullets(section.lines, file).map((b) => b.text);
     else if (name === "notes") episode.notes = paragraphs(section.lines).map((p) => p.text).join("\n\n") || null;
+    else if (name === "tracks") episode.tracks = section.blocks.map((block) => parseTrack(block, file));
   }
   return episode;
+}
+
+/**
+ * One track of an episode's `## Tracks` (core/book/tracks.mjs):
+ *   ### Bells {#bells}
+ *   kind: progress            progress (Victory Points), influence, or countdown (a time limit counted down)
+ *   start: 0
+ *   scores: crit 1, success 1, fail 0, critfail -1     (GM Core's crit 2, success 1, fail 0, critfail -1 if not given)
+ *   against: Section Eight 12                           (a rival's fixed total, shown beside the count)
+ *   mark: knows the count cold                          (who rolls a critical success into it is marked so)
+ *   - at 13: what reaching 13 pays, put on the live page
+ */
+function parseTrack(block, file) {
+  const { text: name, id } = headingId(block.heading);
+  if (!id) throw new BookParseError(file, block.line, `a track needs an id: "### ${name} {#id}"`);
+  const f = fields(block.lines, TRACK_KEYS, file, `a track (${name})`);
+  const kind = f.values.kind ?? "progress";
+  if (!TRACK_KINDS.includes(kind)) throw new BookParseError(file, f.lines.kind, `"${kind}" is not a kind of track (${TRACK_KINDS.join(", ")})`);
+  const start = f.values.start === undefined ? 0 : Number(f.values.start);
+  if (!Number.isInteger(start) || start < 0) throw new BookParseError(file, f.lines.start, `a track starts at a whole number (got "${f.values.start}")`);
+  let scores = null;
+  if (f.values.scores) {
+    scores = {};
+    for (const part of f.values.scores.split(",")) {
+      const m = part.trim().match(/^(crit|success|fail|critfail)\s+([+-]?\d+)$/);
+      if (!m) throw new BookParseError(file, f.lines.scores, `scores are "crit 2, success 1, fail 0, critfail -1" (got "${part.trim()}")`);
+      scores[m[1]] = Number(m[2]);
+    }
+  }
+  let against = null;
+  if (f.values.against) {
+    const m = f.values.against.match(/^(.+?)\s+(\d+)$/);
+    if (!m) throw new BookParseError(file, f.lines.against, `"against:" is a rival and their total, like "Section Eight 12" (got "${f.values.against}")`);
+    against = { name: m[1].trim(), value: Number(m[2]) };
+  }
+  const thresholds = f.items.map((item) => {
+    const m = item.text.match(/^at\s+(\d+):\s+(.+)$/);
+    if (!m) throw new BookParseError(file, item.line, `a threshold is "- at 4: what it pays" (got "${item.text}")`);
+    return { at: Number(m[1]), text: m[2].trim() };
+  }).sort((a, b) => a.at - b.at);
+  return { id, name, kind, start, ...(scores ? { scores } : {}), ...(against ? { against } : {}), ...(f.values.mark ? { mark: f.values.mark } : {}), thresholds, line: block.line };
+}
+
+function costsOf(raw, file, line) {
+  try { return parseCosts(raw); } catch (err) { throw new BookParseError(file, line, err.message); }
 }
 
 /** The cast page (`cast.md`): every recurring person once, as `## Name {#id}` blocks. */

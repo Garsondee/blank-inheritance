@@ -281,6 +281,18 @@
 
       {{#if (eq tab "play")}}
       <section class="bi-book__part bi-book__part--play" aria-label="{{#if view.haunt}}The night{{else}}Play{{/if}}">
+        {{#if view.tracks.length}}
+        <div class="bi-tracks" aria-label="The tracks this page reads">
+          {{#each view.tracks}}
+          <div class="bi-track" data-track="{{id}}">
+            <p class="bi-track__head"><strong>{{name}}</strong> <span class="bi-track__value">{{value}}</span>{{#if against}} <span class="bi-track__against">against {{against.name}}'s {{against.value}}: {{#if (eq against.standing "ahead")}}ahead{{else if (eq against.standing "level")}}level{{else}}behind{{/if}}</span>{{/if}}</p>
+            {{#each reached}}<p class="bi-track__reached"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> At {{at}}: {{{biProse text}}}</p>{{/each}}
+            {{#if next}}<p class="bi-track__next">Next, at {{next.at}}: {{{biProse next.text}}}</p>{{/if}}
+            {{#if marks.length}}<p class="bi-track__marks"><i class="fa-solid fa-star" aria-hidden="true"></i> {{{biProse mark}}}: {{#each marks}}{{#unless @first}}, {{/unless}}{{{biProse this}}}{{/each}}</p>{{/if}}
+          </div>
+          {{/each}}
+        </div>
+        {{/if}}
         {{#if view.haunt}}
         {{#if view.haunt.alert}}<p class="bi-haunt__alert" data-alert="{{view.haunt.alert}}">{{#if (eq view.haunt.alert "danger")}}<i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> A danger is on the table: it can turn violent without warning the players.{{else}}<i class="fa-solid fa-eye" aria-hidden="true"></i> Something on the table is more than it seems.{{/if}}</p>{{/if}}
         <div class="bi-haunt__deckhead">
@@ -423,6 +435,7 @@
                 {{#if options.length}}<span class="bi-lever__optmini"><i class="fa-solid fa-code-branch" aria-hidden="true"></i> {{#if askEach}}Each answers{{else}}The group decides{{/if}}</span>{{/if}}
                 {{#if encounter}}<span class="bi-lever__checkmini"><i class="fa-solid fa-burst" aria-hidden="true"></i> One-way: makes the combat</span>{{/if}}
                 {{#if clockView}}<span class="bi-lever__checkmini"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i> {{clockView.name}} {{clockView.current}} of {{clockView.limit}}</span>{{/if}}
+                {{#each trackLines}}<span class="bi-lever__checkmini bi-lever__track"><i class="fa-solid {{icon}}" aria-hidden="true"></i> {{{biProse text}}}</span>{{/each}}
                 {{#if read.length}}<span class="bi-lever__checkmini"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Read aloud inside{{#if isRead}} · read{{/if}}</span>{{/if}}
                 {{#if handout}}<span class="bi-lever__checkmini"><i class="fa-solid fa-envelope" aria-hidden="true"></i> One-way: files a handout</span>{{/if}}
                 {{#each objectives}}<span class="bi-lever__checkmini {{#if done}}is-done{{/if}}"><i class="fa-solid {{#if done}}fa-check{{else}}fa-bullseye{{/if}}" aria-hidden="true"></i> {{actLabel}}: {{title}}{{#if partText}} · {{partText}}{{/if}}</span>{{/each}}

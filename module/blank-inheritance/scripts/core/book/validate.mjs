@@ -206,6 +206,17 @@ export function validateBook(books, known = {}) {
       // threads named exist
       for (const t of scene.threads ?? []) if (!threads.has(t.id)) finding(out, "error", at(), `thread "${t.id}" is not in any episode page`);
 
+      // the tracks named (core/book/tracks.mjs) are declared in an episode's ## Tracks: a check that feeds one, a card or a
+      // page that costs one, a page that reads one
+      const tracks = new Set(books.flatMap((b) => (b.episode?.tracks ?? []).map((t) => t.id)));
+      const trackNamed = (id, what, line) => { if (!tracks.has(id)) finding(out, "error", at(line), `${what} the track "${id}", which no episode's ## Tracks declares`); };
+      for (const id of scene.reads ?? []) trackNamed(id, "the page reads");
+      for (const c of scene.costs ?? []) trackNamed(c.track, "the page costs");
+      for (const l of scene.levers ?? []) {
+        for (const f of l.check?.feeds ?? []) trackNamed(f.track, `"${l.title}" feeds`, l.line);
+        for (const c of l.costs ?? []) trackNamed(c.track, `"${l.title}" costs`, l.line);
+      }
+
       // stage cues are ones the stage knows, on the cards named
       for (const c of scene.stage ?? []) {
         if (known.stageCues && !known.stageCues.has(c.id)) finding(out, "error", at(c.line), `stage cue "${c.id}" is not an onTrigger of any stage in stagecraft/stages.json`);

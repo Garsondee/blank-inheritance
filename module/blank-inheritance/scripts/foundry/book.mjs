@@ -86,6 +86,7 @@ import { SOMETHING_ELSE, asksForEnding, endingLogLine, endingsOf, recordEnding }
 import { endSession, registerSessionNotesSettings, saveNotesText, sessionNotes } from "./session-notes.mjs";
 import { arrivalFor, bookStateExport, clockOf, hauntVisit, markMet, nudgeClock, recordEvent, setClockAuto } from "../core/book/state.mjs";
 import { offPageLine } from "../core/check-console.mjs";
+import { feedTrack, spendTrack, trackState, trackView } from "../core/book/tracks.mjs";
 import { leverClock } from "../core/book/view.mjs";
 import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
 import { ringMoveFor } from "../core/day-ring.mjs";
@@ -385,6 +386,40 @@ async function allBooks() {
   return out;
 }
 
+/** Every track the Book declares, across every episode (an episode's `## Tracks`, core/book/tracks.mjs), by id. */
+async function bookTracks() {
+  const out = new Map();
+  for (const { episode } of await allBooks()) for (const t of episode.tracks ?? []) if (!out.has(t.id)) out.set(t.id, t);
+  return out;
+}
+
+/**
+ * Move a track by a pure step (core/book/tracks.mjs: feedTrack, spendTrack), on the acting GM's screen alone (a second GM's
+ * screen, the Watcher's, would count it twice). Each threshold it crosses is a notice and a log line; its payoff line is
+ * already on the live page's record (the step put it there). Her word, 2026-11-30: "it records the results, then this
+ * automatically tallies towards an objective even if that objective is a long way away".
+ */
+async function moveBookTrack(trackId, step) {
+  if (!game.users?.activeGM?.isSelf) return null;
+  const track = (await bookTracks()).get(trackId);
+  if (!track) { console.warn(`Blank Inheritance | No track "${trackId}" is declared in the Book.`); return null; }
+  let out = null;
+  await updateBook((s) => { out = step(s, track); return out.state; });
+  for (const h of out?.crossed ?? []) {
+    const text = `${track.name} ${out.value}: ${h.text}`;
+    ui.notifications?.info(text);
+    await recordLogEntry({ text, nowIso: new Date().toISOString(), scene: canvas?.scene?.name ?? null, subject: `track:${track.id}` }).catch(() => {});
+  }
+  return out;
+}
+
+/** A page goes live: what it costs its tracks (`costs:` in its front matter), spent once for the page. */
+async function spendForPage(scene) {
+  for (const c of scene?.costs ?? []) {
+    await moveBookTrack(c.track, (s, track) => spendTrack(s, track, `page:${scene.id}`, c.amount, true, { at: Date.now(), scene: scene.id }));
+  }
+}
+
 /** Every Book scene across every episode, by id: to know which episode a scene id (or a backdrop) belongs to. */
 async function allScenes() {
   const out = [];
@@ -579,6 +614,7 @@ async function goLiveTo(scene, { goers = null } = {}) {
     const here = joined && !isEveryone(roster, joined) ? joined : null;
     return goLive(s, scene.id, Date.now(), { episodeId, isHaunt, here, aside: ringAsideOf(scene) });
   });
+  await spendForPage(scene).catch((err) => console.warn("Blank Inheritance | A page's cost could not be spent:", err));
   await followDayRing(scene).catch((err) => console.error("Blank Inheritance | Could not move the day ring:", err));
   await recordLogEntry({ text: `Live: ${scene.title}.`, nowIso: new Date().toISOString(), scene: target?.name ?? null, subject: `book:${scene.id}` }).catch(() => {});
 }
@@ -643,6 +679,7 @@ Hooks.on("updateScene", async (doc, change) => {
     if (follow) next = setReading(setEpisode(next, found.episodeId), found.scene.id);
     return next;
   });
+  await spendForPage(found.scene).catch((err) => console.warn("Blank Inheritance | A page's cost could not be spent:", err));
 });
 
 /**
@@ -796,6 +833,11 @@ Hooks.on("updateSetting", async (setting) => {
     }
     if (was?.source?.kind === "book" && (!now || now.id !== was.id)) {
       const found = await leverOf(was);
+      // the tracks its check feeds (`feeds bells`), from every roller's degree as the check closes (core/book/tracks.mjs)
+      for (const feed of found?.lever?.check?.feeds ?? []) {
+        const results = sessionResults(was).map((r) => ({ name: r.name, degree: DEGREE_FROM_CONSOLE[r.degree] ?? null }));
+        await moveBookTrack(feed.track, (s, track) => feedTrack(s, track, results, { once: feed.once, at: Date.now(), scene: found.scene.id }));
+      }
       const hands = recordedHands.get(was.id) ?? new Set();
       const rows = sessionResults(was).filter((r) => r.degree && !hands.has(r.userId));
       for (const r of rows) {
@@ -1031,7 +1073,17 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
         const key = p.portrait ?? p.npc ?? null;
         p.portrait = key ? (key.includes("/") ? key : stagePortraitFor(key) ?? null) : null;
       }
+      // the tracks: where the GM needs them only (her word, 2026-11-30), on the card that feeds or costs one, and on a page
+      // that reads one (`reads:`), never on a strip of their own
+      const tracks = await bookTracks();
+      const named = (id) => tracks.get(id) ?? null;
+      view.tracks = (reading?.reads ?? []).map((id) => named(id)).filter(Boolean).map((t) => trackView(state, t));
       for (const l of view.levers) {
+        const raw = reading?.levers?.find((x) => x.id === l.id);
+        l.trackLines = [
+          ...(raw?.check?.feeds ?? []).map((f) => named(f.track)).filter(Boolean).map((t) => ({ icon: "fa-arrow-trend-up", text: `Feeds ${t.name} · ${trackState(state, t).value} now` })),
+          ...(raw?.costs ?? []).map((c) => ({ c, t: named(c.track) })).filter((x) => x.t).map(({ c, t }) => ({ icon: "fa-hourglass-half", text: `Costs ${c.amount} ${t.name} · ${trackState(state, t).value} left` }))
+        ];
         l.promptOpen = prompt?.briefId === `book:${view.scene.id}` && prompt?.beatId === l.id;
         l.promptCount = l.promptOpen ? Object.keys(prompt.picks ?? {}).length : 0;
         l.checkOpen = check?.source?.kind === "book" && check?.source?.sceneId === view.scene.id && check?.source?.leverId === l.id;
@@ -1469,6 +1521,11 @@ export class GMBook extends HandlebarsApplicationMixin(ApplicationV2) {
     const on = !(state.ticks?.[scene.id] && Object.prototype.hasOwnProperty.call(state.ticks[scene.id], key));
     const nowIso = new Date().toISOString();
     await updateBook((st) => tickSection(st, scene.id, key, on, { at: nowIso, title: section.title }));
+    // a card that costs a track (`costs: daylight 2`) spends it as it is ticked, and gives it back as it is unticked
+    const costed = key.startsWith("lever:") ? scene.levers?.find((l) => `lever:${l.id}` === key) : null;
+    for (const c of costed?.costs ?? []) {
+      await moveBookTrack(c.track, (s, track) => spendTrack(s, track, `${scene.id}/${costed.id}`, c.amount, on, { at: Date.now(), scene: scene.id }));
+    }
     // a tick is the GM's own mark: it is kept on the page with its time, and logged nowhere (C158: Lately was full of them)
     // A section the page gives several endings asks what the players did, in place on its card, never in a modal
     // (design/book-follows-the-table.md §1b; PAT-4). The tick is already made: "Just the tick", or Escape, leaves it so.
