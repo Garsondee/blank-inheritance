@@ -55,8 +55,10 @@ import { currentMoment, segmentContext } from "./campaign-state.mjs";
 import { currentEntries, localClock } from "./session-log.mjs";
 import { directorState } from "./audio-director.mjs";
 import { leftDrawerEdge } from "./drawer-edge.mjs";
-import { segmentSvg } from "../core/segments.mjs";
+import { fixedNumber, segmentSvg } from "../core/segments.mjs";
 import { SAVE_ROLL_HOLD_MS, saveRollReadout, saveWindow } from "../core/save-windows.mjs";
+import { placeDisplayHotbar } from "./display.mjs";
+import { DOSSIER_TAGS } from "../core/display.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -65,6 +67,8 @@ const MODULE_ID = "blank-inheritance";
 // Foundry's Handlebars is a global; a test that loads this file without Foundry has none, and needs no helper.
 const { Handlebars: HB } = globalThis;
 HB?.registerHelper("biSeg", (text, kind) => new HB.SafeString(segmentSvg(text ?? "", { kind: typeof kind === "string" ? kind : "seven" })));
+// {{biNum modifier}}: a modifier on a display built for its sign and two digits (core/segments.mjs#fixedNumber).
+HB?.registerHelper("biNum", (text) => new HB.SafeString(segmentSvg(fixedNumber(String(text ?? "")), { label: String(text ?? "") })));
 
 /* ---------------------------------------------------------------------- */
 /*  Module faces                                                           */
@@ -154,8 +158,10 @@ export function deckIdentFor(actor) {
     focus: vitals.focus ? lampRow(vitals.focus.value, vitals.focus.max) : [],
     focusLabel: vitals.focus ? `${vitals.focus.value}/${vitals.focus.max}` : null,
     wounded: vitals.wounded,
-    conditions: conditions.slice(0, 4),
-    moreConditions: Math.max(0, conditions.length - 4),
+    // Two tags and a count (2026-11-30): at the deck's one type, 14px, a third tag left the count no room on the
+    // dossier's one line, and the line hid it (and the fourth tag). The display's lamps show every condition.
+    conditions: conditions.slice(0, DOSSIER_TAGS),
+    moreConditions: Math.max(0, conditions.length - DOSSIER_TAGS),
     // Whether the Spells pill has anything to open to. Every PC carries an
     // empty Rituals entry (project_v2_console), so a bare entry count lies.
     hasSpells: (actor.spellcasting?.contents ?? []).some((entry) => (entry.spells?.size ?? entry.spells?.contents?.length ?? 0) > 0)
@@ -978,6 +984,8 @@ export function fitDeck() {
   const rightControls = document.getElementById("hotbar-controls-right")?.getBoundingClientRect().width ?? 0;
   style.setProperty("--bi-hotbar-left-w", `${leftControls}px`);
   style.setProperty("--bi-hotbar-right-w", `${rightControls}px`);
+  // The display's glass, measured now the deck has its scale: Foundry's #hotbar is laid into it (foundry/display.mjs).
+  placeDisplayHotbar();
   // The admin key stands at the right-hand end of the macro bar's row, so it
   // is fitted last: the hotbar's own position was just written above.
   return fit;

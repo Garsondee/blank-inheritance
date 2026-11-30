@@ -23,6 +23,7 @@ import {
   featGroups as shapeFeatGroups
 } from "../core/sheet-model.mjs";
 import { checkGroupsFor } from "./rolls.mjs";
+import { bareConditionName } from "../core/display.mjs";
 
 const PHYSICAL_TYPES = new Set(["weapon", "armor", "equipment", "consumable", "ammo", "treasure", "backpack"]);
 
@@ -37,11 +38,11 @@ function extractSpeeds(actor) {
 
 function extractConditions(actor) {
   const active = actor.conditions?.active ?? [];
-  return active.map((c) => ({
-    slug: c.slug,
-    label: c.name,
-    value: c.system?.value?.value ?? (typeof c.system?.value === "number" ? c.system.value : null)
-  }));
+  return active.map((c) => {
+    const value = c.system?.value?.value ?? (typeof c.system?.value === "number" ? c.system.value : null);
+    // sf2e's name already carries the value ("Frightened 2"); the readers print the label and the value side by side
+    return { slug: c.slug, label: bareConditionName(c.name, value), value };
+  });
 }
 
 /** Raw snapshot shared by Overview, Skills(reuses checkGroupsFor separately) and every other tab. */

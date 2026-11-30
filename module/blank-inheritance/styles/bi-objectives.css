@@ -269,12 +269,13 @@
   border-radius: 3px;
   background: none;
   box-shadow: none;
-  /* Readability pass, 2026-11-26: larger, and the unchosen tab dark enough to read on the silver (was #6a7074, 3.3:1). */
-  font-family: var(--bi-font-plate);
-  font-size: 12.5px;
+  /* Readability pass, 2026-11-26: larger, and the unchosen tab dark enough to read on the silver (was #6a7074, 3.3:1).
+     The deck's one type, 2026-11-30 (the end of bi-components.css): a LEGEND, 14px bold Rajdhani capitals. */
+  font-family: var(--bi-font-condensed);
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #4a5155;
   text-shadow: 0 1px 0 rgb(255 255 255 / 55%);

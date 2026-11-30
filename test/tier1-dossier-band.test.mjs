@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 import {
   DOSSIER_WORDS, SHEET_DEFAULT, SHEET_WITH_BAND, dossierBandHtml, fileNumber, sheetSizeWithBand
 } from "../module/blank-inheritance/scripts/core/dossier-band.mjs";
-import { SHEET_HOOK, addDossierBand } from "../module/blank-inheritance/scripts/foundry/dossier-band.mjs";
+import { NOT_A_SHEET, SHEET_HOOK, addDossierBand } from "../module/blank-inheritance/scripts/foundry/dossier-band.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(here, "..");
@@ -72,6 +72,29 @@ test("the hook puts one band above the form, again on every render, and grows th
   assert.equal(content.children.filter((c) => c.band).length, 1, "re-rendering never stacks a second band");
   assert.deepEqual(calls, [SHEET_WITH_BAND], "the sheet grows once, then is left at whatever size it has");
   assert.equal(addDossierBand({ element: [{ querySelector: () => null }] }), false, "no window content, no band, no throw");
+});
+
+test("sf2e's attack popout is left as it is: no band, no resize (regression, 2026-11-30)", (t) => {
+  // A strike macro (an F key on the deck's display, or the hotbar) opens it; with the band its "auto" height was fixed
+  // and the strike's attack and damage buttons were cut off below the band.
+  const touched = [];
+  const content = { querySelector: () => null, insertAdjacentHTML: () => touched.push("band") };
+  const popout = {
+    options: { classes: ["sf2e", "sheet", "actor", "character", "attack-popout"] },
+    element: [{ querySelector: (sel) => (sel === ":scope > .window-content" ? content : null) }],
+    actor: { id: "rS2CgPnobTuVyBWP" },
+    position: { width: 520, height: "auto" },
+    setPosition: () => touched.push("resize")
+  };
+  assert.equal(addDossierBand(popout), false);
+  assert.deepEqual(touched, []);
+  if (!existsSync(path.join(sf2e, "sf2e.mjs"))) {
+    t.skip("gamesystems/sf2e/ absent (gitignored): cannot check the popout's class in sf2e.");
+    return;
+  }
+  const bundle = readFileSync(path.join(sf2e, "sf2e.mjs"), "utf8");
+  assert.match(bundle, /AttackPopout = class extends CharacterSheetPF2e/, "why the sheet's hook fires for it");
+  for (const cls of NOT_A_SHEET) assert.ok(bundle.includes(`classes: [...e.classes, \`${cls}\`]`), `sf2e still marks it "${cls}"`);
 });
 
 test("sf2e still draws characters with CharacterSheetPF2e, whose form the band sits above", (t) => {

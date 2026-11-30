@@ -20,6 +20,7 @@ import { toggleJournal } from "./journal.mjs";
 import { deckObjectivesFor, openObjective, seenSoon, shoulderFighting, shoulderNow, toggleShoulder } from "./objectives-deck.mjs";
 import { openConsoleTab, toggleConsoleWindow } from "./console-window.mjs";
 import { afterDeckRender, deckBankFor, deckChecksFor, deckOrbFor, fitDeck, toggleActionPip } from "./deck.mjs";
+import { chooseForFKey, deckDisplayFor, openSheetAt, pageSet, pressFKey, toggleDisplayMode, togglePhosphor, toggleSet, wireFKeyDrops } from "./display.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -111,7 +112,14 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
       rollInitiative: CommandBar.#onRollInitiative,
       deckShoulder: CommandBar.#onDeckShoulder,
       objectivesPage: CommandBar.#onObjectivesPage,
-      openObjective: CommandBar.#onOpenObjective
+      openObjective: CommandBar.#onOpenObjective,
+      displayMode: CommandBar.#onDisplayMode,
+      openSheetTab: CommandBar.#onOpenSheetTab,
+      displaySet: CommandBar.#onDisplaySet,
+      fKey: CommandBar.#onFKey,
+      setPage: CommandBar.#onSetPage,
+      setChoose: CommandBar.#onSetChoose,
+      displayPhosphor: CommandBar.#onDisplayPhosphor
     }
   };
 
@@ -128,7 +136,10 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = {
     left: { template: `${TEMPLATE_ROOT}/track-left.hbs`, templates: PARTIAL_PATHS },
     instrument: { template: `${TEMPLATE_ROOT}/instrument.hbs`, templates: PARTIAL_PATHS },
-    right: { template: `${TEMPLATE_ROOT}/track-right.hbs`, templates: PARTIAL_PATHS }
+    right: { template: `${TEMPLATE_ROOT}/track-right.hbs`, templates: PARTIAL_PATHS },
+    // The display, the 1980s glass panel where the hotbar was (2026-11-30): absolutely placed over the left of the
+    // deck, so it joins no track. Constant, like the others.
+    display: { template: `${TEMPLATE_ROOT}/deck/deck-display.hbs`, templates: PARTIAL_PATHS }
   };
 
   /** The actor the last render showed, so the instrument knows whose rolls to read out. */
@@ -193,6 +204,8 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
         await this._decorateZone(zone, layout, deck);
       }
     }
+    // The display reads the same subject: a player's character, or the GM's selected token (foundry/display.mjs).
+    layout.display = deckDisplayFor(actor, { seat, deckMode: mode });
     return layout;
   }
 
@@ -227,12 +240,49 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
     // the objectives on show with something new: twelve seconds from now this player has seen it, as the floating tracker did
     const shoulder = Object.values(context?.tracks ?? {}).flatMap((track) => track.zones ?? []).find((zone) => zone.showObjectives);
     seenSoon(Boolean(shoulder?.objectives?.lit));
+    // the F keys take drops as the hotbar's slots do (foundry/display.mjs#dropOnFKey)
+    wireFKeyDrops(this.element);
     afterDeckRender(this, {
       isGM: game.user?.isGM ?? false,
       subjectId: this._deckSubjectId,
       onStep: (selector, delta) => this._stepSelector(selector, delta),
       onPick: (selector, index) => this._pickSelector(selector, index)
     });
+  }
+
+  /** MODE on the display: CHAR or MACRO (a client setting; its change re-renders the deck). */
+  static #onDisplayMode() {
+    toggleDisplayMode();
+  }
+
+  /** A key under the display's glass: sf2e's own sheet, at its tab. */
+  static #onOpenSheetTab(_event, target) {
+    openSheetAt(actorForSeat(this.constructor.SEAT), target.dataset.tab);
+  }
+
+  /** SET, the display's second pusher: program an F key, or back out (phase 2b). */
+  static #onDisplaySet() {
+    toggleSet();
+  }
+
+  /** F1 to F3: run the key's macro; empty, or in SET, choose it to program. */
+  static async #onFKey(_event, target) {
+    await pressFKey(target.dataset.slot);
+  }
+
+  /** PHOSPHOR, on the display's right side: the deck's liquid crystal green, or back (phase 4). */
+  static #onDisplayPhosphor() {
+    togglePhosphor();
+  }
+
+  /** SET's ▲ and ▼. */
+  static #onSetPage(_event, target) {
+    pageSet(target.dataset.dir);
+  }
+
+  /** SET: what the F key will do, for this seat's subject and this scene's list of actions. */
+  static async #onSetChoose(_event, target) {
+    await chooseForFKey(target.dataset.choice, actorForSeat(this.constructor.SEAT), { deckMode: currentMode() });
   }
 
   static #onOpenComms() {

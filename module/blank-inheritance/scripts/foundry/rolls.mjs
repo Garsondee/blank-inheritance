@@ -45,6 +45,19 @@ export function tableSeesResults() {
 }
 
 /**
+ * sf2e's own condition for a slug, unowned (game.pf2e.ConditionManager#getCondition), or null: the deck's display reads
+ * an unlit lamp's name and rule from it (foundry/display.mjs, 2026-11-30). This file is the one that knows the
+ * namespace exists.
+ */
+export function sf2eCondition(slug) {
+  try {
+    return game.pf2e?.ConditionManager?.getCondition?.(slug) ?? null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Whose checks the bar is showing.
  *
  * A player's are their own character's. A GM's belong to whatever is
@@ -260,7 +273,7 @@ export function actionRegistryFor(actor, slugs = []) {
         preview = [];
       }
     }
-    registry[slug] = { name: game.i18n.localize(action.name), cost: action.cost ?? null, variants, preview };
+    registry[slug] = { name: game.i18n.localize(action.name), cost: action.cost ?? null, variants, preview, img: action.img ?? null };
   }
   return registry;
 }
@@ -295,6 +308,15 @@ export async function useAction({ actor, slug, variant = null, event = null }) {
     ui.notifications?.warn(err?.message ?? String(err));
     return null;
   }
+}
+
+/**
+ * An F key's deck action (foundry/display.mjs makes its macro, 2026-11-30): the action run as the deck's Use key runs
+ * it, for whoever presses it: a player's character, or the GM's selected token.
+ */
+export function useDeckAction(slug, variant = null) {
+  const seat = game.user?.isGM ? SEATS.DIRECTOR : SEATS.PLAYER;
+  return useAction({ actor: actorForSeat(seat), slug, variant });
 }
 
 /**

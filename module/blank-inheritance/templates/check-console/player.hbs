@@ -26,14 +26,16 @@
         <span class="bi-deck__legend bi-check__legend">{{localize "BLANKINHERITANCE.CheckConsole.Roll"}}</span>
         <div class="bi-check__keybank">
             {{#each ways}}
+            <span class="bi-check__way">
             <button type="button" class="bi-deck-key" data-attribute="{{this.attribute}}" data-action="roll" data-slug="{{this.slug}}" data-rank="{{this.rank}}" {{#if this.disabled}}disabled{{/if}}
                 aria-label="{{localize 'BLANKINHERITANCE.CheckConsole.Roll'}} {{this.label}} {{this.mod}}">
                 <span class="bi-deck-key__cap" aria-hidden="true"></span>
                 <span class="bi-deck-key__ranks" aria-hidden="true">{{#each this.pips}}<i{{#if this}} class="is-lit"{{/if}}></i>{{/each}}</span>
                 <span class="bi-deck-key__label">{{this.label}}</span>
-                {{#if this.dc}}<span class="bi-check__key-dc"><small>{{localize "BLANKINHERITANCE.CheckConsole.Dc"}}</small> {{this.dc}}</span>{{/if}}
-                <span class="bi-deck-key__mod" aria-hidden="true">{{biSeg this.mod}}</span>
+                <span class="bi-deck-key__mod" aria-hidden="true">{{biNum this.mod}}</span>
             </button>
+            {{#if this.dc}}<span class="bi-check__key-dc"><small>{{localize "BLANKINHERITANCE.CheckConsole.Dc"}}</small> {{this.dc}}</span>{{/if}}
+            </span>
             {{/each}}
         </div>
         {{#if hint}}<p class="bi-check__hint">{{hint}}</p>{{/if}}

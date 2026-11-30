@@ -26,16 +26,19 @@ function sizesFor(cls) {
   return out;
 }
 
+// Ingram, 2026-11-30: "Examine every use of text in the UI and let's do a pass to bring some more consistency to font
+// choice / size and use of bold / italics and capitals." The deck now has one type, 14px Rajdhani in three roles (the
+// end of bi-components.css): the legends came down from 15px to it, the engraved plates and the tabs up from 12.5px.
 const FLOORS = {
-  "bi-deck-key__label": 13,   // skill names on the keys
+  "bi-deck-key__label": 14,   // skill names on the keys
   // "ASK" on the keys is drawn in segments since 2026-11-30 (test/tier3-deck-keys-contract.test.mjs).
   // Perception and the saves were round keys with 12px names until 2026-11-30; their windows draw segments, held by
   // test/tier3-save-windows.test.mjs.
-  "bi-deck-pill__label": 12,  // Book, Sound, Find, Console, Comms, Demo, Init, Fight
-  "bi-deck__legend": 15,      // SKILLS and the other section legends
-  "bi-deck__engraved": 12,    // LOG and the other engraved plates
-  "bi-deck-face__key": 12.5,  // OBJECTIVES / CAST
-  "bi-deck-log__entry": 12    // the log's lines
+  "bi-deck-pill__label": 14,  // Console, Notes, Journal, Comms, Init, Fight (the GM's row of six keeps 12px until phase 5)
+  "bi-deck__legend": 14,      // SKILLS and the other section legends (DOWNTIME's cell keeps a tighter letter-spacing)
+  "bi-deck__engraved": 14,    // LOG and the other engraved plates (the comms head keeps 12px until phase 3 rebuilds it)
+  "bi-deck-face__key": 14,    // OBJECTIVES / CAST
+  "bi-deck-log__entry": 12    // the log's lines: the GM's dense list keeps its own size
 };
 
 test("every deck legend is set at or above its floor", () => {
@@ -43,9 +46,9 @@ test("every deck legend is set at or above its floor", () => {
   for (const [cls, floor] of Object.entries(FLOORS)) {
     const sizes = sizesFor(cls);
     assert.ok(sizes.length, `no font-size found for .${cls}`);
-    // A selector cell is 81px wide: its legend is held to 13px, the key banks' to 15px (2026-11-30: DOWNTIME was cut off).
     for (const s of sizes) {
-      const own = /\.bi-deck-selector > \.bi-deck__legend$/.test(s.sel) ? 13 : floor;
+      // Measured exceptions (2026-11-30): the comms head until phase 3, the GM's row of six doors until phase 5.
+      const own = /\.bi-deck__pills--six/.test(s.sel) ? 12 : floor;
       if (s.px < own && !/\.bi-comms__head/.test(s.sel)) low.push(`${s.sel}: ${s.px}px < ${own}px`);
     }
   }

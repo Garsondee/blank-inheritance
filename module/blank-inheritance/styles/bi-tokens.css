@@ -413,6 +413,16 @@
   --bi-orb-center: 50%;
   --bi-hotbar-left-w: 0px;
   --bi-hotbar-right-w: 0px;
+  /* Runtime: the display's glass and case on screen, written by foundry/display.mjs#placeDisplayHotbar after every
+     fit, for Foundry's hotbar to be laid into the glass (bi-foundry-bridge.css). */
+  --bi-display-x: 0px;
+  --bi-display-y: 0px;
+  --bi-display-w: 0px;
+  --bi-display-h: 0px;
+  --bi-display-case-x: 0px;
+  --bi-display-case-y: 0px;
+  --bi-display-case-h: 0px;
+  --bi-display-slot: 30px;
   /* Runtime: the session rail's two ends, written by
      foundry/session-rail.mjs#fitRail (clear of Foundry's scene navigation on
      the left and the sidebar on the right). */
@@ -566,6 +576,8 @@
   --bi-lcd-lo: #9aa686;
   --bi-lcd-ink: #1b2118;
   --bi-lcd-ghost: rgb(27 33 24 / 9%);
+  /* a lit segment's light: the crystal's faint shadow, or (PHOSPHOR) a vacuum-fluorescent glow */
+  --bi-lcd-glow: drop-shadow(0.45px 0.6px 0 rgb(0 0 0 / 16%));
   --bi-glass-hi: #1c1f24;
   --bi-glass: #0c0d10;
   --bi-glass-lo: #050506;
@@ -731,6 +743,20 @@
   --bi-dur-snap:   90ms;
   --bi-dur-servo:  260ms;
   --bi-dur-sweep:  900ms;
+}
+
+/* PHOSPHOR (phase 4, 2026-11-30): the switch on the display's right side turns every liquid crystal on the deck
+   vacuum-fluorescent green, as on the dashboard she sent, and nothing else: the orange glass keeps its own colours.
+   Each person's own choice (a client setting, foundry/display.mjs), carried by this class on the body; .bi-scope
+   re-declares the tokens, so it is named too. */
+body.bi-phosphor,
+body.bi-phosphor .bi-scope {
+  --bi-lcd-hi: #102016;
+  --bi-lcd: #070c09;
+  --bi-lcd-lo: #030504;
+  --bi-lcd-ink: #c8ffd9;
+  --bi-lcd-ghost: rgb(90 255 150 / 8%);
+  --bi-lcd-glow: drop-shadow(0 0 0.8px #5dff95) drop-shadow(0 0 2.6px rgb(60 255 130 / 72%));
 }
 
 /* Anyone who has asked the OS for less motion gets the panel without its

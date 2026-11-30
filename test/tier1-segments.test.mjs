@@ -6,7 +6,19 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { litSegments, segmentCells, segmentSvg, SEGMENT_POINTS } from "../module/blank-inheritance/scripts/core/segments.mjs";
+import { fixedNumber, litSegments, segmentCells, segmentSvg, SEGMENT_POINTS } from "../module/blank-inheritance/scripts/core/segments.mjs";
+
+test("a number display is built for its sign and two digits, the cells it does not need unlit (Ingram, 2026-11-30)", () => {
+  // "PF2E and SF2E quickly get to things like +10 ... let's create displays that store two digits and the + / -"
+  assert.equal(fixedNumber("+5"), "+ 5");
+  assert.equal(fixedNumber("+12"), "+12");
+  assert.equal(fixedNumber(String.fromCharCode(0x2212) + "2"), "- 2");
+  assert.equal(fixedNumber("-10"), "-10");
+  assert.equal(fixedNumber("22"), " 22", "a total has an unlit sign cell");
+  assert.equal(fixedNumber("4"), "  4");
+  for (const word of ["ASK", "--", ""]) assert.equal(fixedNumber(word), word, "anything else is left as it is");
+  assert.equal(segmentCells(fixedNumber("+5")).length, 3, "always three cells: the key's number never changes width");
+});
 
 const lit = (ch) => [...litSegments(ch)].sort();
 

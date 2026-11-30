@@ -51,7 +51,11 @@ test("the selector cells fill their 159px height, with names, screens and keys r
   assert.ok(used <= 159 && used >= 150, `rows use ${used} of the cell's 159px`);
   assert.ok(px(rule(".bi-deck-selector__name"), "font-size") >= 12, "the selector names are readable");
   assert.ok(px(rule(".bi-deck-map"), "font-size") >= 12, "the selector keys' numbers are readable");
-  assert.ok(px(rule(".bi-deck-selector > .bi-deck__legend"), "font-size") <= 13, "LORE, ACTION and DOWNTIME fit an 81px cell");
+  // The deck's one type (Ingram, 2026-11-30, "more consistency to font choice / size"): the legends are 14px, and a
+  // selector's keeps a tighter letter-spacing to fit. Measured live that day: DOWNTIME is 68.5px of the cell's 71.
+  const legend = rule(".bi-deck-selector > .bi-deck__legend");
+  assert.ok(px(legend, "font-size") <= 14, "LORE, ACTION and DOWNTIME fit an 81px cell");
+  assert.ok(Number(legend.match(/letter-spacing:\s*([\d.]+)em/)?.[1]) <= 0.06, "at no more than the spacing measured");
 });
 
 test("a player with no character sees what will be there, not nine blank keys, and an orb line that fits", () => {

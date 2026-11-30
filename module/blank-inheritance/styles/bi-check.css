@@ -483,7 +483,7 @@
   justify-content: flex-start;
 }
 .bi-check__pills .bi-deck-pill { min-width: 58px; }
-.bi-check__pills .bi-deck-pill__label { font-size: 11px; }
+.bi-check__pills .bi-deck-pill__label { font-size: 14px; } /* the deck's KEY role (2026-11-30): it was 11px */
 .bi-check__pills .bi-deck-pill { position: relative; }
 /* Each way's own DC, printed in its pill's own capsule. A lit way's capsule points the dial at that way (it glows when it
    is the one being turned, amber when the way has a DC of its own); an unlit one turns the way on. */
@@ -798,14 +798,12 @@ button.bi-check__mark[aria-pressed="true"] { border-color: var(--bi-vu-orange); 
   justify-content: center;
   gap: 7px;
 }
-.bi-check__keybank .bi-deck-key { flex: 0 1 calc((100% - 14px) / 3); min-width: 0; min-height: 42px; }
-/* The check window's keys are the deck's watch keys on two rows (found live 2026-11-30: on one, three to a row with the
-   DC beside them, "Intimidation" was cut): the name across the top, then the rank marks, the check's DC and the number. */
-.bi-check__keybank .bi-deck-key { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; row-gap: 2px; padding: 5px 7px 4px 8px; }
-.bi-check__keybank .bi-deck-key__label { grid-row: 1; grid-column: 1 / -1; text-align: center; }
-.bi-check__keybank .bi-deck-key__ranks { grid-row: 2; grid-column: 1; flex-direction: row; gap: 2.5px; }
-.bi-check__keybank .bi-check__key-dc { grid-row: 2; grid-column: 2; justify-self: center; margin-top: 0; }
-.bi-check__keybank .bi-deck-key__mod { grid-row: 2; grid-column: 3; }
+.bi-check__keybank .bi-check__way { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.bi-check__keybank .bi-deck-key { flex: none; width: 136px; height: 25px; min-height: 0; }
+/* The check window's keys are the deck's own watch keys, the same size and shape (Ingram, 2026-11-30: "visual
+   consistency with buttons is worth reinforcing"); a way's own DC, said only when the ways' DCs differ, is a caption
+   under its key rather than squeezed into it (on one row with the DC, "Intimidation" was cut, found live the same day). */
+.bi-check__keybank .bi-check__key-dc { margin-top: 0; }
 .bi-check__keybank .bi-deck-key:disabled { cursor: default; opacity: 0.45; transform: none; }
 .bi-check__hint { margin: 2px 0 0; font-family: var(--bi-font-body); font-size: 12.5px; color: var(--bi-ns-legend-dim); text-align: center; }
 .bi-check__result {

@@ -12,7 +12,15 @@ import { dossierBandHtml, sheetSizeWithBand } from "../core/dossier-band.mjs";
 
 export const SHEET_HOOK = "renderCharacterSheetPF2e";
 
+/**
+ * sf2e's own windows that are character sheets in code but not on screen: its attack popout (a strike macro opens it,
+ * from the hotbar or an F key) extends CharacterSheetPF2e, so the hook fires for it too. Found live 2026-11-30: the band
+ * went on it, its resize fixed the popout's "auto" height, and the strike's buttons were cut off below the band.
+ */
+export const NOT_A_SHEET = Object.freeze(["attack-popout"]);
+
 export function addDossierBand(app) {
+  if ((app?.options?.classes ?? []).some((c) => NOT_A_SHEET.includes(c))) return false;
   const root = app?.element?.[0] ?? app?.element;
   const content = root?.querySelector?.(":scope > .window-content");
   if (!content) return false;

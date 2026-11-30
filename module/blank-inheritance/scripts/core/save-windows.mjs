@@ -8,6 +8,8 @@
  * `dc` included), never worked out here (design/ux-doctrine.md Law 1).
  */
 
+import { fixedNumber } from "./segments.mjs";
+
 /** The short names, in fourteen segments. */
 export const DEFENCE_SHORT = Object.freeze({ perception: "PER", fortitude: "FORT", reflex: "REF", will: "WILL" });
 
@@ -26,7 +28,7 @@ export function saveWindow(entry) {
   const short = DEFENCE_SHORT[entry.slug] ?? String(entry.label ?? "").slice(0, 4).toUpperCase();
   if (entry.ask) return { ...entry, short, big: "ASK", bigKind: "fourteen", low: "", lowKind: "fourteen" };
   const dc = Number.isFinite(entry.dc) ? entry.dc : null;
-  return { ...entry, short, big: entry.modLabel ?? "", bigKind: "seven", low: dc == null ? "" : `DC${dc}`, lowKind: "fourteen" };
+  return { ...entry, short, big: fixedNumber(entry.modLabel ?? ""), bigKind: "seven", low: dc == null ? "" : `DC${dc}`, lowKind: "fourteen" };
 }
 
 /**
@@ -37,7 +39,7 @@ export function saveRollReadout(roll) {
   if (!roll || !Number.isFinite(roll.total)) return null;
   const outcome = Object.hasOwn(OUTCOME_SHORT, roll.outcome ?? "") ? roll.outcome : null;
   return {
-    big: String(Math.trunc(roll.total)),
+    big: fixedNumber(String(Math.trunc(roll.total))),
     low: outcome ? OUTCOME_SHORT[outcome] : "",
     tone: outcome === "criticalSuccess" ? "crit" : outcome === "criticalFailure" ? "fumble" : "rolled"
   };

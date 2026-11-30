@@ -32,6 +32,8 @@ import { DirectorBar } from "./foundry/director-bar.mjs";
 import { installDeckFitting, noteRoll, resetActionPips, spendActionsFor } from "./foundry/deck.mjs";
 import { registerRollEcho } from "./foundry/roll-echo.mjs";
 import { registerWatcherLamp, watcherPlan, watcherSay } from "./foundry/watcher-lamp.mjs";
+import { registerDisplay } from "./foundry/display.mjs";
+import { useDeckAction } from "./foundry/rolls.mjs";
 import { registerReactionWindow, watcherFlash, watcherOffer } from "./foundry/reaction-window.mjs";
 import { loadSessionLog } from "./foundry/session-log.mjs";
 import { checkStorageRoot } from "./foundry/storage-check.mjs";
@@ -136,6 +138,8 @@ Hooks.once("init", () => {
   // hand until a sync step carries them automatically.
   if (mod) {
     mod.api = {
+      // The display's F keys run a deck action through this, from the macro SET makes (foundry/display.mjs, 2026-11-30).
+      useDeckAction,
       // The live-play agent publishes its lamp through this (foundry/watcher-lamp.mjs): lines to the GMs only.
       watcherSay,
       // ... its plan log (GMs only), the reaction flash (everyone) and the React or Pass window (the PC's owners and the
@@ -303,6 +307,10 @@ Hooks.once("init", () => {
   // Ingram, 2026-11-28).
   registerWatcherLamp();
   registerReactionWindow();
+
+  // The deck's display, the glass panel where the hotbar was: its per-person mode and its lamps' pictures
+  // (foundry/display.mjs; Ingram, 2026-11-30).
+  registerDisplay();
 
   // A scene switch a slow screen dropped while still drawing the last scene gets one retry when it is ready
   // (foundry/scene-retry.mjs; QA Q1, 2026-11-24).

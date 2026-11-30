@@ -10,7 +10,7 @@ import { DEFENCE_SHORT, OUTCOME_SHORT, SAVE_ROLL_HOLD_MS, saveRollReadout, saveW
 test("a defence's window: its short name, its modifier large, sf2e's DC beneath", () => {
   const w = saveWindow({ slug: "reflex", label: "Reflex", mod: 8, modLabel: "+8", dc: 18, rankLabel: "Trained" });
   assert.equal(w.short, "REF");
-  assert.equal(w.big, "+8");
+  assert.equal(w.big, "+ 8", "a sign and two digits, the tens unlit (Ingram, 2026-11-30)");
   assert.equal(w.bigKind, "seven");
   assert.equal(w.low, "DC18");
   assert.equal(w.lowKind, "fourteen");
@@ -37,13 +37,13 @@ test("a missing defence keeps its place, blank; an unknown one is named from its
 });
 
 test("a roll made with the window: its total, its degree in five segments or fewer, the criticals marked", () => {
-  assert.deepEqual(saveRollReadout({ total: 22, outcome: "success" }), { big: "22", low: "SUCC", tone: "rolled" });
-  assert.deepEqual(saveRollReadout({ total: 31, outcome: "criticalSuccess" }), { big: "31", low: "CRIT+", tone: "crit" });
-  assert.deepEqual(saveRollReadout({ total: 4, outcome: "criticalFailure" }), { big: "4", low: "CRIT-", tone: "fumble" });
-  assert.deepEqual(saveRollReadout({ total: 9, outcome: "failure" }), { big: "9", low: "FAIL", tone: "rolled" });
+  assert.deepEqual(saveRollReadout({ total: 22, outcome: "success" }), { big: " 22", low: "SUCC", tone: "rolled" });
+  assert.deepEqual(saveRollReadout({ total: 31, outcome: "criticalSuccess" }), { big: " 31", low: "CRIT+", tone: "crit" });
+  assert.deepEqual(saveRollReadout({ total: 4, outcome: "criticalFailure" }), { big: "  4", low: "CRIT-", tone: "fumble" });
+  assert.deepEqual(saveRollReadout({ total: 9, outcome: "failure" }), { big: "  9", low: "FAIL", tone: "rolled" });
   // a hidden DC gives no degree: the total alone
-  assert.deepEqual(saveRollReadout({ total: 15, outcome: null }), { big: "15", low: "", tone: "rolled" });
-  assert.deepEqual(saveRollReadout({ total: 15, outcome: "toString" }), { big: "15", low: "", tone: "rolled" });
+  assert.deepEqual(saveRollReadout({ total: 15, outcome: null }), { big: " 15", low: "", tone: "rolled" });
+  assert.deepEqual(saveRollReadout({ total: 15, outcome: "toString" }), { big: " 15", low: "", tone: "rolled" });
   assert.equal(saveRollReadout({ total: Number.NaN }), null);
   assert.equal(saveRollReadout(null), null);
   for (const word of Object.values(OUTCOME_SHORT)) assert.ok(word.length <= 5, `${word} fits the window's lower line`);

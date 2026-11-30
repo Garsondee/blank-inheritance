@@ -1,0 +1,112 @@
+{{!--
+    The display: the deck's 1980s glass panel where the hotbar was (Ingram, 2026-11-30, round two of the LCD design,
+    design/ui/lcd-gallery/round-2.html), a steel case over the left of the deck like the watch she sent: "take the
+    Hotbar region and make the hotbar showing up be just one option, with the default being to display a display of
+    useful character information and give instant access to parts of the character sheet".
+
+    CHAR, the default: the conditions on the character as dashboard lamps, faint until lit ("status effects ... retro
+    versions"), each its short name in segments and its value, a hand on one giving sf2e's own name and rule; then the
+    focus, shield and Bulk gauges. MACRO: Foundry's own hotbar, laid into the glass by bi-foundry-bridge.css (the
+    window is left empty for it). MODE, the pusher on the case's left side, turns the glass. The keys under the glass
+    open sf2e's sheet at a tab (foundry/display.mjs#openSheetAt).
+
+    F1, F2 and F3 (phase 2b) are the hotbar's slots 41 to 43: pressed, they run what they hold; empty, they open SET;
+    anything dropped on one goes on it as on a hotbar slot. SET, the second pusher, lists what an F key can do (the
+    character's strikes, the deck's actions, the person's macros), six at a time; the key being set glows.
+
+    core/display.mjs decides what lights; foundry/display.mjs reads sf2e; the case's measures place the hotbar
+    (placeDisplayHotbar). PHOSPHOR (phase 4), the pusher on the case's right side with no legend ("Phosphor doesn't
+    need a label"), turns every liquid crystal on the deck green; the orange glass stays orange.
+--}}
+<div class="bi-display" data-mode="{{display.mode}}" role="group" aria-label="{{localize 'BLANKINHERITANCE.Display.Label'}}">
+    <button type="button" class="bi-display__pusher" data-action="displayMode"
+        aria-label="{{localize 'BLANKINHERITANCE.Display.ModeTip'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.ModeTip'}}"></button>
+    <button type="button" class="bi-display__pusher bi-display__pusher--set{{#if display.isSet}} is-on{{/if}}" data-action="displaySet"
+        aria-pressed="{{#if display.isSet}}true{{else}}false{{/if}}"
+        aria-label="{{localize 'BLANKINHERITANCE.Display.SetTip'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.SetTip'}}"></button>
+    <button type="button" class="bi-display__pusher bi-display__pusher--phos{{#if display.phosphor}} is-on{{/if}}" data-action="displayPhosphor"
+        aria-pressed="{{#if display.phosphor}}true{{else}}false{{/if}}"
+        aria-label="{{localize 'BLANKINHERITANCE.Display.PhosphorTip'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.PhosphorTip'}}"></button>
+    <div class="bi-display__case">
+        <i class="bi-display__screw is-tl" aria-hidden="true"></i><i class="bi-display__screw is-tr" aria-hidden="true"></i>
+        <i class="bi-display__screw is-bl" aria-hidden="true"></i><i class="bi-display__screw is-br" aria-hidden="true"></i>
+        <div class="bi-display__gasket">
+            <div class="bi-display__face">
+                <span class="bi-display__legend" aria-hidden="true">{{localize "BLANKINHERITANCE.Display.Mode"}}</span>
+                <span class="bi-display__legend bi-display__legend--set" aria-hidden="true">{{localize "BLANKINHERITANCE.Display.Set"}}</span>
+                <div class="bi-display__window">
+                    {{#if display.isSet}}
+                    <div class="bi-display__setside">
+                        <span class="bi-display__sethead">{{biSeg display.set.head "fourteen"}}</span>
+                        {{#if display.set.paged}}
+                        <span class="bi-display__setpage">
+                            <button type="button" class="bi-display__arrow" data-action="setPage" data-dir="-1" aria-label="{{localize 'BLANKINHERITANCE.Display.PageUp'}}"{{#if display.set.first}} disabled{{/if}}></button>
+                            <span class="bi-display__pagenum">{{biSeg display.set.pageLabel "fourteen"}}</span>
+                            <button type="button" class="bi-display__arrow" data-action="setPage" data-dir="1" aria-label="{{localize 'BLANKINHERITANCE.Display.PageDown'}}"{{#if display.set.last}} disabled{{/if}}></button>
+                        </span>
+                        {{/if}}
+                    </div>
+                    <span class="bi-display__rule" aria-hidden="true"></span>
+                    <div class="bi-display__choices" role="list">
+                        {{#each display.set.items}}
+                        <button type="button" class="bi-display__choice" data-kind="{{this.kind}}" data-action="setChoose" data-choice="{{this.key}}" data-tooltip="{{this.full}}" role="listitem">{{this.label}}</button>
+                        {{else}}
+                        <span class="bi-display__choice is-none">{{localize "BLANKINHERITANCE.Display.NothingToSet"}}</span>
+                        {{/each}}
+                    </div>
+                    {{/if}}
+                    {{#if display.isChar}}
+                    {{#if display.hasSubject}}
+                    <div class="bi-display__lamps" role="list" aria-label="{{localize 'BLANKINHERITANCE.Display.Conditions'}}">
+                        {{#each display.lamps}}
+                        <span class="bi-cond{{#if this.lit}} is-lit{{/if}}" data-tone="{{this.tone}}" role="listitem"{{#if this.tooltip}} data-tooltip="{{this.tooltip}}" data-tooltip-direction="UP"{{/if}}>
+                            {{#if this.icon}}{{biLamp this.icon}}{{else}}<span class="bi-cond__plus" aria-hidden="true">+</span>{{/if}}
+                            <span class="bi-cond__name">{{biSeg this.short "fourteen"}}</span>
+                            {{#if this.value}}<span class="bi-cond__val">{{biSeg this.value}}</span>{{/if}}
+                            {{#if this.moreLabel}}<span class="bi-cond__more">{{biSeg this.moreLabel "fourteen"}}</span>{{/if}}
+                        </span>
+                        {{/each}}
+                    </div>
+                    <span class="bi-display__rule" aria-hidden="true"></span>
+                    <div class="bi-display__gauges">
+                        {{#if display.focus}}
+                        <span class="bi-gauge" data-tooltip="{{localize 'BLANKINHERITANCE.Display.FocusTip'}} {{display.focus.label}}">
+                            <span class="bi-gauge__bars">{{#each display.focus.cells}}<i{{#if this}} class="is-on"{{/if}}></i>{{/each}}</span>
+                            <span class="bi-gauge__lbl">{{localize "BLANKINHERITANCE.Display.Focus"}}</span>
+                        </span>
+                        {{/if}}
+                        {{#if display.shield}}
+                        <span class="bi-gauge{{#if display.shield.raised}} is-raised{{/if}}" data-tooltip="{{#if display.shield.raised}}{{localize 'BLANKINHERITANCE.Display.ShieldUpTip'}}{{else}}{{localize 'BLANKINHERITANCE.Display.ShieldTip'}}{{/if}}">
+                            <span class="bi-gauge__bars bi-gauge__bars--fine">{{#each display.shield.cells}}<i{{#if this}} class="is-on"{{/if}}></i>{{/each}}</span>
+                            <span class="bi-gauge__lbl">{{localize "BLANKINHERITANCE.Display.Shield"}}</span>
+                        </span>
+                        {{/if}}
+                        {{#if display.bulk}}
+                        <span class="bi-gauge bi-gauge--bulk{{#if display.bulk.over}} is-over{{/if}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.BulkTip'}} {{display.bulk.label}}">
+                            <span class="bi-gauge__row">
+                                <svg class="bi-wedge" viewBox="{{display.bulk.viewBox}}" aria-hidden="true">{{#each display.bulk.cells}}<polygon points="{{this.points}}"{{#if this.on}} class="is-on"{{/if}}/>{{/each}}<polygon class="is-tick" points="{{display.bulk.tick}}"/></svg>
+                                <span class="bi-gauge__num">{{biSeg display.bulk.label "fourteen"}}</span>
+                            </span>
+                            <span class="bi-gauge__lbl">{{localize "BLANKINHERITANCE.Display.Bulk"}}</span>
+                        </span>
+                        {{/if}}
+                    </div>
+                    {{else}}
+                    <span class="bi-display__none">{{biSeg "NO CHARACTER" "fourteen"}}</span>
+                    {{/if}}
+                    {{/if}}
+                </div>
+                <span class="bi-display__modes" aria-hidden="true">{{#each display.modes}}<span class="bi-display__mode{{#if this.on}} is-on{{/if}}"><i></i>{{this.label}}</span>{{/each}}</span>
+                <div class="bi-display__keys">
+                    {{#each display.sheetKeys}}
+                    <button type="button" class="bi-display__key" data-action="openSheetTab" data-tab="{{this.tab}}" aria-label="{{this.label}}"><i class="bi-display__keycap" aria-hidden="true"></i><span class="bi-display__keytext">{{this.label}}</span></button>
+                    {{/each}}
+                    {{#each display.fKeys}}
+                    <button type="button" class="bi-display__key bi-display__fkey{{#if this.empty}} is-empty{{/if}}{{#if this.setting}} is-setting{{/if}}" data-action="fKey" data-slot="{{this.slot}}"
+                        aria-label="{{this.tip}}" data-tooltip="{{this.tip}}"><i class="bi-display__keycap" aria-hidden="true"></i><span class="bi-display__ftag">{{biSeg this.tag "fourteen"}}</span><span class="bi-display__keytext">{{#if this.empty}}{{localize "BLANKINHERITANCE.Display.FSet"}}{{else}}{{this.name}}{{/if}}</span></button>
+                    {{/each}}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

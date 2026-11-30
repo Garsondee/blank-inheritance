@@ -939,3 +939,63 @@ body.bi-theme .bi-banner-lane .bi-banner { pointer-events: auto; }
   }
 }
 
+
+/* The display (Ingram, 2026-11-30; foundry/display.mjs, deck-display.hbs): Foundry's own hotbar lives in the display's
+   glass, so its drag-and-drop, its right-click menu and its pages all keep working. foundry/display.mjs measures the
+   glass and the case after every fit (--bi-display-*). In MACRO the ten slots stand in two rows of five, half size,
+   inside the glass, with the page and lock keys at its right; in CHAR the slots and those keys are put away. In both,
+   the main menu and mute keys stand in a column just left of the display's case, so they are never lost. */
+body.bi-theme:has(#bi-command-bar .bi-display) #interface > #hotbar {
+  left: var(--bi-display-x);
+  top: var(--bi-display-y);
+  bottom: auto;
+  width: var(--bi-display-w);
+  height: var(--bi-display-h);
+  transform: none;
+  display: block;
+  --bi-display-slot: calc((var(--bi-display-h) - 14px) / 2);
+}
+body.bi-theme:has(#bi-command-bar .bi-display) #hotbar #hotbar-controls-left {
+  position: fixed;
+  left: calc(var(--bi-display-case-x) - 34px);
+  top: calc(var(--bi-display-case-y) + 6px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: auto;
+  height: auto;
+}
+/* the hotbar's bars show in MACRO only: in CHAR and SET (phase 2b) they are put away, and the empty hotbar box over
+   the glass lets a hand through to the lamps and to SET's choices (found live 2026-11-30: keyed on CHAR alone, SET's
+   choices lay under the hotbar's slots); its menu and mute keys still take a hand */
+body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #hotbar #action-bar,
+body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #hotbar #hotbar-controls-right {
+  display: none;
+}
+body.bi-theme:has(#bi-command-bar .bi-display:not([data-mode="macro"])) #interface > #hotbar { pointer-events: none; }
+body.bi-theme:has(#bi-command-bar .bi-display) #hotbar #hotbar-controls-left { pointer-events: auto; }
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, var(--bi-display-slot));
+  grid-auto-rows: var(--bi-display-slot);
+  gap: 4px 6px;
+  width: auto;
+  height: auto;
+  margin: 0;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #action-bar .slot {
+  width: var(--bi-display-slot);
+  height: var(--bi-display-slot);
+  margin: 0;
+}
+body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #hotbar #hotbar-controls-right {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: auto;
+}

@@ -44,6 +44,19 @@ const MAP = Object.freeze({
   R: "abef g1g2 m", S: "acdf g1g2", T: "a il", U: "bcdef", V: "ef kj", W: "bcef km", X: "hjkm", Y: "hj l", Z: "ad jk"
 });
 
+/**
+ * A number laid out for a display built for two digits and its sign (Ingram, 2026-11-30: "PF2E and SF2E quickly get to
+ * things like +10 ... let's create displays that store two digits and the + / -"): a sign cell, then the digits right
+ * aligned, an unlit cell where a digit is not needed, as on a real segment display. "+5" is "+ 5", "+12" stays, a total
+ * "22" is " 22". Anything that is not a signed whole number (ASK, --) is left as it is.
+ */
+export function fixedNumber(text, digits = 2) {
+  const m = String(text ?? "").trim().match(/^([+\-\u2212\u2013]?)(\d+)$/);
+  if (!m) return String(text ?? "");
+  const sign = m[1] ? (m[1] === "+" ? "+" : "-") : " ";
+  return sign + m[2].padStart(digits, " ");
+}
+
 /** The minus and dash signs a modifier may arrive with all draw as the middle bar. */
 const normalise = (text) => String(text ?? "").toUpperCase().replace(/[−–—]/g, "-");
 
