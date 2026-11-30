@@ -119,13 +119,17 @@ test("the grime was turned down on review — wear stays, but faint", () => {
   assert.ok(Math.max(...[...scratch.matchAll(/stroke-opacity='([\d.]+)'/g)].map((m) => Number(m[1]))) <= 0.4);
 });
 
-test("Comms is a compact device floating between the rail and the deck — never over the deck, never over Foundry's own windows", () => {
+test("Comms is a compact device that rises from the pager, locked to the deck (round three), never over Foundry's own windows", () => {
   const phoneTemplate = read("templates", "console", "phone.hbs");
   assert.doesNotMatch(phoneTemplate, /bi-terminal/, "the old bottom-anchored slab is retired for Comms");
   const comms = rule(components, ".bi-comms");
   assert.match(comms, /position:\s*fixed/);
-  assert.match(comms, /top:\s*calc\(\(56px \+ 100vh - var\(--bi-bar-height/, "centred in the band between the rail and the deck's crown");
-  assert.match(comms, /max-height:\s*calc\(100vh - var\(--bi-bar-height/, "it can never grow down over the deck");
+  // her word, 30 Nov, round three: "move upwards and open outwards whilst still staying locked to the bottom UI"
+  // (was: centred in the band between the rail and the deck's crown, her rule of 2026-09-23)
+  assert.match(comms, /right:\s*var\(--bi-pager-right, 36px\);\s*bottom:\s*var\(--bi-pager-bottom, var\(--bi-bar-height, 0px\)\);/, "its base where the pager stands");
+  assert.match(comms, /transform-origin:\s*100% 100%;\s*transform:\s*scale\(0\.86, 0\.28\);/, "growing from the pager's footprint at that corner");
+  assert.match(comms, /max-height:\s*calc\(100vh - var\(--bi-pager-bottom, var\(--bi-bar-height, 0px\)\) - 56px\)/, "it never grows over the session rail");
+  assert.match(read("scripts", "foundry", "phone.mjs"), /style\.setProperty\("--bi-pager-right", `\$\{Math\.max\(0, Math\.round\(window\.innerWidth - r\.right\)\)\}px`\);/, "the pager's place measured on screen");
   assert.match(comms, /width:\s*min\(\d+px/, "a device, not a full-width slab");
   assert.match(comms, /z-index:\s*calc\(var\(--z-index-app\) \+ 1\)/, "one step above the deck, under Foundry's own windows");
   const phone = read("scripts", "foundry", "phone.mjs");

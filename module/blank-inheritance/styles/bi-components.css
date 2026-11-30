@@ -9266,34 +9266,37 @@
    covers neither, and it sits under Foundry's own windows (a sheet or dialog
    opened on top of it wins), one step above the deck's layer. Escape puts
    it down (foundry/phone.mjs). */
+/* Round three (her word, 30 Nov 2026): the device "move[s] upwards and open[s] outwards whilst still staying locked to
+   the bottom UI". It stands on the deck where the pager stands, its right and bottom edges the pager's (measured on
+   screen by foundry/phone.mjs#placeComms, as the pager lives in the scaled deck), and grows from the pager's footprint
+   at that corner, up and to the left, as its lid flips up. Clear of the session rail above. */
 .bi-comms {
   position: fixed;
   z-index: calc(var(--z-index-app) + 1);
-  left: var(--bi-orb-center, 50%);
-  /* Centred in the band from 56px (clear of the session rail) down to the
-     top of the deck's crown. */
-  top: calc((56px + 100vh - var(--bi-bar-height, 0px)) / 2);
+  right: var(--bi-pager-right, 36px);
+  bottom: var(--bi-pager-bottom, var(--bi-bar-height, 0px));
   width: min(560px, calc(100vw - 32px));
-  max-height: calc(100vh - var(--bi-bar-height, 0px) - 72px);
+  max-height: calc(100vh - var(--bi-pager-bottom, var(--bi-bar-height, 0px)) - 56px);
   display: flex;
   flex-direction: column;
-  transform: translate(-50%, -46%) scale(0.97);
+  transform-origin: 100% 100%;
+  transform: scale(0.86, 0.28);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
   transition:
-    transform 180ms var(--bi-ease-servo, ease-out),
-    opacity 160ms ease-out,
-    visibility 0s linear 180ms;
+    transform 220ms var(--bi-ease-servo, ease-out),
+    opacity 140ms ease-out,
+    visibility 0s linear 220ms;
 }
 .bi-comms.is-open {
-  transform: translate(-50%, -50%);
+  transform: none;
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
   transition:
-    transform 180ms var(--bi-ease-servo, ease-out),
-    opacity 160ms ease-out,
+    transform 220ms var(--bi-ease-servo, ease-out),
+    opacity 140ms ease-out,
     visibility 0s;
 }
 @media (prefers-reduced-motion: reduce) { .bi-comms, .bi-comms.is-open { transition: none; } }
@@ -9302,6 +9305,7 @@
    screen the current app draws into, three hinge barrels, and a steel base with the app keys and CLOSE. The lid flips
    up as the device lifts into place, and folds as it goes (no motion under reduced motion). */
 .bi-comms__lid {
+  position: relative;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
@@ -9417,19 +9421,33 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
   background: repeating-linear-gradient(90deg, #2a2e32 0 2px, transparent 2px 6px);
   opacity: 0.55;
 }
-.bi-comms__close {
+/* the pusher on the lid's top: the one button that puts the device down, as the pager's on its top opened it (round
+   three: "the open and close needs to be a button on top like the Casio styled buttons"); the same steel and size */
+.bi-comms__pusher,
+.bi-pager__pusher {
   appearance: none;
-  flex: none;
+  position: absolute;
+  top: -9px;
+  right: 46px;
+  width: 34px;
+  height: 11px;
   min-height: 0;
-  height: auto;
   margin: 0;
-  padding: 2px 4px;
+  padding: 0;
   border: none;
-  background: none;
+  border-radius: 3px 3px 0 0;
+  background: linear-gradient(90deg, #5a6167 0%, #c7ccd0 18%, #f7f8f9 38%, #c3c8cc 62%, #6f767c 100%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 35%), inset 0 -2px 0 rgb(0 0 0 / 22%);
   cursor: pointer;
+  transition: none;
 }
-.bi-comms__close:hover .bi-deck__engraved { color: #1a1d1f; text-shadow: 0 0 6px rgb(255 138 31 / 70%); }
-.bi-comms__close:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
+.bi-comms__pusher { z-index: 3; }
+.bi-comms__pusher:hover,
+.bi-pager__pusher:hover { box-shadow: inset 0 2px 0 rgb(255 255 255 / 35%), inset 0 -2px 0 rgb(0 0 0 / 22%), 0 0 6px rgb(255 138 31 / 70%); }
+.bi-comms__pusher:active,
+.bi-pager__pusher:active { transform: translateY(2px); }
+.bi-comms__pusher:focus-visible,
+.bi-pager__pusher:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
 .bi-comms__apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 .bi-comms__key {
   appearance: none;
@@ -11932,7 +11950,8 @@ body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg,
   filter: drop-shadow(0 0 10px rgb(0 0 0 / 55%)) drop-shadow(0 0 2px rgb(0 0 0 / 50%));
   transition: opacity 160ms ease-out, transform 180ms var(--bi-ease-servo, ease-out);
 }
-.bi-pager.is-out { opacity: 0; transform: translateY(14px); pointer-events: none; }
+/* open, the device stands over the pager: the pager fades where it is (no slide, so its place stays measurable) */
+.bi-pager.is-out { opacity: 0; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .bi-pager { transition: none; } }
 .bi-pager__case {
   position: absolute;
@@ -12057,26 +12076,8 @@ body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, 
   box-shadow: 0 0 0 1px rgb(0 0 0 / 55%);
 }
 .bi-pager.is-lit .bi-pager__led { background: radial-gradient(circle at 35% 30%, #fff3dc, var(--bi-vu-orange) 55%, var(--bi-vu-ember)); box-shadow: 0 0 0 1px rgb(0 0 0 / 55%), 0 0 6px rgb(255 138 31 / 85%); }
-.bi-pager__pusher {
-  appearance: none;
-  position: absolute;
-  right: -8px;
-  top: 26px;
-  width: 11px;
-  height: 22px;
-  min-height: 0;
-  margin: 0;
-  padding: 0;
-  border: none;
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, #5a6167 0%, #c7ccd0 18%, #f7f8f9 38%, #c3c8cc 62%, #6f767c 100%);
-  box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%);
-  cursor: pointer;
-  transition: none;
-}
-.bi-pager__pusher:hover { box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%), 0 0 6px rgb(255 138 31 / 70%); }
-.bi-pager__pusher:active { transform: translateX(-2px); }
-.bi-pager__pusher:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 2px; }
+/* the pager's pusher is on its top now (round three), between the right hinge barrel and the lamp: its rule stands
+   with the lid's, under MSG (.bi-comms__pusher, .bi-pager__pusher) */
 
 /* --- The deck's one type --------------------------------------------------
    Ingram, 2026-11-30: "Examine every use of text in the UI and let's do a pass to bring some more consistency to font

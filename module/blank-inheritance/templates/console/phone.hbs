@@ -1,18 +1,23 @@
 {{!--
     The comms device, open (phase 3a of the deck's 1980s build, 30 Nov 2026; design/ui/lcd-gallery/round-2.html, as
     Ingram chose it: "a physical module on top of the UI which can be opened up"). Closed, it sits on the deck as the
-    pager (templates/console/deck/deck-comms.hbs); opened, it lifts into the middle of the space above the deck (her rule
-    of 2026-09-23: "end up in the middle of the screen", never over everything) and its lid flips up.
+    pager (templates/console/deck/deck-comms.hbs); opened, it rises from the pager, up and outward, its base standing
+    where the pager stands (round three, her word of 30 Nov: "move upwards and open outwards whilst still staying locked
+    to the bottom UI"), and its lid flips up.
 
     The lid is a liquid-crystal screen the current app draws into (data-app-mount, filled by foundry/phone.mjs#_onRender:
-    an app paints imperatively); PHOSPHOR turns it green with the rest of the deck's crystal. The base carries the app
-    keys and CLOSE. NET is reserved for the intranet and not built: its key is greyed, and on a hand or a press it says
-    why (never a dead key). MSG, the messages,
-    comes with phase 3b. Escape, CLOSE, or the pager put it down.
+    an app paints imperatively); PHOSPHOR turns it green with the rest of the deck's crystal. One Casio-style pusher on
+    the lid's top puts it down, as the pager's own pusher on top opened it ("the open and close needs to be a button on
+    top like the Casio styled buttons"), and no word stands anywhere that is not a button. The base carries the app keys:
+    MSG, the GM's LOG, SETUP, and NET, reserved for the intranet and not built: greyed, and on a hand or a press it says
+    why (never a dead key). Escape, the pusher, or the pager put it down.
 --}}
 <div class="bi-phone-standalone">
     <section class="bi-comms{{#if open}} is-open{{/if}}" role="dialog" aria-label="{{localize 'BLANKINHERITANCE.Deck.Comms'}}" {{#unless open}}aria-hidden="true"{{/unless}}>
         <div class="bi-comms__lid">
+            {{!-- on the lid, outside its case: the case's cut corners clip what stands out of it (found live, round three) --}}
+            <button type="button" class="bi-comms__pusher" data-action="toggle" aria-label="{{localize 'BLANKINHERITANCE.Phone.Close'}}"
+                data-tooltip="{{localize 'BLANKINHERITANCE.Phone.Close'}}"></button>
             <div class="bi-comms__lidcase">
                 <i class="bi-comms__screw is-tl" aria-hidden="true"></i><i class="bi-comms__screw is-tr" aria-hidden="true"></i>
                 <span class="bi-comms__earpiece" aria-hidden="true"></span>
@@ -31,8 +36,6 @@
                 <div class="bi-comms__lip">
                     <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Deck.Comms"}}</span>
                     <span class="bi-comms__grille" aria-hidden="true"></span>
-                    <button type="button" class="bi-comms__close" data-action="toggle" aria-label="{{localize 'BLANKINHERITANCE.Phone.Close'}}"
-                        data-tooltip="{{localize 'BLANKINHERITANCE.Phone.Close'}}"><span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Phone.Close"}}</span></button>
                 </div>
                 <nav class="bi-comms__apps" aria-label="{{localize 'BLANKINHERITANCE.Phone.Toggle'}}">
                     {{#each apps}}

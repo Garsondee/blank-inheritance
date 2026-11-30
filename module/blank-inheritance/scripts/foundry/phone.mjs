@@ -1,7 +1,9 @@
 /**
- * The personal comm device, the Foundry-touching half of the shell: a window mounted into #interface that opens in the
- * middle of the space above the deck (Ingram, 2026-09-23: "end up in the middle of the screen", never over everything),
- * its apps each rendering into the screen's mount.
+ * The personal comm device, the Foundry-touching half of the shell: a window mounted into #interface, its apps each
+ * rendering into the screen's mount. It opens from the pager on the deck, up and outward, its base standing where the
+ * pager stands (Ingram, 30 Nov, round three: "move upwards and open outwards whilst still staying locked to the bottom
+ * UI"; was: the middle of the space above the deck, her rule of 2026-09-23), and one Casio-style pusher on top opens and
+ * closes it ("the open and close needs to be a button on top like the Casio styled buttons").
  *
  * 30 Nov 2026, phase 3 of the deck's 1980s build (design/ui/lcd-gallery/round-2.html, as she chose it): the games are
  * gone ("Remove the games": Snake, Pet and Fortune, with their pure logic and the Pet's client setting); the Radio's
@@ -182,9 +184,11 @@ export class Phone extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #onToggle() {
     this.#open = !this.#open;
-    // A closed device running an app's loop in the background (SETUP's OUT
-    // meter) is a silent leak for nobody's benefit -- tear the current app
-    // down and let the next open re-mount it fresh, as switching apps does.
+    // opening: the device stands where the pager is, so where the pager is, measured now
+    if (this.#open) placeComms();
+    // A closed device keeps no app running in the background -- tear the
+    // current app down and let the next open re-mount it fresh, as switching
+    // apps does.
     if (!this.#open) {
       this.#cleanupApp?.();
       this.#cleanupApp = null;
@@ -210,6 +214,28 @@ export class Phone extends HandlebarsApplicationMixin(ApplicationV2) {
 
 let active = null;
 
+/**
+ * Where the device stands: on the deck, its base where the pager is (round three, her word: "staying locked to the
+ * bottom UI"). The pager lives in the scaled deck and the device outside it, so the pager's right and bottom edges are
+ * measured on screen into two variables the device's CSS stands on (as foundry/display.mjs#placeDisplayHotbar does for
+ * the hotbar). With no pager drawn, the variables go and the CSS falls back to the deck's top right.
+ */
+export function placeComms() {
+  const style = document.body?.style;
+  if (!style) return;
+  const pager = document.querySelector("#bi-command-bar .bi-pager");
+  const r = pager?.getBoundingClientRect();
+  if (!r || !r.width) {
+    style.removeProperty("--bi-pager-right");
+    style.removeProperty("--bi-pager-bottom");
+    return;
+  }
+  style.setProperty("--bi-pager-right", `${Math.max(0, Math.round(window.innerWidth - r.right))}px`);
+  style.setProperty("--bi-pager-bottom", `${Math.max(0, Math.round(window.innerHeight - r.bottom))}px`);
+}
+
+let placeWired = false;
+
 /** Mount the phone, or re-assert an already-mounted one -- same lifecycle as the command bar. */
 export function mountPhone() {
   if (!active) {
@@ -221,6 +247,12 @@ export function mountPhone() {
   }
   active.render({ force: true });
   installEscapeToClose();
+  // the deck rescales with the window: measure again once it has (the next frame), so the device stays on the pager
+  if (!placeWired) {
+    placeWired = true;
+    window.addEventListener("resize", () => requestAnimationFrame(placeComms));
+  }
+  requestAnimationFrame(placeComms);
   return active;
 }
 

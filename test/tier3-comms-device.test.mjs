@@ -44,10 +44,18 @@ test("the pager is one of the deck's constant parts, over its top right, and ope
   assert.match(phone, /foundry\.applications\.instances\.get\("bi-command-bar"\)\?\.render\(\{ parts: \["comms"\] \}\);/, "opening and closing redraw the pager");
 });
 
-test("the device opens with its lid up: a liquid-crystal screen on the deck's crystal tokens, the base with the app keys and CLOSE", () => {
+test("the device opens with its lid up: a liquid-crystal screen on the deck's crystal tokens, a pusher on top, the base with the app keys", () => {
   assert.match(device, /<div class="bi-comms__lid">[\s\S]*<div class="bi-comms__screen">\s*<div class="bi-comms__main" data-app-mount><\/div>/);
   assert.match(device, /<div class="bi-comms__hinge" aria-hidden="true">/);
-  assert.match(device, /<button type="button" class="bi-comms__close" data-action="toggle"/, "CLOSE puts it down");
+  // round three, her word of 30 Nov: "the open and close needs to be a button on top like the Casio styled buttons", and
+  // a word that is not a button "is a fail": one pusher on the lid's top puts it down, as the pager's on its top opens it
+  // on the lid, never inside its case: the case's cut-corner clip-path clipped the pusher away (found live, round three)
+  assert.match(device, /<div class="bi-comms__lid">[\s\S]*?<button type="button" class="bi-comms__pusher" data-action="toggle" aria-label="\{\{localize 'BLANKINHERITANCE\.Phone\.Close'\}\}"[\s\S]*?<\/button>\s*<div class="bi-comms__lidcase">/);
+  assert.doesNotMatch(device, /bi-comms__close|Phone\.Close"\}\}<\/span>/, "no CLOSE word on the base");
+  assert.doesNotMatch(pager, /OpenWord/, "no OPEN word on the pager's lip");
+  assert.match(pager, /<button type="button" class="bi-pager__pusher" data-action="openComms"/);
+  assert.match(css, /\.bi-comms__pusher,\s*\.bi-pager__pusher \{\s*appearance: none;\s*position: absolute;\s*top: -9px;\s*right: 46px;\s*width: 34px;\s*height: 11px;/, "the same pusher on both, on top, between the right hinge and the lamp");
+  assert.match(css, /\.bi-pager\.is-out \{ opacity: 0; pointer-events: none; \}/, "the pager fades where it stands under the open device");
   assert.match(device, /data-action="switchApp" data-app-id="\{\{this\.id\}\}"/);
   assert.doesNotMatch(device, /bi-phone-btn/, "the floating phone button is gone: the pager on the deck opens the device");
   assert.match(rule(".bi-comms__screen"), /background: radial-gradient\(120% 140% at 30% 0%, var\(--bi-lcd-hi\), var\(--bi-lcd\) 55%, var\(--bi-lcd-lo\)\);/, "PHOSPHOR turns it green with the rest");
@@ -64,7 +72,7 @@ test("the apps: MSG first for everyone (phase 3b), then the GM's LOG, SETUP and 
   assert.match(device, /\{\{#if this\.soon\}\} aria-disabled="true" data-tooltip="\{\{localize this\.soonKey\}\}"\{\{\/if\}\}/);
   assert.doesNotMatch(device, /\sdisabled[\s>]/, "a disabled button takes no hand, so its reason could never show");
   const lang = JSON.parse(read("lang", "en.json")).BLANKINHERITANCE.Phone;
-  for (const key of ["Setup", "Net", "NetSoon", "Open", "OpenWord", "CountTip", "CountTipGm", "NoMessages"]) assert.ok(lang[key], `the string Phone.${key}`);
+  for (const key of ["Setup", "Net", "NetSoon", "Open", "Close", "CountTip", "CountTipGm", "NoMessages"]) assert.ok(lang[key], `the string Phone.${key}`);
   // round three (her word, 30 Nov): no word beside the pager's count, and never "queue"; OUT gone from SETUP
   for (const gone of ["Queue", "New", "Out"]) assert.equal(lang[gone], undefined, `Phone.${gone} is still in the language file`);
   assert.doesNotMatch(pager, /bi-pager__lbl/);

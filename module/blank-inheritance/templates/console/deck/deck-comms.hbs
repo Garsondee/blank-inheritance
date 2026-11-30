@@ -2,9 +2,11 @@
     The comms device, closed: the pager on the deck (phase 3a of the 1980s build, 30 Nov 2026;
     design/ui/lcd-gallery/round-2.html as Ingram chose it, "a physical module on top of the UI which can be opened up").
     It stands over the deck's top right, where the hotbar's right half was, as the display stands over the left: a steel
-    case with its antenna, an OPEN pusher on its right side, a two-line liquid-crystal ticker (who wrote last and their
-    first words, or "no messages"), the orange count (NEW for a player, QUEUE for the GM) and its lamp. Pressed, the
-    ticker or the pusher open the device (foundry/phone.mjs), and the pager lifts out while it is open.
+    case with its antenna, a Casio-style pusher on its top (round three, her word of 30 Nov: "the open and close needs to
+    be a button on top"), a two-line liquid-crystal ticker (who wrote last and their first words, or "no messages") and a
+    small square count (new messages; for the GM, what is still to be answered). Pressed, the pusher or the ticker open
+    the device, which rises from here (foundry/phone.mjs#placeComms), and the pager hides under it while it is open. No
+    word on it is not a button: "the word 'Open' and it isn't a button ... that's a fail", so the lip says only COMMS.
 
     core/phone.mjs#pagerLines decides the words; PHOSPHOR turns the ticker's crystal green with the rest of the deck's.
 --}}
@@ -30,7 +32,6 @@
         <span class="bi-pager__lip">
             <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Deck.Comms"}}</span>
             <i class="bi-pager__grille" aria-hidden="true"></i>
-            <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Phone.OpenWord"}}</span>
         </span>
     </div>
     <i class="bi-pager__hinge is-a" aria-hidden="true"></i><i class="bi-pager__hinge is-b" aria-hidden="true"></i>

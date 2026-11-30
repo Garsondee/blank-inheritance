@@ -372,7 +372,7 @@
     },
     "Phone": {
       "Toggle": "Personal comm device",
-      "Close": "Close",
+      "Close": "Close the comms device",
       "SessionLog": {
         "Title": "Log",
         "Empty": "Nothing recorded yet tonight."
@@ -380,7 +380,6 @@
       "Msg": "Messages",
       "Setup": "Setup",
       "Open": "Open the comms device",
-      "OpenWord": "Open",
       "CountTip": "New messages",
       "CountTipGm": "Messages to characters still to be answered",
       "NoMessages": "No messages",
