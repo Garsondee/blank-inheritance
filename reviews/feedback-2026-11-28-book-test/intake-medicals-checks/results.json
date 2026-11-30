@@ -1,0 +1,145 @@
+{
+  "levers": [
+    {
+      "id": "the-form",
+      "check": {
+        "label": "Roll it in secret",
+        "parts": [
+          "DeceptionDC 15"
+        ]
+      }
+    },
+    {
+      "id": "seki-stamps",
+      "check": {
+        "label": "Ask for the roll",
+        "parts": [
+          "DiplomacyDC 15"
+        ]
+      }
+    },
+    {
+      "id": "reading-stamps",
+      "check": {
+        "label": "Ask for the roll",
+        "parts": [
+          "SocietyDC 13",
+          "Kurose LoreDC 10"
+        ]
+      }
+    },
+    {
+      "id": "the-blood",
+      "check": {
+        "label": "Ask for the roll",
+        "parts": [
+          "FortitudeDC 15"
+        ]
+      }
+    },
+    {
+      "id": "told-privately",
+      "check": null
+    },
+    {
+      "id": "ask-mordant",
+      "check": null
+    },
+    {
+      "id": "note-six",
+      "check": null
+    },
+    {
+      "id": "note-five-made",
+      "check": null
+    },
+    {
+      "id": "note-five-declined",
+      "check": null
+    },
+    {
+      "id": "note-five-five-made",
+      "check": null
+    },
+    {
+      "id": "note-four-declined",
+      "check": null
+    },
+    {
+      "id": "compare",
+      "check": null
+    },
+    {
+      "id": "pocket-the-note",
+      "check": {
+        "label": "Roll it in secret",
+        "parts": [
+          "ThieveryDC 15"
+        ]
+      }
+    },
+    {
+      "id": "screen-away",
+      "check": null
+    }
+  ],
+  "consoles": [
+    {
+      "id": "the-form",
+      "text": "CHECK CHECK The form BLIND In 0/0 DC 5 10 15 20 25 30 35 40 15 STANDARD 0 · Lv 1 WAYS 15 Deception Add Add a way… Perception Acrobatics Arcana Athletics Computers Crafting Diplomacy Intimidation Medicine Nature Occultism Performance Piloting Religion Society Stealth Survival Thievery Fortitude Reflex Will Roll OPEN BLIND DC SHOWN HIDDEN RESULTS CRIT SUCCESS Stamped *passed* without a glance, and the lie is in the registry as fact. SUCCESS Stamped. The lie stands, and is kept, to be paid later. FAILURE He stops humming, reads the line twice, and stamps it with the small blue *query* stamp. Noth"
+    },
+    {
+      "id": "seki-stamps",
+      "text": "CHECK CHECK Mr. Seki's stamps In 0/0 DC 5 10 15 20 25 30 35 40 15 STANDARD 0 · Lv 1 WAYS 15 Diplomacy Add Add a way… Perception Acrobatics Arcana Athletics Computers Crafting Deception Intimidation Medicine Nature Occultism Performance Piloting Religion Society Stealth Survival Thievery Fortitude Reflex Will Roll OPEN BLIND DC SHOWN HIDDEN RESULTS CRIT SUCCESS As a success, and he tells them which stamp is which, so that they read the registry's stamps from now on with no roll. SUCCESS He is a step warmer, and changes stamps in the middle of the form, to the one with the little sun on it. FAIL"
+    },
+    {
+      "id": "reading-stamps",
+      "text": "CHECK CHECK Reading the stamps In 0/0 DC 5 10 15 20 25 30 35 40 13 EASY -2 · Lv 1 WAYS 13 Society 10 Kurose Lore Add Add a way… Perception Acrobatics Arcana Athletics Computers Crafting Deception Diplomacy Intimidation Medicine Nature Occultism Performance Piloting Religion Stealth Survival Thievery Fortitude Reflex Will Roll OPEN BLIND DC SHOWN HIDDEN RESULTS CRIT SUCCESS As a success, and what a *query* means: that line will be looked at again one day. SUCCESS Which mood each form got: the sun for a kindness, *noted* for a rudeness, *query* for a line he doubts. FAILURE A stamp is a stamp. C"
+    },
+    {
+      "id": "the-blood",
+      "text": "CHECK CHECK Behind the screen, one at a time In 0/0 DC 5 10 15 20 25 30 35 40 15 STANDARD 0 · Lv 1 WAYS 15 Fortitude Add Add a way… Perception Acrobatics Arcana Athletics Computers Crafting Deception Diplomacy Intimidation Medicine Nature Occultism Performance Piloting Religion Society Stealth Survival Thievery Reflex Will Roll OPEN BLIND DC SHOWN HIDDEN RESULTS CRIT SUCCESS As a success, and Mitsu says so to the whole hall, loudly: a recruit of Nine who did not blink. SUCCESS They do not blink. Mitsu is a step warmer, and at Assembly her dare is aimed at that recruit. FAILURE They blink, and "
+    },
+    {
+      "id": "pocket-the-note",
+      "text": "CHECK CHECK A recruit pockets the note BLIND In 0/0 DC 5 10 15 20 25 30 35 40 15 STANDARD 0 · Lv 1 WAYS 15 Thievery Add Add a way… Perception Acrobatics Arcana Athletics Computers Crafting Deception Diplomacy Intimidation Medicine Nature Occultism Performance Piloting Religion Society Stealth Survival Fortitude Reflex Will Roll OPEN BLIND DC SHOWN HIDDEN RESULTS CRIT SUCCESS Mitsu sees nothing, and the doctor asks for it back so quietly that nobody on the benches knows he asked. SUCCESS Mitsu sees nothing. The doctor asks for it back, as he always does. FAILURE Mitsu saw a recruit of Nine take"
+    }
+  ],
+  "errors": [],
+  "parts": [
+    "Intro",
+    "Main",
+    "Outro",
+    "Next: what they can do"
+  ],
+  "dom": {
+    "levers": 14,
+    "checklines": 0,
+    "sections": [
+      "People",
+      "Rooms",
+      "If they…"
+    ],
+    "actions": [
+      "toggle",
+      "drawer",
+      "locations",
+      "improvise",
+      "editPage",
+      "textSize",
+      "admin",
+      "sealPage",
+      "goLive",
+      "part",
+      "tick",
+      "focusLever",
+      "stage",
+      "codex",
+      "attitude",
+      "luckThrow",
+      "openScene",
+      "storySoFar"
+    ]
+  },
+  "title": "15Intake Medicals"
+}

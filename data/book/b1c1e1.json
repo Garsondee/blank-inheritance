@@ -141,11 +141,39 @@
         "line": 28
       },
       {
+        "id": "queried-on-the-form",
+        "log": true,
+        "means": "Queried on the form. Mr. Seki doubted a line and stamped it with the small blue query: the first thing the archive beside the registry shows in Chapter Four.",
+        "short": "Queried on the form",
+        "line": 29
+      },
+      {
+        "id": "sun-stamp",
+        "log": true,
+        "means": "The sun stamp. Mr. Seki likes this recruit: in the second queue, grey with worry, he comes to them first.",
+        "short": "The sun stamp",
+        "line": 30
+      },
+      {
+        "id": "dare-unblinking",
+        "log": true,
+        "means": "Did not blink. A recruit took Mitsu's dare and did not blink: at Assembly her dare is aimed at them.",
+        "short": "Did not blink",
+        "line": 31
+      },
+      {
+        "id": "mitsu-saw-the-desk",
+        "log": true,
+        "means": "Mitsu saw the desk. Mitsu saw a recruit of Nine take a paper off the doctor's desk: she says so when it suits her.",
+        "short": "Mitsu saw the desk",
+        "line": 32
+      },
+      {
         "id": "refused-the-needle",
         "log": true,
         "means": "Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.",
         "short": "Refused the needle",
-        "line": 29
+        "line": 33
       }
     ],
     "notThreads": [],
@@ -2308,7 +2336,8 @@
           }
         ],
         "say": [
-          "He will see each of you alone. Who goes first?"
+          "He will see each of you alone. Mr. Seki calls your names in the order your forms go in: choose that order among yourselves, or let Mitsu's dare settle it.",
+          "While one of you is behind the screen, the other five are in the hall. What does each of you try?"
         ]
       },
       "levers": [
@@ -2316,9 +2345,18 @@
           "id": "the-form",
           "kind": "do",
           "title": "The form",
-          "line": 29,
-          "text": "Ask each player, as their recruit fills in the form, whether they write anything on it that is not true. Write down what each says, and keep it: a lie on an Intake form is something the island can find out later, and something you can pay off.",
-          "gets": "Whether each recruit writes anything on their Intake form that is not true, and what: the player's answer, never a roll.",
+          "line": 30,
+          "text": "Ask each player, as their recruit fills in the form, whether they write anything on it that is not true. Write down what each says, and keep it: a lie on an Intake form is something the island can find out later, and something you can pay off. A written lie is ruled by the nearest action, Lie (Player Core pg. 198; GM Core pg. 15). Another recruit may Aid, helping to word it: the helper rolls Deception against 15 first, for +1 on a success, or +2 on a critical success (Player Core pg. 408).",
+          "gets": "Whether each recruit writes anything on their Intake form that is not true, and what: the player's answer. Then, for a recruit who lies, the roll: whether Mr. Seki believes the line as he reads it and stamps it. The DC is his Perception DC, which stands at 15 until his statblock is made.",
+          "check": {
+            "ways": [
+              "deception"
+            ],
+            "label": "Deception",
+            "dc": 15,
+            "blind": true,
+            "weight": null
+          },
           "outcomes": {
             "mark": {
               "text": "A recruit wrote something untrue on the form.",
@@ -2328,21 +2366,158 @@
                   "flag": "lied-on-the-form"
                 }
               ]
+            },
+            "crit": {
+              "text": "Stamped *passed* without a glance, and the lie is in the registry as fact.",
+              "effects": []
+            },
+            "success": {
+              "text": "Stamped. The lie stands, and is kept, to be paid later.",
+              "effects": []
+            },
+            "fail": {
+              "text": "He stops humming, reads the line twice, and stamps it with the small blue *query* stamp. Nothing happens today. The query is in the registry, and it is what the island finds first when it looks.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "queried-on-the-form"
+                }
+              ]
+            },
+            "critfail": {
+              "text": "As a failure, and he asks about the line aloud, kindly, across the counter, and the benches hear the answer.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "queried-on-the-form"
+                }
+              ]
             }
           },
           "each": true,
           "room": "the intake hall"
         },
         {
+          "id": "seki-stamps",
+          "kind": "talk",
+          "title": "Mr. Seki's stamps",
+          "line": 43,
+          "text": null,
+          "gets": "Whoever talks with him for a minute at the counter while their form is stamped, in the open. It is Make an Impression, against his Will DC, which stands at 15 until his statblock is made (Player Core pg. 199).",
+          "check": {
+            "ways": [
+              "diplomacy"
+            ],
+            "label": "Diplomacy",
+            "dc": 15,
+            "blind": false,
+            "weight": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As a success, and he tells them which stamp is which, so that they read the registry's stamps from now on with no roll.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "sun-stamp"
+                }
+              ]
+            },
+            "success": {
+              "text": "He is a step warmer, and changes stamps in the middle of the form, to the one with the little sun on it.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "sun-stamp"
+                }
+              ]
+            },
+            "fail": {
+              "text": "He hums on, and the form gets the stamp it would have had.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "He is a step colder, and stamps the form *noted*.",
+              "effects": []
+            }
+          },
+          "room": "the intake hall"
+        },
+        {
+          "id": "reading-stamps",
+          "kind": "look",
+          "title": "Reading the stamps",
+          "line": 52,
+          "text": null,
+          "gets": "Whoever watches the counter, in the open. The registry's stamps are a language every clerk in Kurose knows.",
+          "check": {
+            "ways": [
+              "society",
+              "kurose-lore"
+            ],
+            "label": "Society; Kurose Lore",
+            "dc": 13,
+            "groups": [
+              {
+                "label": "Society",
+                "ways": [
+                  "society"
+                ],
+                "dc": 13
+              },
+              {
+                "label": "Kurose Lore",
+                "ways": [
+                  "kurose-lore"
+                ],
+                "dc": 10
+              }
+            ],
+            "wayDcs": {
+              "kurose-lore": 10
+            },
+            "blind": false,
+            "weight": null
+          },
+          "outcomes": {
+            "crit": {
+              "text": "As a success, and what a *query* means: that line will be looked at again one day.",
+              "effects": []
+            },
+            "success": {
+              "text": "Which mood each form got: the sun for a kindness, *noted* for a rudeness, *query* for a line he doubts.",
+              "effects": []
+            },
+            "fail": {
+              "text": "A stamp is a stamp.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "As a failure; nothing false is learned.",
+              "effects": []
+            }
+          },
+          "room": "the intake hall"
+        },
+        {
           "id": "the-blood",
           "kind": "do",
           "title": "Behind the screen, one at a time",
-          "line": 36,
+          "line": 61,
           "text": "To a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.\n\nA mitflit recruit hears *irregular*, as the others do. The needle tells him more about them than about anybody else in the room: he looks at the result a moment longer than he does at the others, and says nothing more. The note's count is the same.\n\nA recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.",
           "read": [
             "He holds the tube up to the light. *It came back irregular,* he says. *Nothing to worry about.*"
           ],
-          "gets": "Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it.",
+          "gets": "Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it. The roll is only for whoever took Mitsu's dare, to take the needle without blinking, in the open: a needle is a body's test, and a player who plays it well is given the success (good RP is the roll).",
+          "check": {
+            "ways": [
+              "fortitude"
+            ],
+            "label": "Fortitude",
+            "dc": 15,
+            "blind": false,
+            "weight": null
+          },
           "outcomes": {
             "mark": {
               "text": "A recruit refused.",
@@ -2352,6 +2527,32 @@
                   "flag": "refused-the-needle"
                 }
               ]
+            },
+            "crit": {
+              "text": "As a success, and Mitsu says so to the whole hall, loudly: a recruit of Nine who did not blink.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "dare-unblinking"
+                }
+              ]
+            },
+            "success": {
+              "text": "They do not blink. Mitsu is a step warmer, and at Assembly her dare is aimed at that recruit.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "dare-unblinking"
+                }
+              ]
+            },
+            "fail": {
+              "text": "They blink, and Mitsu laughs. It costs nothing else.",
+              "effects": []
+            },
+            "critfail": {
+              "text": "As a failure.",
+              "effects": []
             }
           },
           "each": true,
@@ -2361,7 +2562,7 @@
           "id": "told-privately",
           "kind": "talk",
           "title": "To a hidden recruit, once",
-          "line": 49,
+          "line": 79,
           "text": "Say it to that player alone, and then go on as if nothing was said. He says nothing more about it, then or later, unless the recruit raises it. From now on he is friendly to that recruit, and keeps their secret always.",
           "read": [
             "He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*"
@@ -2384,8 +2585,8 @@
           "id": "ask-mordant",
           "kind": "talk",
           "title": "Ask the doctor",
-          "line": 57,
-          "text": "The cuff: *It went its own way a long time ago. I do not know where it is.* That is true. What irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.* The note on his desk: *That is mine, and I cannot talk about it.* His screen: a fitness screen, new this spring. He says no more about it. Write down every question they ask him.",
+          "line": 87,
+          "text": "The cuff: *It went its own way a long time ago. I do not know where it is.* That is true. What irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.* The note on his desk: *That is mine, and I cannot talk about it.* His screen: a fitness screen, new this spring. He says no more about it. Sense Motive is not rolled on him: his Deception DC is far beyond a recruit's reach, so a roll could only fail, and he hides nothing about the cuff or about the rule. Whoever watches him closely, and says so, is told what they see (good RP is the roll). On the cuff: he is telling the truth, it amuses him, and he would like to be asked more often. On *irregular*: he is not allowed to say, and the not being allowed annoys him far more than the word worries him. Nothing in it is bad news for the recruit. Write down every question they ask him.",
           "gets": "A true answer, or a plain \"I may not say\". Nothing is rolled to make him talk: no Diplomacy, Intimidation or Deception moves him.",
           "outcomes": {
             "mark": {
@@ -2405,7 +2606,7 @@
           "id": "note-six",
           "kind": "give",
           "title": "The note: six of six",
-          "line": 68,
+          "line": 99,
           "text": "The note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.",
           "gets": "The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born. He writes it after the sixth needle, while the six roll their sleeves down together, so that is the moment it can be read.",
           "outcomes": {
@@ -2429,7 +2630,7 @@
           "id": "note-five-made",
           "kind": "give",
           "title": "The note: five of six, the sixth made",
-          "line": 75,
+          "line": 106,
           "text": null,
           "gets": "Nobody refused, and one of the six was made.",
           "outcomes": {
@@ -2453,7 +2654,7 @@
           "id": "note-five-declined",
           "kind": "give",
           "title": "The note: five of five, one declined",
-          "line": 81,
+          "line": 112,
           "text": null,
           "gets": "One born recruit refused, and the rest were born.",
           "outcomes": {
@@ -2477,7 +2678,7 @@
           "id": "note-five-five-made",
           "kind": "give",
           "title": "The note: five of five, the sixth made",
-          "line": 87,
+          "line": 118,
           "text": null,
           "gets": "The made recruit refused, and the rest were born.",
           "outcomes": {
@@ -2501,7 +2702,7 @@
           "id": "note-four-declined",
           "kind": "give",
           "title": "The note: four of five, the fifth made, one declined",
-          "line": 93,
+          "line": 124,
           "text": null,
           "gets": "One born recruit refused, and one of the five he tested was made.",
           "outcomes": {
@@ -2525,7 +2726,7 @@
           "id": "compare",
           "kind": "talk",
           "title": "Compare your words",
-          "line": 99,
+          "line": 130,
           "text": null,
           "gets": "Each born recruit he tested heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.",
           "outcomes": {
@@ -2542,49 +2743,21 @@
           "ask": "Do any of you tell the others what he said to you?"
         },
         {
-          "id": "known-by",
-          "kind": "look",
-          "title": "What the island knows of him",
-          "line": 104,
-          "text": "Rolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13). A Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round: they know the drill of a medical queue from the inside, find the doctor's desk without being shown, and are the one he talks to as one of the trade. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.",
-          "gets": "What the island's staff know of him, and no more.",
-          "check": {
-            "ways": [
-              "medicine",
-              "society"
-            ],
-            "label": "Medicine or Society",
-            "dc": 13,
-            "blind": false,
-            "weight": null
-          },
-          "outcomes": {
-            "crit": {
-              "text": "As a success, and what the staff can see too: his blood screen is new this spring, and nobody on the staff has seen what it is for.",
-              "effects": []
-            },
-            "success": {
-              "text": "He is the head of Medical. He is plain-spoken: what he may not tell you, he says he may not. He does everything left-handed.",
-              "effects": []
-            },
-            "fail": {
-              "text": "He is the doctor, and that is all anybody says.",
-              "effects": []
-            },
-            "critfail": {
-              "text": "As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.",
-              "effects": []
-            }
-          },
-          "room": "the intake hall"
-        },
-        {
           "id": "pocket-the-note",
           "kind": "do",
           "title": "A recruit pockets the note",
-          "line": 115,
+          "line": 135,
           "text": "If they keep it anyway, he writes it again when they have gone, and that is the one his hand reads tonight. Write down who has the first one.",
-          "gets": "Only if a recruit takes the note from his desk: he notices, as he notices everything, and asks for it back. It is his, and he cannot talk about it.",
+          "gets": "Only if a recruit takes the note from his desk: he notices, as he notices everything, with no roll, and asks for it back. It is his, and he cannot talk about it. The roll is whether Section Eight sees: Mitsu, the first of them called, comes round the screen just then. It is Palm an Object, against Mitsu's Perception DC, 15 (Player Core pg. 209).",
+          "check": {
+            "ways": [
+              "thievery"
+            ],
+            "label": "Thievery",
+            "dc": 15,
+            "blind": true,
+            "weight": null
+          },
           "outcomes": {
             "mark": {
               "text": "A recruit took the note.",
@@ -2592,6 +2765,32 @@
                 {
                   "type": "set",
                   "flag": "took-the-note"
+                }
+              ]
+            },
+            "crit": {
+              "text": "Mitsu sees nothing, and the doctor asks for it back so quietly that nobody on the benches knows he asked.",
+              "effects": []
+            },
+            "success": {
+              "text": "Mitsu sees nothing. The doctor asks for it back, as he always does.",
+              "effects": []
+            },
+            "fail": {
+              "text": "Mitsu saw a recruit of Nine take a paper off the doctor's desk, and she will say so when it suits her.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "mitsu-saw-the-desk"
+                }
+              ]
+            },
+            "critfail": {
+              "text": "As a failure, and she says so at once, to the whole hall.",
+              "effects": [
+                {
+                  "type": "set",
+                  "flag": "mitsu-saw-the-desk"
                 }
               ]
             }
@@ -2602,7 +2801,7 @@
           "id": "screen-away",
           "kind": "do",
           "title": "The screen folds away",
-          "line": 121,
+          "line": 146,
           "text": "On the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: the six's turn is over, and Seki takes the forms to the registry. Bring either back from the wings if the table wants them. The way out can be said, or Seki brought back to say it.",
           "read": [
             "When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes."
@@ -2615,7 +2814,7 @@
         {
           "id": "mordant",
           "name": "Doctor Mordant",
-          "line": 129,
+          "line": 154,
           "here": "Behind his screen at the end of the hall, and at his desk of sample tubes.",
           "room": "behind the screen",
           "wants": "Each recruit's blood, and to say no more than he is allowed.",
@@ -2626,10 +2825,10 @@
         {
           "id": "seki",
           "name": "Mr. Seki",
-          "line": 137,
-          "here": "At the grilled counter, stamping the forms and humming.",
+          "line": 162,
+          "here": "At the grilled counter, reading each form as he stamps it, and humming. He stops humming when a line is wrong. Asked what a line on the form means, he explains it, kindly and at length; what a stamp means is a registry matter. His Perception DC and Will DC stand at 15 until he has a statblock.",
           "room": "the intake hall",
-          "wants": "Every form stamped, with the right stamp for the mood.",
+          "wants": "Every form right, with the right stamp for the mood.",
           "opens": "Both boxes, please. Yes, both.",
           "portrait": "portrait-1c5cdb4a",
           "goes off": "screen-folds"
@@ -2637,8 +2836,8 @@
         {
           "id": "mitsu",
           "name": "Thunderclap Mitsu",
-          "line": 145,
-          "here": "On the benches with Section Eight, talking loudly; on the stage when the screen folds.",
+          "line": 170,
+          "here": "On the benches with Section Eight, talking loudly. She dares whoever sits nearest to take the needle without blinking (rolled behind the screen), and stands on the bench to watch over the screen. On the stage when the screen folds. Society DC 13, on any of the three, gives what the island says of Section Eight: Thunderclap Mitsu, its loudest recruit; Ren, its mathematician; Lark, Kage's little cousin, who collects the Lance's cigarette cards.",
           "room": "the intake hall",
           "wants": "To beat Section Nine at everything, starting this morning.",
           "opens": "So you're Section Nine. We'll see.",
@@ -2648,8 +2847,8 @@
         {
           "id": "ren",
           "name": "Ren",
-          "line": 153,
-          "here": "On the benches with Section Eight, writing on something; on the stage when the screen folds.",
+          "line": 178,
+          "here": "On the benches with Section Eight, hiding what he is writing. He shows one line of it to whoever asks kindly, with no roll: it is terrible, and he is friendly to that recruit, whom his napkin reaches first at Assembly. On the stage when the screen folds. Society DC 13, on any of the three, gives what the island says of Section Eight: Thunderclap Mitsu, its loudest recruit; Ren, its mathematician; Lark, Kage's little cousin, who collects the Lance's cigarette cards.",
           "room": "the intake hall",
           "wants": "To be left alone with Mitsu.",
           "opens": "It isn't finished. Please don't read it.",
@@ -2659,8 +2858,8 @@
         {
           "id": "lark",
           "name": "Lark Ibuse",
-          "line": 161,
-          "here": "On the benches with Section Eight, waiting her turn; on the stage when the screen folds.",
+          "line": 186,
+          "here": "On the benches with Section Eight. She asks each of the six in turn whether they have ever met a Lance pilot, and writes down whoever says yes, true or not, as the first name in her book, read again when she becomes Section Nine's admirer, the week after the third day. On the stage when the screen folds. Society DC 13, on any of the three, gives what the island says of Section Eight: Thunderclap Mitsu, its loudest recruit; Ren, its mathematician; Lark, Kage's little cousin, who collects the Lance's cigarette cards.",
           "room": "the intake hall",
           "wants": "An autograph from a pilot of the Duty Lance.",
           "opens": "Have you seen any of the Lance yet? Up close?",
@@ -2696,7 +2895,7 @@
         },
         {
           "when": "ask about the pilot who walked out",
-          "then": "The staff stop whispering. Nobody in this hall will say."
+          "then": "The whisper, the intake hall's check (Perception or Diplomacy DC 15, in secret). A staffer may say which section she was of, but nobody in this hall says her name, or why she went."
         },
         {
           "when": "ask another recruit what they heard",
@@ -2707,7 +2906,7 @@
         {
           "id": "all-born",
           "title": "Every one born",
-          "line": 190,
+          "line": 215,
           "looksLike": "No recruit was made: each one he tested heard irregular.",
           "becomes": "The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.",
           "effects": [],
@@ -2717,7 +2916,7 @@
         {
           "id": "one-made",
           "title": "One made",
-          "line": 195,
+          "line": 220,
           "looksLike": "One of the six was made, and heard clean, or refused.",
           "becomes": "The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.",
           "effects": [],
@@ -2732,7 +2931,7 @@
           "id": "screen-folds",
           "lever": "screen-away",
           "label": "When the last of the six comes out, the doctor folds his screen away and goes to Section Eight.",
-          "line": 179
+          "line": 204
         }
       ],
       "rooms": {
@@ -2763,7 +2962,7 @@
           "intake-hall": {
             "id": "intake-hall",
             "label": "The intake hall",
-            "line": 208,
+            "line": 233,
             "floorSaid": "ground",
             "floors": [
               "ground"
@@ -2797,17 +2996,35 @@
             ],
             "here": "A grilled counter of forms and stamps, school benches, and the form, which asks for mother's maiden name twice.",
             "hidden": [],
-            "investigate": null,
+            "investigate": {
+              "id": "whisper",
+              "name": "the whisper",
+              "skills": [
+                "perception",
+                "diplomacy"
+              ],
+              "dc": 15,
+              "dcBySkill": {
+                "perception": 15,
+                "diplomacy": 15
+              },
+              "degrees": {
+                "criticalSuccess": "As a success, and when: a week or two ago, just before the letters were brought forward.",
+                "success": "The pilot was of Section Four, the best section on the island. Nobody says her name.",
+                "failure": "A pilot walked out, and the staff go quiet when they see a recruit listening.",
+                "criticalFailure": "A false lead: a pilot was walked out, dismissed for something, and the island hushed it up. It is not true, and Taka puts it right at the Canteen."
+              }
+            },
             "magic": null,
             "environment": null,
             "notice": [],
             "crowd": false,
-            "notes": "The form and the whisper about the pilot who walked out are everybody's, with no roll."
+            "notes": "The form is everybody's, with no roll, and so is the fact of the whisper. The whisper is overheard (Perception) or asked about (Diplomacy, to Gather Information, Player Core pg. 199), in secret; one may ask while another listens, and Aid them, for +1 on a success or +2 on a critical success (Player Core pg. 408)."
           },
           "behind-the-screen": {
             "id": "behind-the-screen",
             "label": "Behind the screen",
-            "line": 215,
+            "line": 242,
             "floorSaid": "ground",
             "floors": [
               "ground"
@@ -2875,7 +3092,7 @@
           "doctors-desk": {
             "id": "doctors-desk",
             "label": "The doctor's desk",
-            "line": 225,
+            "line": 252,
             "floorSaid": "ground",
             "floors": [
               "ground"
@@ -2940,6 +3157,8 @@
         ],
         "levers": {
           "the-form": "intake-hall",
+          "seki-stamps": "intake-hall",
+          "reading-stamps": "intake-hall",
           "the-blood": "behind-the-screen",
           "told-privately": "behind-the-screen",
           "ask-mordant": "behind-the-screen",
@@ -2948,18 +3167,17 @@
           "note-five-declined": "doctors-desk",
           "note-five-five-made": "doctors-desk",
           "note-four-declined": "doctors-desk",
-          "known-by": "intake-hall",
           "pocket-the-note": "doctors-desk",
           "screen-away": "behind-the-screen"
         },
         "cues": {},
         "landings": {},
-        "line": 200
+        "line": 225
       },
-      "notes": "Kept back: each recruit's word, and who is hiding. Nobody hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their player chooses (D161).\n\nWho read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.\n\nAn old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.",
+      "notes": "Kept back: each recruit's word, and who is hiding. Nobody hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their player chooses (D161). The pilot who walked out: the whisper never gives her name, or why she went, which are Taka's to tell at the Canteen.\n\nThe hall, while they wait. The queue is the scene's clock: one recruit is behind the screen each round, and the other five are in the hall, each with one thing to try that round, so nobody sits out. The six choose the order their forms go in, or let Mitsu's dare settle it, and Mr. Seki calls the names in that order. So they choose who goes last, and whoever goes last is behind the screen when the doctor writes the note.\n\nWhat the hall pays later. Who lied on the form, and what, and whether Mr. Seki queried it: a query is the first thing the archive beside the registry shows in Chapter Four, where anything taken goes in Mr. Seki's book. Who got the sun stamp: Mr. Seki likes them, and in the second queue, grey with worry, he comes to them first. Who took Mitsu's dare, and whether they blinked: at Assembly her dare is aimed at whoever did not. Who Ren showed a line to: at Assembly his napkin comes to them first. Who told Lark they had met a Lance pilot: the first name in her book. Who heard of Section Four: at Assembly the gap in Section Four's row means something to them at once. Who went last, and saw the note written. Who Mitsu saw at the desk, if anybody: she says so when it suits her. Write each down.\n\nA Night-Ward Orderly knows the drill of a medical queue from the inside, finds the doctor's desk without being shown, and is the one he talks to as one of the trade.\n\nA hero point may be offered for something in the scene (the page for the players, Hero points): a nurse in the queue staff from the recruit's own home town, who lets slip one thing (the whisper's success, with no roll), or holds the queue so that their recruit goes last.\n\nWho read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.\n\nAn old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.",
       "file": "gm-book/b1c1e1/15-intake-medicals.md",
-      "source": "---\nid: b1c1e1s3-intake-medicals\ntitle: Intake Medicals\nshape: talk\nminutes: 15\nbackdrop: b1c1e1s3-intake-medicals\nwhere: Medical, the white building by the sea wall on the island, on the first morning.\nclock: day 1, morning\ncast: mordant, seki, mitsu, ren, lark\n---\n\nThe point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled to make him talk: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.\n\n## Open\nEvery road has ended at the causeway gate, and the six come in together. Until the hall's own sounds arrive, say the stamp yourself. Section Eight wait in the wings until the screen folds, though the read-aloud has them on the benches: the hall holds only three cards beside the six. If a player walks over to one of them before then, bring that one on from Waiting in the wings: drag their card to where the player is talking to them.\n\n> The first morning on the island is a school crossed with a passport office. There is a form to fill in, and it asks for your mother's maiden name twice.\n>\n> At a grilled counter, a clerk from the registry stamps each form. *Thump.* He is Mr. Seki, who hums as he works, and has a rubber stamp for every mood.\n>\n> On the benches, waiting their turn, sit the other first-years, Section Eight. Thunderclap Mitsu is talking, loudly. Ren is writing on something. Lark, a young tengu, waits with them. Somewhere behind the counter, the staff are whispering about a pilot who walked out.\n>\n> At the end of the hall stands a screen. Behind it, a skeleton in a white coat takes your blood, one of you at a time. His badge says MORDANT. He does everything left-handed, and his right cuff is buttoned over nothing.\n\n### Then say\n- He will see each of you alone. Who goes first?\n\n## Levers\n### Do · The form {#the-form}\neach: yes\nroom: the intake hall\ngets: Whether each recruit writes anything on their Intake form that is not true, and what: the player's answer, never a roll.\nAsk each player, as their recruit fills in the form, whether they write anything on it that is not true. Write down what each says, and keep it: a lie on an Intake form is something the island can find out later, and something you can pay off.\nmark: A recruit wrote something untrue on the form. [+lied-on-the-form]\n\n### Do · Behind the screen, one at a time {#the-blood}\neach: yes\nroom: behind the screen\ngets: Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it.\n> He holds the tube up to the light. *It came back irregular,* he says. *Nothing to worry about.*\n\nTo a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.\n\nA mitflit recruit hears *irregular*, as the others do. The needle tells him more about them than about anybody else in the room: he looks at the result a moment longer than he does at the others, and says nothing more. The note's count is the same.\n\nA recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.\nmark: A recruit refused. [+refused-the-needle]\n\n### Talk · To a hidden recruit, once {#told-privately}\nroom: behind the screen\ngets: Only if one of the six is of a people that is hiding: the doctor's private word, said once, behind the screen with the needle in, or as they refuse it. He sees it with no roll (D161).\n> He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*\n\nSay it to that player alone, and then go on as if nothing was said. He says nothing more about it, then or later, unless the recruit raises it. From now on he is friendly to that recruit, and keeps their secret always.\nmark: A hidden recruit was told. [+kept-their-secret]\n\n### Talk · Ask the doctor {#ask-mordant}\nroom: behind the screen\nask: What do you ask the doctor?\ngets: A true answer, or a plain \"I may not say\". Nothing is rolled to make him talk: no Diplomacy, Intimidation or Deception moves him.\nThe cuff: *It went its own way a long time ago. I do not know where it is.* That is true.\nWhat irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.*\nThe note on his desk: *That is mine, and I cannot talk about it.*\nHis screen: a fitness screen, new this spring. He says no more about it.\nWrite down every question they ask him.\nmark: A recruit asked about his hand. [+asked-about-the-hand]\n\n### Give · The note: six of six {#note-six}\nroom: the doctor's desk\nhandout: the-note-six-of-six\ngets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born. He writes it after the sixth needle, while the six roll their sleeves down together, so that is the moment it can be read.\nThe note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of six, the sixth made {#note-five-made}\nroom: the doctor's desk\nhandout: the-note-five-of-six\ngets: Nobody refused, and one of the six was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, one declined {#note-five-declined}\nroom: the doctor's desk\nhandout: the-note-five-of-five\ngets: One born recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, the sixth made {#note-five-five-made}\nroom: the doctor's desk\nhandout: the-note-five-of-five-made\ngets: The made recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: four of five, the fifth made, one declined {#note-four-declined}\nroom: the doctor's desk\nhandout: the-note-four-of-five\ngets: One born recruit refused, and one of the five he tested was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Talk · Compare your words {#compare}\nask: Do any of you tell the others what he said to you?\ngets: Each born recruit he tested heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.\nmark: The six compared their words, and one heard clean. [+compared-words]\n\n### Look · What the island knows of him {#known-by}\nroom: the intake hall\ncheck: Medicine or Society DC 13\ngets: What the island's staff know of him, and no more.\nRolled in the open: the answer comes at once, the stakes are low, and nothing false comes of it (GM Core pg. 13).\ncrit: As a success, and what the staff can see too: his blood screen is new this spring, and nobody on the staff has seen what it is for.\nsuccess: He is the head of Medical. He is plain-spoken: what he may not tell you, he says he may not. He does everything left-handed.\nfail: He is the doctor, and that is all anybody says.\ncritfail: As a failure. Nothing false is learned about him: a wrong fact about him would mislead the table for months.\nA Night-Ward Orderly knows the success with no roll, and knows whom to ask on the staff and the way round: they know the drill of a medical queue from the inside, find the doctor's desk without being shown, and are the one he talks to as one of the trade. A recruit with Dubious Knowledge who fails learns the success too, and one wrong thing of your choosing, trivial and easy to clear up. Nothing deeper is learned this way.\n\n### Do · A recruit pockets the note {#pocket-the-note}\nroom: the doctor's desk\ngets: Only if a recruit takes the note from his desk: he notices, as he notices everything, and asks for it back. It is his, and he cannot talk about it.\nIf they keep it anyway, he writes it again when they have gone, and that is the one his hand reads tonight. Write down who has the first one.\nmark: A recruit took the note. [+took-the-note]\n\n### Do · The screen folds away {#screen-away}\nroom: behind the screen\ngets: The end of the six's medicals. Until the hall's own sounds arrive, say the screen folding yourself.\n> When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes.\n\nOn the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: the six's turn is over, and Seki takes the forms to the registry. Bring either back from the wings if the table wants them. The way out can be said, or Seki brought back to say it.\n\n## People\n### Doctor Mordant {#mordant}\nhere: Behind his screen at the end of the hall, and at his desk of sample tubes.\nroom: behind the screen\nwants: Each recruit's blood, and to say no more than he is allowed.\nopens: Sleeve up, please. One of you at a time.\nportrait: portrait-7ca84f1d\ngoes off: screen-folds\n\n### Mr. Seki {#seki}\nhere: At the grilled counter, stamping the forms and humming.\nroom: the intake hall\nwants: Every form stamped, with the right stamp for the mood.\nopens: Both boxes, please. Yes, both.\nportrait: portrait-1c5cdb4a\ngoes off: screen-folds\n\n### Thunderclap Mitsu {#mitsu}\nhere: On the benches with Section Eight, talking loudly; on the stage when the screen folds.\nroom: the intake hall\nwants: To beat Section Nine at everything, starting this morning.\nopens: So you're Section Nine. We'll see.\nportrait: portrait-cf46c478\ncomes on: screen-folds\n\n### Ren {#ren}\nhere: On the benches with Section Eight, writing on something; on the stage when the screen folds.\nroom: the intake hall\nwants: To be left alone with Mitsu.\nopens: It isn't finished. Please don't read it.\nportrait: portrait-59af7d67\ncomes on: screen-folds\n\n### Lark Ibuse {#lark}\nhere: On the benches with Section Eight, waiting her turn; on the stage when the screen folds.\nroom: the intake hall\nwants: An autograph from a pilot of the Duty Lance.\nopens: Have you seen any of the Lance yet? Up close?\nportrait: portrait-9ea49a6a\ncomes on: screen-folds\n\n## Secrets\n- Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.\n- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He is a very honest man: what he may not say, he says he may not, and the founders' secrets, which he has kept for two hundred years, he leaves unsaid.\n- Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.\n- The note. He leaves it on his desk unsent, and face up: he will not send a count that he does not trust yet, and his rule forbids him to say what irregular means, not to leave a note on his own desk. He keeps a stupid rule to its letter, and no further. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.\n- A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.\n- The hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak; it writes in green ink, points, taps and mimes, and it flies on a kite. It is looking for Sarenrae's lost arm, to bring it back out of the rift. It still crosses to the island at night to read what is on the desks. Tonight it reads this note, and decides that the carriers in one section, however many the note counts, must be kept together at any cost. Where it lives is for the six to find, in Book Two.\n- Why a hidden recruit is told. He knows what it is to be looked at: he is a skeleton in a white coat.\n\n## Stage\n- screen-folds @screen-away: When the last of the six comes out, the doctor folds his screen away and goes to Section Eight.\n\n## If they\n- press him to say what irregular means: He says that he is not allowed to say, every time.\n- trick or threaten an answer out of him: Nothing they try on him works, and he says so, without heat. He thinks the rule is stupid, and keeps it. The same if the six press him together.\n- go through his papers: He does not stop them reading the note, which lies face up. Anything else on his desk is turning over a doctor's papers, and he says so; it loses him.\n- ask what the screen is for: A fitness screen, new this spring. He is not allowed to say more.\n- ask about the pilot who walked out: The staff stop whispering. Nobody in this hall will say.\n- ask another recruit what they heard: Only that recruit can tell them.\n\n## Landings\n### Every one born {#all-born}\nlooks like: No recruit was made: each one he tested heard irregular.\nbecomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n### One made {#one-made}\nlooks like: One of the six was made, and heard clean, or refused.\nbecomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n## Rooms\nplace: at-medical\narrive: the intake hall\nround: explore, one turn of the queue, a few minutes, with one recruit called behind the screen each round\nfinds: on her press\nsheets: ground, Medical\nmagic: none, Medical stands on the Rock, which drinks magic\n\n### The intake hall {#intake-hall}\nfloor: ground\nstarts: discovered\nleads: behind the screen; the island, by the door (out)\nhere: A grilled counter of forms and stamps, school benches, and the form, which asks for mother's maiden name twice.\nThe form and the whisper about the pilot who walked out are everybody's, with no roll.\n\n### Behind the screen {#behind-the-screen}\nfloor: ground\nstarts: found by going in\nleads: the intake hall; the doctor's desk\nhere: The doctor's screen, a chair, and the needle. One recruit at a time.\ninvestigate: the screen | medicine, hospital lore | medicine 15, hospital lore 13 | As a success, and it has never been used before: these are its first needles. | The screen is new, and no part of a recruit's medical: whatever it looks for, it is not on the ordinary panel. | A needle and a screen, as at any intake. | A false lead: it is the ordinary blood test that every intake has.\nnotice: mordant 35\n\nThe doctor sees whoever passes to his desk, and a pocketed note, with no roll: that is the scene's rule, and his notice line is only for the automatic check.\n\n### The doctor's desk {#doctors-desk}\nfloor: ground\nstarts: found by going in\nleads: behind the screen\nhere: His desk, beyond the screen, and on it, after the sixth needle, the note, face up.\nThe note is read by whoever looks, with no roll, from the round after the sixth needle.\n\n## Notes\nKept back: each recruit's word, and who is hiding. Nobody hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their player chooses (D161).\n\nWho read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.\n\nAn old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.\n",
-      "sourceHash": "5c94b224cbc0c9c3"
+      "source": "---\nid: b1c1e1s3-intake-medicals\ntitle: Intake Medicals\nshape: talk\nminutes: 15\nbackdrop: b1c1e1s3-intake-medicals\nwhere: Medical, the white building by the sea wall on the island, on the first morning.\nclock: day 1, morning\ncast: mordant, seki, mitsu, ren, lark\n---\n\nThe point: The first morning on the island. A skeleton in a white coat takes each recruit's blood behind a screen, and tells each of them alone that it came back irregular, nothing to worry about. Nothing is rolled to make him talk: the levers are questions, and the doctor answers each one truly, or says plainly that he may not. Nobody is made to give blood. On his desk, for anyone who looks, is a note.\n\n## Open\nEvery road has ended at the causeway gate, and the six come in together. Until the hall's own sounds arrive, say the stamp yourself. Section Eight wait in the wings until the screen folds, though the read-aloud has them on the benches: the hall holds only three cards beside the six. If a player walks over to one of them before then, bring that one on from Waiting in the wings: drag their card to where the player is talking to them.\n\n> The first morning on the island is a school crossed with a passport office. There is a form to fill in, and it asks for your mother's maiden name twice.\n>\n> At a grilled counter, a clerk from the registry stamps each form. *Thump.* He is Mr. Seki, who hums as he works, and has a rubber stamp for every mood.\n>\n> On the benches, waiting their turn, sit the other first-years, Section Eight. Thunderclap Mitsu is talking, loudly. Ren is writing on something. Lark, a young tengu, waits with them. Somewhere behind the counter, the staff are whispering about a pilot who walked out.\n>\n> At the end of the hall stands a screen. Behind it, a skeleton in a white coat takes your blood, one of you at a time. His badge says MORDANT. He does everything left-handed, and his right cuff is buttoned over nothing.\n\n### Then say\n- He will see each of you alone. Mr. Seki calls your names in the order your forms go in: choose that order among yourselves, or let Mitsu's dare settle it.\n- While one of you is behind the screen, the other five are in the hall. What does each of you try?\n\n## Levers\n### Do · The form {#the-form}\neach: yes\nroom: the intake hall\ncheck: Deception DC 15, blind\ngets: Whether each recruit writes anything on their Intake form that is not true, and what: the player's answer. Then, for a recruit who lies, the roll: whether Mr. Seki believes the line as he reads it and stamps it. The DC is his Perception DC, which stands at 15 until his statblock is made.\nAsk each player, as their recruit fills in the form, whether they write anything on it that is not true. Write down what each says, and keep it: a lie on an Intake form is something the island can find out later, and something you can pay off.\nA written lie is ruled by the nearest action, Lie (Player Core pg. 198; GM Core pg. 15). Another recruit may Aid, helping to word it: the helper rolls Deception against 15 first, for +1 on a success, or +2 on a critical success (Player Core pg. 408).\ncrit: Stamped *passed* without a glance, and the lie is in the registry as fact.\nsuccess: Stamped. The lie stands, and is kept, to be paid later.\nfail: He stops humming, reads the line twice, and stamps it with the small blue *query* stamp. Nothing happens today. The query is in the registry, and it is what the island finds first when it looks. [+queried-on-the-form]\ncritfail: As a failure, and he asks about the line aloud, kindly, across the counter, and the benches hear the answer. [+queried-on-the-form]\nmark: A recruit wrote something untrue on the form. [+lied-on-the-form]\n\n### Talk · Mr. Seki's stamps {#seki-stamps}\nroom: the intake hall\ncheck: Diplomacy DC 15\ngets: Whoever talks with him for a minute at the counter while their form is stamped, in the open. It is Make an Impression, against his Will DC, which stands at 15 until his statblock is made (Player Core pg. 199).\ncrit: As a success, and he tells them which stamp is which, so that they read the registry's stamps from now on with no roll. [+sun-stamp]\nsuccess: He is a step warmer, and changes stamps in the middle of the form, to the one with the little sun on it. [+sun-stamp]\nfail: He hums on, and the form gets the stamp it would have had.\ncritfail: He is a step colder, and stamps the form *noted*.\n\n### Look · Reading the stamps {#reading-stamps}\nroom: the intake hall\ncheck: Society DC 13; Kurose Lore DC 10\ngets: Whoever watches the counter, in the open. The registry's stamps are a language every clerk in Kurose knows.\ncrit: As a success, and what a *query* means: that line will be looked at again one day.\nsuccess: Which mood each form got: the sun for a kindness, *noted* for a rudeness, *query* for a line he doubts.\nfail: A stamp is a stamp.\ncritfail: As a failure; nothing false is learned.\n\n### Do · Behind the screen, one at a time {#the-blood}\neach: yes\nroom: behind the screen\ncheck: Fortitude DC 15\ngets: Each recruit's word, said to that player alone: in their ear, or as a whisper in Foundry. Nobody hears another's word unless that recruit tells it. The roll is only for whoever took Mitsu's dare, to take the needle without blinking, in the open: a needle is a body's test, and a player who plays it well is given the success (good RP is the roll).\n> He holds the tube up to the light. *It came back irregular,* he says. *Nothing to worry about.*\n\nTo a made recruit he says instead: *It came back clean. Nothing to worry about.* He read the form first: a made recruit has no mother's maiden name to write, and left it blank, or wrote their maker's. He is not surprised.\n\nA mitflit recruit hears *irregular*, as the others do. The needle tells him more about them than about anybody else in the room: he looks at the result a moment longer than he does at the others, and says nothing more. The note's count is the same.\n\nA recruit may refuse the needle, or the screen. Nobody is made to give blood, and he does not press. To that recruit alone he says: *Then not today. It is your arm.* He writes *deferred* on their form in his own hand, and nobody above him hears of it. A hidden recruit who refuses is still told (he sees it without a needle), and a made recruit has already told him on the form. He asks once more, and only once, at the second queue in Chapter Four, and may be refused again. The story never needs that blood.\ncrit: As a success, and Mitsu says so to the whole hall, loudly: a recruit of Nine who did not blink. [+dare-unblinking]\nsuccess: They do not blink. Mitsu is a step warmer, and at Assembly her dare is aimed at that recruit. [+dare-unblinking]\nfail: They blink, and Mitsu laughs. It costs nothing else.\ncritfail: As a failure.\nmark: A recruit refused. [+refused-the-needle]\n\n### Talk · To a hidden recruit, once {#told-privately}\nroom: behind the screen\ngets: Only if one of the six is of a people that is hiding: the doctor's private word, said once, behind the screen with the needle in, or as they refuse it. He sees it with no roll (D161).\n> He says it plainly, and only once. *I have seen what you are hiding. It stays with me.*\n\nSay it to that player alone, and then go on as if nothing was said. He says nothing more about it, then or later, unless the recruit raises it. From now on he is friendly to that recruit, and keeps their secret always.\nmark: A hidden recruit was told. [+kept-their-secret]\n\n### Talk · Ask the doctor {#ask-mordant}\nroom: behind the screen\nask: What do you ask the doctor?\ngets: A true answer, or a plain \"I may not say\". Nothing is rolled to make him talk: no Diplomacy, Intimidation or Deception moves him.\nThe cuff: *It went its own way a long time ago. I do not know where it is.* That is true.\nWhat irregular means: *I am not allowed to tell you. I think the rule is stupid, and I keep it.*\nThe note on his desk: *That is mine, and I cannot talk about it.*\nHis screen: a fitness screen, new this spring. He says no more about it.\nSense Motive is not rolled on him: his Deception DC is far beyond a recruit's reach, so a roll could only fail, and he hides nothing about the cuff or about the rule. Whoever watches him closely, and says so, is told what they see (good RP is the roll). On the cuff: he is telling the truth, it amuses him, and he would like to be asked more often. On *irregular*: he is not allowed to say, and the not being allowed annoys him far more than the word worries him. Nothing in it is bad news for the recruit.\nWrite down every question they ask him.\nmark: A recruit asked about his hand. [+asked-about-the-hand]\n\n### Give · The note: six of six {#note-six}\nroom: the doctor's desk\nhandout: the-note-six-of-six\ngets: The note on his desk, face up, for anyone who looks, with no roll: this paper when nobody refused and all six were born. He writes it after the sixth needle, while the six roll their sleeves down together, so that is the moment it can be read.\nThe note counts how many came back irregular, of how many he tested; then a line for a made recruit he tested, and one for a refusal. Give the one of these five papers that fits your table. Nobody refused, all six born: six of six. Nobody refused, one made: five of six, the sixth is made. One born recruit refused, the rest born: five of five, one declined. The made recruit refused: five of five, the sixth is made, and no refusal written, since the form has already told him and a made recruit carries no marker. One born recruit refused, one made: four of five, the fifth is made, one declined. If two or more refuse, write the note out by the same rule, as he would, and read it to them.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of six, the sixth made {#note-five-made}\nroom: the doctor's desk\nhandout: the-note-five-of-six\ngets: Nobody refused, and one of the six was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, one declined {#note-five-declined}\nroom: the doctor's desk\nhandout: the-note-five-of-five\ngets: One born recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: five of five, the sixth made {#note-five-five-made}\nroom: the doctor's desk\nhandout: the-note-five-of-five-made\ngets: The made recruit refused, and the rest were born.\nmark: A recruit read the note. [+read-the-note]\n\n### Give · The note: four of five, the fifth made, one declined {#note-four-declined}\nroom: the doctor's desk\nhandout: the-note-four-of-five\ngets: One born recruit refused, and one of the five he tested was made.\nmark: A recruit read the note. [+read-the-note]\n\n### Talk · Compare your words {#compare}\nask: Do any of you tell the others what he said to you?\ngets: Each born recruit he tested heard irregular. If one was made, one of them heard a different word, and nobody can say why. It is a road to what irregular means. Comparing is never a check.\nmark: The six compared their words, and one heard clean. [+compared-words]\n\n### Do · A recruit pockets the note {#pocket-the-note}\nroom: the doctor's desk\ncheck: Thievery DC 15, blind\ngets: Only if a recruit takes the note from his desk: he notices, as he notices everything, with no roll, and asks for it back. It is his, and he cannot talk about it. The roll is whether Section Eight sees: Mitsu, the first of them called, comes round the screen just then. It is Palm an Object, against Mitsu's Perception DC, 15 (Player Core pg. 209).\nIf they keep it anyway, he writes it again when they have gone, and that is the one his hand reads tonight. Write down who has the first one.\ncrit: Mitsu sees nothing, and the doctor asks for it back so quietly that nobody on the benches knows he asked.\nsuccess: Mitsu sees nothing. The doctor asks for it back, as he always does.\nfail: Mitsu saw a recruit of Nine take a paper off the doctor's desk, and she will say so when it suits her. [+mitsu-saw-the-desk]\ncritfail: As a failure, and she says so at once, to the whole hall. [+mitsu-saw-the-desk]\nmark: A recruit took the note. [+took-the-note]\n\n### Do · The screen folds away {#screen-away}\nroom: behind the screen\ngets: The end of the six's medicals. Until the hall's own sounds arrive, say the screen folding yourself.\n> When the last of you comes out, he folds his screen away. Section Eight get the ordinary medical: the scales, a listen at the chest, and a light in the eyes.\n\nOn the stage, Section Eight come on now, and the doctor and Mr. Seki leave it: the six's turn is over, and Seki takes the forms to the registry. Bring either back from the wings if the table wants them. The way out can be said, or Seki brought back to say it.\n\n## People\n### Doctor Mordant {#mordant}\nhere: Behind his screen at the end of the hall, and at his desk of sample tubes.\nroom: behind the screen\nwants: Each recruit's blood, and to say no more than he is allowed.\nopens: Sleeve up, please. One of you at a time.\nportrait: portrait-7ca84f1d\ngoes off: screen-folds\n\n### Mr. Seki {#seki}\nhere: At the grilled counter, reading each form as he stamps it, and humming. He stops humming when a line is wrong. Asked what a line on the form means, he explains it, kindly and at length; what a stamp means is a registry matter. His Perception DC and Will DC stand at 15 until he has a statblock.\nroom: the intake hall\nwants: Every form right, with the right stamp for the mood.\nopens: Both boxes, please. Yes, both.\nportrait: portrait-1c5cdb4a\ngoes off: screen-folds\n\n### Thunderclap Mitsu {#mitsu}\nhere: On the benches with Section Eight, talking loudly. She dares whoever sits nearest to take the needle without blinking (rolled behind the screen), and stands on the bench to watch over the screen. On the stage when the screen folds. Society DC 13, on any of the three, gives what the island says of Section Eight: Thunderclap Mitsu, its loudest recruit; Ren, its mathematician; Lark, Kage's little cousin, who collects the Lance's cigarette cards.\nroom: the intake hall\nwants: To beat Section Nine at everything, starting this morning.\nopens: So you're Section Nine. We'll see.\nportrait: portrait-cf46c478\ncomes on: screen-folds\n\n### Ren {#ren}\nhere: On the benches with Section Eight, hiding what he is writing. He shows one line of it to whoever asks kindly, with no roll: it is terrible, and he is friendly to that recruit, whom his napkin reaches first at Assembly. On the stage when the screen folds. Society DC 13, on any of the three, gives what the island says of Section Eight: Thunderclap Mitsu, its loudest recruit; Ren, its mathematician; Lark, Kage's little cousin, who collects the Lance's cigarette cards.\nroom: the intake hall\nwants: To be left alone with Mitsu.\nopens: It isn't finished. Please don't read it.\nportrait: portrait-59af7d67\ncomes on: screen-folds\n\n### Lark Ibuse {#lark}\nhere: On the benches with Section Eight. She asks each of the six in turn whether they have ever met a Lance pilot, and writes down whoever says yes, true or not, as the first name in her book, read again when she becomes Section Nine's admirer, the week after the third day. On the stage when the screen folds. Society DC 13, on any of the three, gives what the island says of Section Eight: Thunderclap Mitsu, its loudest recruit; Ren, its mathematician; Lark, Kage's little cousin, who collects the Lance's cigarette cards.\nroom: the intake hall\nwants: An autograph from a pilot of the Duty Lance.\nopens: Have you seen any of the Lance yet? Up close?\nportrait: portrait-9ea49a6a\ncomes on: screen-folds\n\n## Secrets\n- Who he is: one of the four founders, the very thin one of the cold open, and the only one the six meet at once. Mordant is the name the island knows him by.\n- Why he cannot say what irregular means: the Directorate does not want anybody to know who its compatible pilots are before it does. He thinks the rule is stupid, says so, and keeps it. He is a very honest man: what he may not say, he says he may not, and the founders' secrets, which he has kept for two hundred years, he leaves unsaid.\n- Why the form asks for mothers' names: he suspects that the marker runs through mothers. The screen is new this spring, and these six are the first people he has ever tried it on. A new screen that says yes every time is either broken or looking at something. So he folds it away after the six, and Section Eight, behind them on the benches, get the ordinary medical.\n- The note. He leaves it on his desk unsent, and face up: he will not send a count that he does not trust yet, and his rule forbids him to say what irregular means, not to leave a note on his own desk. He keeps a stupid rule to its letter, and no further. T. is Takamine, the Deputy Director, who stands in for the four. S. is the doctor's own initial, from a name the island has forgotten. A sharp table may wonder whose initial it is, and nothing in the room tells them. A made recruit was as clean as he expected.\n- A refusal. The story never needs the sample: the machines answer whoever carries the marker, whether or not the doctor has their blood.\n- The hand. His right hand came off long ago and has a life of its own. It is called Rand, and it has gone rogue: it lives hidden somewhere in the city, and the doctor does not know where. It cannot speak; it writes in green ink, points, taps and mimes, and it flies on a kite. It is looking for Sarenrae's lost arm, to bring it back out of the rift. It still crosses to the island at night to read what is on the desks. Tonight it reads this note, and decides that the carriers in one section, however many the note counts, must be kept together at any cost. Where it lives is for the six to find, in Book Two.\n- Why a hidden recruit is told. He knows what it is to be looked at: he is a skeleton in a white coat.\n\n## Stage\n- screen-folds @screen-away: When the last of the six comes out, the doctor folds his screen away and goes to Section Eight.\n\n## If they\n- press him to say what irregular means: He says that he is not allowed to say, every time.\n- trick or threaten an answer out of him: Nothing they try on him works, and he says so, without heat. He thinks the rule is stupid, and keeps it. The same if the six press him together.\n- go through his papers: He does not stop them reading the note, which lies face up. Anything else on his desk is turning over a doctor's papers, and he says so; it loses him.\n- ask what the screen is for: A fitness screen, new this spring. He is not allowed to say more.\n- ask about the pilot who walked out: The whisper, the intake hall's check (Perception or Diplomacy DC 15, in secret). A staffer may say which section she was of, but nobody in this hall says her name, or why she went.\n- ask another recruit what they heard: Only that recruit can tell them.\n\n## Landings\n### Every one born {#all-born}\nlooks like: No recruit was made: each one he tested heard irregular.\nbecomes: The note counts them, and any refusal. Tonight his hand reads it, and decides that the carriers in one section must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n### One made {#one-made}\nlooks like: One of the six was made, and heard clean, or refused.\nbecomes: The note counts the rest, and says the made one is made if he tested them. Tonight his hand reads it, and decides that the carriers in one section, however many the note counts, must be kept together. Whoever refused has *deferred* on their form, and is asked once more at the second queue. Whoever took the note has the first one, and his hand reads the one he wrote again. Every question they asked him is written down, and whoever lied on the form, and what: kept, to be paid later.\ntold: Then Mr. Seki sends the whole intake along to the drill hall, for Assembly.\n\n## Rooms\nplace: at-medical\narrive: the intake hall\nround: explore, one turn of the queue, a few minutes, with one recruit called behind the screen each round\nfinds: on her press\nsheets: ground, Medical\nmagic: none, Medical stands on the Rock, which drinks magic\n\n### The intake hall {#intake-hall}\nfloor: ground\nstarts: discovered\nleads: behind the screen; the island, by the door (out)\nhere: A grilled counter of forms and stamps, school benches, and the form, which asks for mother's maiden name twice.\ninvestigate: the whisper | perception, diplomacy | perception 15, diplomacy 15 | As a success, and when: a week or two ago, just before the letters were brought forward. | The pilot was of Section Four, the best section on the island. Nobody says her name. | A pilot walked out, and the staff go quiet when they see a recruit listening. | A false lead: a pilot was walked out, dismissed for something, and the island hushed it up. It is not true, and Taka puts it right at the Canteen.\n\nThe form is everybody's, with no roll, and so is the fact of the whisper. The whisper is overheard (Perception) or asked about (Diplomacy, to Gather Information, Player Core pg. 199), in secret; one may ask while another listens, and Aid them, for +1 on a success or +2 on a critical success (Player Core pg. 408).\n\n### Behind the screen {#behind-the-screen}\nfloor: ground\nstarts: found by going in\nleads: the intake hall; the doctor's desk\nhere: The doctor's screen, a chair, and the needle. One recruit at a time.\ninvestigate: the screen | medicine, hospital lore | medicine 15, hospital lore 13 | As a success, and it has never been used before: these are its first needles. | The screen is new, and no part of a recruit's medical: whatever it looks for, it is not on the ordinary panel. | A needle and a screen, as at any intake. | A false lead: it is the ordinary blood test that every intake has.\nnotice: mordant 35\n\nThe doctor sees whoever passes to his desk, and a pocketed note, with no roll: that is the scene's rule, and his notice line is only for the automatic check.\n\n### The doctor's desk {#doctors-desk}\nfloor: ground\nstarts: found by going in\nleads: behind the screen\nhere: His desk, beyond the screen, and on it, after the sixth needle, the note, face up.\nThe note is read by whoever looks, with no roll, from the round after the sixth needle.\n\n## Notes\nKept back: each recruit's word, and who is hiding. Nobody hears another recruit's word unless that recruit tells it, and no roll tells the others that a recruit is hiding, because a hidden recruit comes out when their player chooses (D161). The pilot who walked out: the whisper never gives her name, or why she went, which are Taka's to tell at the Canteen.\n\nThe hall, while they wait. The queue is the scene's clock: one recruit is behind the screen each round, and the other five are in the hall, each with one thing to try that round, so nobody sits out. The six choose the order their forms go in, or let Mitsu's dare settle it, and Mr. Seki calls the names in that order. So they choose who goes last, and whoever goes last is behind the screen when the doctor writes the note.\n\nWhat the hall pays later. Who lied on the form, and what, and whether Mr. Seki queried it: a query is the first thing the archive beside the registry shows in Chapter Four, where anything taken goes in Mr. Seki's book. Who got the sun stamp: Mr. Seki likes them, and in the second queue, grey with worry, he comes to them first. Who took Mitsu's dare, and whether they blinked: at Assembly her dare is aimed at whoever did not. Who Ren showed a line to: at Assembly his napkin comes to them first. Who told Lark they had met a Lance pilot: the first name in her book. Who heard of Section Four: at Assembly the gap in Section Four's row means something to them at once. Who went last, and saw the note written. Who Mitsu saw at the desk, if anybody: she says so when it suits her. Write each down.\n\nA Night-Ward Orderly knows the drill of a medical queue from the inside, finds the doctor's desk without being shown, and is the one he talks to as one of the trade.\n\nA hero point may be offered for something in the scene (the page for the players, Hero points): a nurse in the queue staff from the recruit's own home town, who lets slip one thing (the whisper's success, with no roll), or holds the queue so that their recruit goes last.\n\nWho read the note knows, before anybody has told them, that somebody wants the six kept together. Whoever asked about the hand is the one his hand hears of, and takes it as a compliment: from now on that player sees the green ink first. Section Eight are only seen here; their sheets come at the Canteen.\n\nAn old player knows him. The four old players will know a skeleton with a doctor's hands at once. The player knows; the recruit does not. If the recruit asks him who he is, he answers as he answers everything he may not say: that he is not allowed to say.\n",
+      "sourceHash": "ee2f0250764ad4cd"
     }
   ],
   "cast": [

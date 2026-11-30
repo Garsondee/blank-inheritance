@@ -26,6 +26,10 @@ The point: The first evening of the story. It opens two hundred years ago and a 
 - kept-their-secret (log): The doctor keeps their secret. A hidden recruit was told privately that he has seen what they hide: he is that recruit's friend, and keeps it always.
 - took-the-note (log): Took the note. A recruit pocketed the doctor's note at Intake Medicals and kept it: he wrote it again, and that copy is the one his hand read; the recruit has the first.
 - lied-on-the-form (log): Lied on the form. A recruit wrote something untrue on their Intake form, and what: kept, to be paid later; the doctor reads that line back to them, quietly, in Episode Three, the morning after.
+- queried-on-the-form (log): Queried on the form. Mr. Seki doubted a line and stamped it with the small blue query: the first thing the archive beside the registry shows in Chapter Four.
+- sun-stamp (log): The sun stamp. Mr. Seki likes this recruit: in the second queue, grey with worry, he comes to them first.
+- dare-unblinking (log): Did not blink. A recruit took Mitsu's dare and did not blink: at Assembly her dare is aimed at them.
+- mitsu-saw-the-desk (log): Mitsu saw the desk. Mitsu saw a recruit of Nine take a paper off the doctor's desk: she says so when it suits her.
 - refused-the-needle (log): Refused the needle. A recruit would not give blood at Intake Medicals: the doctor wrote deferred on their form, and asks once more at the second queue in Chapter Four.
 - left-on-the-ledge (log): Left something on the ledge. A recruit left something on the panel's ledge in the drain: write down exactly what. It comes back in Chapter Three, and it may save their lives in Book Four.
 - left-the-ledge-alone (log): Left the ledge alone. A recruit left the panel's ledge as it was.
