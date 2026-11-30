@@ -252,7 +252,13 @@
       "NoCharacterSub": "Your GM assigns one",
       "BankEmptyTitle": "No character yet",
       "BankEmptyLeft": "Your skills from Acrobatics to Medicine appear here.",
-      "BankEmptyRight": "Your skills from Nature to Thievery appear here."
+      "BankEmptyRight": "Your skills from Nature to Thievery appear here.",
+      "Pick": "Choose",
+      "PickTip": "Choose from the list",
+      "CharacterSheet": "Sheet",
+      "CharacterSheetTip": "Your character sheet",
+      "PartySheet": "Party",
+      "PartySheetTip": "The party's sheet"
     },
     "Equipment": {
       "Title": "Equipment Locker",

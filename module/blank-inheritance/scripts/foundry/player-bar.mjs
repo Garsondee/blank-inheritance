@@ -34,7 +34,9 @@ export class PlayerBar extends CommandBar {
       endTurn: PlayerBar.#onEndTurn,
       selectorStep: PlayerBar.#onSelectorStep,
       takeOffer: PlayerBar.#onTakeOffer,
-      openSheet: PlayerBar.#onOpenSheet
+      openSheet: PlayerBar.#onOpenSheet,
+      openCharacterSheet: PlayerBar.#onOpenCharacterSheet,
+      openPartySheet: PlayerBar.#onOpenPartySheet
     }
   };
 
@@ -56,7 +58,25 @@ export class PlayerBar extends CommandBar {
     }
     if (zone.id === "selectors") {
       zone.selectors = await deckSelectorsFor(actor, { mode, indices: this.#selectorIndices, checks });
+      return;
     }
+    if (zone.id === "orb") {
+      // Two keys beside the instrument, in the signal orange (Ingram, 2026-11-30: "a differently coloured and obvious
+      // button for players to open their character sheet or party sheet"). The party's is live only where this player
+      // may at least see the party.
+      const party = game.actors?.party ?? null;
+      zone.sheetKeys = {
+        sheet: Boolean(actor),
+        party: Boolean(party?.testUserPermission?.(game.user, "LIMITED"))
+      };
+    }
+  }
+
+  /** @override A dropdown's choice: the knob goes straight to it. */
+  _pickSelector(selector, index) {
+    if (!(selector in this.#selectorIndices) || !Number.isInteger(index) || index < 0) return;
+    this.#selectorIndices[selector] = index;
+    this.render({ parts: ["right"] });
   }
 
   /** @override */
@@ -148,5 +168,16 @@ export class PlayerBar extends CommandBar {
 
   static #onOpenSheet() {
     toggleConsoleWindow();
+  }
+
+  /** The character's own sf2e sheet. */
+  static #onOpenCharacterSheet() {
+    actorForSeat(PlayerBar.SEAT)?.sheet?.render(true);
+  }
+
+  /** sf2e's party sheet (game.actors.party), where this player may see it. */
+  static #onOpenPartySheet() {
+    const party = game.actors?.party;
+    if (party?.testUserPermission?.(game.user, "LIMITED")) party.sheet?.render(true);
   }
 }

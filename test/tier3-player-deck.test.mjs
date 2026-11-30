@@ -33,6 +33,8 @@ test("the flank columns end above the spine's bottom screws, and fit their keys 
   const spare = PLATE - top - bottom - (2 * (key + gap + name) + cap);
   assert.ok(spare >= 12, `at least 12px left to space the column (${spare}px)`);
   assert.match(rule(".bi-deck-flank__key .bi-deck-pill__label"), /position:\s*absolute;\s*inset:\s*0;/, "the key's name is on its cap");
+  // A grid put "Init" and its <b>+0</b> on two lines (shipped in ae0b4945, found and mended the same day): one row.
+  assert.match(rule(".bi-deck-flank__key .bi-deck-pill__label"), /display:\s*flex;/);
 });
 
 test("a shoulder's row of doors ends above the plate's bottom screws, spaced evenly", () => {
@@ -61,4 +63,47 @@ test("a player with no character sees what will be there, not nine blank keys, a
   assert.ok(lang.NoCharacterShort.length <= 18, "the orb's first line fits its window");
   const deck = readFileSync(path.join(root, "scripts", "foundry", "deck.mjs"), "utf8");
   assert.match(deck, /"BLANKINHERITANCE\.Deck\.NoCharacterShort"/);
+});
+
+// Ingram, 2026-11-30, after the fixes went live: "under the roll, use +0 and Take buttons you can include a downwards
+// pointing arrow that opens a dropdown list with the options on it", and "a differently coloured and obvious button for
+// players to open their character sheet or party sheet".
+const { selectorOptions } = await import("../module/blank-inheritance/scripts/core/deck-layout.mjs");
+const read = (rel) => readFileSync(path.join(root, rel), "utf8");
+
+test("a selector's dropdown lists every option by name, the knob's own marked", () => {
+  const options = selectorOptions([{ label: "Warfare Lore" }, { label: "Kurose Lore" }], 1);
+  assert.deepEqual(options, [{ index: 0, label: "Warfare Lore", active: false }, { index: 1, label: "Kurose Lore", active: true }]);
+  assert.deepEqual(selectorOptions([{ name: "Frame Modification" }], 0, (o) => o.name), [{ index: 0, label: "Frame Modification", active: true }]);
+  assert.deepEqual(selectorOptions([], 0), []);
+});
+
+test("every selector has its dropdown under its keys, and choosing turns the knob", () => {
+  const tpl = read("templates/console/deck/deck-selectors.hbs");
+  const picks = [...tpl.matchAll(/data-bi-pick="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(picks, ["lore", "{{selectors.action.selector}}", "strike", "downtime"]);
+  assert.match(tpl, /BLANKINHERITANCE\.Deck\.Crit"\}\}<\/span>\s*<\/button>\s*<span class="bi-deck-selector__pick">/, "in a fight the ▼ joins Damage and Critical");
+  assert.match(read("scripts/foundry/deck.mjs"), /root\.addEventListener\("change", \(event\) => \{\s*const list = event\.target\?\.closest\?\.\("\[data-bi-pick\]"\);/);
+  assert.match(read("scripts/foundry/command-bar.mjs"), /onPick: \(selector, index\) => this\._pickSelector\(selector, index\)/);
+  assert.match(read("scripts/foundry/player-bar.mjs"), /_pickSelector\(selector, index\) \{[\s\S]*?this\.#selectorIndices\[selector\] = index;/);
+  const carried = read("scripts/foundry/deck.mjs").split("options: selectorOptions(").length - 1;
+  assert.equal(carried, 4, "lore, action, strike and downtime each carry their options");
+});
+
+test("SHEET and PARTY: orange keys beside the instrument, on a player's deck only, clear of the flanks and the collar", () => {
+  const orb = read("templates/console/deck/deck-orb.hbs");
+  assert.match(orb, /\{\{#if sheetKeys\}\}[\s\S]*data-action="openCharacterSheet"[\s\S]*data-action="openPartySheet"[\s\S]*\{\{\/if\}\}/);
+  assert.match(read("scripts/foundry/player-bar.mjs"), /zone\.sheetKeys = \{/);
+  assert.doesNotMatch(read("scripts/foundry/director-bar.mjs"), /sheetKeys/, "the GM's deck has its engraving there instead");
+  const key = rule(".bi-orb-deck__sheet");
+  assert.match(key, /background:[^;]*--bi-vu-orange/, "the signal orange: no other key on the deck wears it");
+  const width = px(key, "width"), height = px(key, "height"), bottom = px(key, "bottom");
+  const left = px(rule(".bi-orb-deck__sheet--left"), "left");
+  // The spine is 438 wide; its flanks end at 64 and begin at 374; the collar (310 across, its foot 6px inside the
+  // 196px plate) is a circle centred at x 219, y 35.
+  const top = PLATE - bottom - height;
+  const collarLeft = 219 - Math.sqrt(155 ** 2 - (top - 35) ** 2);
+  assert.ok(left > 64 && left + width < collarLeft, `SHEET spans ${left}-${left + width}; the collar starts at ${collarLeft.toFixed(0)} at y ${top}`);
+  assert.equal(px(rule(".bi-orb-deck__sheet--right"), "right"), left, "PARTY mirrors it");
+  assert.match(css, /\.bi-deck--player \.bi-orb-deck::before \{ content: none; \}/, "the maker's stamp gives the player's corner up");
 });

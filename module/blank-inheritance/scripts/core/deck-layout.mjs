@@ -328,6 +328,16 @@ export function pageOf(items = [], page = 0, perPage = 5) {
  * disagree. End stops clamp, like a real selector — no wrap from the last
  * position back to the first.
  */
+/**
+ * What a selector's dropdown lists (Ingram, 2026-11-30: "under the roll, use +0 and Take buttons you can include a
+ * downwards pointing arrow that opens a dropdown list with the options on it to make it easier to select things").
+ * Every option by name, in the knob's own order, the one the knob is on marked; choosing one turns the knob to it.
+ * `index` is the knob's settled index (selectorState's), so the list and the dial never disagree.
+ */
+export function selectorOptions(items = [], index = 0, labelOf = (item) => item?.label) {
+  return (items ?? []).map((item, i) => ({ index: i, label: String(labelOf(item) ?? "").trim() || "—", active: i === index }));
+}
+
 export function selectorState(options = [], index = 0, { sweep = 270, frames = 128 } = {}) {
   const count = options.length;
   if (count === 0) {

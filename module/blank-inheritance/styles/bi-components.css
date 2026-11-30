@@ -7820,6 +7820,45 @@
   pointer-events: none;
 }
 .bi-orb-deck::before { content: "Instrument\A Mk II · 0719"; left: 72px; text-align: left; }
+/* On a player's deck that corner carries the SHEET key instead. */
+.bi-deck--player .bi-orb-deck::before { content: none; }
+
+/* SHEET and PARTY (Ingram, 2026-11-30: "a differently coloured and obvious button for players to open their character
+   sheet or party sheet"): the only keys on the deck in the signal orange, either side of the instrument's foot, on a
+   player's deck only. Measured in authored px: 62 wide at x 70 and 306, y 166 to 188, clear of the flank columns
+   (which end at x 64 and begin at 374) and of the collar's curve at that height (x 136 to 302 at y 166). */
+.bi-orb-deck__sheet {
+  appearance: none;
+  position: absolute;
+  bottom: 8px;
+  z-index: 3;
+  box-sizing: border-box;
+  width: 62px;
+  height: 22px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #5a2a06;
+  border-radius: 6px;
+  background: linear-gradient(180deg, var(--bi-vu-bright), var(--bi-vu-orange) 55%, var(--bi-vu-deep));
+  box-shadow: 0 2px 0 #3a1a04, 0 3px 6px rgb(0 0 0 / 45%), inset 0 1px 0 rgb(255 240 210 / 70%);
+  color: var(--bi-vu-ink);
+  font-family: var(--bi-font-condensed);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: none;
+}
+.bi-orb-deck__sheet--left { left: 70px; }
+.bi-orb-deck__sheet--right { right: 70px; }
+.bi-orb-deck__sheet:hover { box-shadow: 0 2px 0 #3a1a04, 0 0 10px rgb(255 138 31 / 70%), inset 0 1px 0 rgb(255 240 210 / 80%); }
+.bi-orb-deck__sheet:active,
+.bi-orb-deck__sheet.is-pressed { transform: translateY(1px); box-shadow: 0 1px 0 #3a1a04, inset 0 2px 3px rgb(0 0 0 / 35%); }
+.bi-orb-deck__sheet:focus-visible { outline: 2px solid var(--bi-ns-ink); outline-offset: 2px; }
+.bi-orb-deck__sheet:disabled { cursor: default; filter: grayscale(1); opacity: 0.45; }
 .bi-orb-deck[data-empty] .bi-orb__needle { opacity: 0.35; }
 
 .bi-deck-flank {
@@ -8730,6 +8769,42 @@
   line-height: 13px;
   color: #f0b46e;
 }
+/* A selector's dropdown (Ingram, 2026-11-30: "under the roll, use +0 and Take buttons you can include a downwards
+   pointing arrow that opens a dropdown list with the options on it to make it easier to select things"). A ▼ key in
+   the cell's last row (beside Damage and Critical in a fight); its list names every option, and choosing one turns the
+   knob straight to it. A native list, so it opens over everything and answers the keyboard; the closed key shows only
+   the chevron. */
+/* The row that holds only the dropdown: the key spans the cell, like the row of keys above it. */
+.bi-deck-selector__keys--pick { align-items: stretch; }
+.bi-deck-selector__pick { position: relative; flex: 0 0 26px; height: 20px; }
+.bi-deck-selector__pick:only-child { flex: 1 1 auto; }
+.bi-deck-selector__pick select {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #3d4044;
+  border-radius: 5px;
+  background:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'><path d='M1 1 L5.5 6 L10 1' fill='none' stroke='%23ffb14a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>") center / 11px 7px no-repeat,
+    linear-gradient(180deg, #3a3d41, #1e1f22);
+  box-shadow: 0 2px 0 #0c0d0e, 0 2px 3px rgb(0 0 0 / 60%), inset 0 1px 0 rgb(255 255 255 / 12%);
+  color: transparent;
+  font-family: var(--bi-font-plate);
+  font-size: 13px;
+  cursor: pointer;
+  transition: none;
+}
+.bi-deck-selector__pick select:hover { border-color: rgb(255 138 31 / 80%); }
+.bi-deck-selector__pick select:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
+.bi-deck-selector__pick select:disabled { cursor: default; opacity: 0.45; border-color: #3d4044; }
+.bi-deck-selector__pick option { color: #f0d9b8; background: #1f2022; }
+.bi-deck-selector__pick option:checked { color: #fff; background: #6a3a0c; }
+
 /* Every selector cell ends in a row of keys, each carrying its number. */
 .bi-deck-selector__keys { display: flex; justify-content: center; gap: 3px; width: 100%; }
 .bi-deck-map {
@@ -8790,8 +8865,11 @@
 .bi-deck-flank__key .bi-deck-pill__label {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  /* one row: a grid would put "Init" and its <b>+0</b> on two lines */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
   pointer-events: none;
   text-shadow: 0 1px 0 rgb(255 255 255 / 55%);
   white-space: nowrap;

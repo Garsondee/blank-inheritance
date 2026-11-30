@@ -23,6 +23,7 @@ import {
   lampRow,
   loreDisplayName,
   deckFitBesideChat,
+  selectorOptions,
   selectorState,
   splitChecks,
   variantShort
@@ -496,7 +497,8 @@ export async function deckSelectorsFor(actor, { mode, indices, checks }) {
     value: selectedLore?.modLabel ?? "",
     slug: selectedLore?.slug ?? null,
     title: selectedLore?.label ?? game.i18n.localize("BLANKINHERITANCE.Deck.Lore"),
-    sub: selectedLore?.rankLabel ?? ""
+    sub: selectedLore?.rankLabel ?? "",
+    options: selectorOptions(checks.lores, loreState.index)
   };
 
   // The Action knob (2026-09-23): sf2e's own basic and skill actions, one
@@ -520,11 +522,13 @@ export async function deckSelectorsFor(actor, { mode, indices, checks }) {
     glyph: chosen?.glyph ?? "",
     value: chosen?.modLabel ?? "",
     sub: [chosen?.glyph, chosen?.stat].filter(Boolean).join(" "),
-    rolls: !!chosen?.rolls
+    rolls: !!chosen?.rolls,
+    options: selectorOptions(rows, actionState.index)
   };
 
   if (mode !== "theatre") {
-    const strikeState = selectorState(actor ? sheetStrikes(actor) : [], indices.strike ?? 0);
+    const strikes = actor ? sheetStrikes(actor) : [];
+    const strikeState = selectorState(strikes, indices.strike ?? 0);
     indices.strike = strikeState.index;
     const selected = strikeState.selected;
     const variants = (selected?.variants ?? []).slice(0, 3).map((v) => ({ ...v, short: variantShort(v.label) }));
@@ -541,7 +545,8 @@ export async function deckSelectorsFor(actor, { mode, indices, checks }) {
         sub: (selected?.traits ?? []).join(", "),
         actionIndex: selected?.actionIndex ?? 0,
         has: !!selected,
-        variants
+        variants,
+        options: selectorOptions(strikes, strikeState.index)
       }
     };
   }
@@ -564,6 +569,7 @@ export async function deckSelectorsFor(actor, { mode, indices, checks }) {
       effect: offer?.effect ?? "",
       cost: offer?.cost ?? "",
       takenByMe: !!offer?.takenByMe,
+      options: selectorOptions(offers, offerState.index, (o) => o?.name),
       // One lamp per slice this quarter, lit while it is still unspent.
       budgetLamps: lampRow(segment.budget?.remaining ?? 0, segment.budget?.total ?? 0)
     }
@@ -718,7 +724,7 @@ function flareDayRing(root) {
   setTimeout(() => deck.classList.remove("bi-orb--flare"), 4200);
 }
 
-export function afterDeckRender(app, { isGM, subjectId, onStep }) {
+export function afterDeckRender(app, { isGM, subjectId, onStep, onPick }) {
   const root = app.element;
   if (!root) return;
 
@@ -797,6 +803,13 @@ export function afterDeckRender(app, { isGM, subjectId, onStep }) {
       event.preventDefault();
       event.stopPropagation();
       onStep?.(knob.dataset.biWheel, delta);
+    });
+    // A selector's dropdown (2026-11-30): choosing an option turns its knob straight to it.
+    root.addEventListener("change", (event) => {
+      const list = event.target?.closest?.("[data-bi-pick]");
+      if (!list || list.disabled) return;
+      const index = Number(list.value);
+      if (Number.isInteger(index) && index >= 0) onPick?.(list.dataset.biPick, index);
     });
   }
 

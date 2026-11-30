@@ -218,6 +218,9 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
   /** A seat's rotary selectors step here, by wheel or by key. Base has none. */
   _stepSelector(_selector, _delta) {}
 
+  /** A seat's rotary selector is set straight to an option from its dropdown (2026-11-30). Base has none. */
+  _pickSelector(_selector, _index) {}
+
   /** @override */
   _onRender(context, options) {
     super._onRender?.(context, options);
@@ -227,7 +230,8 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
     afterDeckRender(this, {
       isGM: game.user?.isGM ?? false,
       subjectId: this._deckSubjectId,
-      onStep: (selector, delta) => this._stepSelector(selector, delta)
+      onStep: (selector, delta) => this._stepSelector(selector, delta),
+      onPick: (selector, index) => this._pickSelector(selector, index)
     });
   }
 

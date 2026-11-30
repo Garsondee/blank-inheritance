@@ -52,6 +52,13 @@
                     <span class="bi-deck-map__label">{{localize "BLANKINHERITANCE.Deck.Roll"}}</span>{{#if selectors.lore.slug}} {{selectors.lore.value}}{{/if}}
                 </button>
             </span>
+            <span class="bi-deck-selector__keys bi-deck-selector__keys--pick">
+                <span class="bi-deck-selector__pick">
+                    <select data-bi-pick="lore" aria-label="{{localize 'BLANKINHERITANCE.Deck.Pick'}}: {{localize 'BLANKINHERITANCE.Deck.Lore'}}" title="{{localize 'BLANKINHERITANCE.Deck.PickTip'}}" {{#unless selectors.lore.count}}disabled{{/unless}}>
+                        {{#each selectors.lore.options}}<option value="{{this.index}}"{{#if this.active}} selected{{/if}}>{{this.label}}</option>{{/each}}
+                    </select>
+                </span>
+            </span>
         </div>
 
         <div class="bi-deck__cell bi-deck-selector" data-selector="action">
@@ -76,6 +83,13 @@
                     <span class="bi-deck-map__label">{{localize "BLANKINHERITANCE.Deck.Use"}}</span>
                     {{#if selectors.action.rolls}}{{selectors.action.value}}{{else}}<span class="bi-deck-map__glyph">{{selectors.action.glyph}}</span>{{/if}}
                 </button>
+            </span>
+            <span class="bi-deck-selector__keys bi-deck-selector__keys--pick">
+                <span class="bi-deck-selector__pick">
+                    <select data-bi-pick="{{selectors.action.selector}}" aria-label="{{localize 'BLANKINHERITANCE.Deck.Pick'}}: {{localize 'BLANKINHERITANCE.Deck.Action'}}" title="{{localize 'BLANKINHERITANCE.Deck.PickTip'}}" {{#unless selectors.action.count}}disabled{{/unless}}>
+                        {{#each selectors.action.options}}<option value="{{this.index}}"{{#if this.active}} selected{{/if}}>{{this.label}}</option>{{/each}}
+                    </select>
+                </span>
             </span>
         </div>
 
@@ -111,6 +125,11 @@
                     data-preview-title="{{selectors.strike.name}}" data-preview-value="{{localize 'BLANKINHERITANCE.Deck.Critical'}}" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.CriticalSub'}}">
                     <span class="bi-deck-map__label">{{localize "BLANKINHERITANCE.Deck.Crit"}}</span>
                 </button>
+                <span class="bi-deck-selector__pick">
+                    <select data-bi-pick="strike" aria-label="{{localize 'BLANKINHERITANCE.Deck.Pick'}}: {{localize 'BLANKINHERITANCE.Deck.Strike'}}" title="{{localize 'BLANKINHERITANCE.Deck.PickTip'}}" {{#unless selectors.strike.count}}disabled{{/unless}}>
+                        {{#each selectors.strike.options}}<option value="{{this.index}}"{{#if this.active}} selected{{/if}}>{{this.label}}</option>{{/each}}
+                    </select>
+                </span>
             </span>
         </div>
         {{else}}
@@ -136,6 +155,13 @@
                     <span class="bi-deck-map__label">{{#if selectors.downtime.takenByMe}}{{localize "BLANKINHERITANCE.Deck.Taken"}}{{else}}{{localize "BLANKINHERITANCE.Deck.Take"}}{{/if}}</span>
                     {{#each selectors.downtime.budgetLamps}}<i class="bi-deck__jewel{{#if this}} is-lit{{/if}}" aria-hidden="true"></i>{{/each}}
                 </button>
+            </span>
+            <span class="bi-deck-selector__keys bi-deck-selector__keys--pick">
+                <span class="bi-deck-selector__pick">
+                    <select data-bi-pick="downtime" aria-label="{{localize 'BLANKINHERITANCE.Deck.Pick'}}: {{localize 'BLANKINHERITANCE.Deck.Downtime'}}" title="{{localize 'BLANKINHERITANCE.Deck.PickTip'}}" {{#unless selectors.downtime.count}}disabled{{/unless}}>
+                        {{#each selectors.downtime.options}}<option value="{{this.index}}"{{#if this.active}} selected{{/if}}>{{this.label}}</option>{{/each}}
+                    </select>
+                </span>
             </span>
         </div>
         {{/if}}

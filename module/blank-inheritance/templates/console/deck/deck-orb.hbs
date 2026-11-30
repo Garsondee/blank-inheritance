@@ -136,6 +136,14 @@
         </svg>
     </div>
 
+    {{#if sheetKeys}}
+    {{!-- Ingram, 2026-11-30: "a differently coloured and obvious button for players to open their character sheet or
+        party sheet". Two keys in the signal orange, either side of the instrument's foot. --}}
+    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--left" data-action="openCharacterSheet" {{#unless sheetKeys.sheet}}disabled{{/unless}}
+        aria-label="{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}" title="{{localize 'BLANKINHERITANCE.Deck.CharacterSheetTip'}}">{{localize "BLANKINHERITANCE.Deck.CharacterSheet"}}</button>
+    <button type="button" class="bi-orb-deck__sheet bi-orb-deck__sheet--right" data-action="openPartySheet" {{#unless sheetKeys.party}}disabled{{/unless}}
+        aria-label="{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}" title="{{localize 'BLANKINHERITANCE.Deck.PartySheetTip'}}">{{localize "BLANKINHERITANCE.Deck.PartySheet"}}</button>
+    {{/if}}
     <div class="bi-deck-flank bi-deck-flank--right">
         {{#each orb.flanks.right}}
         <div class="bi-deck-defence{{#unless this}} bi-deck-defence--blank{{/unless}}">
