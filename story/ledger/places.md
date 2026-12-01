@@ -346,7 +346,7 @@ status: valid
 ## at-harbour-kinema · The Harbour Kinema
 card: harbour-kinema
 meant: A picture house on the high street of the new town, with a gilt ceiling, an organ that rises out of the floor, and three shows a night (B1/the-harbour-kinema).
-about: A picture house on the new town's high street, with a gilt ceiling, red plush seats, an organ that rises out of the floor and three shows a night; for the fortnight after the third day the newsreel is the Navvies, and the house cheers or hisses. Maestro Teo plays the count in the interval, twenty notes for twenty bells, the Dawnflower last, and the whole house laughs. Bonfire Kessel signs his own cigarette cards in the foyer. At the table: being seen, the city's mood on the screen, and an organist whose music has more notes than two hands could play.
+about: A picture house on the new town's high street, with a gilt ceiling, red plush seats, an organ that rises out of the floor and three shows a night; for the fortnight after the third day the newsreel is the Navvies, and the house cheers or hisses. Maestro Teo plays the count in the interval, twenty notes for twenty bells, the Dawnflower last, as a joke, and the cheap seats laugh. Bonfire Kessel signs his own cigarette cards in the foyer. At the table: being seen, the city's mood on the screen, and an organist whose music has more notes than two hands could play.
 stands: building 95d93f21d6cac9ee
 at: 4861, 5371 · in the map region old-landing (The Old Landing)
 map: the-harbour-kinema (The Harbour Kinema), the live map's place there

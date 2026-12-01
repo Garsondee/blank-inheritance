@@ -1714,7 +1714,7 @@ afraid, the surprise can never happen.
 
 He sits at a corner table by a window that is open in all weathers, on the side that faces the hill. He is
 listening for the day that all the bells ring, and means to be useful when it comes. And he is listening for one
-bell in particular, which the whole city laughs at, and which is the only one that ever rang for his wife.
+bell in particular, which the city does not take seriously, and which is the only one that ever rang for his wife.
 
 On a shelf by that window there is a photograph of a woman laughing, a cup of tea kept warm, and a folded paper
 umbrella.
@@ -6042,8 +6042,8 @@ the beast was a sham, and the man who sold us the guns had built it. Baldwin the
 twelve dead. We still have the parade. Nobody is sure what else to do with it.
 
 (Why a game. Your players have to know the count in their bones by the third day, or the silence will mean
-nothing. And they have to have laughed at the Dawnflower themselves, with the rest of the class, or the end of
-this Book will not land.)
+nothing. And they have to have taken the Dawnflower as lightly as the rest of the city does, or the end of this
+Book will not land.)
 
 (The game, against Section Eight. Section Eight are in the same lesson, being the same year, and Ota plays the two
 sections against each other for three rounds, scored in Bells. Mitsu means to beat Section Nine at everything, so
@@ -6065,8 +6065,8 @@ in a classroom, as a dead man in a history lesson. Watch their faces and say not
   a recruit could give.
 - **A recruit tries to ring the bells themselves, or rings the Dawnflower first.** Ota lets them, and the class
   groans just the same. It is the bell, not the order.
-- **Nobody groans.** Then the table is not yet laughing at the Dawnflower, and that is fine: the Canteen's radio and
-  the tea house this afternoon will do it for them.)
+- **Nobody groans.** Then the table has not yet caught the city's habit of shrugging off the Dawnflower, and that
+  is fine: the tea house this afternoon and the Canteen's radio tonight will show it to them.)
 
 (Where it bends for the six you have. A Temple-Hill Child names every one of Ota's bells, and he hands them the
 rack for the last round. A mitflit recruit (D182) hears the room laugh at the tail on the picture, and nobody in
@@ -6087,13 +6087,13 @@ not counted, in a room that is groaning at it.
 
 - **Levers.** Plan the afternoon's walk on the wall map. Name the founders, and get the room laughing at the tail.
   Play the count, against Section Eight. Ask about Whale Night. Ask why the Dawnflower is not counted.
-- **Landings.** *Who groaned.* If the whole table groaned at the Dawnflower, the end of this Book is ready. *Who
-  asked why.* Ota gives that player the year the rule was made, and nothing more. They are the first to wonder.
-  *Who won the count game:* read at the Canteen, where Mitsu pays or collects. *Who knows the count cold:* every
-  player who scored a critical success in the game; from now on they never roll to read a count, and on the third
-  morning they know, before the Plot Room's pause is over, that a nought with one bell ringing is only the
-  Dawnflower, so that by the island's own rule this cannot be the Event. *Who planned the route:* read at The
-  Errand's clock.
+- **Landings.** *Who groaned.* If the table took the Dawnflower as lightly as the class did, the end of this Book
+  is ready. *Who asked why.* Ota gives that player the year the rule was made, and nothing more. They are the
+  first to wonder. *Who won the count game:* read at the Canteen, where Mitsu pays or collects. *Who knows the
+  count cold:* every player who scored a critical success in the game; from now on they never roll to read a
+  count, and on the third morning they know, before the Plot Room's pause is over, that a nought with one bell
+  ringing is only the Dawnflower, so that by the island's own rule this cannot be the Event. *Who planned the
+  route:* read at The Errand's clock.
 - **Kept back.** What the founders really are: Ota does not know it, so nothing he says leads there; the six learn
   it in Book Three (S-founders).
 
@@ -6504,8 +6504,8 @@ bells. It is the first time an answer of theirs comes back by name.)
 
 (Everything here is true, and none of it is a hint. He helps, and then he finishes his tea. Do not give him a
 significant pause or a parting line. What the room tells your players without him is enough: a kind man who lost
-his wife, who sits where he can hear the hill, and who is the only person in the city who respects the one bell
-that everybody else thinks is a joke.)
+his wife, who sits where he can hear the hill, and who takes seriously the one bell that the room has just
+shrugged off.)
 
 (What your players cannot know. He founded Cicada. He has seen the sky. He sits at that window because he is
 waiting for the day all the bells ring, and means to be useful. And the Dawnflower is the only bell that rang for
@@ -15026,9 +15026,9 @@ are film stars because the Kinema made them so.)
 
 **Regulars.** *Maestro Teo,* the organist (a kasatha under a glamour: Faces in the crowd has his tell, and Mrs.
 Sen is his sister), who plays the count in the interval, twenty notes for twenty bells, and the Dawnflower last,
-and the whole house laughs. *Bonfire Kessel,* Lance Three, who likes to be seen at the pictures, and signs his own
-cigarette cards in the foyer. Friendly, on the night of Bell Street he tells his Captain on the net that the
-plumbers know what they are doing. *Taka,* who knows the projectionist.
+as a joke, and the cheap seats laugh. *Bonfire Kessel,* Lance Three, who likes to be seen at the pictures, and
+signs his own cigarette cards in the foyer. Friendly, on the night of Bell Street he tells his Captain on the net
+that the plumbers know what they are doing. *Taka,* who knows the projectionist.
 
 **The boon.** *Seen on the screen.* A +1 circumstance bonus to Diplomacy to Make an Impression on strangers in the
 city. Whether the strangers cheer or whisper depends on what the papers said.

@@ -166,3 +166,7 @@ why: C38, D125. Rand has gone rogue and lives hidden in the city, and Shucks doe
 bad: talk is never counted in points | never counted in points
 why: C39. She does not mind influence encounters; she awards success for good roleplay instead of a roll.
 
+
+## X-dawnflower-laughter · The city does not take the Dawnflower seriously; it does not all laugh at it
+bad: the whole city laughs at|the whole house laughs|everybody else thinks is a joke|whole table groaned at the Dawnflower|have laughed at the Dawnflower themselves
+why: C162. "'and everyone laughs' isn't about laughter itself it just means that the bell isn't taken seriously, not that literally people are always laughing about it." A groan in one classroom, half a tea room laughing and the old joke are moments, and people; the city's view is not one laugh from everybody.
