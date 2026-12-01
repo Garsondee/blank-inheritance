@@ -1059,5 +1059,9 @@ export function installDeckFitting() {
   // Opening or leaving the Chat tab decides whether Foundry shows chat popups, and so whether the deck stands clear
   // of the chat column (core/deck-layout.mjs#rightClaim).
   Hooks.on("changeSidebarTab", () => setTimeout(fitDeck, 50));
+  // A paused game holds the orb's breathing still (bi-components.css, body.bi-paused; 1 Dec 2026, her frame rate)
+  const markPaused = (paused) => document.body?.classList.toggle("bi-paused", Boolean(paused));
+  Hooks.on("pauseGame", markPaused);
+  markPaused(game.paused);
   fitDeck();
 }

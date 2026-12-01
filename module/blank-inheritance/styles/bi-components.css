@@ -7841,7 +7841,14 @@
   width: var(--bi-orb-collar);
   height: var(--bi-orb-collar);
   margin-left: calc(var(--bi-orb-collar) / -2);
+  /* Its own compositor layer (1 Dec 2026, her report: "FPS dropped below 20"): the day arc breathes every frame, and
+     sharing a paint layer with the spine it re-rasterised the save windows and every glowing segment digit each frame.
+     Measured in the local Foundry, the GM's page went from 18 to 143 fps (interface-agent/casio/PERF-2026-12-01.md). */
+  will-change: transform;
 }
+/* and a paused game costs nothing: the arc holds still while Foundry is paused (body.bi-paused, foundry/deck.mjs) */
+body.bi-paused .bi-orb-deck .bi-orb__arc[data-state="current"],
+body.bi-paused .bi-orb__lamp { animation-play-state: paused; }
 
 /* The machined silver collar: a raised disc with lathe rings, like the collar
    the north star mounts its Reverb and Delay knobs in. Grimed like the deck's
