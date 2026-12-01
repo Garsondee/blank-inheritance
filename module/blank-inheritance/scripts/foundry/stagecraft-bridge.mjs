@@ -33,7 +33,7 @@ import { deriveFoundryId } from "../core/ids.mjs";
 import { displayName } from "../core/scene-brief.mjs";
 import { isNameProtected, rawStageId, stagePortraitKey } from "../core/stage-names.mjs";
 import { isDiagnosticName } from "../core/diagnostic-content.mjs";
-import { WAY_IDS, cardActionIds, castPlaced, cueChanges, droppedActorPlan, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
+import { WAY_IDS, cardActionIds, castPlaced, cueChanges, droppedActorPlan, findInCasts, presentOnOpen, sendOffRule, waitingInWings, wayOf } from "../core/stage-wings.mjs";
 import { brass } from "./stagecraft-brass-skin.mjs";
 import { hushEngine } from "./audio-engine.mjs";
 import { recordLogEntry } from "./session-log.mjs";
@@ -228,7 +228,7 @@ async function bringDropped(target, uuid, { at = null, sting = null } = {}) {
     ui.notifications?.warn(game.i18n.format(["BLANKINHERITANCE", "Wings", "Drop", why].join("."),{ name: actor?.name ?? "" }));
     return null;
   }
-  const descriptor = plan.kind === "cast" ? summonDescriptorFor(plan.member, sting ?? plan.member.arrival) : { ...plan.descriptor, sting: sting ?? undefined };
+  const descriptor = { ...(plan.kind === "cast" ? summonDescriptorFor(plan.member, sting ?? plan.member.arrival) : { ...plan.descriptor, sting: sting ?? undefined }), byHand: true };
   // someone already on the stage walks to where they were dropped (the summon only notes the spot, for a later entrance)
   const card = `summon-${descriptor.id}`;
   const already = (target.flags?.[NS]?.published?.cards ?? []).some((c) => c.id === card);
@@ -284,13 +284,49 @@ export async function bringOn({ scene, id, way = null, at = null, found = false,
   if (found) {
     const hit = foundIds.get(id);
     if (hit?.kind === "cast") return summonToStage(target, summonDescriptorFor(hit.member, sting ?? hit.member.arrival), { at });
-    if (hit?.kind === "actor") return summonToStage(target, { id: hit.actor.id, name: hit.actor.name, img: hit.actor.img, actorId: hit.actor.id, isPc: hit.actor.isPc, sting: sting ?? undefined }, { at });
+    if (hit?.kind === "actor") return summonToStage(target, { id: hit.actor.id, name: hit.actor.name, img: hit.actor.img, actorId: hit.actor.id, isPc: hit.actor.isPc, sting: sting ?? undefined, byHand: true }, { at });
     return null;
   }
   const brief = await briefOfScene(target);
   const member = (brief?.cast ?? []).find((m) => portraitIdFor(m) === id);
   if (!member) return null;
   return summonToStage(target, summonDescriptorFor(member, sting ?? member.arrival), { at });
+}
+
+/**
+ * Delete on a card (Stagecraft's `stagecraft.sendOff`; her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared ... if I hit
+ * delete on a character on stage that should get rid of them from the scene (though we should remember who is specified as
+ * being in the scene in case we want to reset that)."): off the stage, by sendOffRule. Who the scene names
+ * stays in its brief, so "Scene's people back" (the moments strip) or the episode reset puts them back.
+ */
+export async function sendOff({ scene, id } = {}) {
+  if (!game.user?.isGM || !scene?.id || !id) return null;
+  const target = game.scenes.get(scene.id) ?? scene;
+  const member = (await readAuthoredCast(target.id)).find((m) => m.portraitId === id);
+  const rule = sendOffRule(member);
+  if (rule === "party") {
+    ui.notifications?.info(game.i18n.format("BLANKINHERITANCE.Wings.Delete.Party", { name: member.label ?? "" }));
+    return null;
+  }
+  if (rule !== "send") return null;
+  return removeFromStage(target, id);
+}
+
+/**
+ * The scene's people as it began (her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared ... if I hit
+ * delete on a character on stage that should get rid of them from the scene (though we should remember who is specified as
+ * being in the scene in case we want to reset that)."): everyone but the party taken off, and the people its brief marks present put
+ * back where the scene puts them, as when it was first opened. A character the GM put on by hand goes too.
+ */
+export async function scenePeopleBack(scene) {
+  if (!scene?.flags?.[NS]?.stage || !actingGM()) return [];
+  if (!ownsScene(scene.getFlag(MODULE_ID, "sourceId"))) return [];
+  await placed(scene);
+  for (const m of await readAuthoredCast(scene.id)) {
+    if (m.kind !== "pc" || m.byHand === true) await removeFromStage(scene, m.portraitId);
+  }
+  if (scene.getFlag(MODULE_ID, "presentPlaced")) await scene.unsetFlag(MODULE_ID, "presentPlaced");
+  return placePresent(scene);
 }
 
 /** The GM's own things on a card's menu (Stagecraft's `api.cards.setCardActions`): send them off, tell their name. */
@@ -460,7 +496,10 @@ const sharedNow = () => game.time.serverTime / 1000;
 function momentButtons(scene) {
   if (!game.user?.isGM || !stagesLoaded) return [];
   const entry = entryFor(stagesLoaded, scene?.getFlag?.(MODULE_ID, "sourceId"));
-  return momentsOf(entry).map((m) => ({ id: m.id, label: m.label ?? m.id, tip: m.tip ?? "", run: (s) => playMoment(s, m.id) }));
+  const out = momentsOf(entry).map((m) => ({ id: m.id, label: m.label ?? m.id, tip: m.tip ?? "", run: (s) => playMoment(s, m.id) }));
+  // the scene's people as it began: who its brief names stays remembered, whatever Delete took off
+  if (ownsScene(scene?.getFlag?.(MODULE_ID, "sourceId"))) out.push({ id: "people-back", label: game.i18n.localize("BLANKINHERITANCE.Wings.PeopleBack"), tip: game.i18n.localize("BLANKINHERITANCE.Wings.PeopleBackTip"), run: (s) => scenePeopleBack(game.scenes.get(s?.id) ?? s) });
+  return out;
 }
 
 /**
@@ -649,7 +688,7 @@ export async function followBookParty(scene) {
   const allowed = new Set(partyUsersFor(game.users.map((u) => u.id), { live: st.live, here: st.here, briefRef: scene.getFlag(MODULE_ID, "briefRef") }));
   const keep = new Set(game.users.filter((u) => allowed.has(u.id) && characterOf(u)).map((u) => characterOf(u).id));
   for (const m of await readAuthoredCast(scene.id)) {
-    if (m.kind === "pc" && m.actorId && !keep.has(m.actorId)) await removeFromStage(scene, m.portraitId);
+    if (m.kind === "pc" && m.byHand !== true && m.actorId && !keep.has(m.actorId)) await removeFromStage(scene, m.portraitId);
   }
   await ensureParty(scene);
 }
@@ -777,6 +816,8 @@ export async function startStagecraftBridge() {
   });
   // the GM brought someone on from the stage's wings
   Hooks.on("stagecraft.bring", (event) => { bringOn(event).catch((err) => console.warn(`${LOG} | could not bring them on`, err)); });
+  // the GM pressed Delete on a card
+  Hooks.on("stagecraft.sendOff", (event) => { sendOff(event).catch((err) => console.warn(`${LOG} | could not send them off`, err)); });
   // a scene came into the world (the sync built it) or is opened: it gets its stage, its party and its cards
   Hooks.on("createScene", () => { applyStages().catch(() => {}); });
   Hooks.on("canvasReady", async (c) => {

@@ -44,7 +44,8 @@
       "shake": "Shake its head (card in hand)",
       "turn": "Turn its back (card in hand)",
       "home": "Show the whole stage (after panning or zooming)",
-      "target": "Aim at a card (on a stage: the card under the pointer, or start and stop aiming)"
+      "target": "Aim at a card (on a stage: the card under the pointer, or start and stop aiming)",
+      "sendOff": "Send a card off the stage (GM: the card under the pointer, or the one chosen)"
     },
     "Bar": {
       "Label": "Stage controls",

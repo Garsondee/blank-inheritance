@@ -207,6 +207,8 @@ export function mirrorCards({ published = [], authored = [], existing = [], def 
     if (demeanour) card.demeanour = demeanour;
     if (member.kind === "pc") {
       card.pc = true;
+      // put there by the GM's own hand: drawn even where the party is not (core/scene.mjs#peopleOnStage in Stagecraft)
+      if (real.get(member.portraitId)?.byHand === true) card.byHand = true;
       // the party's own characters carry their actor (their players can see it anyway), so their HP can knock them down
       if (member.actorId) card.actor = member.actorId;
       const owners = ownersOf(member.actorId);

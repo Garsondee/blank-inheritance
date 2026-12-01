@@ -2137,7 +2137,12 @@
         "Missing": "That actor could not be found in this world.",
         "Compendium": "{name} is in a compendium. Import it into the world first, then drop it on the stage.",
         "NotAPerson": "Only characters and NPCs can stand on the stage; {name} is neither."
-      }
+      },
+      "Delete": {
+        "Party": "{name} is with the party: the Book puts the party's characters on the stage. Send them elsewhere in the Book, or drop them on the stage yourself to place them by hand."
+      },
+      "PeopleBack": "Scene's people back",
+      "PeopleBackTip": "Take off everyone but the party, and put back the people this scene begins with, where the scene puts them"
     },
     "Rules": {
       "CannotOpen": "Could not open {name}.",

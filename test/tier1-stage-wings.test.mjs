@@ -136,3 +136,35 @@ test("the bridge answers a dropped actor through bringOn, with words for each re
   const lang = JSON.parse(readFileSync(new URL("../module/blank-inheritance/lang/en.json", import.meta.url), "utf8")).BLANKINHERITANCE.Wings.Drop;
   for (const k of ["Missing", "Compendium", "NotAPerson"]) assert.equal(typeof lang[k], "string", k);
 });
+
+// Her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared ... if I hit
+// delete on a character on stage that should get rid of them from the scene (though we should remember who is specified as being
+// in the scene in case we want to reset that)."
+import { sendOffRule } from "../module/blank-inheritance/scripts/core/stage-wings.mjs";
+import { mirrorCards } from "../module/blank-inheritance/scripts/core/stagecraft-bridge.mjs";
+
+test("Delete: anyone off the stage but a party card the Book put there, which would only come back", () => {
+  assert.equal(sendOffRule({ portraitId: "summon-taka", kind: "npc" }), "send");
+  assert.equal(sendOffRule({ portraitId: "summon-pc1", kind: "pc", byHand: true }), "send");
+  assert.equal(sendOffRule({ portraitId: "summon-pc2", kind: "pc" }), "party");
+  assert.equal(sendOffRule(null), null);
+});
+
+test("a character put on by hand: marked on its card, kept by the Book's party, put back by nobody", () => {
+  const published = [{ portraitId: "summon-pc1", label: "A", kind: "pc", actorId: "pc1" }, { portraitId: "summon-pc2", label: "B", kind: "pc", actorId: "pc2" }];
+  const authored = [{ ...published[0], byHand: true, stageAt: [0.5, 0.9] }, published[1]];
+  const cards = mirrorCards({ published, authored, def: {} });
+  assert.equal(cards.find((c) => c.id === "summon-pc1").byHand, true);
+  assert.equal(cards.find((c) => c.id === "summon-pc2").byHand, undefined);
+  const bridge = readFileSync(new URL("../module/blank-inheritance/scripts/foundry/stagecraft-bridge.mjs", import.meta.url), "utf8");
+  assert.ok(bridge.includes('if (m.kind === "pc" && m.byHand !== true && m.actorId && !keep.has(m.actorId)) await removeFromStage(scene, m.portraitId);'), "the Book's party leaves them");
+  assert.ok(bridge.includes('}), byHand: true };'), "a drop is by hand");
+  assert.ok(bridge.includes("sting: sting ?? undefined, byHand: true }, { at });"), "so is the finder's");
+  assert.ok(bridge.includes('Hooks.on("stagecraft.sendOff", (event) => { sendOff(event)'), "Delete is answered");
+  assert.ok(bridge.includes('out.push({ id: "people-back",'), "and the scene's people can be put back");
+  const stage = readFileSync(new URL("../module/blank-inheritance/scripts/foundry/stage.mjs", import.meta.url), "utf8");
+  assert.ok(stage.includes("if (descriptor.byHand === true) member.byHand = true;"));
+  const lang = JSON.parse(readFileSync(new URL("../module/blank-inheritance/lang/en.json", import.meta.url), "utf8")).BLANKINHERITANCE.Wings;
+  for (const k of ["PeopleBack", "PeopleBackTip"]) assert.equal(typeof lang[k], "string", k);
+  assert.equal(typeof lang.Delete.Party, "string");
+});

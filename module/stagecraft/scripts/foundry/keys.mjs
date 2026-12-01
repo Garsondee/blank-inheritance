@@ -42,6 +42,15 @@ export function registerKeys(getHost) {
     reservedModifiers: [CONST.KEYBOARD_MODIFIER_KEYS?.SHIFT ?? "Shift"],
     precedence: CONST.KEYBINDING_PRECEDENCE.PRIORITY
   });
+  // Delete, on a GM's screen: the card under the pointer, or the one chosen, goes off the stage (host.sendOffKey). Anywhere
+  // else, or with no card, the key is Foundry's own.
+  game.keybindings.register(NS, "sendOff", {
+    name: "STAGECRAFT.Keys.sendOff",
+    editable: [{ key: "Delete" }, { key: "Backspace" }],
+    onDown: () => getHost()?.sendOffKey() === true,
+    restricted: true,
+    precedence: CONST.KEYBINDING_PRECEDENCE.PRIORITY
+  });
   // the view back home: the whole stage in sight (core/look.mjs). Only on a stage; anywhere else the key is passed on.
   game.keybindings.register(NS, "home", {
     name: "STAGECRAFT.Keys.home",

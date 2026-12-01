@@ -30,7 +30,7 @@ import {
   setTokenHidden, setFocus, viewFor, landingOf, parseLanding, indexPlan, landingVisible
 } from "./core/rooms.mjs";
 
-export const API_VERSION = "0.29.0";
+export const API_VERSION = "0.30.0";
 
 export function createApi({ skins, current }) {
   return {

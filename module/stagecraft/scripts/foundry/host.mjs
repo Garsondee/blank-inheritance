@@ -4,6 +4,7 @@
  * scene manager makes one when a stage scene is drawn and stops it when the scene is torn down; nothing here is global.
  */
 
+import { sendOffCard, sendOffEvent, typingIn } from "../core/wings.mjs";
 import { Stage } from "../core/stage.mjs";
 import { FrameGuard } from "../core/frame-guard.mjs";
 import { StageSync, commitPlace } from "../core/sync.mjs";
@@ -633,6 +634,20 @@ export class StageHost {
     const act = tKey({ hover: this.hoverCard, controlled: this.tokens.state().controlled, targeting: this.targeting });
     if (act.do === "target") this.tokens.target(act.id, { add: shift });
     else this.#setTargeting(act.on);
+    return true;
+  }
+
+  /**
+   * Delete on a GM's screen: the card under the pointer (or the one chosen) is asked off the stage, through
+   * `stagecraft.sendOff`, which the module that put it there answers. Passed on when there is no such card, so Foundry's
+   * own Delete still works everywhere else.
+   */
+  sendOffKey() {
+    if (!this.running || !game.user?.isGM || this.dragging || this.chalk?.inHand) return false;
+    if (typingIn(document.activeElement)) return false;      // typing: the field keeps its Delete and Backspace
+    const id = sendOffCard({ hover: this.hoverCard, controlled: this.tokens?.state?.().controlled ?? new Set() });
+    if (!id || !this.stage?.cards?.has?.(id)) return false;
+    Hooks.callAll("stagecraft.sendOff", sendOffEvent({ scene: this.scene, id }), this);
     return true;
   }
 

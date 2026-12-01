@@ -243,6 +243,9 @@ export async function summonToStage(scene, descriptor, { side = null, at = null 
   const member = castMemberFromDescriptor(descriptor);
   if (side) member.side = side;
   member.stageAt = Array.isArray(at) && at.length >= 2 && at.every?.((n) => Number.isFinite(n)) ? [at[0], at[1]] : null;
+  // brought on by the GM's own hand (a drop from the Actors list, the wings' finder): kept GM-side, so the Book's party never
+  // takes them off and a stage the party is not in still shows them
+  if (descriptor.byHand === true) member.byHand = true;
   // A protected person's picture is shown under an opaque file name, because
   // `assets/stage/<npc id>.webp` is a name in all but spelling. If the copy
   // cannot be made the frame shows its silhouette rather than the real path.

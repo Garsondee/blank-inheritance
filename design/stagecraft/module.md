@@ -1020,6 +1020,16 @@ drawer (an On stage row and a Summon fold), away from the stage it changes. Now 
   the world sync made, or their stage figure) comes on as that person, this scene's own entry first, a held-back name
   kept; any other character or NPC as itself; a compendium's actor or anything that is not a person is refused with a
   word why. Dropping someone already on the stage moves them there.
+- **A character put on by hand stays** (0.30.0; her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to
+  the stage Chk Chk but nothing appeared"): a party card the GM dropped or brought from the wings carries `byHand`, and a
+  stage the party is not in (`party: "none"`) still draws it; the adventure's Book never takes it off when it moves the
+  party.
+- **Delete sends a card off** (0.30.0; "if I hit delete on a character on stage that should get rid of them from the scene
+  (though we should remember who is specified as being in the scene in case we want to reset that)"): on a GM's screen,
+  Delete or Backspace over a card (or with one card chosen) raises `stagecraft.sendOff` `{ scene, id }`; with no such card
+  the key is Foundry's own. The adventure takes the card off; a party card the Book put there is left, with a word why.
+  Who a scene begins with stays in its brief: the adventure's **Scene's people back** on the moments strip takes everyone
+  but the party off and puts the scene's present people back, as when it was first opened.
 - **The card menu takes another module's own things** (`api.blocking.setCardActions`): `provider(scene, cardId, card)`
   returns `[{ id, label, run() }]`, asked when a GM opens a card's menu and listed after the stage's own. A player's menu
   never shows them.

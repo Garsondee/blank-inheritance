@@ -145,3 +145,32 @@ test("the drop raises the same stagecraft.bring, with the uuid, as found, where 
   assert.ok(src.includes("ev.stopPropagation();"), "a drop on the stage never also makes a token on the board under it");
   assert.ok(/onActorDrop = \(ev\) => \{\s*if \(!game\.user\?\.isGM\) return;/.test(src), "a GM's screen only");
 });
+
+// Her word, 2026-12-01: "if I hit delete on a character on stage that should get rid of them from the scene".
+import { sendOffCard, sendOffEvent } from "../scripts/core/wings.mjs";
+
+test("Delete asks the card under the pointer off the stage, else the one card chosen, else nothing", () => {
+  assert.equal(sendOffCard({ hover: "x", controlled: new Set(["y"]) }), "x");
+  assert.equal(sendOffCard({ controlled: new Set(["y"]) }), "y");
+  assert.equal(sendOffCard({ controlled: new Set(["y", "z"]) }), null, "two chosen and none under the pointer: which is unclear");
+  assert.equal(sendOffCard({}), null);
+  assert.deepEqual(sendOffEvent({ scene: { id: "s" }, id: "x" }), { scene: { id: "s" }, id: "x" });
+  const keys = readFileSync(new URL("../scripts/foundry/keys.mjs", import.meta.url), "utf8");
+  assert.ok(keys.includes('game.keybindings.register(NS, "sendOff", {') && keys.includes('editable: [{ key: "Delete" }, { key: "Backspace" }],'));
+  assert.ok(/"sendOff"[\s\S]{0,300}restricted: true/.test(keys), "a GM's key");
+  const host = readFileSync(new URL("../scripts/foundry/host.mjs", import.meta.url), "utf8");
+  assert.ok(host.includes("if (!this.running || !game.user?.isGM || this.dragging || this.chalk?.inHand) return false;"), "passed on to Foundry when it is not ours");
+  assert.ok(host.includes('Hooks.callAll("stagecraft.sendOff", sendOffEvent({ scene: this.scene, id }), this);'));
+});
+
+// The Boss's guard, 2026-12-01: Delete or Backspace must not fire while focus is in a text field (the Book's inputs, chat, the
+// comms writer), only over the stage or a chosen card.
+import { typingIn } from "../scripts/core/wings.mjs";
+
+test("Delete and Backspace belong to a text field while the GM is typing", () => {
+  for (const el of [{ tagName: "INPUT", type: "text" }, { tagName: "input", type: "search" }, { tagName: "INPUT" }, { tagName: "TEXTAREA" }, { tagName: "SELECT" }, { tagName: "DIV", isContentEditable: true }, { tagName: "PROSE-MIRROR", isContentEditable: true }]) assert.equal(typingIn(el), true, JSON.stringify(el));
+  for (const el of [null, { tagName: "BODY" }, { tagName: "CANVAS" }, { tagName: "BUTTON" }, { tagName: "INPUT", type: "checkbox" }, { tagName: "INPUT", type: "range" }]) assert.equal(typingIn(el), false, JSON.stringify(el));
+  const host = readFileSync(new URL("../scripts/foundry/host.mjs", import.meta.url), "utf8");
+  const key = host.slice(host.indexOf("  sendOffKey() {"), host.indexOf('Hooks.callAll("stagecraft.sendOff"'));
+  assert.ok(key.includes("if (typingIn(document.activeElement)) return false;"), "asked before any card is");
+});

@@ -25,3 +25,11 @@ test("peopleOnStage leaves out the party's own cards on a stage the party is not
   assert.deepEqual(peopleOnStage(people, null).map((p) => p.id), ["a", "p1", "b"]);
   assert.deepEqual(peopleOnStage(null, { party: "none" }), []);
 });
+
+// Her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared." Found in
+// the rig the same day: a dropped player character is a party card, and a stage the party is not in drew none of them.
+test("a party card the GM put on by hand is drawn even where the party is not", () => {
+  const people = [{ id: "a", pc: true }, { id: "b", pc: true, byHand: true }, { id: "c" }];
+  assert.deepEqual(peopleOnStage(people, { party: "none" }).map((p) => p.id), ["b", "c"]);
+  assert.deepEqual(peopleOnStage(people, { party: "deck" }).map((p) => p.id), ["a", "b", "c"]);
+});

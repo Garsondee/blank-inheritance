@@ -170,6 +170,59 @@ try {
     await sleep(2500);
     check("a drop off the picture brings nobody", (await cast()).length === offBefore);
   }
+
+  // 2026-12-01, her word: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared"
+  const party = await gm.evaluate((sid) => game.scenes.get(sid).flags?.stagecraft?.stage?.party ?? null, ctx.sceneId);
+  const pcId = await gm.evaluate(async (TEMP) => { const u = game.users.getName("PT Player 1"); return (await Actor.create({ name: `${TEMP} PC`, type: "character", ownership: { default: 0, [u.id]: 3 } })).id; }, TEMP);
+  await sleep(1500);
+  await drag(pcId, spots.right);
+  await gm.waitForFunction(() => (game.modules.get("stagecraft")?.api?.cards?.visibleText?.() ?? []).some((t) => t.includes("Actor drop check (temporary) PC")), { timeout: 20000, polling: 500 }).catch(() => {});
+  const pcCard = await gm.evaluate((sid, aid) => (game.scenes.get(sid).flags?.stagecraft?.published?.cards ?? []).find((c) => c.id === `summon-${aid}`) ?? null, ctx.sceneId, pcId);
+  check(`a player's character dropped on a stage the party is not in (party: ${party}) comes on, drawn`, pcCard?.pc === true && pcCard?.byHand === true && (await cardsOnStage()).some((t) => t.includes("Actor drop check (temporary) PC")), JSON.stringify({ party, card: pcCard && { pc: pcCard.pc, byHand: pcCard.byHand, at: pcCard.at } }));
+  await gm.screenshot({ path: path.join(SHOTS, "04-pc-on-a-party-less-stage.png") });
+  await gm.evaluate(async (BI) => { const b = await import(`${BI}/foundry/book.mjs`); await b.updateBook((st) => ({ ...st, probeTick: Date.now() })); return null; }, BI);
+  await sleep(3000);
+  check("the Book moving its party leaves a character put on by hand", (await cast()).some((m) => m.actorId === pcId));
+
+  // 2026-12-01, her word: "if I hit delete on a character on stage that should get rid of them from the scene"
+  /** The GM chooses the card (its token controlled, as a click on it does), rests the pointer on bare floor, and presses Delete. */
+  const pressDeleteOn = async (cardId) => {
+    await sleep(2000);
+    const chosen = await gm.evaluate((sid, cardId) => {
+      const t = canvas.tokens?.placeables?.find((p) => p.document.getFlag("stagecraft", "card") === cardId);
+      if (!t) return false;
+      t.control({ releaseOthers: true });
+      return true;
+    }, ctx.sceneId, cardId);
+    const bare = await gm.evaluate(() => { const r = document.querySelector("#stagecraft-stage canvas").getBoundingClientRect(); return { x: Math.round(r.left + r.width * 0.08), y: Math.round(r.top + r.height * 0.2) }; });
+    await gm.mouse.move(bare.x, bare.y);
+    await sleep(400);
+    await gm.keyboard.press("Delete");
+    await gm.waitForFunction(async (BI, sid, cardId) => !(await (await import(`${BI}/foundry/stage.mjs`)).readAuthoredCast(sid)).some((m) => m.portraitId === cardId), { timeout: 10000, polling: 400 }, BI, ctx.sceneId, cardId).catch(() => {});
+    return chosen && !(await cast()).some((m) => m.id === cardId);
+  };
+  // the Boss's guard: with the card chosen but the GM typing (focus in a text field), Delete is the field's own
+  await gm.evaluate((cardId) => { canvas.tokens?.placeables?.find((p) => p.document.getFlag("stagecraft", "card") === cardId)?.control({ releaseOthers: true }); }, `summon-${pcId}`);
+  const field = await gm.evaluate(() => { const el = document.querySelector("#chat-message, textarea[name=content], .chat-form textarea, input[type=search]"); if (!el) return null; el.focus(); return el.tagName + (el.id ? "#" + el.id : ""); });
+  await gm.keyboard.press("Delete");
+  await gm.keyboard.press("Backspace");
+  await sleep(2500);
+  check(`typing in a text field (${field}), Delete and Backspace leave the chosen card`, !!field && (await cast()).some((m) => m.actorId === pcId));
+  await gm.evaluate(() => document.activeElement?.blur?.());
+  const pcGone = await pressDeleteOn(`summon-${pcId}`);
+  check("Delete on a character put on by hand takes them off the stage", pcGone && !(await cast()).some((m) => m.actorId === pcId));
+  const personGone = await pressDeleteOn(ctx.person.card);
+  check(`Delete on one of the scene's people (${ctx.person.name}) takes them off the stage`, personGone);
+  await gm.screenshot({ path: path.join(SHOTS, "05-after-delete.png") });
+
+  // "though we should remember who is specified as being in the scene in case we want to reset that"
+  const label = await gm.evaluate(() => game.i18n.localize("BLANKINHERITANCE.Wings.PeopleBack"));
+  await gm.evaluate(async (BI, sid) => { await (await import(`${BI}/foundry/stagecraft-bridge.mjs`)).scenePeopleBack(game.scenes.get(sid)); return null; }, BI, ctx.sceneId);
+  await sleep(3000);
+  const after = (await cast()).map((m) => m.id).sort();
+  const present = await gm.evaluate(async (BI, sid) => { const { briefOfScene, portraitIdFor } = await import(`${BI}/foundry/stage-cast.mjs`); const b = await briefOfScene(game.scenes.get(sid)); return (b?.cast ?? []).filter((m) => m.present === true).map((m) => portraitIdFor(m)).sort(); }, BI, ctx.sceneId);
+  check(`"${label}" leaves exactly the people the scene begins with`, JSON.stringify(after) === JSON.stringify(present), JSON.stringify({ after, present }));
+  await gm.screenshot({ path: path.join(SHOTS, "06-people-back.png") });
 } catch (err) {
   check("the check ran to the end", false, err.message);
 } finally {

@@ -22,7 +22,10 @@ export const CHALK_MODES = Object.freeze(["off", "zones", "anywhere"]);
 export const PARTY_MODES = Object.freeze(["rack", "none"]);
 
 /** The people a stage draws: everyone it was sent, less the party's own cards (`pc`) when the party is not in the scene. */
-export const peopleOnStage = (people, scene) => (scene?.party === "none" ? (people ?? []).filter((p) => p?.pc !== true) : (people ?? []));
+// ...save a character the GM put there by hand (`byHand`: dropped from the Actors list or brought from the wings; her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared ... if I hit
+// delete on a character on stage that should get rid of them from the scene (though we should remember who is specified as
+// being in the scene in case we want to reset that).")
+export const peopleOnStage = (people, scene) => (scene?.party === "none" ? (people ?? []).filter((p) => p?.pc !== true || p?.byHand === true) : (people ?? []));
 
 /** How much of a card a cut-out (a bar, a counter) may hide at most: the bottom 15%, so most of the card stays in view. */
 export const HIDE_AT_MOST = 0.15;

@@ -977,6 +977,6 @@ test("a stage on the Book's live page brings on only the players the Book says a
   assert.match(ensure, /partyUsersFor\(/, "ensureParty puts on only the players the Book sent here");
   assert.match(ensure, /if \(!allowed\.has\(user\.id\)\) continue;/);
   const follow = src.match(/export async function followBookParty\([\s\S]*?\n\}/)?.[0] ?? "";
-  assert.match(follow, /m\.kind === "pc" && m\.actorId && !keep\.has\(m\.actorId\)\) await removeFromStage/, "a recruit not sent here leaves the stage");
+  assert.match(follow, /m\.kind === "pc" && m\.byHand !== true && m\.actorId && !keep\.has\(m\.actorId\)\) await removeFromStage/, "a recruit not sent here leaves the stage (one the GM put there by hand stays: 2026-12-01)");
   assert.match(src, /setting\?\.key !== `\$\{MODULE_ID\}\.bookState`/, "the stage follows the Book whenever it records who went where");
 });

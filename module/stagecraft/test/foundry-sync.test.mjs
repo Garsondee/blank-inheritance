@@ -76,7 +76,10 @@ test("a held card gets its keys before the game does, and with nothing held ever
   const performed = [];
   let host = { dragging: null, perform: (verb) => performed.push(verb) };
   registerKeys(() => host);
-  assert.deepEqual([...registered.keys()], ["hop", "nod", "bow", "shake", "turn", "target", "home"]);
+  assert.deepEqual([...registered.keys()], ["hop", "nod", "bow", "shake", "turn", "target", "sendOff", "home"]);
+  // Delete, the GM's (2026-12-01), has its own test in wings.test.mjs
+  assert.equal(registered.get("sendOff").restricted, true);
+  registered.delete("sendOff");
   const home = registered.get("home");
   registered.delete("home");                 // the view's key, below
   const target = registered.get("target");

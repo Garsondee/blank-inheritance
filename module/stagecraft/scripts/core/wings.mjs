@@ -132,6 +132,34 @@ export function droppedActor(data) {
   return data && typeof data === "object" && data.type === "Actor" && typeof data.uuid === "string" && data.uuid ? data.uuid : null;
 }
 
+/**
+ * Which card Delete sends off the stage, on a GM's screen (her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared ... if I hit
+ * delete on a character on stage that should get rid of them from the scene (though we should remember who is specified as
+ * being in the scene in case we want to reset that)."): the card under the pointer, else the one card chosen
+ * (its token controlled); nothing when neither, or when several are chosen and none is under the pointer.
+ */
+export function sendOffCard({ hover = null, controlled = new Set() } = {}) {
+  if (typeof hover === "string" && hover) return hover;
+  const chosen = [...(controlled ?? [])];
+  return chosen.length === 1 ? chosen[0] : null;
+}
+
+/**
+ * Whether the GM is typing (focus in a text field: the GM Book, chat, the comms writer, a contenteditable page): then Delete and
+ * Backspace belong to the field and never send a card off. A button or a checkbox is not typing.
+ */
+const NOT_TEXT = new Set(["button", "checkbox", "radio", "range", "color", "file", "submit", "reset", "image"]);
+export function typingIn(el) {
+  if (!el) return false;
+  if (el.isContentEditable === true) return true;
+  const tag = String(el.tagName ?? "").toUpperCase();
+  if (tag === "TEXTAREA" || tag === "SELECT") return true;
+  return tag === "INPUT" && !NOT_TEXT.has(String(el.type ?? "text").toLowerCase());
+}
+
+/** What `stagecraft.sendOff` carries: the scene and the card. Whoever put the card there answers it and takes it off. */
+export const sendOffEvent = ({ scene, id }) => ({ scene, id });
+
 /** Whether a drag might be Foundry's (its data rides as text/plain JSON): only then does the stage offer to take a drop. */
 export const mightBeFoundryDrag = (types) => [...(types ?? [])].includes("text/plain");
 

@@ -175,6 +175,19 @@ export function findInCasts({ query, briefs = [], actors = [], exclude = new Set
  * GM-side one (with the real ids), `known` the name keys the table has been told.
  * @returns ["send-off"?, "tell-name"?]
  */
+/**
+ * What Delete does to a card (Stagecraft's `stagecraft.sendOff`; her word, 2026-12-01: "I tried to use the Stagecraft stuff to summon a PC to the stage Chk Chk but nothing appeared ... if I hit
+ * delete on a character on stage that should get rid of them from the scene (though we should remember who is specified as
+ * being in the scene in case we want to reset that)."): "send" takes it off the stage (the scene's
+ * brief still names who belongs there, so "Scene's people back" or the episode reset puts them back); "party" leaves a
+ * party card the Book put there, which would only come back, and says so; null when the card is not one of ours.
+ */
+export function sendOffRule(member) {
+  if (!member?.portraitId) return null;
+  if (member.kind === "pc" && member.byHand !== true) return "party";
+  return "send";
+}
+
 export function cardActionIds({ cardId, card = null, published = [], authored = [], known = new Set() }) {
   const out = [];
   const member = (published ?? []).find((m) => m?.portraitId === cardId);
