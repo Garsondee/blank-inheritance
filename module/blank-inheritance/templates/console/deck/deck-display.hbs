@@ -7,7 +7,8 @@
     CHAR, the default: the conditions on the character as dashboard lamps, faint until lit ("status effects ... retro
     versions"), each its short name in segments and its value, a hand on one giving sf2e's own name and rule; then the
     focus, shield and Bulk gauges. MACRO: Foundry's own hotbar, laid into the glass by bi-foundry-bridge.css (the
-    window is left empty for it). MODE, the pusher on the case's left side, turns the glass. The keys under the glass
+    window is left empty for it). MODE, the pusher on the case's right side beside its legend and the modes it turns
+    (round four, Ingram, 1 Dec: "mode button is on opposite side of UI to mode display"), turns the glass. The keys under the glass
     open sf2e's sheet at a tab (foundry/display.mjs#openSheetAt).
 
     F1, F2 and F3 (phase 2b) are the hotbar's slots 41 to 43: pressed, they run what they hold; empty, they open SET;
@@ -15,15 +16,16 @@
     character's strikes, the deck's actions, the person's macros), six at a time; the key being set glows.
 
     core/display.mjs decides what lights; foundry/display.mjs reads sf2e; the case's measures place the hotbar
-    (placeDisplayHotbar). PHOSPHOR (phase 4), the pusher on the case's right side with no legend ("Phosphor doesn't
-    need a label"), turns every liquid crystal on the deck green; the orange glass stays orange.
+    (placeDisplayHotbar). PHOSPHOR, the top pusher on the case's left side, silver like the others, marked only by an
+    engraved bulb ("Phosphor doesn't need a label"; round four: "it's a gag about a watch having an illuminated night
+    mode"), lights every liquid crystal on the deck as a critical lights its save; the orange glass stays orange.
 
     The GM's glass (phase 5, as round two drew it): TRACK, the default, the episode's tracks as bars with their counts
     and the check in progress (ROLLS IN); PARTY, the lamps lit on each character at the table; and MACRO. Under the
     glass, four lamp keys that light by themselves (COMMS, WATCHER, ROLLS, TRACKS) and two F keys.
 --}}
 <div class="bi-display" data-mode="{{display.mode}}" data-seat="{{display.seat}}" role="group" aria-label="{{localize 'BLANKINHERITANCE.Display.Label'}}">
-    <button type="button" class="bi-display__pusher" data-action="displayMode"
+    <button type="button" class="bi-display__pusher bi-display__pusher--mode" data-action="displayMode"
         aria-label="{{display.modeTip}}" data-tooltip="{{display.modeTip}}"></button>
     <button type="button" class="bi-display__pusher bi-display__pusher--set{{#if display.isSet}} is-on{{/if}}" data-action="displaySet"
         aria-pressed="{{#if display.isSet}}true{{else}}false{{/if}}"
@@ -31,12 +33,13 @@
     <button type="button" class="bi-display__pusher bi-display__pusher--phos{{#if display.phosphor}} is-on{{/if}}" data-action="displayPhosphor"
         aria-pressed="{{#if display.phosphor}}true{{else}}false{{/if}}"
         aria-label="{{localize 'BLANKINHERITANCE.Display.PhosphorTip'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Display.PhosphorTip'}}"></button>
+    <i class="bi-display__screw is-tl" aria-hidden="true"></i><i class="bi-display__screw is-tr" aria-hidden="true"></i>
+    <i class="bi-display__screw is-bl" aria-hidden="true"></i><i class="bi-display__screw is-br" aria-hidden="true"></i>
     <div class="bi-display__case">
-        <i class="bi-display__screw is-tl" aria-hidden="true"></i><i class="bi-display__screw is-tr" aria-hidden="true"></i>
-        <i class="bi-display__screw is-bl" aria-hidden="true"></i><i class="bi-display__screw is-br" aria-hidden="true"></i>
         <div class="bi-display__gasket">
             <div class="bi-display__face">
-                <span class="bi-display__legend" aria-hidden="true">{{localize "BLANKINHERITANCE.Display.Mode"}}</span>
+                <svg class="bi-display__bulb" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 1.5a5.2 5.2 0 0 0-3 9.5c.7.6 1 1.3 1 2.1V14h4v-.9c0-.8.3-1.5 1-2.1a5.2 5.2 0 0 0-3-9.5Z"/><path d="M5 16h4M5.6 18.3h2.8"/></svg>
+                <span class="bi-display__legend bi-display__legend--mode" aria-hidden="true">{{localize "BLANKINHERITANCE.Display.Mode"}}</span>
                 <span class="bi-display__legend bi-display__legend--set" aria-hidden="true">{{localize "BLANKINHERITANCE.Display.Set"}}</span>
                 <div class="bi-display__window">
                     {{#if display.isSet}}

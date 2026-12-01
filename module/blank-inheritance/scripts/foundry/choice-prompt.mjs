@@ -27,6 +27,7 @@
 
 import { applyPromptPick, emptyPromptState, openPrompt, promptAsks, promptTally } from "../core/choice-prompt.mjs";
 import { ROOMS_CORNERS } from "../core/rooms/live.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -60,15 +61,15 @@ async function writePrompt(prompt) {
 /** Everyone a question waits on: players with a character, and anyone else who is actually here. */
 export function choiceRoster(prompt = currentChoicePrompt()) {
   return game.users
-    .filter((u) => !u.isGM && (u.character || u.active))
+    .filter((u) => !u.isGM && (characterOf(u) || u.active))
     // only those the question is put to, when it names who is in the scene (core/choice-prompt.mjs#promptAsks)
     .filter((u) => promptAsks(prompt, u.id))
     .map((u) => ({
       userId: u.id,
       name: u.name,
-      characterName: u.character?.name ?? null,
+      characterName: characterOf(u)?.name ?? null,
       color: u.color?.css ?? (typeof u.color === "string" ? u.color : null),
-      img: u.character?.img || u.avatar || null,
+      img: characterOf(u)?.img || u.avatar || null,
       active: u.active
     }));
 }

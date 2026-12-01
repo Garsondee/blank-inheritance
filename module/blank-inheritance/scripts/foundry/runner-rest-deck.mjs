@@ -33,6 +33,7 @@ import {
 import { writeStorageJson } from "./io.mjs";
 import { cityRoster, participantUserIds } from "./city-state.mjs";
 import { recordLogEntry } from "./session-log.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 export const SETTING_DECKS = "runnerDecks";
@@ -95,7 +96,7 @@ export async function putBackFor(brief, eventId) {
 export function restTargets(briefId) {
   const sent = participantUserIds(briefId);
   const userIds = sent.length ? sent : cityRoster().map((m) => m.userId);
-  return userIds.map((uid) => game.users.get(uid)?.character).filter(Boolean);
+  return userIds.map((uid) => characterOf(game.users.get(uid))).filter(Boolean);
 }
 
 /** The rest block the Runner shows, or null when this scene is not a rest. */

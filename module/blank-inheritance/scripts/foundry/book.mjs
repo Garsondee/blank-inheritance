@@ -92,6 +92,7 @@ import { clockStepOnRound, roundEnded } from "../core/fight-setup.mjs";
 import { ringMoveFor } from "../core/day-ring.mjs";
 import { loadAuthored, objectiveStates } from "./objectives-store.mjs";
 import { runObjectiveTrigger } from "./objectives-runner.mjs";
+import { characterOf } from "./player-character.mjs";
 
 /**
  * The objectives a page's chips name, as they stand now and as they were written (for the words on each chip). The
@@ -533,7 +534,7 @@ async function episodeOf(sceneId) {
 }
 
 const partyNames = () =>
-  Object.fromEntries((game.users?.contents ?? []).filter((u) => !u.isGM).map((u) => [u.id, u.character?.name ?? u.name]));
+  Object.fromEntries((game.users?.contents ?? []).filter((u) => !u.isGM).map((u) => [u.id, characterOf(u)?.name ?? u.name]));
 
 const castIndex = (book) => Object.fromEntries((book?.cast ?? []).map((p) => [p.id, p]));
 

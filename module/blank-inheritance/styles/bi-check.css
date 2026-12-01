@@ -97,6 +97,10 @@
 .bi-leds__set { display: flex; gap: 2px; }
 .bi-leds__set .bi-deck-map { width: 21px; height: 16px; font-size: 9px; }
 .bi-check__asked .bi-deck-pill__cap { width: 34px; }
+/* Round four (Ingram, 1 Dec: "Lighter shadow colour than text and text colour too dark for background"): the Asked
+   pill sits on the window's dark ground, so its label takes the deck's light legend ink seated by a dark shadow, as on
+   the black cells, not the silver plate's dark ink over a pale catch-light. */
+.bi-check__asked .bi-deck-pill__label { color: var(--bi-ns-legend); text-shadow: 0 1px 1px rgb(0 0 0 / 70%); }
 /* The colour key: what each light means, in its own colour. */
 .bi-leds__key {
   display: flex;

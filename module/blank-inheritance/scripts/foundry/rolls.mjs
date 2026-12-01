@@ -20,6 +20,7 @@
 import { SEATS } from "../core/console-model.mjs";
 import { buildCheckGroups, labelForSlug } from "../core/skills.mjs";
 import { CONSOLE_SHOWS_DIALOG_BY_DEFAULT, enricherFor, rollParamsFromEvent, strikeEventShiftKeyFor } from "../core/roll-intent.mjs";
+import { characterOf } from "./player-character.mjs";
 
 /**
  * The character this client rolls as.
@@ -30,7 +31,7 @@ import { CONSOLE_SHOWS_DIALOG_BY_DEFAULT, enricherFor, rollParamsFromEvent, stri
  * no chassis switcher here.
  */
 export function consoleActor() {
-  return game.user?.character ?? null;
+  return characterOf(game.user) ?? null;
 }
 
 /**

@@ -61,7 +61,7 @@ test("a bank is its skills grouped by attribute in two columns, under one legend
   assert.deepEqual(right.columns.map((c) => c.keys.length), [4, 4]);
   assert.ok([...left.skills, ...right.skills].every(Boolean), "no blank key");
   // the template: the one legend, then columns of keys; no heading, no swatch, no blank cap
-  assert.match(bankHbs, /<span class="bi-deck__legend">\{\{localize "BLANKINHERITANCE\.Deck\.Skills"\}\}<\/span>\s*\n\s*\{\{#if bank\.empty\}\}[\s\S]*?\{\{else\}\}\s*\n\s*<div class="bi-deck-bank__keys">\s*\n\s*\{\{#each bank\.columns\}\}\s*\n\s*<div class="bi-deck-bank__col">\s*\n\s*\{\{#each this\.keys\}\}/);
+  assert.match(bankHbs, /<span class="bi-deck__engraved bi-deck-bank__engraved">\{\{localize "BLANKINHERITANCE\.Deck\.Skills"\}\}<\/span>\s*\n\s*<div class="bi-deck__cell bi-deck-bank__cell">\s*\n\s*\{\{#if bank\.empty\}\}[\s\S]*?\{\{else\}\}\s*\n\s*<div class="bi-deck-bank__keys">\s*\n\s*\{\{#each bank\.columns\}\}\s*\n\s*<div class="bi-deck-bank__col">\s*\n\s*\{\{#each this\.keys\}\}/);
   assert.doesNotMatch(bankHbs, /bi-deck-bank__head|bi-deck-bank__swatch|bank\.sections|\{\{this\.attributes\}\}/, "no column heading or colour legend");
   assert.doesNotMatch(bankHbs, /bi-deck-key--blank/, "no blank key");
   // the stylesheet: columns side by side, each column's keys spread to fill it, so a short column leaves no gap

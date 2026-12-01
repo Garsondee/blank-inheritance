@@ -11,6 +11,7 @@
  * Enter asks. Shift on the door's key skips the dialog and asks as the default would (defaultAsk).
  */
 import { checkRoster } from "./check-console.mjs";
+import { characterOf } from "./player-character.mjs";
 
 // its words, by key under AskPicker (test/roll-modes.test.mjs holds each to lang/en.json)
 const WORDS = ["BLANKINHERITANCE", "AskPicker"].join(".");
@@ -29,7 +30,7 @@ export async function pickAsk({ here = null, title = "" } = {}) {
   const roster = checkRoster().map((id) => game.users.get(id)).filter(Boolean);
   const inScene = Array.isArray(here) && here.length ? new Set(here) : null;
   const ticked = (u) => (inScene ? inScene.has(u.id) : true);
-  const names = roster.map((u) => `<label class="bi-ask__who"><input type="checkbox" name="who" value="${esc(u.id)}" ${ticked(u) ? "checked" : ""}> ${esc(u.character?.name ?? u.name)}</label>`).join("");
+  const names = roster.map((u) => `<label class="bi-ask__who"><input type="checkbox" name="who" value="${esc(u.id)}" ${ticked(u) ? "checked" : ""}> ${esc(characterOf(u)?.name ?? u.name)}</label>`).join("");
   const content = `
     <div class="bi-ask">
       ${title ? `<p class="bi-ask__what">${esc(title)}</p>` : ""}

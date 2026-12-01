@@ -23,6 +23,7 @@ import {
 } from "./comms.mjs";
 import { localClock } from "./session-log.mjs";
 import { segmentSvg } from "../core/segments.mjs";
+import { characterOf } from "./player-character.mjs";
 
 /** Every string MSG shows, named in full (the architecture test reads literal keys). */
 const KEYS = Object.freeze({
@@ -73,7 +74,7 @@ const esc = (s) => foundry.utils.escapeHTML(String(s ?? ""));
 /** A person as the device names them: in character, their character's name (their own name only without one). */
 const nameOf = (userId) => {
   const user = game.users.get(userId);
-  return user?.character?.name ?? user?.name ?? "";
+  return characterOf(user)?.name ?? user?.name ?? "";
 };
 
 /**
@@ -105,7 +106,7 @@ function threadList() {
     add({ id: EVERYONE_THREAD, title: L("Everyone"), kind: "everyone", fresh: false, writable: false });
     return rows;
   }
-  const writable = Boolean(game.user.character);
+  const writable = Boolean(characterOf(game.user));
   // the table's thread is there before anyone writes in it: its first message starts it (found live, 30 Nov)
   add({ id: EVERYONE_THREAD, title: L("Everyone"), kind: "everyone", fresh: fresh(EVERYONE_THREAD), start: { kind: "everyone" }, writable });
   for (const c of commsContacts()) {
@@ -214,7 +215,7 @@ export function renderMessages(mount) {
     $("[data-msg-typing]").textContent = typingLine(row, thread);
     // in character only: a player with no character, or a GM outside a character's thread, reads without writing
     compose.hidden = !row?.writable;
-    if (!gm && !game.user.character) cannot.textContent = L("NoCharacter");
+    if (!gm && !characterOf(game.user)) cannot.textContent = L("NoCharacter");
     text.placeholder = gm ? L("ReplyAs", { name: row?.contact ?? row?.title ?? "" }) : L("MessageTo", { name: row?.title ?? "" });
     text.setAttribute("aria-label", text.placeholder);
     // the GM's key on a character's thread: whether it still wants an answer (the Watcher answers what is unread)
@@ -241,9 +242,9 @@ export function renderMessages(mount) {
   const paintPicker = () => {
     $("[data-msg-compose]").hidden = true;
     // other characters, by their characters' names: this is in character
-    const others = game.users.filter((u) => !u.isGM && u.id !== game.user.id && u.character);
+    const others = game.users.filter((u) => !u.isGM && u.id !== game.user.id && characterOf(u));
     $("[data-msg-list]").innerHTML = paneHead("PickPerson") + (others.length
-      ? others.map((u) => `<button type="button" class="bi-msg__thread" data-msg-pick="${esc(u.id)}"><i class="bi-msg__lamp" aria-hidden="true"></i><span class="bi-msg__names"><span class="bi-msg__who">${esc(u.character.name)}</span></span></button>`).join("")
+      ? others.map((u) => `<button type="button" class="bi-msg__thread" data-msg-pick="${esc(u.id)}"><i class="bi-msg__lamp" aria-hidden="true"></i><span class="bi-msg__names"><span class="bi-msg__who">${esc(characterOf(u).name)}</span></span></button>`).join("")
       : `<p class="bi-msg__empty">${esc(L("NoOthers"))}</p>`);
   };
 

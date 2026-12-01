@@ -16,6 +16,7 @@
 import { resolveTokenRing } from "../core/generators/token-ring.mjs";
 import { deriveFoundryId } from "../core/ids.mjs";
 import { scenePointFor } from "./travel.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const HUB_SOURCE_ID = "the-city";
@@ -55,7 +56,7 @@ export async function ensurePawns(hub, placeOf) {
   const updates = [];
   for (const [userId, placeRef] of Object.entries(placeOf)) {
     const user = game.users.get(userId);
-    const actor = user?.character;
+    const actor = characterOf(user);
     if (!actor || !placeRef) continue;
     const point = await scenePointFor(placeRef);
     if (!point) continue;

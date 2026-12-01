@@ -21,6 +21,7 @@
  */
 
 import { actOnObjective, giveObjective, loadAuthored, pageForObjective } from "./objectives-store.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const CUE = "sounds/notify.wav";
 const CUE_VOLUME = 0.35;
@@ -43,14 +44,14 @@ async function pickPlayer() {
     ui.notifications.warn(L("BLANKINHERITANCE.Objectives.Runner.NoPlayers"));
     return null;
   }
-  const options = players.map((u) => `<option value="${u.id}">${esc(u.character?.name ?? u.name)} (${esc(u.name)})</option>`).join("");
+  const options = players.map((u) => `<option value="${u.id}">${esc(characterOf(u)?.name ?? u.name)} (${esc(u.name)})</option>`).join("");
   const id = await foundry.applications.api.DialogV2.prompt({
     window: { title: L("BLANKINHERITANCE.Objectives.Runner.PickPlayer") },
     content: `<p>${esc(L("BLANKINHERITANCE.Objectives.Runner.PickPlayerHint"))}</p><select name="user">${options}</select>`,
     ok: { callback: (event, button) => button.form.elements.user.value }
   }).catch(() => null);
   const user = id ? game.users.get(id) : null;
-  return user ? { userId: user.id, name: user.character?.name ?? user.name } : null;
+  return user ? { userId: user.id, name: characterOf(user)?.name ?? user.name } : null;
 }
 
 async function give(id, scene, { confirm = true, quiet = false } = {}) {

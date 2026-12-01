@@ -39,7 +39,7 @@ test("the GM's glass is built from the Book's own state and tracks, the check co
   assert.match(display, /trackRows\(state \? trackDefs\.map\(\(d\) => \(\{ \.\.\.trackView\(state, d\), thresholds: d\.thresholds \?\? \[\] \}\)\) : \[\]\)/);
   assert.match(display, /const rolls = rollsIn\(session \? cardLights\(session\) : \[\]\);/);
   assert.match(display, /return session && !checkIsStale\(session, Date\.now\(\)\) \? session : null;/, "a check left standing past an evening lights nothing");
-  assert.match(display, /checkRoster\(\)\.map\(\(id\) => game\.users\.get\(id\)\?\.character\)\.filter\(Boolean\)/);
+  assert.match(display, /checkRoster\(\)\.map\(\(id\) => characterOf\(game\.users\.get\(id\)\)\)\.filter\(Boolean\)/);
   assert.match(display, /conditions: conditionsOf\(actor\)/, "the party's lamps are read as CHAR reads them");
   assert.match(display, /gmLamps\(\{ queue: queue\.waiting \+ queue\.replying, watcher: Boolean\(deckWatcherFor\(\)\?\.lit\), rolls, tracksNear: tracks\.some\(\(t\) => t\.near\) \}\)/);
   assert.match(display, /sheetKeys: gm \? \[\] :/);

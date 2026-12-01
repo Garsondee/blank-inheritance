@@ -752,18 +752,20 @@
   --bi-dur-sweep:  900ms;
 }
 
-/* PHOSPHOR (phase 4, 2026-11-30): the switch on the display's right side turns every liquid crystal on the deck
-   vacuum-fluorescent green, as on the dashboard she sent, and nothing else: the orange glass keeps its own colours.
+/* PHOSPHOR: the watch's night light (round four, Ingram, 1 Dec: "Phosphor button should illuminate the LCDs like the
+   Crit Success does for Perception, it's a gag about a watch having an illuminated night mode"). Every liquid crystal
+   on the deck is lit from behind in the critical's green, its segments dark on it, steady; nothing else changes, and
+   the orange glass keeps its own colours. (Phase 4 had turned the crystal into dark green vacuum-fluorescent glass.)
    Each person's own choice (a client setting, foundry/display.mjs), carried by this class on the body; .bi-scope
    re-declares the tokens, so it is named too. */
 body.bi-phosphor,
 body.bi-phosphor .bi-scope {
-  --bi-lcd-hi: #102016;
-  --bi-lcd: #070c09;
-  --bi-lcd-lo: #030504;
-  --bi-lcd-ink: #c8ffd9;
-  --bi-lcd-ghost: rgb(90 255 150 / 8%);
-  --bi-lcd-glow: drop-shadow(0 0 0.8px #5dff95) drop-shadow(0 0 2.6px rgb(60 255 130 / 72%));
+  --bi-lcd-hi: #c8fff2;
+  --bi-lcd: #6ff0d2;
+  --bi-lcd-lo: #2cc4a4;
+  --bi-lcd-ink: #06241e;
+  --bi-lcd-ghost: rgb(6 36 30 / 9%);
+  --bi-lcd-glow: drop-shadow(0 0 0 transparent);
 }
 
 /* Anyone who has asked the OS for less motion gets the panel without its

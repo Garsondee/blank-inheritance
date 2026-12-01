@@ -5,6 +5,7 @@
  */
 
 import { RECORD_SOURCE_ID, RECORD_TITLE, TOGETHER_TITLE, readRecord, recordPagesToMake } from "../core/record-of-six.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -23,7 +24,7 @@ export async function openRecordOfSix({ render = true } = {}) {
   const pages = entry.pages.contents;
   const have = new Set(pages.map((p) => p.getFlag(MODULE_ID, "recordUserId")).filter(Boolean));
   const haveTogether = pages.some((p) => p.getFlag(MODULE_ID, "recordTogether"));
-  const players = game.users.filter((u) => !u.isGM).map((u) => ({ id: u.id, name: u.name, character: u.character?.name ?? null }));
+  const players = game.users.filter((u) => !u.isGM).map((u) => ({ id: u.id, name: u.name, character: characterOf(u)?.name ?? null }));
   const plan = recordPagesToMake(players, have, haveTogether);
   if (plan.length) {
     await entry.createEmbeddedDocuments(

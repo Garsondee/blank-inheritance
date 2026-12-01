@@ -28,6 +28,7 @@ import { findWatcherUser } from "../core/watcher-lamp.mjs";
 import { ensureDirectory, fetchModuleJson, writeStorageJson } from "./io.mjs";
 import { recordLogEntry } from "./session-log.mjs";
 import { currentMoment } from "./campaign-state.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const SOCKET = `module.${MODULE_ID}`;
@@ -215,7 +216,7 @@ function keeperSend(data, user) {
   // in character only (Ingram, 30 Nov: "this is only for in character communication"): a GM writes as the thread's
   // character, a player as their own character, and nobody as themselves
   if (user.isGM && !asContact) return { ok: false, reason: "in-character" };
-  if (!user.isGM && !user.character) return { ok: false, reason: "no-character" };
+  if (!user.isGM && !characterOf(user)) return { ok: false, reason: "no-character" };
   if (asContact) {
     if (!user.isGM) return { ok: false, reason: "not-gm" };
     const reason = replyRefusal(thread, { text: clean.text, by, typing: typing[thread.id], now: now() });
@@ -224,7 +225,7 @@ function keeperSend(data, user) {
   const voice = "in-character";
   const from = asContact
     ? { userId: user.id, as: "character", name: thread.contact?.name ?? "", actorId: thread.contact?.actorId ?? null }
-    : { userId: user.id, as: "character", name: user.character.name, actorId: user.character.id };
+    : { userId: user.id, as: "character", name: characterOf(user).name, actorId: characterOf(user).id };
   const message = {
     id: foundry.utils.randomID(16), thread: thread.id, at: now(), from, voice, text: clean.text,
     replyTo: typeof data.replyTo === "string" ? data.replyTo : null, ...(asContact ? { by } : {})
@@ -500,7 +501,7 @@ export async function markSeen(threadId) {
 
 function memberCard(userId) {
   const user = game.users.get(userId);
-  return { userId, name: user?.name ?? "", characterId: user?.character?.id ?? null, characterName: user?.character?.name ?? null };
+  return { userId, name: user?.name ?? "", characterId: characterOf(user)?.id ?? null, characterName: characterOf(user)?.name ?? null };
 }
 
 /** What the Watcher needs to answer in the moment: the world's day and time, where the party is, who is in. */

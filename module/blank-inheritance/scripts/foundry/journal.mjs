@@ -15,6 +15,7 @@ import { currentMoment } from "./campaign-state.mjs";
 import { QUARTERS, dayLabelKey } from "../core/day-ring.mjs";
 import { actOnObjective, deleteOwnObjective, fileOwnObjective, objectiveStates, objectivesEntry } from "./objectives-store.mjs";
 import { SETTING_SEEN, SETTING_TRACKED } from "./objectives-deck.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const MODULE_ID = "blank-inheritance";
@@ -45,7 +46,7 @@ const initials = (name) => String(name ?? "?").replace(/^(the|section officer|de
 
 /** The characters at the table, for the giver list: a character can be their own giver (Own). */
 function partyNames() {
-  return game.users.filter((u) => !u.isGM && u.character).map((u) => u.character.name);
+  return game.users.filter((u) => !u.isGM && characterOf(u)).map((u) => characterOf(u).name);
 }
 
 /** The people the party has met: the notebook's person pages, as the table names them. */
@@ -145,7 +146,7 @@ export class Journal extends HandlebarsApplicationMixin(ApplicationV2) {
       ctx.selected = sel;
       ctx.writing = this.#writing;
       if (this.#writing) {
-        const mine = game.user.character?.name ?? null;
+        const mine = characterOf(game.user)?.name ?? null;
         ctx.form = {
           errors: this.#errors.map((e) => L(ERROR_KEYS[e])),
           draft: this.#draft,
@@ -299,7 +300,7 @@ export class Journal extends HandlebarsApplicationMixin(ApplicationV2) {
   /** The form's submit: the rule first (validateDraft), then file it. */
   static async #onFile(event, form, formData) {
     const data = formData.object ?? {};
-    const self = game.user.character?.name ?? null;
+    const self = characterOf(game.user)?.name ?? null;
     const giverName = String(data.giver ?? "").trim();
     const draft = {
       giverName,

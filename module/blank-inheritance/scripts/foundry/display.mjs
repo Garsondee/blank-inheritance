@@ -28,6 +28,7 @@ import { actionRegistryFor, sf2eCondition } from "./rolls.mjs";
 import { cardLights, checkRoster, currentCheck } from "./check-console.mjs";
 import { onCommsChange, queueCountsHere } from "./comms.mjs";
 import { deckWatcherFor } from "./watcher-lamp.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 export const DISPLAY_MODE_SETTING = "deckDisplayMode";
@@ -148,7 +149,7 @@ function gmFaces() {
     .map((row) => ({ ...row, tooltip: trackTooltip(row) }));
   const session = liveCheck();
   const rolls = rollsIn(session ? cardLights(session) : []);
-  const members = checkRoster().map((id) => game.users.get(id)?.character).filter(Boolean)
+  const members = checkRoster().map((id) => characterOf(game.users.get(id))).filter(Boolean)
     .map((actor) => ({ id: actor.id, name: actor.name, conditions: conditionsOf(actor) }));
   const esc = foundry.utils.escapeHTML;
   const party = partyRows(members).map((row) => ({

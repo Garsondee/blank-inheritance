@@ -26,6 +26,7 @@
 import { deriveFoundryId } from "../core/ids.mjs";
 import { canGrant, catalogueItemToSf2eItemData, findItem, grantsFor, grantsForScene, logEntries, projectCatalogue } from "../core/equipment.mjs";
 import { fetchModuleJson } from "./io.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const SETTING_GRANTS = "equipmentGrants";
@@ -94,7 +95,7 @@ function currentGrants() {
 
 /** The character a user plays, via Foundry's own assignment — same lookup foundry/rolls.mjs uses for "my own character". */
 function actorForUser(userId) {
-  return game.users.get(userId)?.character ?? null;
+  return characterOf(game.users.get(userId)) ?? null;
 }
 
 /**

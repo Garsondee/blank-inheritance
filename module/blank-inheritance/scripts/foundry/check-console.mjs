@@ -67,6 +67,7 @@ import { isLoreWay } from "../core/book/parse.mjs";
 import { anySkillCard, enricherFor, rollParamsFromEvent } from "../core/roll-intent.mjs";
 import { runnerRollOption } from "../core/runner-view.mjs";
 import { recordLogEntry } from "./session-log.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
@@ -117,7 +118,7 @@ export function statisticFor(actor, slug) {
 export function rosterLores() {
   const slugs = new Set();
   for (const id of checkRoster()) {
-    const actor = game.users.get(id)?.character;
+    const actor = characterOf(game.users.get(id));
     for (const [slug, s] of Object.entries(actor?.skills ?? {})) if (s?.lore || isLoreWay(slug)) slugs.add(slug);
   }
   return [...slugs].sort();
@@ -162,7 +163,7 @@ export function wayLabel(slug) {
  * lockstep, so they agree), else the party's own members, else 1.
  */
 export function partyLevel() {
-  const levels = (game.users?.filter((u) => !u.isGM && u.character) ?? []).map((u) => Number(u.character.level));
+  const levels = (game.users?.filter((u) => !u.isGM && characterOf(u)) ?? []).map((u) => Number(characterOf(u).level));
   if (!levels.some(Number.isFinite)) for (const actor of game.actors?.party?.members ?? []) levels.push(Number(actor.level));
   const known = levels.filter((l) => Number.isFinite(l) && l >= 0);
   return known.length ? Math.max(...known) : 1;
@@ -243,7 +244,7 @@ export function sessionResults(session) {
     .map(([userId]) => {
       const user = game.users.get(userId);
       const result = gmResult(session, userId);
-      return { userId, name: user?.character?.name ?? user?.name ?? null, degree: result?.degree ?? null, total: result?.total ?? null };
+      return { userId, name: characterOf(user)?.name ?? user?.name ?? null, degree: result?.degree ?? null, total: result?.total ?? null };
     });
 }
 
@@ -265,14 +266,14 @@ async function contextFor(session) {
 /** The user who plays this character: whoever has it assigned, else its first non-GM owner. */
 function playerOf(actor) {
   if (!actor) return null;
-  const assigned = game.users?.find((u) => !u.isGM && u.character?.id === actor.id);
+  const assigned = game.users?.find((u) => !u.isGM && characterOf(u)?.id === actor.id);
   if (assigned) return assigned;
   return game.users?.find((u) => !u.isGM && actor.testUserPermission?.(u, "OWNER")) ?? null;
 }
 
 /** Everyone a check can be put to: players with a character, and anyone else who is actually here. */
 export function checkRoster() {
-  return game.users.filter((u) => !u.isGM && (u.character || u.active)).map((u) => u.id);
+  return game.users.filter((u) => !u.isGM && (characterOf(u) || u.active)).map((u) => u.id);
 }
 
 function seatsFor(session) {
@@ -282,7 +283,7 @@ function seatsFor(session) {
     .filter((u) => u && !u.isGM)
     .map((u) => ({
       userId: u.id,
-      name: u.character?.name ?? u.name,
+      name: characterOf(u)?.name ?? u.name,
       player: u.name,
       active: u.active,
       asked: session.asked.includes(u.id),
@@ -335,7 +336,7 @@ export function gmLights(session) {
     .sort(([, a], [, b]) => (a.at ?? 0) - (b.at ?? 0))
     .map(([userId, entry]) => {
       const user = game.users.get(userId);
-      return { state: ledState(entry, { gm: true, known: gmResult(session, userId)?.degree ?? null }), name: user?.character?.name ?? user?.name ?? null };
+      return { state: ledState(entry, { gm: true, known: gmResult(session, userId)?.degree ?? null }), name: characterOf(user)?.name ?? user?.name ?? null };
     });
 }
 
@@ -453,7 +454,7 @@ export async function closeCheckConsole({ record = true } = {}) {
           const result = gmResult(session, userId);
           const user = game.users.get(userId);
           return {
-            name: user?.character?.name ?? user?.name ?? "?",
+            name: characterOf(user)?.name ?? user?.name ?? "?",
             skillLabel: entry.skill ? wayLabel(entry.skill) : null,
             degreeLabel: degreeLabel(result?.degree) ?? game.i18n.localize("BLANKINHERITANCE.CheckConsole.Rolled"),
             total: result?.total ?? null
@@ -495,7 +496,8 @@ export function checkRollOptions(session, slug) {
  * so the result, its card and everything sf2e does around it are exactly what a sheet roll would be. A plain press
  * skips sf2e's roll dialog; shift shows it (core/roll-intent.mjs#rollParamsFromEvent).
  */
-export async function rollForCheck(session, slug, { actor = game.user?.character ?? null, event = null } = {}) {
+export async function rollForCheck(session, slug, { actor, event = null } = {}) {
+  if (actor === undefined) actor = characterOf(game.user) ?? null; // the player's own character (round four, foundry/player-character.mjs)
   if (!session || !session.skills.includes(slug)) return null;
   // a player rolls only what is theirs to roll: asked of them now, or open and not yet taken (core/check-console.mjs#mayRoll)
   if (!game.user?.isGM && !mayRoll(session, game.user?.id)) {
@@ -609,7 +611,7 @@ async function setResultByHand(userId, degree) {
   const session = currentCheck();
   if (!session || !game.user?.isGM) return;
   const user = game.users.get(userId);
-  const actorId = user?.character?.id ?? session.rolls?.[userId]?.actorId ?? null;
+  const actorId = characterOf(user)?.id ?? session.rolls?.[userId]?.actorId ?? null;
   const had = gmResult(session, userId)?.degree ?? null;
   const clearing = !degree || had === degree;
   // Kept before the write: the write repaints this window, which must already know.
@@ -737,7 +739,7 @@ function drawOpenRollChip(session) {
   const who = by ? game.users.get(by) : null;
   const mine = session.rolls?.[game.user?.id];
   const state = mine ? game.i18n.localize("BLANKINHERITANCE.CheckConsole.ChipRolled")
-    : by ? game.i18n.format("BLANKINHERITANCE.CheckConsole.TakenBy", { name: who?.character?.name ?? who?.name ?? "?" })
+    : by ? game.i18n.format("BLANKINHERITANCE.CheckConsole.TakenBy", { name: characterOf(who)?.name ?? who?.name ?? "?" })
     : game.i18n.localize("BLANKINHERITANCE.CheckConsole.ChipRoll");
   chip.classList.toggle("is-taken", Boolean(by && !mine));
   chip.innerHTML = "";
@@ -1205,7 +1207,7 @@ class CheckPlayerWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     const session = currentCheck();
     if (!session || session.id !== this.#sessionId) return { session: null };
     const me = game.user;
-    const actor = me.character ?? null;
+    const actor = characterOf(me) ?? null;
     const asked = session.asked.includes(me.id);
     const mine = session.rolls?.[me.id] ?? null;
     const now = Date.now();
@@ -1273,7 +1275,7 @@ class CheckPlayerWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       hint,
       // how it was asked: of them now, or open to anyone (first, or each), and taken by whom
       askedOfMe: !isOpenRoll(session) && asked,
-      openRoll: isOpenRoll(session) ? { first: session.takers === "first", takenBy: takenBy(session) ? (game.users.get(takenBy(session))?.character?.name ?? game.users.get(takenBy(session))?.name ?? null) : null } : null
+      openRoll: isOpenRoll(session) ? { first: session.takers === "first", takenBy: takenBy(session) ? (characterOf(game.users.get(takenBy(session)))?.name ?? game.users.get(takenBy(session))?.name ?? null) : null } : null
     };
   }
 

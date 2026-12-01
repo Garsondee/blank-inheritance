@@ -41,6 +41,7 @@ import { momentKey } from "../core/day-ring.mjs";
 import { cityRoster, cityState, gmPick, goCityDeparture, privatePicksForViewer } from "./city-state.mjs";
 import { currentMoment, loadOffers, publicCommitments, readPrivateCommitments, writePublicCommitment } from "./campaign-state.mjs";
 import { currentCheck, rollForCheck } from "./check-console.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 export const SETTING_AUTOPILOT = "adminAutopilot";
@@ -88,7 +89,7 @@ const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const beat = () => wait(350 + Math.random() * 750);
 const nameOf = (userId) => {
   const user = game.users.get(userId);
-  return user?.character?.name ?? user?.name ?? userId;
+  return characterOf(user)?.name ?? user?.name ?? userId;
 };
 
 /* ------------------------------------------------------------------ */
@@ -155,7 +156,7 @@ async function goWhenEveryoneHasChosen() {
 
 function rosterActors() {
   return cityRoster()
-    .map((m) => game.users.get(m.userId)?.character)
+    .map((m) => characterOf(game.users.get(m.userId)))
     .filter(Boolean);
 }
 
@@ -218,7 +219,7 @@ export async function rollConsoleForEveryone({ stagger = true } = {}) {
       if (!session || session.id !== first.id) break;
       const mark = `${session.id}:${userId}`;
       if (!roster.has(userId) || session.rolls?.[userId] || consoleRolled.has(mark)) continue;
-      const actor = game.users.get(userId)?.character;
+      const actor = characterOf(game.users.get(userId));
       if (!actor) continue;
       consoleRolled.add(mark);
       const slug = bestSlug(session.skills, (s) => modifierOf(actor, s));

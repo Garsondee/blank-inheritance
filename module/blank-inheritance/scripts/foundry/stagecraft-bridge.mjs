@@ -43,6 +43,7 @@ import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagec
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
 import { isBasicActor, STAGECRAFT_ID as NS, partyUsersFor, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId, diceChoiceOf } from "../core/stagecraft-bridge.mjs";
+import { characterOf } from "./player-character.mjs";
 
 // Registered when this file loads, which is before Foundry's init, so Stagecraft finds the skin waiting.
 Hooks.once("stagecraft.init", ({ registerSkin }) => registerSkin(brass));
@@ -113,7 +114,7 @@ Hooks.once("stagecraft.ready", (api) => {
       onStage: !!(scene && api.scenes?.isStage?.(scene)),
       flags: message.flags ?? {},
       speakerActorId: message.speaker?.actor ?? null,
-      authorCharacterId: message.author?.character?.id ?? null
+      authorCharacterId: characterOf(message.author)?.id ?? null
     }, scene?.flags?.[NS]?.published?.cards ?? []);
   });
 });
@@ -582,7 +583,7 @@ export async function ensureParty(scene) {
   const allowed = new Set(partyUsersFor(game.users.map((u) => u.id), { live: st.live, here: st.here, briefRef: scene.getFlag(MODULE_ID, "briefRef") }));
   for (const user of game.users) {
     if (!allowed.has(user.id)) continue;
-    const actor = !user.isGM ? user.character : null;
+    const actor = !user.isGM ? characterOf(user) : null;
     if (!actor || present.has(actor.id)) continue;
     await summonToStage(scene, { id: actor.id, name: actor.name, img: actor.img, actorId: actor.id, isPc: true });
   }
@@ -599,7 +600,7 @@ export async function followBookParty(scene) {
   const { bookState } = await import("./book.mjs");
   const st = bookState();
   const allowed = new Set(partyUsersFor(game.users.map((u) => u.id), { live: st.live, here: st.here, briefRef: scene.getFlag(MODULE_ID, "briefRef") }));
-  const keep = new Set(game.users.filter((u) => allowed.has(u.id) && u.character).map((u) => u.character.id));
+  const keep = new Set(game.users.filter((u) => allowed.has(u.id) && characterOf(u)).map((u) => characterOf(u).id));
   for (const m of await readAuthoredCast(scene.id)) {
     if (m.kind === "pc" && m.actorId && !keep.has(m.actorId)) await removeFromStage(scene, m.portraitId);
   }

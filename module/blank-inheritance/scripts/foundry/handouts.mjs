@@ -39,6 +39,7 @@ import { releaseRetired } from "./retire.mjs";
 import { OWNERSHIP, PAPERS_FOLDER, filedAudience, handoutEntrySeed, mergeOwnership, planHandout } from "../core/handouts.mjs";
 import { documentEditFilename, documentEditSnapshot, editedSinceWritten, pageWords } from "../core/foundry-edits.mjs";
 import { writeStorageJson } from "./io.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -46,7 +47,7 @@ const MODULE_ID = "blank-inheritance";
 export function handoutPlayers() {
   return game.users
     .filter((u) => !u.isGM)
-    .map((u) => ({ id: u.id, name: u.name, characterName: u.character?.name ?? null, active: Boolean(u.active) }));
+    .map((u) => ({ id: u.id, name: u.name, characterName: characterOf(u)?.name ?? null, active: Boolean(u.active) }));
 }
 
 /**

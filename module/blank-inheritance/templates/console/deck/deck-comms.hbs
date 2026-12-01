@@ -14,9 +14,10 @@
     <i class="bi-pager__antenna" aria-hidden="true"></i>
     <button type="button" class="bi-pager__pusher" data-action="openComms"
         aria-label="{{localize 'BLANKINHERITANCE.Phone.Open'}}" data-tooltip="{{localize 'BLANKINHERITANCE.Phone.Open'}}"></button>
+    {{!-- the screws on bosses over the case's cut corners, outside it, so its clip never cuts them (round four) --}}
+    <i class="bi-pager__screw is-tl" aria-hidden="true"></i><i class="bi-pager__screw is-tr" aria-hidden="true"></i>
+    <i class="bi-pager__screw is-bl" aria-hidden="true"></i><i class="bi-pager__screw is-br" aria-hidden="true"></i>
     <div class="bi-pager__case">
-        <i class="bi-pager__screw is-tl" aria-hidden="true"></i><i class="bi-pager__screw is-tr" aria-hidden="true"></i>
-        <i class="bi-pager__screw is-bl" aria-hidden="true"></i><i class="bi-pager__screw is-br" aria-hidden="true"></i>
         <div class="bi-pager__gasket">
             <div class="bi-pager__face">
                 <button type="button" class="bi-pager__ticker" data-action="openComms" aria-label="{{comms.line1}}: {{comms.line2}}"

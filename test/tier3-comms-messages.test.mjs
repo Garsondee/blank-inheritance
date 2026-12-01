@@ -101,9 +101,9 @@ test("a player's copy says nothing of who typed a character's reply; drafts and 
 test("the keeper checks every send: in character only, a member of the thread, a character's voice only for a GM, the time from the server", () => {
   const send = fn(comms, "keeperSend");
   // her word, 30 Nov: "remove the ability to send messages out of character ... this is only for in character communication"
-  assert.match(send, /if \(user\.isGM && !asContact\) return \{ ok: false, reason: "in-character" \};\s*if \(!user\.isGM && !user\.character\) return \{ ok: false, reason: "no-character" \};/);
+  assert.match(send, /if \(user\.isGM && !asContact\) return \{ ok: false, reason: "in-character" \};\s*if \(!user\.isGM && !characterOf\(user\)\) return \{ ok: false, reason: "no-character" \};/);
   assert.match(send, /const voice = "in-character";/);
-  assert.match(send, /: \{ userId: user\.id, as: "character", name: user\.character\.name, actorId: user\.character\.id \};/, "a player as their own character");
+  assert.match(send, /: \{ userId: user\.id, as: "character", name: characterOf\(user\)\.name, actorId: characterOf\(user\)\.id \};/, "a player as their own character");
   assert.doesNotMatch(send, /as: "player"|as: "gm"/, "nobody as themselves");
   assert.match(send, /if \(!user\.isGM && thread\.kind !== "everyone" && !thread\.members\.includes\(user\.id\)\) return \{ ok: false, reason: "not-member" \};/);
   assert.match(send, /if \(!user\.isGM\) return \{ ok: false, reason: "not-gm" \};/);
@@ -131,7 +131,7 @@ test("the Watcher's API and hooks are where it was told they would be", () => {
   assert.match(fn(comms, "received"), /if \(game\.user\.isGM\) Hooks\.callAll\(QUEUE_HOOK, commsQueue\(\)\);/);
   const queue = fn(comms, "commsQueue");
   assert.match(queue, /members: entry\.members\.map\(memberCard\)/);
-  assert.match(fn(comms, "memberCard"), /return \{ userId, name: user\?\.name \?\? "", characterId: user\?\.character\?\.id \?\? null, characterName: user\?\.character\?\.name \?\? null \};/);
+  assert.match(fn(comms, "memberCard"), /return \{ userId, name: user\?\.name \?\? "", characterId: characterOf\(user\)\?\.id \?\? null, characterName: characterOf\(user\)\?\.name \?\? null \};/);
   assert.match(fn(comms, "context"), /moment: currentMoment\(\),\s*scene: game\.scenes\?\.active\?\.name \?\? null,\s*gmOnline:/);
 });
 
@@ -217,9 +217,9 @@ test("in character only, and the table's thread can be written to first (round t
   assert.doesNotMatch(app, /voicesFor|data-msg-voice|AsMyself|AsGm|InCharacterAs|view\.voice/);
   assert.match(app, /answer = await sendMessage\(\{ target, text: text\.value, voice: "in-character", asContact: gm, by: "gm" \}\);/);
   assert.match(app, /compose\.hidden = !row\?\.writable;/, "a GM reads the table's and the players' threads without writing in them");
-  assert.match(app, /if \(!gm && !game\.user\.character\) cannot\.textContent = L\("NoCharacter"\);/, "a player with no character is told why they cannot write");
+  assert.match(app, /if \(!gm && !characterOf\(game\.user\)\) cannot\.textContent = L\("NoCharacter"\);/, "a player with no character is told why they cannot write");
   // in character, the device names people by their characters
-  assert.match(app, /return user\?\.character\?\.name \?\? user\?\.name \?\? "";/);
+  assert.match(app, /return characterOf\(user\)\?\.name \?\? user\?\.name \?\? "";/);
   assert.match(app, /event\.target === text && event\.key === "Enter" && !event\.shiftKey/);
   assert.match(app, /maxlength="600"/);
   assert.match(app, /const esc = \(s\) => foundry\.utils\.escapeHTML\(String\(s \?\? ""\)\);/, "a message is text, never HTML");

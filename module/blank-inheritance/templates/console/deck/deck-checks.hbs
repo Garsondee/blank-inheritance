@@ -12,8 +12,9 @@
     central instrument reads out while a hand is on it — no Foundry call on hover.
 --}}
 <div class="bi-deck-bank" data-side="{{bank.side}}">
+    {{!-- cut into the steel above the bank, like COMMS and LOG (Ingram, round four: "make the word look like it's engraved into the surface") --}}
+    <span class="bi-deck__engraved bi-deck-bank__engraved">{{localize "BLANKINHERITANCE.Deck.Skills"}}</span>
     <div class="bi-deck__cell bi-deck-bank__cell">
-        <span class="bi-deck__legend">{{localize "BLANKINHERITANCE.Deck.Skills"}}</span>
         {{#if bank.empty}}
         {{!-- No character to read (2026-11-30): the bank says so, instead of an empty plate. --}}
         <div class="bi-deck-bank__empty">

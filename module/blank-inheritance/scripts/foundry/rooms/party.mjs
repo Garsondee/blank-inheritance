@@ -5,6 +5,8 @@
  * token, which is exactly what their sheet's own toggle writes (`system.exploration`, sf2e.mjs, R8).
  */
 
+import { characterOf } from "../player-character.mjs";
+
 const MODULE_ID = "blank-inheritance";
 
 /** A token's picture: the character's token art, or its portrait, or none (Foundry's blank silhouette is no picture). */
@@ -56,15 +58,15 @@ export async function chooseActivity(actor, itemId) {
 /** Every player with a character, as the plan has them: `[{ userId, actorId, name, colour, img, activities }]`. */
 export function partyRoster() {
   return game.users
-    .filter((u) => !u.isGM && u.character)
+    .filter((u) => !u.isGM && characterOf(u))
     .map((u) => ({
       userId: u.id,
-      actorId: u.character.id,
-      name: u.character.name,
-      characterName: u.character.name,
+      actorId: characterOf(u).id,
+      name: characterOf(u).name,
+      characterName: characterOf(u).name,
       colour: u.color?.css ?? (typeof u.color === "string" ? u.color : null),
-      img: pictureOf(u.character),
-      activities: activitiesOf(u.character)
+      img: pictureOf(characterOf(u)),
+      activities: activitiesOf(characterOf(u))
     }));
 }
 

@@ -7404,28 +7404,23 @@
    front of her: "Organise by associated attribute and make them more like casino buttons", Casio watch keys she
    confirmed): Strength and Dexterity, then Intelligence on the left; Wisdom, then Charisma on the right. Her rules of
    2026-10-05 still hold: no blank key, no gap (each column's keys spread to fill it), no colour legend. */
-.bi-deck-bank { box-sizing: border-box; height: 100%; padding: 22px 7px 11px; }
+.bi-deck-bank { position: relative; box-sizing: border-box; height: 100%; padding: 22px 7px 11px; }
 .bi-deck-bank__cell { height: 100%; padding: 13px 6px 9px; }
-.bi-deck-bank__cell > .bi-deck__legend {
+/* SKILLS, cut into the steel band above its bank (round four, Ingram, 1 Dec: "Move the word up, get rid of the arrows
+   and make the word look like it's engraved into the surface"): the deck's own engraving (.bi-deck__engraved, as COMMS
+   and LOG), centred in the 22px band, clear of the bank's rim. The orange band and its arrowheads are gone. The band
+   here is the deck's dark steel, not the silver COMMS is cut into, so the cut is paint-filled as on a dark instrument
+   panel: pale paint sunk below the surface, the cut's upper wall in shadow and its lower lip catching the light.
+   (Two classes, so it outweighs .bi-deck__engraved, which comes later in this sheet.) */
+.bi-deck-bank > .bi-deck-bank__engraved {
   position: absolute;
-  top: -7px;
+  top: 4px;
   left: 50%;
   transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0 9px;
-  background: var(--bi-ns-black-hi);
-  /* the watch's printed band (Ingram, 2026-11-30: "we don't give this text much visual love"): orange capitals
-     between two arrowheads, as ILLUMINATOR is printed on the watch she sent */
-  color: #f2a548;
-  letter-spacing: 0.14em;
-  text-shadow: 0 0 6px rgb(255 138 31 / 45%);
+  pointer-events: none;
+  color: #b9bfc4;
+  text-shadow: 0 -1px 0 rgb(0 0 0 / 85%), 0 1px 0 rgb(255 255 255 / 14%);
 }
-.bi-deck-bank__cell > .bi-deck__legend::before,
-.bi-deck-bank__cell > .bi-deck__legend::after { content: ""; border: 5px solid transparent; filter: drop-shadow(0 0 2px rgb(255 138 31 / 50%)); }
-.bi-deck-bank__cell > .bi-deck__legend::before { border-right: 8px solid #f2a548; border-left: 0; }
-.bi-deck-bank__cell > .bi-deck__legend::after { border-left: 8px solid #f2a548; border-right: 0; }
 .bi-deck-bank__keys {
   display: grid;
   grid-auto-flow: column;
@@ -9388,7 +9383,12 @@
   height: 8px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff 0 9%, #ccd1d5 30%, #8a9197 66%, #4f555b 100%);
-  box-shadow: 0 0 0 0.8px rgb(0 0 0 / 45%), 0 0.8px 0 0.8px rgb(255 255 255 / 55%);
+  /* round four: on a washer like the deck's, outside the clipped lid and base (the washer clears the 10px cut) */
+  box-shadow:
+    0 0 0 0.7px rgb(0 0 0 / 50%),
+    0 0 0 1.8px #c3c9ce,
+    0 0 0 2.4px rgb(0 0 0 / 32%),
+    0 0.8px 0 2.4px rgb(255 255 255 / 50%);
 }
 .bi-comms__screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 3.5px; height: 1px; background: #3b4045; transform: rotate(-35deg); }
 .bi-comms__screw.is-tl { left: 6px; top: 6px; }
@@ -9432,8 +9432,8 @@
   pointer-events: none;
   background: linear-gradient(158deg, rgb(255 255 255 / 20%) 0%, rgb(255 255 255 / 5%) 26%, transparent 38%);
 }
-body.bi-phosphor .bi-comms__screen { box-shadow: inset 0 2px 6px rgb(0 0 0 / 60%), inset 0 -1px 0 rgb(255 255 255 / 8%); }
-body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, rgb(255 255 255 / 12%) 0%, rgb(255 255 255 / 3%) 24%, transparent 36%); }
+body.bi-phosphor .bi-comms__screen { box-shadow: inset 0 0 10px rgb(255 255 255 / 45%), inset 0 0 3px rgb(0 60 50 / 40%); }
+body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 5%) 24%, transparent 36%); }
 .bi-comms__main {
   flex: 1 1 auto;
   min-height: 236px;
@@ -11604,20 +11604,29 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-display__window,
 .bi-display__modes,
 .bi-display__keys { z-index: 1; }
-.bi-display__screw {
+/* Round four: the screws sit outside the clipped case (its cut corners clipped them), a size smaller, each on a steel
+   washer, and far enough in that the washer clears the chamfer: the washer's outer edge (radius 5.4px) stays inside the
+   plate when the centre is 8.5px in from both edges of a 9px cut. The pager's screws are the same. */
+.bi-display__screw,
+.bi-pager__screw {
   position: absolute;
   z-index: 6;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 30%, #fff 0 9%, #ccd1d5 30%, #8a9197 66%, #4f555b 100%);
-  box-shadow: 0 0 0 0.8px rgb(0 0 0 / 45%), 0 0.8px 0 0.8px rgb(255 255 255 / 55%);
+  box-shadow:
+    0 0 0 0.7px rgb(0 0 0 / 50%),
+    0 0 0 1.8px #c3c9ce,
+    0 0 0 2.4px rgb(0 0 0 / 32%),
+    0 0.8px 0 2.4px rgb(255 255 255 / 50%);
 }
-.bi-display__screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 3px; height: 1px; background: #3b4045; transform: rotate(-35deg); }
-.bi-display__screw.is-tl { left: 3px; top: 3px; }
-.bi-display__screw.is-tr { right: 3px; top: 3px; }
-.bi-display__screw.is-bl { left: 3px; bottom: 3px; }
-.bi-display__screw.is-br { right: 3px; bottom: 3px; }
+.bi-display__screw::after,
+.bi-pager__screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 2.5px; height: 1px; background: #3b4045; transform: rotate(-35deg); }
+.bi-display__screw.is-tl { left: 5.5px; top: 5.5px; }
+.bi-display__screw.is-tr { right: 5.5px; top: 5.5px; }
+.bi-display__screw.is-bl { left: 5.5px; bottom: 5.5px; }
+.bi-display__screw.is-br { right: 5.5px; bottom: 5.5px; }
 /* MODE: a steel pusher out of the case's left side, its legend printed beside it on the glass, as on the watch */
 .bi-display__pusher {
   appearance: none;
@@ -11966,26 +11975,48 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-display__choice[data-kind="clear"] { color: #c98a4e; }
 .bi-display__choice.is-none { grid-column: 1 / -1; cursor: default; color: #8b939b; text-shadow: none; }
 
-/* --- PHOSPHOR (phase 4, 2026-11-30) ----------------------------------------------------------------------------
-   One pusher out of the display's right side, steel with a green cast, and no legend ("Phosphor doesn't need a
-   label"). Pressed in while the crystal glows; the tokens it changes are in bi-tokens.css. */
-.bi-display__pusher--phos {
+/* --- MODE and PHOSPHOR (round four, Ingram, 1 Dec) -------------------------------------------------------------
+   MODE is on the case's right side, level with the modes it turns and its own legend beside them ("mode button is on
+   opposite side of UI to mode display"). PHOSPHOR takes MODE's old place at the top of the left side, the same
+   silver as the others ("The button for phosphore should be the same silver as the other buttons"), and an engraved
+   bulb stands in line with it where MODE was printed ("You could put a symbol of a lightbulb in line with it"). It
+   lights the crystal as the watch's night light does (the tokens in bi-tokens.css): pressed in, with SET's glow. */
+.bi-display__pusher--mode {
   left: auto;
   right: -8px;
   top: 25px;
   border-radius: 0 3px 3px 0;
-  background: linear-gradient(180deg, #4e6b57 0%, #a9d9b9 18%, #e9fff0 38%, #a4d2b3 62%, #4f6a58 100%);
   box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%);
 }
-.bi-display__pusher--phos:hover { box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%), 0 0 6px rgb(60 255 130 / 70%); }
-.bi-display__pusher--phos:active,
-.bi-display__pusher--phos.is-pressed,
-.bi-display__pusher--phos.is-on { transform: translateX(-2px); }
-.bi-display__pusher--phos.is-on { box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%), 0 0 6px rgb(60 255 130 / 70%); }
-.bi-display__pusher--phos:focus-visible { outline: 2px solid #5dff95; outline-offset: 2px; }
-/* on the dark green crystal the polariser's sheen is fainter, and the well deeper */
-body.bi-phosphor .bi-deck-save__lcd { box-shadow: inset 0 2px 6px rgb(0 0 0 / 60%), inset 0 -1px 0 rgb(255 255 255 / 8%); }
-body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg, rgb(255 255 255 / 13%) 0%, rgb(255 255 255 / 3%) 24%, transparent 36%); }
+.bi-display__pusher--mode:hover { box-shadow: inset -2px 0 0 rgb(0 0 0 / 22%), 0 0 6px rgb(255 138 31 / 70%); }
+.bi-display__pusher--mode:active,
+.bi-display__pusher--mode.is-pressed { transform: translateX(-2px); }
+.bi-display__pusher--phos { top: 25px; }
+.bi-display__pusher--phos.is-on {
+  transform: translateX(2px);
+  box-shadow: inset 2px 0 0 rgb(0 0 0 / 22%), 0 0 6px rgb(255 138 31 / 70%);
+}
+/* MODE's legend down the face's right edge, beside the modes, reading as the left side's do but facing its pusher */
+.bi-display__legend--mode { left: auto; right: 7px; top: 8px; transform: none; }
+/* the bulb, cut into the face's print in the legends' ink, in line with PHOSPHOR: the face sits 6.5px inside the
+   case, so 19.5px down it centres the 20px bulb on the 22px pusher at 25px */
+.bi-display__bulb {
+  position: absolute;
+  z-index: 4;
+  left: 6px;
+  top: 19.5px;
+  width: 14px;
+  height: 20px;
+  fill: none;
+  stroke: #d4dade;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+/* lit, the crystal's well glows from inside, as a critical's does (bi-save-illuminate), steady */
+body.bi-phosphor .bi-deck-save__lcd { box-shadow: inset 0 0 10px rgb(255 255 255 / 45%), inset 0 0 3px rgb(0 60 50 / 40%); }
+body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 5%) 24%, transparent 36%); }
 
 /* --- The comms device, closed: the pager on the deck (phase 3a, 2026-11-30) -----------------------------------
    Over the deck's top right, where the hotbar's right half was, as the display stands over the left: a steel case
@@ -12015,20 +12046,11 @@ body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg,
     linear-gradient(90deg, #aeb5bb 0%, #dfe3e6 18%, #f3f5f6 46%, #e2e6e9 72%, #a9b0b6 100%);
   clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px);
 }
-.bi-pager__screw {
-  position: absolute;
-  z-index: 6;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff 0 9%, #ccd1d5 30%, #8a9197 66%, #4f555b 100%);
-  box-shadow: 0 0 0 0.8px rgb(0 0 0 / 45%), 0 0.8px 0 0.8px rgb(255 255 255 / 55%);
-}
-.bi-pager__screw::after { content: ""; position: absolute; left: 1px; right: 1px; top: 3px; height: 1px; background: #3b4045; transform: rotate(-35deg); }
-.bi-pager__screw.is-tl { left: 4px; top: 4px; }
-.bi-pager__screw.is-tr { right: 4px; top: 4px; }
-.bi-pager__screw.is-bl { left: 4px; bottom: 4px; }
-.bi-pager__screw.is-br { right: 4px; bottom: 4px; }
+/* the pager's screws share the display's rule (round four, above) */
+.bi-pager__screw.is-tl { left: 5.5px; top: 5.5px; }
+.bi-pager__screw.is-tr { right: 5.5px; top: 5.5px; }
+.bi-pager__screw.is-bl { left: 5.5px; bottom: 5.5px; }
+.bi-pager__screw.is-br { right: 5.5px; bottom: 5.5px; }
 .bi-pager__gasket {
   position: absolute;
   left: 14px;
@@ -12068,8 +12090,8 @@ body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg,
   cursor: pointer;
 }
 .bi-pager__ticker::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 6%) 26%, transparent 38%); }
-body.bi-phosphor .bi-pager__ticker { box-shadow: inset 0 2px 6px rgb(0 0 0 / 60%), inset 0 -1px 0 rgb(255 255 255 / 8%); }
-body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, rgb(255 255 255 / 13%) 0%, rgb(255 255 255 / 3%) 24%, transparent 36%); }
+body.bi-phosphor .bi-pager__ticker { box-shadow: inset 0 0 10px rgb(255 255 255 / 45%), inset 0 0 3px rgb(0 60 50 / 40%); }
+body.bi-phosphor .bi-pager__ticker::after { background: linear-gradient(158deg, rgb(255 255 255 / 22%) 0%, rgb(255 255 255 / 5%) 24%, transparent 36%); }
 .bi-pager__line { display: block; height: 13px; }
 .bi-pager__line .bi-seg { max-width: 100%; }
 .bi-pager__ticker:hover { filter: drop-shadow(0 0 3px rgb(255 138 31 / 60%)); }

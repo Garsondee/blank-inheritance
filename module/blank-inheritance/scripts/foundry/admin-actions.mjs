@@ -42,6 +42,7 @@ import { landingSceneId } from "./landing-scene.mjs";
 import { recordLogEntry } from "./session-log.mjs";
 import { openBookOnBrief, refreshBook, resetBookCache } from "./book.mjs";
 import { cueScene } from "./director-panel.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const SOCKET = `module.${MODULE_ID}`;
@@ -560,7 +561,7 @@ export function collectState() {
     splashed: (get("splashedPortraits") ?? []).length,
     chatMessages: game.messages.size,
     combats: game.combats.size,
-    roster: game.users.filter((u) => !u.isGM).map((u) => ({ name: u.name, character: u.character?.name ?? null, online: u.active })),
+    roster: game.users.filter((u) => !u.isGM).map((u) => ({ name: u.name, character: characterOf(u)?.name ?? null, online: u.active })),
     testParty: Object.keys(testPartyRecord()).length,
     lastSnapshot: lastSnapshot()
   };

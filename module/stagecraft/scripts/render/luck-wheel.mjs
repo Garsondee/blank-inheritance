@@ -21,8 +21,11 @@ export const RATING_COLOURS = Object.freeze({
 const INK = Object.freeze({ jackpot: "#2a1804" });
 const BULBS = 40;
 const CATCH_UP = 0.35;   // seconds a screen takes to ease onto a spin it heard of late
-const OPEN_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M20 70 C14 60 8 48 6 38 C4 31 11 28 15 34 L20 43 L20 12 C20 5 28 5 28 12 L28 34 L29 7 C29 0 37 0 37 7 L37 34 L38 10 C38 3 46 3 46 10 L46 36 L48 18 C48 11 56 11 56 18 L54 48 C53 58 48 66 44 70 Z\"/><path class=\"sl-cuff\" d=\"M19 64 L45 64 L44 72 L20 72 Z\"/></svg>";
-const GRIP_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M18 70 C12 62 9 52 10 42 C10 34 14 30 20 30 L22 24 C24 18 31 18 32 24 C34 18 41 18 42 24 C44 19 51 20 51 27 C55 26 58 30 57 36 L55 50 C54 59 49 66 45 70 Z\"/><path class=\"sl-knuckle\" d=\"M24 32 L24 40 M33 30 L33 39 M42 31 L42 40\"/><path class=\"sl-cuff\" d=\"M18 64 L46 64 L45 72 L19 72 Z\"/></svg>";
+// The cuff is a band with round ends, like the fingertips (Ingram, round four, 1 Dec: "The hand sleeve needs adjusting and
+// reshaping to better conform with round edges like the fingers would look nice"); it was a square-cut trapezoid. The wrist
+// ends inside the band (y 67), so no corner of the glove shows under its round ends.
+const OPEN_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M21 67 C14 60 8 48 6 38 C4 31 11 28 15 34 L20 43 L20 12 C20 5 28 5 28 12 L28 34 L29 7 C29 0 37 0 37 7 L37 34 L38 10 C38 3 46 3 46 10 L46 36 L48 18 C48 11 56 11 56 18 L54 48 C53 58 48 64 43 67 Z\"/><path class=\"sl-cuff\" d=\"M22 62.5 H42 A4 4 0 0 1 42 70.5 H22 A4 4 0 0 1 22 62.5 Z\"/></svg>";
+const GRIP_HAND = "<svg viewBox=\"0 0 64 72\" aria-hidden=\"true\"><path class=\"sl-glove\" d=\"M20 67 C12 62 9 52 10 42 C10 34 14 30 20 30 L22 24 C24 18 31 18 32 24 C34 18 41 18 42 24 C44 19 51 20 51 27 C55 26 58 30 57 36 L55 50 C54 59 49 64 44 67 Z\"/><path class=\"sl-knuckle\" d=\"M24 32 L24 40 M33 30 L33 39 M42 31 L42 40\"/><path class=\"sl-cuff\" d=\"M22 62.5 H42 A4 4 0 0 1 42 70.5 H22 A4 4 0 0 1 22 62.5 Z\"/></svg>";
 
 const el = (tag, cls, text = null) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== null) e.textContent = text; return e; };
 const ease = (u) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));

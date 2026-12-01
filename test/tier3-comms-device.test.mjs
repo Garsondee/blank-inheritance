@@ -50,7 +50,7 @@ test("the device opens with its lid up: a liquid-crystal screen on the deck's cr
   // round three, her word of 30 Nov: "the open and close needs to be a button on top like the Casio styled buttons", and
   // a word that is not a button "is a fail": one pusher on the lid's top puts it down, as the pager's on its top opens it
   // on the lid, never inside its case: the case's cut-corner clip-path clipped the pusher away (found live, round three)
-  assert.match(device, /<div class="bi-comms__lid">[\s\S]*?<button type="button" class="bi-comms__pusher" data-action="toggle" aria-label="\{\{localize 'BLANKINHERITANCE\.Phone\.Close'\}\}"[\s\S]*?<\/button>\s*<div class="bi-comms__lidcase">/);
+  assert.match(device, /<div class="bi-comms__lid">[\s\S]*?<button type="button" class="bi-comms__pusher" data-action="toggle" aria-label="\{\{localize 'BLANKINHERITANCE\.Phone\.Close'\}\}"[\s\S]*?<\/button>\s*<i class="bi-comms__screw is-tl" aria-hidden="true"><\/i><i class="bi-comms__screw is-tr" aria-hidden="true"><\/i>\s*<div class="bi-comms__lidcase">/, "the screws sit on the lid, outside the clipped case (round four)");
   assert.doesNotMatch(device, /bi-comms__close|Phone\.Close"\}\}<\/span>/, "no CLOSE word on the base");
   assert.doesNotMatch(pager, /OpenWord/, "no OPEN word on the pager's lip");
   assert.match(pager, /<button type="button" class="bi-pager__pusher" data-action="openComms"/);

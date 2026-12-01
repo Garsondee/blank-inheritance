@@ -24,6 +24,7 @@ import { roundTriggers, outcomes, pressedCheck, foundInTime, DEGREE_NAMES } from
 import { openLive, partyOf, tokensForDrawing, picksForDrawing, clickTarget, roundLine, lookLine, revealLine, deskModel, publicWords, labelledPlan } from "../../core/rooms/live.mjs";
 import { knownOfPlace, keepPlace } from "./places.mjs";
 import { recordEvent } from "../../core/book/state.mjs";
+import { characterOf } from "../player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const t = (key, data) => (data ? game.i18n.format(key, data) : game.i18n.localize(key));
@@ -139,7 +140,7 @@ async function onPress(press = {}) {
   // a player's own token: what they are doing, chosen there and saved to their sheet (C147)
   if (press.token && press.token === mine) {
     const { openActivityMenu } = await import("./activity-menu.mjs");
-    return openActivityMenu(game.user.character);
+    return openActivityMenu(characterOf(game.user));
   }
   if (game.user.isGM) return; // her keys are on her desk
   const prompt = roundPrompt(live);

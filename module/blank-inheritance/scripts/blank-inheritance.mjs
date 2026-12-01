@@ -119,6 +119,7 @@ import { registerRoomsSettings } from "./foundry/rooms/live.mjs";
 import { registerRoomsPlaces } from "./foundry/rooms/places.mjs";
 import { redrawRooms, startRooms, showRooms, backToStage, openRound as openRoomsRound, go as roomsGo, deskNow } from "./foundry/rooms/table.mjs";
 import { openRoomsDesk } from "./foundry/rooms/desk.mjs";
+import { characterOf } from "./foundry/player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 
@@ -744,7 +745,7 @@ Hooks.once("ready", async () => {
   // their volume levels"), and the terminal once they are done.
   if (!game.user.isGM) {
     const induction = () => {
-      if (game.user.character) return;
+      if (characterOf(game.user)) return;
       try {
         openInductionTerminal();
       } catch (err) {

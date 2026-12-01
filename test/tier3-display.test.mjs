@@ -47,9 +47,9 @@ test("the deck renders the display as a constant part, filled from the banks' ow
   assert.match(main, /registerDisplay\(\);/, "its setting and its lamps' helper are registered at init");
 });
 
-test("the template: MODE on the case's side, the lamps with sf2e's name and rule on hover, the gauges, the sheet keys; no inert button", () => {
+test("the template: MODE on the case's right side, the lamps with sf2e's name and rule on hover, the gauges, the sheet keys; no inert button", () => {
   assert.match(hbs, /<div class="bi-display" data-mode="\{\{display\.mode\}\}"/);
-  assert.match(hbs, /<button type="button" class="bi-display__pusher" data-action="displayMode"/);
+  assert.match(hbs, /<button type="button" class="bi-display__pusher bi-display__pusher--mode" data-action="displayMode"/);
   assert.match(hbs, /<span class="bi-cond\{\{#if this\.lit\}\} is-lit\{\{\/if\}\}" data-tone="\{\{this\.tone\}\}" role="listitem"\{\{#if this\.tooltip\}\} data-tooltip="\{\{this\.tooltip\}\}"/);
   assert.match(hbs, /\{\{biLamp this\.icon\}\}/);
   assert.match(hbs, /<span class="bi-cond__name">\{\{biSeg this\.short "fourteen"\}\}<\/span>/);
@@ -240,18 +240,27 @@ test("F1 to F3 and SET (phase 2b): the hotbar's own slots, Foundry's own drop, s
   assert.match(rule(css, ".bi-display__choices"), /grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/, "two across at 14px, so the names stay whole");
 });
 
-test("PHOSPHOR (phase 4): one pusher on the case's right side with no legend, each person's own, re-pointing the liquid crystal's tokens", () => {
+test("PHOSPHOR (round four): the silver pusher at the top of the case's left side, a bulb and no word, each person's own, lighting the liquid crystal; MODE beside its modes", () => {
   assert.match(hbs, /<button type="button" class="bi-display__pusher bi-display__pusher--phos\{\{#if display\.phosphor\}\} is-on\{\{\/if\}\}" data-action="displayPhosphor"/);
   assert.doesNotMatch(hbs, /bi-display__legend--phos|<span[^>]*>\{\{localize "BLANKINHERITANCE\.Display\.Phosphor/, "Phosphor doesn't need a label (Ingram, 2026-11-30)");
   assert.match(bar, /displayPhosphor: CommandBar\.#onDisplayPhosphor/);
   assert.match(display, /register\(MODULE_ID, PHOSPHOR_SETTING, \{\n\s*scope: "client",\n\s*config: false,\n\s*type: Boolean,\n\s*default: false,/, "each person's own, on their own screen, off until pressed");
   assert.match(display, /document\.body\?\.classList\.toggle\("bi-phosphor", Boolean\(on\)\)/);
   const tokens = read("styles", "bi-tokens.css");
-  assert.match(tokens, /body\.bi-phosphor,\nbody\.bi-phosphor \.bi-scope \{[^}]*--bi-lcd-ink: #c8ffd9;[^}]*--bi-lcd-glow: drop-shadow/, "the switch re-points the crystal's tokens, so whatever is drawn in them follows");
+  assert.match(tokens, /body\.bi-phosphor,\nbody\.bi-phosphor \.bi-scope \{[^}]*--bi-lcd-hi: #c8fff2;[^}]*--bi-lcd-ink: #06241e;/, "the switch re-points the crystal's tokens to the critical's lit green, dark segments on it, so whatever is drawn in them follows");
   assert.match(tokens, /--bi-lcd-glow: drop-shadow\(0\.45px 0\.6px 0 rgb\(0 0 0 \/ 16%\)\);/, "off, a lit segment keeps the crystal's faint shadow");
   assert.match(css, /\.bi-seg__s\.is-on \{ fill: var\(--bi-lcd-ink\); filter: var\(--bi-lcd-glow\); \}/);
   // the orange glass keeps its own colours
   assert.match(css, /\.bi-display \.bi-seg__s\.is-on \{ fill: #ffcf8a;/);
   assert.match(css, /\.bi-deck-key__mod \.bi-seg__s\.is-on \{ fill: #ffcf8a;/);
-  assert.match(rule(css, ".bi-display__pusher--phos"), /right: -8px;/);
+  // silver like the others (no colour of its own), on the left at MODE's old height, with the bulb in line with it
+  assert.doesNotMatch(rule(css, ".bi-display__pusher--phos"), /background|right:/, "PHOSPHOR is the same silver as the other pushers");
+  assert.match(rule(css, ".bi-display__pusher--phos"), /top: 25px;/);
+  assert.match(hbs, /<svg class="bi-display__bulb"/);
+  assert.match(rule(css, ".bi-display__bulb"), /left: 6px;\n  top: 19\.5px;/, "the face sits 6.5px inside the case: centred on the pusher at 25px");
+  // MODE on the right, level with the modes it turns, with its legend beside them
+  assert.match(hbs, /class="bi-display__pusher bi-display__pusher--mode" data-action="displayMode"/);
+  assert.match(rule(css, ".bi-display__pusher--mode"), /right: -8px;/);
+  assert.match(hbs, /class="bi-display__legend bi-display__legend--mode"/);
+  assert.match(rule(css, ".bi-display__legend--mode"), /right: 7px;/);
 });

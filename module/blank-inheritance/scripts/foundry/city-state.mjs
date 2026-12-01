@@ -43,6 +43,7 @@ import { moveGoers } from "../core/book/party.mjs";
 import { ensureDowntimeVault } from "./campaign-state.mjs";
 import { convergeTokensOnHub, hubScene, scenePointFor } from "./travel.mjs";
 import { ensurePawns, pawnFor, pawnSize } from "./city-pawns.mjs";
+import { characterOf } from "./player-character.mjs";
 
 const MODULE_ID = "blank-inheritance";
 const SETTING = "cityState";
@@ -78,13 +79,13 @@ async function writeState(next) {
 /** Every player who has a character: the people a departure waits on. */
 export function cityRoster() {
   return game.users
-    .filter((u) => !u.isGM && u.character)
+    .filter((u) => !u.isGM && characterOf(u))
     .map((u) => ({
       userId: u.id,
       name: u.name,
-      characterName: u.character?.name ?? null,
+      characterName: characterOf(u)?.name ?? null,
       color: u.color?.css ?? (typeof u.color === "string" ? u.color : null),
-      img: u.character?.img || u.avatar || null,
+      img: characterOf(u)?.img || u.avatar || null,
       active: u.active
     }));
 }
