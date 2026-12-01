@@ -147,9 +147,10 @@ test("MACRO: ten square keys in one row, numbered under them in segments, and ev
 
 test("the display stands over the key bank (round four: the orb went left), no higher than the orb's crown, its text at 14px or more", () => {
   const box = rule(css, ".bi-display");
-  // the bank spans cheek 24 + outer 285 + spine 510 = 819 to 819 + 2 x 304; the display is centred on it
-  assert.equal(px(box, "left"), 836);
-  assert.ok(px(box, "left") >= 819 && px(box, "left") + px(box, "width") <= 819 + 608, "over the bank, not the orb's crown");
+  // the bank spans cheek 24 + two outers 570 + spine 510 = 1104 to 1104 + 2 x 304 (the LOG went left); the display is
+  // centred on it
+  assert.equal(px(box, "left"), 1121);
+  assert.ok(px(box, "left") >= 1104 && px(box, "left") + px(box, "width") <= 1104 + 608, "over the bank, not the orb's crown");
   assert.ok(px(box, "top") >= -120, `top ${px(box, "top")}: the orb's crown rises to -120`);
   assert.ok(px(box, "top") + px(box, "height") <= 0, "and it ends above the deck's top edge");
   for (const sel of [".bi-display__legend", ".bi-display__keytext", ".bi-gauge__lbl"]) {

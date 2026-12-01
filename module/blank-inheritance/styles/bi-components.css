@@ -6964,12 +6964,13 @@
   height: var(--bi-deck-height);
   padding: 0 var(--bi-deck-cheek);
   display: grid;
-  /* Round four (Ingram, 1 Dec 2026: "4e with the bank on the right. orb on the left. Merge the two skills panels"):
-     outer | spine | the one key bank (both inner widths) | outer. */
+  /* Round four (Ingram, 1 Dec 2026: "4e with the bank on the right. orb on the left. Merge the two skills panels"),
+     then the same evening "If we move the log from the right to the left we can move the orb right and give us room":
+     LOG (or SCENE) | Watcher (or dossier) | spine | the one key bank (both inner widths). */
   grid-template-columns:
-    var(--bi-deck-outer)
+    calc(var(--bi-deck-outer) * 2)
     var(--bi-deck-spine)
-    calc(var(--bi-deck-inner) * 2 + var(--bi-deck-outer));
+    calc(var(--bi-deck-inner) * 2);
   /* Pinned, not auto. An auto row sizes to its tallest module's content, so a
      module that needs 221px silently grew the whole row past the 196px panel
      and its bottom row of keys fell off the screen (measured live 2026-09-17).
@@ -7039,8 +7040,8 @@
 }
 
 .bi-deck__side { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; min-width: 0; min-height: 0; }
-.bi-deck__side--left  { grid-template-columns: var(--bi-deck-outer); }
-.bi-deck__side--right { grid-template-columns: calc(var(--bi-deck-inner) * 2) var(--bi-deck-outer); }
+.bi-deck__side--left  { grid-template-columns: var(--bi-deck-outer) var(--bi-deck-outer); }
+.bi-deck__side--right { grid-template-columns: calc(var(--bi-deck-inner) * 2); }
 .bi-deck__spine { position: relative; height: 100%; min-width: 0; min-height: 0; }
 
 .bi-deck__module {
@@ -8305,7 +8306,7 @@
 .bi-deck-ident,
 .bi-deck-watcher  { padding-left: 19px; padding-right: 14px; }
 .bi-deck-director,
-.bi-deck-selectors { padding-left: 14px; padding-right: 19px; }
+.bi-deck-selectors { padding-left: 19px; padding-right: 14px; } /* at the far left since round four: the outer edge is the left */
 
 /* The shoulder's header (2026-09-23): the north star's five-slot vent grille
    was 25px of every shoulder's height, and the shoulders are where the deck
@@ -11652,10 +11653,10 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
    glass with the blue hairline, an orange glass window and keys on its face. It stands over the left of the deck,
    above its top edge and no higher than the orb's crown. CHAR shows the conditions as lamps, faint until lit, and three
    gauges; MACRO leaves the window to Foundry's own hotbar (bi-foundry-bridge.css). */
-/* over the key bank since round four (the orb went left): centred on the bank's 608, 24 + 285 + 510 + 17 in */
+/* over the key bank since round four: centred on the bank's 608, 24 + 285 + 285 + 510 + 17 in (the LOG went left) */
 .bi-display {
   position: absolute;
-  left: 836px;
+  left: 1121px;
   top: -120px;
   width: 574px;
   height: 118px;
@@ -12156,8 +12157,9 @@ body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg,
    with its antenna and two hinge barrels, an OPEN pusher on its right side, a two-line liquid-crystal ticker and the
    orange count (NEW, or the GM's QUEUE) on black glass, and a lip engraved COMMS ... OPEN. It lifts out while the
    device is open (templates/console/deck/deck-comms.hbs). */
-/* over the left plate since round four, beside the orb's crown, a little narrower so it breathes: its right edge at
-   396, the crown's edge at the pager's foot 413 (cx 564, cy 35, R 155), and higher up the crown curves away */
+/* over the two left plates since round four (LOG and the Watcher, or SCENE and the dossier), a little narrower so it
+   breathes; the orb's crown (cx 849, cy 35, R 155) is 300 away, so the device that opens rightward from the pager's
+   left edge stands over the plates, clear of the orb (her note, 1 Dec: "the comms opens over the orb") */
 .bi-pager {
   position: absolute;
   left: 4px;

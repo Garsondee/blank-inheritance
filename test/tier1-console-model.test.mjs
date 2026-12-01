@@ -81,40 +81,40 @@ test("the seat is decided by GM status and nothing else", () => {
 
 const GOLDEN = {
   "player/theatre": [
+    ["selectors", "left", "downtime", false],
     ["ident", "left", "ident", false],
     ["orb", "instrument", "orb", false],
-    ["checks", "right", "checks", false],
-    ["selectors", "right", "downtime", false]
+    ["checks", "right", "checks", false]
   ],
   "player/personnel": [
+    ["selectors", "left", "strikes", false],
     ["ident", "left", "ident", false],
     ["orb", "instrument", "orb", false],
-    ["checks", "right", "checks", false],
-    ["selectors", "right", "strikes", false]
+    ["checks", "right", "checks", false]
   ],
   "player/frame": [
+    ["selectors", "left", "strikes", false],
     ["ident", "left", "ident", false],
     ["orb", "instrument", "orb", false],
-    ["checks", "right", "checks", false],
-    ["selectors", "right", "strikes", false]
+    ["checks", "right", "checks", false]
   ],
   "director/theatre": [
+    ["director", "left", "director", false],
     ["watcher", "left", "watcher", false],
     ["orb", "instrument", "orb", false],
-    ["checks", "right", "checks", false],
-    ["director", "right", "director", false]
+    ["checks", "right", "checks", false]
   ],
   "director/personnel": [
+    ["director", "left", "director", false],
     ["watcher", "left", "watcher", false],
     ["orb", "instrument", "orb", false],
-    ["checks", "right", "checks", false],
-    ["director", "right", "director", false]
+    ["checks", "right", "checks", false]
   ],
   "director/frame": [
+    ["director", "left", "director", false],
     ["watcher", "left", "watcher", false],
     ["orb", "instrument", "orb", false],
-    ["checks", "right", "checks", false],
-    ["director", "right", "director", false]
+    ["checks", "right", "checks", false]
   ]
 };
 
@@ -158,19 +158,21 @@ test("a fight never shows downtime offers — the player's selectors read strike
   assert.equal(theatre.partial, "downtime");
 });
 
-test("the deck reads outer | instrument | one key bank | outer on both seats (round four: the orb left, the banks merged)", () => {
-  // Ingram, 1 Dec 2026: "4e with the bank on the right. orb on the left. Merge the two skills panels". The symmetry
-  // this test used to hold went, by her choice, so that the skills read as one panel.
+test("the deck reads LOG or SCENE | Watcher or dossier | instrument | one key bank on both seats (round four)", () => {
+  // Ingram, 1 Dec 2026: "4e with the bank on the right. orb on the left. Merge the two skills panels"; then, live, "the
+  // comms opens over the orb so you have to reshuffle things. If we move the log from the right to the left we can move
+  // the orb right and give us room". The symmetry this test used to hold went, by her choice.
   for (const seat of SEAT_LIST) {
     for (const mode of MODE_LIST) {
       const layout = consoleLayout(mode, seat);
-      assert.equal(layout.tracks.left.zones.length, 1, `${seat}/${mode} left side is not its one shoulder`);
+      assert.equal(layout.tracks.left.zones.length, 2, `${seat}/${mode} left side is not its two shoulders`);
+      assert.equal(layout.tracks.left.zones[0].id, seat === SEATS.DIRECTOR ? "director" : "selectors", `${seat}/${mode} the far left is not the LOG (or SCENE)`);
       assert.equal(layout.tracks.instrument.zones.length, 1, `${seat}/${mode} has no single instrument`);
-      assert.equal(layout.tracks.right.zones.length, 2, `${seat}/${mode} right side is not the bank and a shoulder`);
-      assert.equal(layout.tracks.right.zones[0].id, "checks", `${seat}/${mode} the right side does not start with the one key bank`);
+      assert.equal(layout.tracks.right.zones.length, 1, `${seat}/${mode} right side is not the one key bank`);
+      assert.equal(layout.tracks.right.zones[0].id, "checks", `${seat}/${mode} the right side is not the one key bank`);
       assert.equal(layout.tracks.instrument.zones[0].id, "orb");
       const slots = TRACKS.flatMap((name) => layout.tracks[name].zones.map((z) => z.slot));
-      assert.deepEqual(slots, ["outer", "spine", "inner", "outer"], `${seat}/${mode} slots are not outer | spine | bank | outer`);
+      assert.deepEqual(slots, ["outer", "outer", "spine", "inner"], `${seat}/${mode} slots are not outer | outer | spine | bank`);
     }
   }
 });
@@ -231,8 +233,8 @@ test("the two seats are different shapes, not the same shape with more buttons",
   const onlyPlayer = playerZones.filter((id) => !directorZones.includes(id));
   const onlyDirector = directorZones.filter((id) => !playerZones.includes(id));
 
-  assert.deepEqual(onlyPlayer, ["ident", "selectors"], "the player sheet lost what makes it a sheet");
-  assert.deepEqual(onlyDirector, ["watcher", "director"], "the Director board lost what makes it its own (the Watcher replaced the Cast board, 2026-11-28)");
+  assert.deepEqual(onlyPlayer, ["selectors", "ident"], "the player sheet lost what makes it a sheet");
+  assert.deepEqual(onlyDirector, ["director", "watcher"], "the Director board lost what makes it its own (the Watcher replaced the Cast board, 2026-11-28)");
 
   // Shared zones are shared on purpose and are the same zone, not a copy.
   const shared = playerZones.filter((id) => directorZones.includes(id));

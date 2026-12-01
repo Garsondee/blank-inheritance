@@ -62,7 +62,12 @@ export const MODE_LIST = Object.freeze(Object.values(MODES));
  * left. Merge the two skills panels, rearrange them nicely") the left track is
  * [outer module] and the right track is [the one key bank, outer module], so
  * the deck reads outer | instrument | key bank | outer: the two banks are one
- * panel, at the cost of the old symmetry, as she chose.
+ * panel, at the cost of the old symmetry, as she chose. The same evening, live
+ * ("the comms opens over the orb so you have to reshuffle things. If we move
+ * the log from the right to the left we can move the orb right and give us
+ * room"), the LOG (a player's SCENE) went to the far left: the left track is
+ * [LOG or SCENE, Watcher or dossier], the right track [the one key bank], and
+ * the deck reads outer | outer | instrument | key bank.
  *
  * `partials` maps each mode to a content variant. A mode may swap what a
  * module shows (the player's selectors read downtime offers in theatre of the
@@ -81,22 +86,22 @@ const EVERY_MODE = (partial) => Object.freeze({ theatre: partial, personnel: par
 
 const ZONE_TABLE = Object.freeze({
   [SEATS.PLAYER]: Object.freeze([
-    Object.freeze({ id: "ident", track: "left", slot: "outer", partials: EVERY_MODE("ident"), labelKey: "BLANKINHERITANCE.Console.Zone.Ident" }),
-    Object.freeze({ id: "orb", track: "instrument", slot: "spine", partials: EVERY_MODE("orb"), labelKey: "BLANKINHERITANCE.Console.Zone.Orb" }),
-    Object.freeze({ id: "checks", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
     Object.freeze({
       id: "selectors",
-      track: "right",
+      track: "left",
       slot: "outer",
       partials: Object.freeze({ theatre: "downtime", personnel: "strikes", frame: "strikes" }),
       labelKey: "BLANKINHERITANCE.Console.Zone.Selectors"
-    })
+    }),
+    Object.freeze({ id: "ident", track: "left", slot: "outer", partials: EVERY_MODE("ident"), labelKey: "BLANKINHERITANCE.Console.Zone.Ident" }),
+    Object.freeze({ id: "orb", track: "instrument", slot: "spine", partials: EVERY_MODE("orb"), labelKey: "BLANKINHERITANCE.Console.Zone.Orb" }),
+    Object.freeze({ id: "checks", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" })
   ]),
   [SEATS.DIRECTOR]: Object.freeze([
+    Object.freeze({ id: "director", track: "left", slot: "outer", partials: EVERY_MODE("director"), labelKey: "BLANKINHERITANCE.Console.Zone.Director" }),
     Object.freeze({ id: "watcher", track: "left", slot: "outer", partials: EVERY_MODE("watcher"), labelKey: "BLANKINHERITANCE.Console.Zone.Watcher" }),
     Object.freeze({ id: "orb", track: "instrument", slot: "spine", partials: EVERY_MODE("orb"), labelKey: "BLANKINHERITANCE.Console.Zone.Orb" }),
-    Object.freeze({ id: "checks", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
-    Object.freeze({ id: "director", track: "right", slot: "outer", partials: EVERY_MODE("director"), labelKey: "BLANKINHERITANCE.Console.Zone.Director" })
+    Object.freeze({ id: "checks", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" })
   ])
 });
 

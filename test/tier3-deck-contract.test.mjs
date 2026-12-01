@@ -69,14 +69,14 @@ test("core's DECK_REFERENCE and the tokens describe the same panel", () => {
   assert.equal(px("--bi-deck-crown"), DECK_REFERENCE.crown);
 });
 
-test("the five modules' widths and two cheeks sum exactly to the panel width, laid out outer | spine | bank | outer (round four)", () => {
+test("the five modules' widths and two cheeks sum exactly to the panel width, laid out outer | outer | spine | bank (round four)", () => {
   const sum = 2 * px("--bi-deck-cheek") + 2 * px("--bi-deck-outer") + 2 * px("--bi-deck-inner") + px("--bi-deck-spine");
   assert.equal(sum, px("--bi-deck-width"));
   const deck = rule(components, ".bi-deck");
-  assert.match(deck, /grid-template-columns:\s*var\(--bi-deck-outer\)\s*var\(--bi-deck-spine\)\s*calc\(var\(--bi-deck-inner\) \* 2 \+ var\(--bi-deck-outer\)\);/,
-    "the deck's columns are no longer outer | spine | bank + outer (Ingram, 1 Dec 2026: the orb left, the banks merged)");
-  assert.match(rule(components, ".bi-deck__side--left"), /grid-template-columns: var\(--bi-deck-outer\);/);
-  assert.match(rule(components, ".bi-deck__side--right"), /grid-template-columns: calc\(var\(--bi-deck-inner\) \* 2\) var\(--bi-deck-outer\);/);
+  assert.match(deck, /grid-template-columns:\s*calc\(var\(--bi-deck-outer\) \* 2\)\s*var\(--bi-deck-spine\)\s*calc\(var\(--bi-deck-inner\) \* 2\);/,
+    "the deck's columns are no longer LOG + Watcher | spine | bank (Ingram, 1 Dec 2026: the banks merged, then the LOG went left)");
+  assert.match(rule(components, ".bi-deck__side--left"), /grid-template-columns: var\(--bi-deck-outer\) var\(--bi-deck-outer\);/);
+  assert.match(rule(components, ".bi-deck__side--right"), /grid-template-columns: calc\(var\(--bi-deck-inner\) \* 2\);/);
 });
 
 test("the panel's row is pinned to its height, not sized by its tallest module (regression: 221px modules in a 196px panel)", () => {
