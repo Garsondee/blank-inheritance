@@ -18,7 +18,7 @@
 // The templates are every file named tpl-*.md in the folder, in name order. It was written for the fifth edition.
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, lf, wordsRe, wrap } from './edlib.mjs';
+import { ROOT, lf, wordsRe, wrap, writeSafe } from './edlib.mjs';
 
 const arg = (name) => { const i = process.argv.indexOf(`--${name}`); return i < 0 ? null : process.argv[i + 1]; };
 const dry = process.argv.includes('--dry');
@@ -89,4 +89,5 @@ console.log(`New or rewritten: about ${newWords} words.`);
 console.log(`\n${dropped.length} old paragraphs were not carried over as they stood:`);
 for (const d of dropped) console.log(`  · ${d.length > 150 ? `${d.slice(0, 110)} … ${d.slice(-36)}` : d}`);
 if (dry) console.log('\nDry run: nothing was written.');
-else { fs.writeFileSync(`${ROOT}DEPTH.md`, old.slice(0, A) + newRegion + old.slice(B)); console.log('\nDEPTH.md written.'); }
+// writeSafe snapshots DEPTH.md inside git before writing it (story/tools/snapshot.mjs, C162): a large rewrite above all.
+else { writeSafe(`${ROOT}DEPTH.md`, old.slice(0, A) + newRegion + old.slice(B)); console.log('\nDEPTH.md written.'); }

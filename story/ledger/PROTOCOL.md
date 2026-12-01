@@ -242,6 +242,14 @@ When a set of her decisions is carried into `DEPTH.md`:
    one dropped is a choice. The script is `tools/edition/assemble.mjs`. The editor that makes every
    change or none is `tools/edition/edlib.mjs`. `tools/edition/rewrap.mjs` wraps the story evenly afterwards, and cannot
    change a word.
+7. **Snapshots** (C162). Before anything writes `DEPTH.md` through the tools (`writeSafe` in `tools/edition/edlib.mjs`,
+   `tools/edition/assemble.mjs`, and `tools/plot.mjs` through `tools/lib.mjs`), it is snapshotted with the ledger,
+   inside git, where no search reaches it:
+   `tools/snapshot.mjs`, unchanged states skipped. Before handing the plot to any writer or model, take one by name:
+   `npm run depth:snapshot -- "before the rewrite of Episode One"`. `npm run depth:list` lists them, newest first;
+   `npm run depth:restore -- <name>` brings `DEPTH.md` back byte for byte (`--file story/ledger/<file>` for one ledger
+   file), snapshotting what was there first, so that a restore can be undone. Never print a snapshot's text: restore
+   it, or read it from git by its path.
 
 ## 11. Her spelling (D94)
 

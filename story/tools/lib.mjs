@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { snapshotBeforeWrite } from './snapshot.mjs';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -29,6 +30,8 @@ export const exists = (root, rel) => fs.existsSync(path.join(root, rel));
 export const read = (root, rel) => lf(fs.readFileSync(path.join(root, rel), 'utf8'));
 export const write = (root, rel, text) => {
   const file = path.join(root, rel);
+  // DEPTH.md itself is snapshotted inside git before it is written (snapshot.mjs, C162); any other file is passed over.
+  snapshotBeforeWrite(file);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text, 'utf8');
 };

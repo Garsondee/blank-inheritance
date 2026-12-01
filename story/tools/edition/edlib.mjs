@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { snapshotBeforeWrite } from '../snapshot.mjs';
 
 export const ROOT = `${path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..').replace(/\\/g, '/')}/`;
 export const lf = (s) => s.replace(/\r\n/g, '\n');
@@ -38,8 +39,14 @@ export function wrap(text, indent = '', width = 114) {
  * Write a file, and try again if Windows holds it for a moment just after an earlier write (Defender or a sync
  * client): the error is UNKNOWN, EBUSY, EPERM or EACCES. Five tries, a short pause between them; any other error,
  * or the fifth failure, is thrown. `write` is for the tests.
+ *
+ * Before DEPTH.md itself is written, it is snapshotted as it is, inside git (story/tools/snapshot.mjs, C162): every
+ * edition is a point it can be brought back to. A snapshot that cannot be taken stops the write. A stand-in `write`,
+ * as the tests use, takes no snapshot unless the test passes its own `snapshot`.
  */
-export function writeSafe(file, text, { tries = 5, pauseMs = 250, write = fs.writeFileSync } = {}) {
+export function writeSafe(file, text, { tries = 5, pauseMs = 250, write = fs.writeFileSync, snapshot } = {}) {
+  const snap = snapshot !== undefined ? snapshot : (write === fs.writeFileSync ? snapshotBeforeWrite : null);
+  if (snap) snap(file);
   for (let i = 1; ; i++) {
     try { return write(file, text); } catch (e) {
       if (i >= tries || !['UNKNOWN', 'EBUSY', 'EPERM', 'EACCES'].includes(e.code)) throw e;
