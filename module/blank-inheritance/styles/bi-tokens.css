@@ -425,10 +425,10 @@
   --bi-display-w: 0px;
   --bi-display-h: 0px;
   --bi-display-scale: 1;
-  /* Runtime: where the pager stands on screen (its right and bottom edges), written by foundry/phone.mjs#placeComms,
+  /* Runtime: where the pager stands on screen (its left and bottom edges), written by foundry/phone.mjs#placeComms,
      for the comms device to rise from it, locked to the deck (round three, 30 Nov 2026); before the first measure, the
-     deck's top right. */
-  --bi-pager-right: 36px;
+     deck's top left (round four: the pager went there). */
+  --bi-pager-left: 36px;
   --bi-pager-bottom: var(--bi-bar-height, 0px);
   /* Runtime: the session rail's two ends, written by
      foundry/session-rail.mjs#fitRail (clear of Foundry's scene navigation on

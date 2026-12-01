@@ -126,10 +126,11 @@ test("Comms is a compact device that rises from the pager, locked to the deck (r
   assert.match(comms, /position:\s*fixed/);
   // her word, 30 Nov, round three: "move upwards and open outwards whilst still staying locked to the bottom UI"
   // (was: centred in the band between the rail and the deck's crown, her rule of 2026-09-23)
-  assert.match(comms, /right:\s*var\(--bi-pager-right, 36px\);\s*bottom:\s*var\(--bi-pager-bottom, var\(--bi-bar-height, 0px\)\);/, "its base where the pager stands");
-  assert.match(comms, /transform-origin:\s*100% 100%;\s*transform:\s*scale\(0\.86, 0\.28\);/, "growing from the pager's footprint at that corner");
+  // round four: the pager went to the deck's top left, so the device stands on its left edge and opens rightward
+  assert.match(comms, /left:\s*var\(--bi-pager-left, 36px\);\s*bottom:\s*var\(--bi-pager-bottom, var\(--bi-bar-height, 0px\)\);/, "its base where the pager stands");
+  assert.match(comms, /transform-origin:\s*0% 100%;\s*transform:\s*scale\(0\.86, 0\.28\);/, "growing from the pager's footprint at that corner");
   assert.match(comms, /max-height:\s*calc\(100vh - var\(--bi-pager-bottom, var\(--bi-bar-height, 0px\)\) - 56px\)/, "it never grows over the session rail");
-  assert.match(read("scripts", "foundry", "phone.mjs"), /style\.setProperty\("--bi-pager-right", `\$\{Math\.max\(0, Math\.round\(window\.innerWidth - r\.right\)\)\}px`\);/, "the pager's place measured on screen");
+  assert.match(read("scripts", "foundry", "phone.mjs"), /style\.setProperty\("--bi-pager-left", `\$\{Math\.max\(0, Math\.round\(r\.left\)\)\}px`\);/, "the pager's place measured on screen");
   assert.match(comms, /width:\s*min\(\d+px/, "a device, not a full-width slab");
   assert.match(comms, /z-index:\s*calc\(var\(--z-index-app\) \+ 1\)/, "one step above the deck, under Foundry's own windows");
   const phone = read("scripts", "foundry", "phone.mjs");
@@ -164,8 +165,12 @@ test("every surface that shows a log line shows the same local 24-hour time (reg
 /* ---------------------------------------------------------------- */
 
 test("the Director's doors fit their shoulder with room to spare (regression: the fourth pill was cropped)", () => {
-  const pills = (directorTemplate.match(/class="bi-deck-pill__cap"/g) ?? []).length;
-  assert.equal(pills, 5, "Script, Sound, Find, Console, Demo: Comms went to the pager over the deck (phase 3a, 2026-11-30)");
+  // round four: the Director's five doors are the spine's membrane keypad, one strip laid in the shoulder's flow, each
+  // key sharing the strip's width (the live check measures no label clipped); the player's dossier keeps its pills
+  const doors = directorTemplate.match(/<div class="bi-membrane bi-deck-director__doors">[\s\S]*?\n    <\/div>/)?.[0] ?? "";
+  assert.deepEqual([...doors.matchAll(/data-action="(\w+)"/g)].map((m) => m[1]), ["openRunner", "openSoundDesk", "openPalette", "openConsole", "openDemo"], "Book, Sound, Find, Console, Demo: Comms went to the pager over the deck (phase 3a, 2026-11-30)");
+  assert.match(components, /\.bi-deck-director__doors \.bi-membrane__key \{ flex: 1 1 0; width: auto; min-width: 0; height: 22px; \}/);
+  const pills = 5;
   // A row this dense narrows its own caps past the base 44px (a more
   // specific rule under .bi-deck__pills--tight, which the template actually
   // carries) — read THAT width, not the base one every other pill row uses.

@@ -25,6 +25,7 @@ import { toggleBook } from "./book.mjs";
 import { toggleSoundDesk } from "./sound-desk.mjs";
 import { toggleDirectorPalette } from "./director-palette.mjs";
 import { toggleDemoRunner } from "./demo-runner.mjs";
+import { printNewest } from "./teleprinter.mjs";
 
 export class DirectorBar extends CommandBar {
   static SEAT = SEATS.DIRECTOR;
@@ -40,6 +41,8 @@ export class DirectorBar extends CommandBar {
       openSoundDesk: DirectorBar.#onOpenSoundDesk,
       openPalette: DirectorBar.#onOpenPalette,
       openDemo: DirectorBar.#onOpenDemo,
+      // PRINT beside the teleprinter's glass does what Enter does (round four, 1 Dec 2026)
+      printLog: DirectorBar.#onPrintLog,
       // The Turn key under the right flank drives the encounter on this seat
       // only (core/deck-combat.mjs#turnKeyState). A player's deck carries
       // End Turn instead, wired on PlayerBar — never these three.
@@ -65,6 +68,8 @@ export class DirectorBar extends CommandBar {
   /** @override */
   _onRender(context, options) {
     super._onRender(context, options);
+    // the teleprinter strikes a new line in a character at a time (foundry/teleprinter.mjs)
+    printNewest(this.element);
 
     // Enter submits. Deliberately a keydown listener rather than a <form>:
     // a form inside the chassis invites Foundry's own submit handling and a
@@ -92,6 +97,16 @@ export class DirectorBar extends CommandBar {
    * session and recording it are one act (doctrine Law 15), so this never
    * opens a dialog and never asks for a field.
    */
+  /** PRINT: the glass's line, as Enter sends it. */
+  static async #onPrintLog() {
+    const field = this.element?.querySelector("[data-bi-log-input]");
+    if (!field) return;
+    const text = field.value;
+    field.value = "";
+    await DirectorBar.#submitLog(text);
+    field.focus();
+  }
+
   static async #submitLog(text) {
     const actor = actorForSeat(DirectorBar.SEAT);
     const entry = await recordLogEntry({

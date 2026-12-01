@@ -145,9 +145,11 @@ test("MACRO: ten square keys in one row, numbered under them in segments, and ev
   assert.match(rule(bridge, 'body.bi-theme:has(#bi-command-bar .bi-display[data-mode="macro"]) #interface > #hotbar::after'), /pointer-events: none;/);
 });
 
-test("the display stands over the left of the deck, no higher than the orb's crown, its text at 14px or more", () => {
+test("the display stands over the key bank (round four: the orb went left), no higher than the orb's crown, its text at 14px or more", () => {
   const box = rule(css, ".bi-display");
-  assert.equal(px(box, "left"), 30);
+  // the bank spans cheek 24 + outer 285 + spine 510 = 819 to 819 + 2 x 304; the display is centred on it
+  assert.equal(px(box, "left"), 836);
+  assert.ok(px(box, "left") >= 819 && px(box, "left") + px(box, "width") <= 819 + 608, "over the bank, not the orb's crown");
   assert.ok(px(box, "top") >= -120, `top ${px(box, "top")}: the orb's crown rises to -120`);
   assert.ok(px(box, "top") + px(box, "height") <= 0, "and it ends above the deck's top edge");
   for (const sel of [".bi-display__legend", ".bi-display__keytext", ".bi-gauge__lbl"]) {
@@ -263,4 +265,16 @@ test("PHOSPHOR (round four): the silver pusher at the top of the case's left sid
   assert.match(rule(css, ".bi-display__pusher--mode"), /right: -8px;/);
   assert.match(hbs, /class="bi-display__legend bi-display__legend--mode"/);
   assert.match(rule(css, ".bi-display__legend--mode"), /right: 7px;/);
+});
+
+test("round four: Bulk compact, its room given to the lamps, long, each its icon at the left (Ingram, 1 Dec 2026)", () => {
+  // "If we make the bulk area a lot smaller (it doesn't need to be this big after all) then we could give the space
+  // left to the buttons, make them long, put the icon at the left side of them"
+  const css = read("styles", "bi-components.css");
+  assert.match(css, /\n\.bi-display__lamps \{ flex: 1 1 auto; width: auto; min-width: 0; grid-template-columns: repeat\(7, minmax\(0, 1fr\)\); container-type: inline-size; \}/);
+  assert.match(css, /\n\.bi-display__gauges \{ flex: none; \}/, "the gauges take only their own width");
+  assert.match(css, /\n\.bi-display__lamps > \.bi-cond \{ flex-direction: row; justify-content: flex-start; align-items: center;/, "icon at the left, the name beside it");
+  assert.match(css, /@container \(max-width: 330px\) \{\n  \.bi-display__lamps > \.bi-cond \{ flex-direction: column;/, "narrow (Focus and Shield beside Bulk), they stack as before");
+  assert.match(css, /\n\.bi-gauge--bulk \.bi-gauge__row \{ flex-direction: column;/, "Bulk's wedge over its count");
+  assert.match(css, /\n\.bi-gauge--bulk \.bi-wedge \{ width: 40px; height: 26px; \}/, "a lot smaller than the 56 x 36 wedge, in its own proportion");
 });

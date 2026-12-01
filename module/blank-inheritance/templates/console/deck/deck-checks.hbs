@@ -19,7 +19,7 @@
         {{!-- No character to read (2026-11-30): the bank says so, instead of an empty plate. --}}
         <div class="bi-deck-bank__empty">
             <b>{{localize "BLANKINHERITANCE.Deck.BankEmptyTitle"}}</b>
-            <span>{{#if (eq bank.side "left")}}{{localize "BLANKINHERITANCE.Deck.BankEmptyLeft"}}{{else}}{{localize "BLANKINHERITANCE.Deck.BankEmptyRight"}}{{/if}}</span>
+            <span>{{#if (eq bank.side "left")}}{{localize "BLANKINHERITANCE.Deck.BankEmptyLeft"}}{{else if (eq bank.side "right")}}{{localize "BLANKINHERITANCE.Deck.BankEmptyRight"}}{{else}}{{localize "BLANKINHERITANCE.Deck.BankEmptyBoth"}}{{/if}}</span>
         </div>
         {{else}}
         <div class="bi-deck-bank__keys">

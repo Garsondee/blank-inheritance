@@ -219,8 +219,8 @@ export class CommandBar extends HandlebarsApplicationMixin(ApplicationV2) {
 
   #decorateSharedZone(zone, { mode, actor, checks }) {
     if (zone.partial === "checks") {
-      const side = zone.track === "left" ? "left" : "right";
-      zone.bank = deckBankFor(checks, side);
+      // one bank since round four: both halves' columns in one panel, left half first (core/deck-layout.mjs#splitChecks)
+      zone.bank = deckBankFor(checks, "both");
       return;
     }
     if (zone.partial === "orb") {

@@ -28,7 +28,7 @@ const rule = (selector) => {
   return css.slice(at, css.indexOf("}", at) + 1);
 };
 
-test("the pager is one of the deck's constant parts, over its top right, and opens the device", () => {
+test("the pager is one of the deck's constant parts, over its top left beside the orb's crown (round four), and opens the device", () => {
   assert.match(bar, /comms: \{ template: `\$\{TEMPLATE_ROOT\}\/deck\/deck-comms\.hbs`, templates: PARTIAL_PATHS \}/);
   assert.match(bar, /layout\.comms = deckCommsFor\(\{ seat \}\);/);
   assert.match(pager, /<button type="button" class="bi-pager__pusher" data-action="openComms"/, "OPEN, the pusher on its right side");
@@ -38,7 +38,9 @@ test("the pager is one of the deck's constant parts, over its top right, and ope
   assert.match(pager, /class="bi-pager\{\{#if comms\.open\}\} is-out\{\{\/if\}\}/, "it lifts out while the device is open");
   const placed = rule(".bi-pager");
   assert.match(placed, /position: absolute;/);
-  assert.match(placed, /right: 36px;/);
+  assert.match(placed, /left: 4px;/);
+  // clear of the orb's crown: its right edge at 4 + width, the crown's edge at the pager's foot 413 (cx 564, cy 35, R 155)
+  assert.ok(4 + Number(placed.match(/width: (\d+)px;/)[1]) <= 400, "the pager breathes beside the crown");
   assert.match(placed, /top: -104px;/, "over the deck's top edge, as the display stands over its left");
   assert.match(rule(".bi-pager.is-out"), /pointer-events: none;/);
   assert.match(phone, /foundry\.applications\.instances\.get\("bi-command-bar"\)\?\.render\(\{ parts: \["comms"\] \}\);/, "opening and closing redraw the pager");

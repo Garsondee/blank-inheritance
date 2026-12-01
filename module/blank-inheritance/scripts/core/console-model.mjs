@@ -58,10 +58,11 @@ export const MODE_LIST = Object.freeze(Object.values(MODES));
 /**
  * The zones, per seat, in render order within their track — and, since the
  * 2026-09-17 rebuild into one mounted panel (design/visual-identity.md, "The
- * deck"), in PHYSICAL order: the left track is [outer module, inner module],
- * the right track is [inner module, outer module], so the five modules read
- * outer | inner | instrument | inner | outer and every seat is symmetric in
- * its ratios by construction.
+ * deck"), in PHYSICAL order. Since round four (Ingram, 1 Dec 2026: "orb on the
+ * left. Merge the two skills panels, rearrange them nicely") the left track is
+ * [outer module] and the right track is [the one key bank, outer module], so
+ * the deck reads outer | instrument | key bank | outer: the two banks are one
+ * panel, at the cost of the old symmetry, as she chose.
  *
  * `partials` maps each mode to a content variant. A mode may swap what a
  * module shows (the player's selectors read downtime offers in theatre of the
@@ -81,9 +82,8 @@ const EVERY_MODE = (partial) => Object.freeze({ theatre: partial, personnel: par
 const ZONE_TABLE = Object.freeze({
   [SEATS.PLAYER]: Object.freeze([
     Object.freeze({ id: "ident", track: "left", slot: "outer", partials: EVERY_MODE("ident"), labelKey: "BLANKINHERITANCE.Console.Zone.Ident" }),
-    Object.freeze({ id: "checks-left", track: "left", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
     Object.freeze({ id: "orb", track: "instrument", slot: "spine", partials: EVERY_MODE("orb"), labelKey: "BLANKINHERITANCE.Console.Zone.Orb" }),
-    Object.freeze({ id: "checks-right", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
+    Object.freeze({ id: "checks", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
     Object.freeze({
       id: "selectors",
       track: "right",
@@ -94,9 +94,8 @@ const ZONE_TABLE = Object.freeze({
   ]),
   [SEATS.DIRECTOR]: Object.freeze([
     Object.freeze({ id: "watcher", track: "left", slot: "outer", partials: EVERY_MODE("watcher"), labelKey: "BLANKINHERITANCE.Console.Zone.Watcher" }),
-    Object.freeze({ id: "checks-left", track: "left", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
     Object.freeze({ id: "orb", track: "instrument", slot: "spine", partials: EVERY_MODE("orb"), labelKey: "BLANKINHERITANCE.Console.Zone.Orb" }),
-    Object.freeze({ id: "checks-right", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
+    Object.freeze({ id: "checks", track: "right", slot: "inner", partials: EVERY_MODE("checks"), labelKey: "BLANKINHERITANCE.Console.Zone.Checks" }),
     Object.freeze({ id: "director", track: "right", slot: "outer", partials: EVERY_MODE("director"), labelKey: "BLANKINHERITANCE.Console.Zone.Director" })
   ])
 });

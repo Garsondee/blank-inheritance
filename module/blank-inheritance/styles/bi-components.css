@@ -6964,10 +6964,12 @@
   height: var(--bi-deck-height);
   padding: 0 var(--bi-deck-cheek);
   display: grid;
+  /* Round four (Ingram, 1 Dec 2026: "4e with the bank on the right. orb on the left. Merge the two skills panels"):
+     outer | spine | the one key bank (both inner widths) | outer. */
   grid-template-columns:
-    calc(var(--bi-deck-outer) + var(--bi-deck-inner))
+    var(--bi-deck-outer)
     var(--bi-deck-spine)
-    calc(var(--bi-deck-inner) + var(--bi-deck-outer));
+    calc(var(--bi-deck-inner) * 2 + var(--bi-deck-outer));
   /* Pinned, not auto. An auto row sizes to its tallest module's content, so a
      module that needs 221px silently grew the whole row past the 196px panel
      and its bottom row of keys fell off the screen (measured live 2026-09-17).
@@ -7037,8 +7039,8 @@
 }
 
 .bi-deck__side { display: grid; grid-template-rows: minmax(0, 1fr); height: 100%; min-width: 0; min-height: 0; }
-.bi-deck__side--left  { grid-template-columns: var(--bi-deck-outer) var(--bi-deck-inner); }
-.bi-deck__side--right { grid-template-columns: var(--bi-deck-inner) var(--bi-deck-outer); }
+.bi-deck__side--left  { grid-template-columns: var(--bi-deck-outer); }
+.bi-deck__side--right { grid-template-columns: calc(var(--bi-deck-inner) * 2) var(--bi-deck-outer); }
 .bi-deck__spine { position: relative; height: 100%; min-width: 0; min-height: 0; }
 
 .bi-deck__module {
@@ -7431,8 +7433,12 @@
 /* Every key one size (Ingram, 2026-11-30: a button of one kind is one size and shape wherever it appears): 25 tall,
    the five-row columns' own height; a four-row column spaces its keys evenly down the plate, so there is still no
    empty row and no blank key (her October rules). */
-.bi-deck-bank__col { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; min-width: 0; min-height: 0; }
-.bi-deck-bank__col > .bi-deck-key { flex: 0 0 25px; }
+/* Round four, one bank of four columns ("rearrange them nicely"): the columns share one grid of ten half-rows, a key
+   two half-rows tall, so the five-key columns' keys line up row for row and a four-key column's sit centred between
+   them, each the same 25px key. */
+.bi-deck-bank__col { display: grid; grid-template-rows: repeat(10, minmax(0, 1fr)); min-width: 0; min-height: 0; }
+.bi-deck-bank__col > .bi-deck-key { grid-row: span 2; align-self: center; height: 25px; }
+.bi-deck-bank__col:not(:has(> .bi-deck-key:nth-child(5))) > .bi-deck-key:first-child { grid-row: 2 / span 2; }
 
 /* The skill key as a Casio watch key (2026-11-30; before it, a dark cap on a skirt with a nameplate and ribbed grips,
    2026-09-23 and D063). Three layers, as on the watch:
@@ -7751,8 +7757,18 @@
 .bi-hotkey { display: none; }
 .bi-seg__s { fill: var(--bi-lcd-ghost); }
 .bi-seg__s.is-on { fill: var(--bi-lcd-ink); filter: var(--bi-lcd-glow); }
-/* hover lifts an orange glow round the glass; the clip would cut a shadow on the window itself, so it is the cell's */
-.bi-deck-defence:has(> .bi-deck-save:hover) { filter: drop-shadow(0 0 1.5px var(--bi-vu-orange)) drop-shadow(0 0 7px rgb(255 138 31 / 55%)); }
+/* Under a hand, two small lamps come on under the glass, one at each end of the crystal, and light it from inside
+   (Ingram, 1 Dec: "glow with two point lights on the left and right sides which fake the appearance of small lights
+   under the glass surface"; it was an orange glow round the outside). Warm pools at each end over the crystal's own
+   gradient, and a faint warmth along the well's edge; nothing outside the window. */
+.bi-deck-save:hover .bi-deck-save__lcd,
+.bi-deck-save:focus-visible .bi-deck-save__lcd {
+  background:
+    radial-gradient(30% 85% at 0% 52%, rgb(255 246 222 / 88%), rgb(255 232 186 / 38%) 45%, transparent 78%),
+    radial-gradient(30% 85% at 100% 52%, rgb(255 246 222 / 88%), rgb(255 232 186 / 38%) 45%, transparent 78%),
+    radial-gradient(120% 140% at 30% 0%, var(--bi-lcd-hi), var(--bi-lcd) 55%, var(--bi-lcd-lo));
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 22%), inset 0 -1px 0 rgb(255 255 255 / 30%), inset 0 0 6px rgb(255 240 205 / 35%);
+}
 .bi-deck-save:active .bi-deck-save__lcd,
 .bi-deck-save.is-pressed .bi-deck-save__lcd { transform: translateY(1px); filter: brightness(0.93); }
 /* a roll made with the window turns its own blue line orange while it shows; nothing is drawn outside the window
@@ -8448,95 +8464,190 @@
   .bi-deck-watcher__screen[data-state="ready"] .bi-deck-watcher__lamp { animation: none; }
 }
 
-/* --- The Director's log ------------------------------------------------ */
-
-.bi-deck-director__well {
+/* --- The Director's log: a teleprinter (round four, Ingram, 1 Dec 2026) --------------------------------------
+   Her pick of the gallery's three ("Teleprint version is awesome. Bonus points for slightly wobbly edges. Bonus
+   points for printing a character at a time slow and mechanically. Make the font smaller and consistent with a real
+   teleprinter"). The evening prints on paper rising out of a slot, newest at the tear bar: six lines, the newest
+   struck in a character at a time (foundry/teleprinter.mjs). The paper is the one exception to the deck's 14px type
+   (her answer the same day: "Paper is the exception"): a teleprinter's dot capitals at 12px, because it is printed
+   paper, not the deck's own lettering. The paper's edges are torn, never ruled. Under it, the line being typed on the
+   orange glass and PRINT; under that the five doors as the spine's membrane keypad. Every row ends above the plate's
+   bottom screws (y 179 to 191). */
+.bi-deck-director { padding-bottom: 19px; }
+.bi-deck-director .bi-deck-shoulder__head { gap: 6px; }
+/* what is playing and what is staged, on a strip of the display's orange glass */
+.bi-deck-log__glass {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 0 5px;
+  box-sizing: border-box;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #15100b, #050403);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 80%), 0 1px 0 rgb(255 255 255 / 60%);
+  font: 600 12px/15px var(--bi-font-readout);
+  color: #ffcf8a;
+  text-shadow: 0 0 5px rgb(255 138 31 / 60%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.bi-deck-log__glass:empty { visibility: hidden; }
+.bi-deck-log__playing { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bi-deck-log__staged { flex: none; display: inline-flex; align-items: center; gap: 3px; }
+.bi-deck-log__staged .bi-seg { height: 10px; width: auto; }
+.bi-deck-log__glass .bi-seg__s { fill: rgb(255 138 31 / 13%); }
+.bi-deck-log__glass .bi-seg__s.is-on { fill: #ffcf8a; filter: drop-shadow(0 0 0.8px #ff8a1f) drop-shadow(0 0 2.4px rgb(255 138 31 / 75%)); }
+/* the whole log, on a mechanical counter's four drums: a press opens (and closes) the Console on its Log tab */
+.bi-deck-log__more {
+  appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  height: 17px;
+  min-height: 0;
+  margin: 0;
+  padding: 2px;
+  border: none;
+  border-radius: 3px;
+  display: inline-flex;
+  gap: 1px;
+  background: #0d0e10;
+  box-shadow: 0 1px 0 rgb(255 255 255 / 60%);
+  cursor: pointer;
+  transition: none;
+}
+.bi-deck-log__more b {
+  width: 10px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 20px minmax(0, 1fr);
-  grid-template-areas: "input more" "list list";
-  gap: 4px;
-  padding: 6px 7px 7px;
+  place-items: center;
+  font: 700 12px/1 var(--bi-font-readout);
+  color: #f2f2f2;
+  background: linear-gradient(180deg, #17191c, #3b3f43 50%, #17191c);
+}
+.bi-deck-log__more:hover { box-shadow: 0 1px 0 rgb(255 255 255 / 60%), 0 0 0 1px rgb(255 138 31 / 80%); }
+.bi-deck-log__more:active { transform: translateY(1px); }
+.bi-deck-log__more:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
+/* the slot the paper rises out of */
+.bi-deck-director__well {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin-top: 6px;
+  border-radius: 7px;
+  background: linear-gradient(180deg, #121416, #24282b);
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 70%), 0 1px 0 rgb(255 255 255 / 65%);
+  overflow: hidden;
+}
+/* the paper: thermal stock, shadowed where it goes up into the case, its edges torn (a fixed ragged outline) */
+.bi-deck-log__recent {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 0;
+  bottom: 7px;
+  margin: 0;
+  padding: 0 7px 1px;
+  list-style: none;
+  display: grid;
+  grid-template-rows: repeat(6, minmax(0, 1fr));
+  align-items: center;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 42%), rgb(0 0 0 / 0%) 20px),
+    linear-gradient(90deg, rgb(0 0 0 / 8%), transparent 7%, transparent 93%, rgb(0 0 0 / 8%)),
+    #f1ede3;
+  clip-path: polygon(0.6px 0, calc(100% - 0.4px) 0, calc(100% - 1.3px) 9%, calc(100% - 0.2px) 17%, calc(100% - 1px) 26%,
+    calc(100% - 0.3px) 34%, calc(100% - 1.4px) 43%, calc(100% - 0.5px) 51%, calc(100% - 0.1px) 60%, calc(100% - 1.2px) 68%,
+    calc(100% - 0.4px) 77%, calc(100% - 1.1px) 86%, calc(100% - 0.2px) 94%, calc(100% - 0.9px) 100%, 1px 100%, 0.2px 92%,
+    1.3px 84%, 0.4px 75%, 1.1px 66%, 0 58%, 1.4px 49%, 0.5px 41%, 0.1px 32%, 1.2px 24%, 0.3px 15%, 1px 7%);
+}
+/* newest at the bottom, by the tear bar; older lines above it, going up into the case */
+.bi-deck-log__entry:nth-child(1) { grid-row: 6; }
+.bi-deck-log__entry:nth-child(2) { grid-row: 5; }
+.bi-deck-log__entry:nth-child(3) { grid-row: 4; }
+.bi-deck-log__entry:nth-child(4) { grid-row: 3; }
+.bi-deck-log__entry:nth-child(5) { grid-row: 2; }
+.bi-deck-log__entry:nth-child(6) { grid-row: 1; }
+.bi-deck-log__entry {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: "DotGothic16", var(--bi-font-pixel);
+  font-size: 12px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #2b2a28;
+  /* thermal ink: a hair of bleed into the paper */
+  text-shadow: 0 0 0.4px rgb(43 42 40 / 70%);
+}
+.bi-deck-log__entry time { flex: none; color: #5d5a54; }
+.bi-deck-log__entry b { flex: none; font-weight: normal; color: #2b2a28; }
+.bi-deck-log__entry b::before { content: "["; }
+.bi-deck-log__entry b::after { content: "]"; }
+.bi-deck-log__entry span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bi-deck-log__entry.is-empty { color: #8a867d; }
+/* the newest line, while it prints: the strike lands darker for a moment */
+.bi-deck-log__entry.is-printing { color: #111; }
+/* the tear bar: a serrated steel edge across the slot's mouth */
+.bi-deck-log__tear {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 0;
+  height: 8px;
+  background: linear-gradient(180deg, #e1e5e8, #8a9197);
+  clip-path: polygon(0 100%, 0 35%, 2% 0, 4% 35%, 6% 0, 8% 35%, 10% 0, 12% 35%, 14% 0, 16% 35%, 18% 0, 20% 35%, 22% 0,
+    24% 35%, 26% 0, 28% 35%, 30% 0, 32% 35%, 34% 0, 36% 35%, 38% 0, 40% 35%, 42% 0, 44% 35%, 46% 0, 48% 35%, 50% 0, 52% 35%,
+    54% 0, 56% 35%, 58% 0, 60% 35%, 62% 0, 64% 35%, 66% 0, 68% 35%, 70% 0, 72% 35%, 74% 0, 76% 35%, 78% 0, 80% 35%, 82% 0,
+    84% 35%, 86% 0, 88% 35%, 90% 0, 92% 35%, 94% 0, 96% 35%, 98% 0, 100% 35%, 100% 100%);
+}
+/* the line being typed, on the orange glass, and PRINT */
+.bi-deck-log__type {
+  flex: none;
+  display: flex;
+  gap: 5px;
+  height: 20px;
+  margin-top: 5px;
 }
 .bi-deck-log__input {
-  grid-area: input;
   appearance: none;
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0;
   height: 20px;
   min-height: 0;
   margin: 0;
   padding: 0 6px;
   border: none;
-  font-size: 11px;
-  line-height: 20px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #15100b, #050403);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / 80%), 0 1px 0 rgb(255 255 255 / 60%);
+  font: 600 14px/20px var(--bi-font-readout);
+  color: #ffcf8a;
+  text-shadow: 0 0 5px rgb(255 138 31 / 60%);
+  caret-color: #ffcf8a;
   outline: none;
 }
-.bi-deck-log__input::placeholder { color: #86623c; }
-.bi-deck-log__input:focus { box-shadow: inset 0 1px 3px #000, 0 0 0 1px var(--bi-vu-orange); }
-/* The way into the whole evening's log: a small black key showing how many
-   entries there are, opening (and closing) the Console on its Log tab. */
-.bi-deck-log__more {
-  grid-area: more;
-  appearance: none;
-  box-sizing: border-box;
-  min-width: 34px;
-  height: 20px;
-  min-height: 0;
-  margin: 0;
-  padding: 0 6px 0 5px;
-  border: 1px solid #3d4044;
-  border-radius: 5px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+.bi-deck-log__input::placeholder { color: #a8743c; text-shadow: none; }
+.bi-deck-log__input:focus { box-shadow: inset 0 1px 3px rgb(0 0 0 / 80%), 0 0 0 1px var(--bi-vu-orange); }
+.bi-deck-log__print.bi-membrane__key { width: auto; height: 20px; padding: 0 9px; }
+/* the five doors, the spine's membrane keypad laid in the shoulder's own flow */
+.bi-membrane.bi-deck-director__doors {
+  position: static;
+  flex: none;
+  width: auto;
+  height: 26px;
+  margin-top: 5px;
+  padding: 2px;
   gap: 3px;
-  background: linear-gradient(180deg, #35373b, #1c1d20);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 55%), 0 1px 0 rgb(255 255 255 / 40%);
-  color: var(--bi-ns-cap);
-  font-family: var(--bi-font-readout);
-  font-size: 11px;
-  line-height: 1;
-  cursor: pointer;
-  transition: none;
 }
-.bi-deck-log__more::after { content: "↗"; font-size: 10px; color: var(--bi-vu-orange); }
-.bi-deck-log__more:hover { border-color: rgb(255 138 31 / 80%); }
-.bi-deck-log__more:active { transform: translateY(1px); }
-.bi-deck-log__more:focus-visible { outline: 2px solid var(--bi-vu-orange); outline-offset: 1px; }
-.bi-deck-log__recent {
-  grid-area: list;
-  min-height: 0;
-  margin: 0;
-  padding: 3px 6px;
-  list-style: none;
-  display: grid;
-  grid-template-rows: repeat(6, minmax(0, 1fr));
-  align-items: center;
-  /* Scanlines: the phosphor screen's own texture, faint. */
-  background:
-    repeating-linear-gradient(0deg, rgb(255 184 102 / 3%) 0 1px, transparent 1px 3px),
-    linear-gradient(180deg, #040505, #121415);
-}
-.bi-deck-log__entry {
-  display: flex;
-  align-items: baseline;
-  gap: 5px;
-  margin: 0;
-  min-width: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  font-size: 12px;
-  line-height: 1.2;
-  color: #e9b67c;
-}
-.bi-deck-log__entry + .bi-deck-log__entry { color: #c9955e; }
-.bi-deck-log__entry time { flex: none; font-size: 9.5px; color: #8d6a43; }
-.bi-deck-log__entry b { flex: none; font-weight: normal; text-transform: uppercase; font-size: 9px; letter-spacing: 0.06em; color: var(--bi-vu-orange); }
-.bi-deck-log__entry[data-tag="decision"] b { color: #ffd27a; }
-.bi-deck-log__entry[data-tag="rule"] b { color: #f0f2f3; }
-.bi-deck-log__entry[data-tag="npc"] b { color: #ffb487; }
-.bi-deck-log__entry span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-.bi-deck-log__entry.is-empty { color: #8c6a45; }
+.bi-deck-director__doors .bi-membrane__key { flex: 1 1 0; width: auto; min-width: 0; height: 22px; }
 
 /* --- The player's selectors -------------------------------------------- */
 
@@ -9321,13 +9432,14 @@
 .bi-comms {
   position: fixed;
   z-index: calc(var(--z-index-app) + 1);
-  right: var(--bi-pager-right, 36px);
+  /* its left edge on the pager's, since the pager went to the deck's top left (round four) */
+  left: var(--bi-pager-left, 36px);
   bottom: var(--bi-pager-bottom, var(--bi-bar-height, 0px));
   width: min(560px, calc(100vw - 32px));
   max-height: calc(100vh - var(--bi-pager-bottom, var(--bi-bar-height, 0px)) - 56px);
   display: flex;
   flex-direction: column;
-  transform-origin: 100% 100%;
+  transform-origin: 0% 100%;
   transform: scale(0.86, 0.28);
   opacity: 0;
   visibility: hidden;
@@ -11540,9 +11652,10 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
    glass with the blue hairline, an orange glass window and keys on its face. It stands over the left of the deck,
    above its top edge and no higher than the orb's crown. CHAR shows the conditions as lamps, faint until lit, and three
    gauges; MACRO leaves the window to Foundry's own hotbar (bi-foundry-bridge.css). */
+/* over the key bank since round four (the orb went left): centred on the bank's 608, 24 + 285 + 510 + 17 in */
 .bi-display {
   position: absolute;
-  left: 30px;
+  left: 836px;
   top: -120px;
   width: 574px;
   height: 118px;
@@ -11811,6 +11924,26 @@ body.bi-phosphor .bi-comms__screen::after { background: linear-gradient(158deg, 
 .bi-wedge polygon.is-on { fill: #79f0ff; filter: drop-shadow(0 0 1.5px #46e3ff); }
 .bi-wedge polygon.is-tick { fill: var(--bi-vu-orange); filter: drop-shadow(0 0 2px var(--bi-vu-orange)); }
 .bi-gauge--bulk.is-over .bi-wedge polygon.is-on { fill: #ff9b85; filter: drop-shadow(0 0 1.5px #ff5a3c); }
+/* Round four (Ingram, 1 Dec 2026: "If we make the bulk area a lot smaller (it doesn't need to be this big after all)
+   then we could give the space left to the buttons, make them long, put the icon at the left side of them"): Bulk is a
+   compact gauge (the wedge over its count, BULK under them), and the fourteen lamps take the room it gave, two rows of
+   seven long lamps, each its icon at the left and its name beside it. Lamps narrower than a long lamp needs (when Focus
+   and Shield stand beside Bulk) stack icon over name as before, by the lamps' own width (a container query). */
+.bi-display__lamps { flex: 1 1 auto; width: auto; min-width: 0; grid-template-columns: repeat(7, minmax(0, 1fr)); container-type: inline-size; }
+.bi-display__gauges { flex: none; }
+.bi-display__lamps > .bi-cond { flex-direction: row; justify-content: flex-start; align-items: center; gap: 3px; padding: 0 3px 0 4px; }
+.bi-display__lamps > .bi-cond .bi-cond__ico { flex: none; width: 14px; height: 13px; }
+.bi-display__lamps > .bi-cond .bi-cond__name { flex: 0 1 auto; min-width: 0; height: 9px; }
+.bi-display__lamps > .bi-cond .bi-cond__name .bi-seg { max-width: 28px; }
+.bi-display__lamps > .bi-cond.is-lit::before { background: radial-gradient(70% 90% at 18% 50%, color-mix(in srgb, var(--tone) 24%, transparent), #070708 88%); }
+@container (max-width: 330px) {
+  .bi-display__lamps > .bi-cond { flex-direction: column; justify-content: flex-start; gap: 2px; padding: 2px 0 0; }
+  .bi-display__lamps > .bi-cond .bi-cond__name .bi-seg { max-width: 30px; }
+}
+.bi-gauge--bulk .bi-gauge__row { flex-direction: column; align-items: center; gap: 2px; }
+.bi-gauge--bulk .bi-wedge { width: 40px; height: 26px; }
+.bi-gauge--bulk .bi-gauge__num { height: 10px; margin: 0; }
+.bi-gauge--bulk .bi-gauge__lbl { align-self: center; }
 
 /* --- The GM's display: TRACK, PARTY and the lamp keys (phase 5, 2026-11-30) --------------------------------------
    Round two of the LCD design as she chose it (round-2.js instrument(), trackWindow(), partyWindow()): the GM's glass
@@ -12023,11 +12156,13 @@ body.bi-phosphor .bi-deck-save__lcd::after { background: linear-gradient(158deg,
    with its antenna and two hinge barrels, an OPEN pusher on its right side, a two-line liquid-crystal ticker and the
    orange count (NEW, or the GM's QUEUE) on black glass, and a lip engraved COMMS ... OPEN. It lifts out while the
    device is open (templates/console/deck/deck-comms.hbs). */
+/* over the left plate since round four, beside the orb's crown, a little narrower so it breathes: its right edge at
+   396, the crown's edge at the pager's foot 413 (cx 564, cy 35, R 155), and higher up the crown curves away */
 .bi-pager {
   position: absolute;
-  right: 36px;
+  left: 4px;
   top: -104px;
-  width: 404px;
+  width: 392px;
   height: 102px;
   z-index: 4;
   filter: drop-shadow(0 0 10px rgb(0 0 0 / 55%)) drop-shadow(0 0 2px rgb(0 0 0 / 50%));

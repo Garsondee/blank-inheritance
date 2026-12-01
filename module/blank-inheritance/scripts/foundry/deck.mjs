@@ -55,6 +55,7 @@ import { fixedNumber, segmentSvg } from "../core/segments.mjs";
 import { SAVE_ROLL_HOLD_MS, saveRollReadout, saveWindow, saveWindowShapes } from "../core/save-windows.mjs";
 import { placeDisplayHotbar } from "./display.mjs";
 import { DOSSIER_TAGS } from "../core/display.mjs";
+import { drumsFor } from "../core/teleprinter.mjs";
 
 const MODULE_ID = "blank-inheritance";
 /** The four save windows' places and outlines on the spine: fixed geometry, worked out once. */
@@ -113,7 +114,9 @@ export function attributeName(attribute) {
  */
 export function deckBankFor(checks, side) {
   const shape = (key) => (!key || key.ask ? key : { ...key, previewSub: [key.rankLabel, attributeName(key.attribute)].filter(Boolean).join(" · ") });
-  const columns = (checks?.[side]?.columns ?? []).map((column) => ({ ...column, keys: column.keys.map(shape) }));
+  // "both" (round four, 1 Dec 2026: "Merge the two skills panels"): the left half's columns, then the right half's
+  const halves = side === "both" ? ["left", "right"] : [side];
+  const columns = halves.flatMap((half) => checks?.[half]?.columns ?? []).map((column) => ({ ...column, keys: column.keys.map(shape) }));
   const keys = columns.flatMap((column) => column.keys);
   // Nothing to read at all (a player with no character yet): the bank says so instead of drawing an empty plate.
   return { side, columns, keys, empty: keys.length === 0 };
@@ -618,6 +621,8 @@ export function deckDirectorFor() {
   return {
     entries: formatLogEntriesForDisplay(all).slice(0, LOG_LINES_ON_DECK).map((e) => ({ ...e, time: localClock(e.at) })),
     total: all.length,
+    // the teleprinter's counter (round four): the whole log on four drums
+    drums: drumsFor(all.length),
     audio: {
       nowPlaying: audio.music[0]?.name ?? audio.ambience[0]?.name ?? null,
       inCombat: audio.inCombat

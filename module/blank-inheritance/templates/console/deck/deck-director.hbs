@@ -25,29 +25,27 @@
     the caret every time a log entry lands.
 --}}
 <div class="bi-deck-shoulder bi-deck-director">
+    {{!-- The teleprinter (Ingram, 1 Dec 2026, round four's gallery B: "Teleprint version is awesome"). The evening
+          prints on paper rising out of the case, newest at the tear bar, one character at a time
+          (foundry/teleprinter.mjs); she types on the orange glass and PRINT (or Enter) prints it; the counter's drums
+          are the whole log, a press away; the five doors are the spine's membrane keypad. --}}
     <div class="bi-deck-shoulder__head">
         <span class="bi-deck__grille bi-deck__grille--mini" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="bi-deck__engraved">{{localize "BLANKINHERITANCE.Deck.Log"}}</span>
-        <span class="bi-deck-shoulder__readouts">
-            {{#if director.audio.nowPlaying}}
-            <span class="bi-deck__chip bi-deck__chip--wide" data-preview-title="{{localize 'BLANKINHERITANCE.Deck.NowPlaying'}}" data-preview-value="{{director.audio.nowPlaying}}" data-preview-sub="">
-                <em>{{localize "BLANKINHERITANCE.Deck.NowPlaying"}}</em><b>{{director.audio.nowPlaying}}</b>
-            </span>
-            {{/if}}
-            {{#if director.staged}}
-            <span class="bi-deck__chip" data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Staged'}}" data-preview-value="{{director.staged}}" data-preview-sub="">
-                <em>{{localize "BLANKINHERITANCE.Deck.Staged"}}</em><b>{{director.staged}}</b>
-            </span>
-            {{/if}}
+        <span class="bi-deck-log__glass" data-preview-title="{{localize 'BLANKINHERITANCE.Deck.NowPlaying'}}" data-preview-value="{{director.audio.nowPlaying}}" data-preview-sub="{{#if director.staged}}{{localize 'BLANKINHERITANCE.Deck.Staged'}} {{director.staged}}{{/if}}">
+            {{#if director.audio.nowPlaying}}<span class="bi-deck-log__playing">♪ {{director.audio.nowPlaying}}</span>{{/if}}
+            {{#if director.staged}}<span class="bi-deck-log__staged">{{localize "BLANKINHERITANCE.Deck.StagedShort"}} {{biSeg director.staged}}</span>{{/if}}
         </span>
+        <button type="button" class="bi-deck-log__more" data-action="openConsoleTab" data-tab="log"
+            aria-label="{{localize 'BLANKINHERITANCE.Deck.WholeLog'}}"
+            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.WholeLog'}}" data-preview-value="{{director.total}}" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.WholeLogSub'}}">
+            {{#each director.drums}}<b>{{this}}</b>{{/each}}
+        </button>
     </div>
-    <div class="bi-deck__well bi-deck-director__well">
-        <input type="text" name="bi-log-entry" class="bi-deck__screen bi-deck-log__input" data-bi-log-input autocomplete="off"
-            placeholder="{{localize 'BLANKINHERITANCE.Console.Log.Placeholder'}}"
-            aria-label="{{localize 'BLANKINHERITANCE.Console.Log.Placeholder'}}">
-        <ol class="bi-deck__screen bi-deck-log__recent">
+    <div class="bi-deck-director__well">
+        <ol class="bi-deck-log__recent">
             {{#each director.entries}}
-            <li class="bi-deck-log__entry" data-tag="{{this.tag}}"
+            <li class="bi-deck-log__entry" data-tag="{{this.tag}}" data-at="{{this.at}}"
                 data-preview-title="{{#if this.tag}}{{this.tag}} · {{/if}}{{this.time}}" data-preview-value="{{this.context.scene}}" data-preview-sub="{{this.text}}">
                 <time>{{this.time}}</time>{{#if this.tag}}<b>{{this.tag}}</b>{{/if}}<span>{{this.text}}</span>
             </li>
@@ -55,38 +53,26 @@
             <li class="bi-deck-log__entry is-empty">{{localize "BLANKINHERITANCE.Console.Log.Empty"}}</li>
             {{/each}}
         </ol>
-        <button type="button" class="bi-deck-log__more" data-action="openConsoleTab" data-tab="log"
-            aria-label="{{localize 'BLANKINHERITANCE.Deck.WholeLog'}}"
-            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.WholeLog'}}" data-preview-value="{{director.total}}" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.WholeLogSub'}}">
-            <span>{{director.total}}</span>
-        </button>
+        <i class="bi-deck-log__tear" aria-hidden="true"></i>
     </div>
-    <div class="bi-deck__pills bi-deck__pills--tight">
-        <span class="bi-deck-pill">
-            <button type="button" class="bi-deck-pill__cap" data-action="openRunner" aria-label="{{localize 'BLANKINHERITANCE.Deck.Runner'}}"
-                data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Runner'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.RunnerSub'}}"></button>
-            <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Runner"}}</span>
-        </span>
-        <span class="bi-deck-pill">
-            <button type="button" class="bi-deck-pill__cap" data-action="openSoundDesk" aria-label="{{localize 'BLANKINHERITANCE.Deck.Sound'}}"
-                data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Sound'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.SoundSub'}}"></button>
-            <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Sound"}}</span>
-        </span>
-        <span class="bi-deck-pill">
-            <button type="button" class="bi-deck-pill__cap" data-action="openPalette" aria-label="{{localize 'BLANKINHERITANCE.Deck.Find'}}"
-                data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Find'}}" data-preview-value="Ctrl+K" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.FindSub'}}"></button>
-            <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Find"}}</span>
-        </span>
-        <span class="bi-deck-pill">
-            <button type="button" class="bi-deck-pill__cap" data-action="openConsole" aria-label="{{localize 'BLANKINHERITANCE.Deck.Console'}}"
-                data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Console'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.ConsoleSub'}}"></button>
-            <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Console"}}</span>
-        </span>
-        {{!-- Comms went to the pager over the deck's top right, which opens the device (phase 3a, 2026-11-30). --}}
-        <span class="bi-deck-pill">
-            <button type="button" class="bi-deck-pill__cap" data-action="openDemo" aria-label="{{localize 'BLANKINHERITANCE.Deck.Demo'}}"
-                data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Demo'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.DemoSub'}}"></button>
-            <span class="bi-deck-pill__label">{{localize "BLANKINHERITANCE.Deck.Demo"}}</span>
-        </span>
+    <div class="bi-deck-log__type">
+        <input type="text" name="bi-log-entry" class="bi-deck-log__input" data-bi-log-input autocomplete="off"
+            placeholder="{{localize 'BLANKINHERITANCE.Console.Log.Placeholder'}}"
+            aria-label="{{localize 'BLANKINHERITANCE.Console.Log.Placeholder'}}">
+        <button type="button" class="bi-membrane__key bi-deck-log__print" data-action="printLog"
+            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Print'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.PrintSub'}}">{{localize "BLANKINHERITANCE.Deck.Print"}}</button>
+    </div>
+    {{!-- Comms went to the pager over the deck, which opens the device (phase 3a, 2026-11-30). --}}
+    <div class="bi-membrane bi-deck-director__doors">
+        <button type="button" class="bi-membrane__key" data-action="openRunner"
+            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Runner'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.RunnerSub'}}">{{localize "BLANKINHERITANCE.Deck.Runner"}}</button>
+        <button type="button" class="bi-membrane__key" data-action="openSoundDesk"
+            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Sound'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.SoundSub'}}">{{localize "BLANKINHERITANCE.Deck.Sound"}}</button>
+        <button type="button" class="bi-membrane__key" data-action="openPalette"
+            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Find'}}" data-preview-value="Ctrl+K" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.FindSub'}}">{{localize "BLANKINHERITANCE.Deck.Find"}}</button>
+        <button type="button" class="bi-membrane__key" data-action="openConsole"
+            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Console'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.ConsoleSub'}}">{{localize "BLANKINHERITANCE.Deck.Console"}}</button>
+        <button type="button" class="bi-membrane__key" data-action="openDemo"
+            data-preview-title="{{localize 'BLANKINHERITANCE.Deck.Demo'}}" data-preview-value="" data-preview-sub="{{localize 'BLANKINHERITANCE.Deck.DemoSub'}}">{{localize "BLANKINHERITANCE.Deck.Demo"}}</button>
     </div>
 </div>

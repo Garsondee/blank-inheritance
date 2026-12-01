@@ -64,16 +64,16 @@ test("a bank is its skills grouped by attribute in two columns, under one legend
   assert.match(bankHbs, /<span class="bi-deck__engraved bi-deck-bank__engraved">\{\{localize "BLANKINHERITANCE\.Deck\.Skills"\}\}<\/span>\s*\n\s*<div class="bi-deck__cell bi-deck-bank__cell">\s*\n\s*\{\{#if bank\.empty\}\}[\s\S]*?\{\{else\}\}\s*\n\s*<div class="bi-deck-bank__keys">\s*\n\s*\{\{#each bank\.columns\}\}\s*\n\s*<div class="bi-deck-bank__col">\s*\n\s*\{\{#each this\.keys\}\}/);
   assert.doesNotMatch(bankHbs, /bi-deck-bank__head|bi-deck-bank__swatch|bank\.sections|\{\{this\.attributes\}\}/, "no column heading or colour legend");
   assert.doesNotMatch(bankHbs, /bi-deck-key--blank/, "no blank key");
-  // the stylesheet: columns side by side, each column's keys spread to fill it, so a short column leaves no gap
+  // the stylesheet: columns side by side on one grid of half-rows (round four, one bank of four columns): every key one
+  // size, the five-key columns row for row, a four-key column centred between them, so no empty row and no blank key
   assert.match(rule(components, ".bi-deck-bank__keys"), /grid-auto-flow: column;/);
-  assert.match(rule(components, ".bi-deck-bank__col"), /flex-direction: column;/);
-  // every key one size (2026-11-30): a four-row column spaces its keys evenly, so no empty row and no blank key
-  assert.match(components, /\n\.bi-deck-bank__col > \.bi-deck-key \{ flex: 0 0 25px; \}/);
-  assert.match(rule(components, ".bi-deck-bank__col"), /justify-content: space-between;/);
-  // the deck hands the columns on, and says so when there is nothing to read
-  assert.match(commandBar, /zone\.bank = deckBankFor\(checks, side\);/);
+  assert.match(rule(components, ".bi-deck-bank__col"), /display: grid; grid-template-rows: repeat\(10, minmax\(0, 1fr\)\);/);
+  assert.match(components, /\n\.bi-deck-bank__col > \.bi-deck-key \{ grid-row: span 2; align-self: center; height: 25px; \}/);
+  assert.match(components, /\n\.bi-deck-bank__col:not\(:has\(> \.bi-deck-key:nth-child\(5\)\)\) > \.bi-deck-key:first-child \{ grid-row: 2 \/ span 2; \}/);
+  // the deck hands both halves' columns to the one bank, and says so when there is nothing to read
+  assert.match(commandBar, /zone\.bank = deckBankFor\(checks, "both"\);/);
   const bankFor = deckSrc.match(/export function deckBankFor\(checks, side\) \{[\s\S]*?\n\}/)?.[0] ?? "";
-  assert.match(bankFor, /const columns = \(checks\?\.\[side\]\?\.columns \?\? \[\]\)\.map/);
+  assert.match(bankFor, /const halves = side === "both" \? \["left", "right"\] : \[side\];/);
   assert.match(bankFor, /empty: keys\.length === 0/, "a bank with nothing to read says so (2026-11-30)");
   assert.match(bankFor, /previewSub: \[key\.rankLabel, attributeName\(key\.attribute\)\]\.filter\(Boolean\)\.join\(" · "\)/, "a key says on hover which attribute it adds");
 });
@@ -131,16 +131,18 @@ test("at the deck's authored size a key is over four times as wide as it is tall
   const [bankTop, bankX, bankBottom] = px(rule(components, ".bi-deck-bank"), "padding");
   const [cellTop, cellX, cellBottom] = px(rule(components, ".bi-deck-bank__cell"), "padding");
   const [gap] = px(rule(components, ".bi-deck-bank__keys"), "gap");
-  const [rowGap] = px(rule(components, ".bi-deck-bank__col"), "gap");
   const border = parseFloat(rule(components, ".bi-deck__cell").match(/border: ([\d.]+)px solid/)[1]);
   const key = rule(components, ".bi-deck-key");
   const [, padRight, , padLeft] = px(key, "padding");
   const [columnGap] = px(key, "column-gap");
   const [ranks] = px(rule(components, ".bi-deck-key__ranks i"), "width");
   const [modHeight] = px(rule(components, ".bi-deck-key__mod"), "height");
-  const width = (inner - 2 * bankX - 2 * border - 2 * cellX - gap) / 2;
-  const rows = 5; // the longer columns, on the left bank
-  const height = (DECK_REFERENCE.faceplate - bankTop - bankBottom - 2 * border - cellTop - cellBottom - (rows - 1) * rowGap) / rows;
+  // one bank of four columns across both inner widths since round four
+  const width = (2 * inner - 2 * bankX - 2 * border - 2 * cellX - 3 * gap) / 4;
+  const height = px(components.match(/\n\.bi-deck-bank__col > \.bi-deck-key \{[^}]*\}/)[0], "height")[0];
+  const rows = 5; // the longer columns: five keys in the column's ten half-rows
+  const column = DECK_REFERENCE.faceplate - bankTop - bankBottom - 2 * border - cellTop - cellBottom;
+  assert.ok(rows * height <= column, `five keys of ${height}px fit a column of ${column}px`);
   const widestNumber = ((3 * 12 + 1) * modHeight) / 19; // "+12": three cells of twelve units and the margin, drawn nineteen tall
   const room = width - padLeft - padRight - ranks - 2 * columnGap - widestNumber;
   assert.ok(width / height > 4, `a key ${width.toFixed(1)} x ${height.toFixed(1)} is a watch key, wide and low (${(width / height).toFixed(2)}:1)`);

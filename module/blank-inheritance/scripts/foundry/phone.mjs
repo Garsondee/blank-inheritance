@@ -216,7 +216,7 @@ let active = null;
 
 /**
  * Where the device stands: on the deck, its base where the pager is (round three, her word: "staying locked to the
- * bottom UI"). The pager lives in the scaled deck and the device outside it, so the pager's right and bottom edges are
+ * bottom UI"). The pager lives in the scaled deck and the device outside it, so the pager's left and bottom edges are
  * measured on screen into two variables the device's CSS stands on (as foundry/display.mjs#placeDisplayHotbar does for
  * the hotbar). With no pager drawn, the variables go and the CSS falls back to the deck's top right.
  */
@@ -226,11 +226,12 @@ export function placeComms() {
   const pager = document.querySelector("#bi-command-bar .bi-pager");
   const r = pager?.getBoundingClientRect();
   if (!r || !r.width) {
-    style.removeProperty("--bi-pager-right");
+    style.removeProperty("--bi-pager-left");
     style.removeProperty("--bi-pager-bottom");
     return;
   }
-  style.setProperty("--bi-pager-right", `${Math.max(0, Math.round(window.innerWidth - r.right))}px`);
+  // the left edge since round four: the pager is at the deck's top left, and the device opens rightward from it
+  style.setProperty("--bi-pager-left", `${Math.max(0, Math.round(r.left))}px`);
   style.setProperty("--bi-pager-bottom", `${Math.max(0, Math.round(window.innerHeight - r.bottom))}px`);
 }
 
