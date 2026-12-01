@@ -49,9 +49,13 @@ export const MODELS = Object.freeze({
 });
 export const DEFAULT_MODEL = "claude-opus-5-5";
 export const EFFORTS = Object.freeze(["low", "medium", "high", "xhigh", "max"]);
-export const DEFAULT_EFFORT = "high";
+// Medium by default: The Road In's round 1 at high spent 17,842 tokens thinking and stopped inside the tram ($0.45 wasted);
+// round 2 at medium wrote a good draft for $0.33 (29 Nov 2026, bi-v2i).
+export const DEFAULT_EFFORT = "medium";
 /** A non-streaming request stays well inside the SDK's ten minutes at this size. */
-export const DEFAULT_MAX_TOKENS = 20000;
+// The request streams (send()), so the cap is the model's own output limit, not the 21,333 a plain request allows.
+export const DEFAULT_MAX_TOKENS = 64000;
+export const MAX_TOKENS_LIMIT = 128000;
 export const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 export const KEY_ENV = "BI_WRITER_API_KEY";
 export const KEY_FILE = path.join(".blank-inheritance", "anthropic-api-key.txt");
@@ -139,8 +143,8 @@ export function parseJob(text, file = "job.md") {
 export function checkSettings(job, file = "job.md") {
   if (!MODELS[job.model]) throw new Error(`${file}: model "${job.model}" is not one of ${Object.keys(MODELS).join(", ")}`);
   if (!EFFORTS.includes(job.effort)) throw new Error(`${file}: effort "${job.effort}" is not one of ${EFFORTS.join(", ")}`);
-  if (!Number.isInteger(job.maxTokens) || job.maxTokens < 1000 || job.maxTokens > DEFAULT_MAX_TOKENS) {
-    throw new Error(`${file}: max tokens must be a whole number from 1000 to ${DEFAULT_MAX_TOKENS} (a bigger reply needs streaming, which this tool does not do yet)`);
+  if (!Number.isInteger(job.maxTokens) || job.maxTokens < 1000 || job.maxTokens > MAX_TOKENS_LIMIT) {
+    throw new Error(`${file}: max tokens must be a whole number from 1000 to ${MAX_TOKENS_LIMIT}`);
   }
 }
 
@@ -367,7 +371,8 @@ async function send(params, keyInfo) {
     throw new Error("The Anthropic SDK is not installed here: `npm install @anthropic-ai/sdk` (it needs Ingram's yes: it is a download).");
   }
   const client = keyInfo.key ? new Anthropic({ apiKey: keyInfo.key }) : new Anthropic();
-  return client.beta.messages.create(params);
+  // Streamed, and gathered whole by the SDK's finalMessage(): a long reply never meets the plain request's time limit.
+  return client.beta.messages.stream(params).finalMessage();
 }
 
 const dollars = (n) => `$${n.toFixed(2)}`;
@@ -460,7 +465,7 @@ async function main(argv) {
   const words = blockWords(draft);
   const u = response.usage ?? {};
   console.log(`  ${summary.stop_reason}; ${words.reduce((s, b) => s + b.words, 0)} words in ${words.length} blocks; ${dollars(summary.cost_usd)} (cache: wrote ${u.cache_creation_input_tokens ?? 0}, read ${u.cache_read_input_tokens ?? 0}). Draft: ${path.relative(REPO, path.join(out, "draft.md"))}`);
-  if (response.stop_reason === "max_tokens") console.log("  It ran out of room before it finished: raise max tokens (up to 20000) or lower the effort, and write again.");
+  if (response.stop_reason === "max_tokens") console.log("  It ran out of room before it finished: raise max tokens (up to 128000) or lower the effort, and write again. The draft above is cut short: never check it as whole.");
   if (response.stop_reason === "refusal") console.log(`  The writer declined (${response.stop_details?.category ?? "no category"}); the fallback declined too. Read the package for what tripped it.`);
   console.log(`  Next: read it against the package (facts, secrets, the ear), write round-${n}/notes.md, then fix it yourself or run write again.`);
   return 0;

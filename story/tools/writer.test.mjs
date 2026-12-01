@@ -77,7 +77,10 @@ test("a job without its title, target or research, or with an unknown setting, i
 test("a model, effort or size outside what the tool supports is refused", () => {
   assert.throws(() => parseJob(JOB.replace("title:", "model: gpt-4\ntitle:")), /model "gpt-4"/);
   assert.throws(() => parseJob(JOB.replace("title:", "effort: extreme\ntitle:")), /effort "extreme"/);
-  assert.throws(() => parseJob(JOB.replace("title:", "max tokens: 64000\ntitle:")), /max tokens/);
+  assert.throws(() => parseJob(JOB.replace("title:", "max tokens: 200000\ntitle:")), /max tokens/);
+  assert.equal(parseJob(JOB.replace("title:", "max tokens: 100000\ntitle:")).maxTokens, 100000, "a streamed reply may run past the plain request's 21,333");
+  assert.equal(DEFAULT_EFFORT, "medium", "medium by default (bi-v2i)");
+  assert.ok(DEFAULT_MAX_TOKENS > 21333, "the default cap is above a plain request's");
   assert.equal(parseJob(JOB.replace("title:", "model: claude-fable-5-2\neffort: xhigh\ntitle:")).model, "claude-fable-5-2");
 });
 
