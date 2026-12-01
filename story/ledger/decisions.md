@@ -1556,3 +1556,10 @@ topic: table
 from: C161
 in: B1.C1.E1.S1, B1.C1.E1.S2, B1.C1.E1.S3, B1/the-gallery
 status: fixed
+
+## D199 · The rethink of Book One: the API writer, episode by episode, fully free, her gate on each plan
+says: Book One is rethought for play, all of it, episode by episode, without stopping after a pilot: "All of Book One". The API writer writes each episode: "API writer, one episode". It is "Fully free": scenes may be cut, merged, replaced or newly made, her own ideas included, and even an episode's edges may move if the result is better; she decides what holds. Her gate is each episode's plan, "You see each episode's plan": one page, the scenes as ideas, each through the ludology check, with what the episode is for, anything of hers that would be replaced, and a cost estimate. Nothing is written by the writer before her yes on the plan and on the spend. The writer writes into a candidate file beside DEPTH.md, never into it, and an edition brings an accepted candidate in, snapshotting DEPTH.md first. On 1 December she held the runs until her API credits renew, in about two weeks, and the preparation goes on.
+topic: method
+from: C162
+in: doc:LUDOLOGY.md, doc:rethink/README.md, doc:rethink/CONTRACTS.md, doc:rethink/E1-PLAN.md
+status: fixed

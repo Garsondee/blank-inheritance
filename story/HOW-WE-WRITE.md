@@ -74,6 +74,11 @@ rule is written in full.
   same way everywhere, and let each ripple forward through the scene, into later scenes and into the record of
   Book One. Where a scene turns on one choice, as the third day does, its answers give both roads: *If they went*,
   and *If they obeyed*.
+- **A scene is played or watched, and a played one is a game** (C162, D199). Her words: "it's not 'gameplay' until
+  we create different ways that different skills change the nature of the scene and therefore the nature of the
+  challenge." Run the ludology check (`LUDOLOGY.md`) on every scene at the idea stage: real decisions, different
+  characters changing the situation differently, a situation that answers back. A scene that fails goes back to its
+  idea, is made a watched scene, or is cut; it is never mended by adding a roll.
 - **Plot holes are hunted in every scene** (C71, D157). She asked for "a standing rule about asking awkward
   questions about potential plot holes discovered in scenes". Every agent who reads a scene asks what does not add
   up, and writes a possible hole under Holes in the scene's working file. A small hole is fixed by the file's
@@ -170,6 +175,10 @@ agents).
   holes, the playtest rig, and commits.
 - `SCENE-MECHANICS.md` and `PAIZO-CONTENT-COMPLETE.md`: how a scene's mechanics are written, and the checklist
   every scene is run against.
+- `LUDOLOGY.md`: the ludology check, whether a scene is a game and not only an activity, run at the idea stage, on
+  each episode's plan and on the written candidate; it may send a scene back to its idea, or cut it (C162, D199).
+- `rethink/README.md`: the rethink of Book One for play, episode by episode: each episode's contract, its plan for
+  her, and the candidate the writer makes after her yes (D199).
 - `READ-ALOUD.md`: what she reads aloud at the table, kept by the Book Agent: the pass's checklist, and its log.
 - `WRITING-GUIDE.md`: how read-aloud and the table's dialogue are written, what to do and what to avoid; the teacher
   for every spoken line, kept by the Book Agent (29 November 2026).
