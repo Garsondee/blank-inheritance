@@ -104,6 +104,32 @@ function score(text, q) {
  * @param o.idOf     cast member -> stage id; o.keyOf cast member -> real id; o.nameOf cast member -> the GM's name for them
  * @returns [{ kind: "cast", briefId, briefTitle, member, stageId } | { kind: "actor", actor }], best first, at most `most`
  */
+/**
+ * Who comes on when the GM drops an actor from Foundry's Actors list on the stage (her word, 2026-12-01: "Ideally I should be able to drag a token from the Foundry VTT actors area onto the Stagecraft scene
+ * and have it's Card appear in the scene right."). `actor`: { id, name, img,
+ * type, pack, isPc } or null. `personKeyOf(actorId)`: the raw key of the scene person that actor stands for (the actor the
+ * world sync made for them, or their stage figure), or null. `own`: this scene's brief; `briefs`: every scene's.
+ *   - someone a scene names comes on as that scene knows them: this scene's own entry if it has one, else the one that holds
+ *     their name back (the stage then decides from what the table knows, as the finder does), else the first;
+ *   - any other character or NPC of the world comes on as itself;
+ *   - nothing from a compendium (it is not in the world yet) and nothing that is not a person (a vehicle, a hazard, loot).
+ * Returns { kind: "cast", member } | { kind: "actor", descriptor } | { kind: "refuse", reason: "missing" | "compendium" | "kind" }.
+ */
+export function droppedActorPlan({ actor, personKeyOf = () => null, own = null, briefs = [], keyOf }) {
+  if (!actor?.id) return { kind: "refuse", reason: "missing" };
+  if (actor.pack) return { kind: "refuse", reason: "compendium" };
+  if (actor.type !== "character" && actor.type !== "npc") return { kind: "refuse", reason: "kind" };
+  const key = personKeyOf(actor.id);
+  if (key) {
+    const mine = (own?.cast ?? []).find((m) => m && keyOf(m) === key);
+    if (mine) return { kind: "cast", member: mine };
+    const all = (briefs ?? []).flatMap((b) => (b?.cast ?? []).filter((m) => m && keyOf(m) === key));
+    const member = all.find((m) => m.called) ?? all[0];
+    if (member) return { kind: "cast", member };
+  }
+  return { kind: "actor", descriptor: { id: actor.id, name: actor.name, img: actor.img ?? null, actorId: actor.id, isPc: !!actor.isPc } };
+}
+
 export function findInCasts({ query, briefs = [], actors = [], exclude = new Set(), idOf, keyOf, nameOf, most = 8 }) {
   const q = fold(query);
   if (!q) return [];

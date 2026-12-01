@@ -4,6 +4,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { WAY_IDS, wayOf, waitingInWings, presentOnOpen, findInCasts, cardActionIds } from "../module/blank-inheritance/scripts/core/stage-wings.mjs";
 import { rawStageId, stageIdFor } from "../module/blank-inheritance/scripts/core/stage-names.mjs";
 import { displayName } from "../module/blank-inheritance/scripts/core/scene-brief.mjs";
@@ -99,4 +100,39 @@ test("the GM's card menu: send off anyone the stage put there who is not the par
   assert.deepEqual(cardActionIds({ cardId: idOf(shucks), published, authored, known: new Set(["shucks-mordant"]) }), ["send-off"], "told already: nothing to tell");
   assert.deepEqual(cardActionIds({ cardId: "pc-1", published, authored, card: { pc: true } }), [], "the party's cards are their players'");
   assert.deepEqual(cardActionIds({ cardId: "someone-else", published, authored }), [], "a card the adventure did not put there is left alone");
+});
+
+// An actor dropped on the stage from Foundry's Actors list (core/stage-wings.mjs#droppedActorPlan). Her word, 2026-12-01:
+// "Ideally I should be able to drag a token from the Foundry VTT actors area onto the Stagecraft scene and have it's Card
+// appear in the scene right."
+import { droppedActorPlan } from "../module/blank-inheritance/scripts/core/stage-wings.mjs";
+
+test("an actor dropped on the stage: a scene's person as that scene knows them, anyone else as themselves, never a compendium's or a non-person", () => {
+  const keyOf = (m) => m.id;
+  const taka = { id: "taka", name: "Taka" };
+  const takaHeld = { id: "taka", name: "Taka", called: "the clerk" };
+  const own = { id: "here", cast: [taka] };
+  const other = { id: "there", cast: [takaHeld] };
+  const personKeyOf = (id) => ({ "actor-taka": "taka", "figure-taka": "taka" })[id] ?? null;
+  const actor = (over = {}) => ({ id: "actor-taka", name: "Taka", img: "t.webp", type: "npc", pack: null, isPc: false, ...over });
+
+  assert.deepEqual(droppedActorPlan({ actor: actor(), personKeyOf, own, briefs: [own, other], keyOf }), { kind: "cast", member: taka }, "this scene's own entry first");
+  assert.deepEqual(droppedActorPlan({ actor: actor(), personKeyOf, own: { cast: [] }, briefs: [{ cast: [taka] }, other], keyOf }), { kind: "cast", member: takaHeld }, "elsewhere, the entry that holds the name back");
+  assert.deepEqual(droppedActorPlan({ actor: actor({ id: "figure-taka" }), personKeyOf, own, briefs: [own], keyOf }).member, taka, "their stage figure is them too");
+
+  const stranger = droppedActorPlan({ actor: actor({ id: "pc1", name: "A Character", type: "character", isPc: true }), personKeyOf, own, briefs: [own], keyOf });
+  assert.deepEqual(stranger, { kind: "actor", descriptor: { id: "pc1", name: "A Character", img: "t.webp", actorId: "pc1", isPc: true } });
+
+  assert.deepEqual(droppedActorPlan({ actor: actor({ pack: "sf2e.npcs" }), personKeyOf, own, briefs: [own], keyOf }), { kind: "refuse", reason: "compendium" });
+  assert.deepEqual(droppedActorPlan({ actor: actor({ type: "vehicle" }), personKeyOf, own, briefs: [own], keyOf }), { kind: "refuse", reason: "kind" });
+  assert.deepEqual(droppedActorPlan({ actor: null, own, briefs: [own], keyOf }), { kind: "refuse", reason: "missing" });
+});
+
+test("the bridge answers a dropped actor through bringOn, with words for each refusal", () => {
+  const src = readFileSync(new URL("../module/blank-inheritance/scripts/foundry/stagecraft-bridge.mjs", import.meta.url), "utf8");
+  assert.ok(src.includes("if (uuid) return bringDropped(target, uuid, { at, sting });"));
+  // found in the rig, 2026-12-01: a second drop only noted the spot, and the card stayed where it was
+  assert.ok(src.includes("if (already && at) await game.modules.get(NS)?.api?.blocking?.move?.(target, [{ id: card, at }]);"), "someone already on the stage walks to where they were dropped");
+  const lang = JSON.parse(readFileSync(new URL("../module/blank-inheritance/lang/en.json", import.meta.url), "utf8")).BLANKINHERITANCE.Wings.Drop;
+  for (const k of ["Missing", "Compendium", "NotAPerson"]) assert.equal(typeof lang[k], "string", k);
 });

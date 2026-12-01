@@ -117,9 +117,23 @@ export function trayTop(bottoms, top = 84, gap = 8) {
 }
 
 /** What `stagecraft.bring` carries: { scene, id, way, at, found }, with only what was given. */
-export function bringEvent({ scene, id, way = null, at = null, found = false }) {
-  return { scene, id, way: typeof way === "string" && way ? way : null, at: pointOf(at), found: found === true };
+export function bringEvent({ scene, id, way = null, at = null, found = false, uuid = null }) {
+  const out = { scene, id, way: typeof way === "string" && way ? way : null, at: pointOf(at), found: found === true };
+  if (typeof uuid === "string" && uuid) out.uuid = uuid;
+  return out;
 }
+
+/**
+ * An actor dragged onto the stage from Foundry's own sidebar (her word, 2026-12-01: "Ideally I should be able to drag a token from the Foundry VTT actors area onto the Stagecraft scene
+ * and have it's Card appear in the scene right."): the uuid of the Actor in Foundry's drag data
+ * ({ type: "Actor", uuid }), or null for anything else (an item, a journal page, a scene), which the stage leaves alone.
+ */
+export function droppedActor(data) {
+  return data && typeof data === "object" && data.type === "Actor" && typeof data.uuid === "string" && data.uuid ? data.uuid : null;
+}
+
+/** Whether a drag might be Foundry's (its data rides as text/plain JSON): only then does the stage offer to take a drop. */
+export const mightBeFoundryDrag = (types) => [...(types ?? [])].includes("text/plain");
 
 /**
  * Whether a faded card (a ghost: where someone waiting would stand) is drawn: not where a card on the stage now covers more

@@ -119,3 +119,29 @@ test("a ghost is not drawn where a card on the stage covers more than a quarter 
   assert.equal(ghostClear(ghost, [{ x: 110, y: 110, w: 100, h: 160 }]), false, "the card that came on where they stood");
   assert.equal(ghostClear(null, []), false);
 });
+
+// Her word, 2026-12-01: "Ideally I should be able to drag a token from the Foundry VTT actors area onto the Stagecraft scene and
+// have it's Card appear in the scene right."
+import { droppedActor, mightBeFoundryDrag } from "../scripts/core/wings.mjs";
+import { readFileSync } from "node:fs";
+
+test("an actor dragged from Foundry's Actors list is taken by its uuid; anything else dragged is left alone", () => {
+  assert.equal(droppedActor({ type: "Actor", uuid: "Actor.abc123" }), "Actor.abc123");
+  assert.equal(droppedActor({ type: "Actor", uuid: "Compendium.sf2e.npcs.Actor.x" }), "Compendium.sf2e.npcs.Actor.x", "the provider decides about a compendium's");
+  for (const other of [{ type: "Item", uuid: "Item.x" }, { type: "Actor" }, { type: "Actor", uuid: "" }, null, "Actor.x", { type: "JournalEntryPage", uuid: "J.x" }]) assert.equal(droppedActor(other), null, JSON.stringify(other));
+  assert.equal(mightBeFoundryDrag(["text/plain"]), true);
+  assert.equal(mightBeFoundryDrag(["Files"]), false, "a file from the desktop is not taken");
+  assert.equal(mightBeFoundryDrag(undefined), false);
+});
+
+test("the drop raises the same stagecraft.bring, with the uuid, as found, where it landed", () => {
+  const scene = { id: "s" };
+  assert.deepEqual(bringEvent({ scene, id: "Actor.a", at: [0.4, 0.7], found: true, uuid: "Actor.a" }), { scene, id: "Actor.a", way: null, at: [0.4, 0.7], found: true, uuid: "Actor.a" });
+  assert.equal("uuid" in bringEvent({ scene, id: "x" }), false, "the tray's own bring is as it was");
+  const src = readFileSync(new URL("../scripts/foundry/wings.mjs", import.meta.url), "utf8");
+  assert.ok(src.includes('document.addEventListener("drop", this.onActorDrop, true);'), "heard before Foundry's own handlers");
+  assert.ok(src.includes('document.removeEventListener("drop", this.onActorDrop, true);'), "and let go when the wings go");
+  assert.ok(src.includes("if (!uuid || !at) return;"), "a drop off the picture is Foundry's");
+  assert.ok(src.includes("ev.stopPropagation();"), "a drop on the stage never also makes a token on the board under it");
+  assert.ok(/onActorDrop = \(ev\) => \{\s*if \(!game\.user\?\.isGM\) return;/.test(src), "a GM's screen only");
+});

@@ -10,6 +10,10 @@
  *     (remembered on this machine), and they step aside while chalk is in hand, a formation is waiting for the floor or the
  *     stage is being edited.
  *
+ *   - **An actor dragged from Foundry's own Actors list** and dropped on the stage comes on where it is dropped (her word, 2026-12-01: "Ideally I should be able to drag a token from the Foundry VTT actors area onto the Stagecraft scene
+ *     and have it's Card appear in the scene right."):
+ *     the same `stagecraft.bring`, with the actor's `uuid` and `found: true`, for the provider to answer as it will.
+ *
  * Nothing here is written to the scene or sent to anyone: bringing someone on raises `stagecraft.bring`, and whoever answers
  * it (the provider's own module) puts them on the stage. Their card then arrives the way every card does, and they leave
  * the wings because the provider no longer names them.
@@ -17,7 +21,7 @@
 
 import { NS } from "./scene-data.mjs";
 import { marginsNow } from "./margins.mjs";
-import { describeWings, describeFound, stillWaiting, ghostBox, ghostClear, isDrag, trayTop, bringEvent } from "../core/wings.mjs";
+import { describeWings, describeFound, stillWaiting, ghostBox, ghostClear, isDrag, trayTop, bringEvent, droppedActor, mightBeFoundryDrag } from "../core/wings.mjs";
 import { menuPlace } from "../core/card-menu.mjs";
 
 const providers = new Set();
@@ -74,12 +78,15 @@ export class Wings {
     this.showGhosts = true;
     try { this.showGhosts = globalThis.localStorage?.getItem(GHOSTS_KEY) !== "0"; } catch { /* a private window: shown */ }
     this.#build();
+    this.#listenForActors();
     current = this;
     this.refresh();
   }
 
   dispose() {
     if (current === this) current = null;
+    document.removeEventListener("dragover", this.onActorOver, true);
+    document.removeEventListener("drop", this.onActorDrop, true);
     this.#endPress();
     this.closeWays();
     clearTimeout(this.findTimer);
@@ -415,6 +422,34 @@ export class Wings {
     c.append(n);
     document.body.append(c);
     return c;
+  }
+
+  /**
+   * An actor from Foundry's sidebar, dragged over the stage and dropped on it: brought on where it lands. A GM's screen only;
+   * anything else dragged (or dropped off the picture) is left for Foundry. Listened for on the document, before Foundry's
+   * own handlers, so a drop on the stage never also makes a token on the board hidden under it.
+   */
+  #listenForActors() {
+    this.onActorOver = (ev) => {
+      if (!game.user?.isGM || !mightBeFoundryDrag(ev.dataTransfer?.types)) return;
+      if (!this.#dropPoint(ev.clientX, ev.clientY)) return;
+      ev.preventDefault();
+      if (ev.dataTransfer) ev.dataTransfer.dropEffect = "copy";
+    };
+    this.onActorDrop = (ev) => {
+      if (!game.user?.isGM) return;
+      let data = null;
+      try { data = JSON.parse(ev.dataTransfer?.getData("text/plain") || "null"); } catch { return; }
+      const uuid = droppedActor(data);
+      const at = uuid ? this.#dropPoint(ev.clientX, ev.clientY) : null;
+      if (!uuid || !at) return;
+      ev.preventDefault();
+      ev.stopPropagation();
+      this.closeWays();
+      Hooks.callAll("stagecraft.bring", bringEvent({ scene: this.host.scene, id: uuid, at, found: true, uuid }), this.host);
+    };
+    document.addEventListener("dragover", this.onActorOver, true);
+    document.addEventListener("drop", this.onActorDrop, true);
   }
 
   /** The point of the painting under a drop, or null when it did not land on the stage (or landed above its floor). */

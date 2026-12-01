@@ -2132,6 +2132,11 @@
       "Menu": {
         "SendOff": "Send off",
         "TellName": "Tell the table their name"
+      },
+      "Drop": {
+        "Missing": "That actor could not be found in this world.",
+        "Compendium": "{name} is in a compendium. Import it into the world first, then drop it on the stage.",
+        "NotAPerson": "Only characters and NPCs can stand on the stage; {name} is neither."
       }
     },
     "Rules": {

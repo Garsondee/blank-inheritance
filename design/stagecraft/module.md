@@ -1012,6 +1012,14 @@ drawer (an On stage row and a Summon fold), away from the stage it changes. Now 
   are dropped, as a point of the painting. A drag let go anywhere but the stage, or put down with Escape, brings nobody.
   Each raises `stagecraft.bring` `{ scene, id, way, at, found }` on the GM's screen; the stage puts nobody on itself, and
   the person leaves the wings when the provider stops naming them (dimmed meanwhile).
+- **An actor dragged from Foundry's own Actors list** and dropped on the stage (0.29.0; her word, 2026-12-01: "drag a token
+  from the Foundry VTT actors area onto the Stagecraft scene and have it's Card appear in the scene right") raises the
+  same `stagecraft.bring`, with the actor's `uuid` added and `found: true`, at the point of the painting it landed on. A
+  GM's screen only; anything else dragged, or dropped off the picture, is left to Foundry, and a drop on the stage never
+  also makes a token on the board under it. The adventure answers it: an actor that stands for a scene's person (the one
+  the world sync made, or their stage figure) comes on as that person, this scene's own entry first, a held-back name
+  kept; any other character or NPC as itself; a compendium's actor or anything that is not a person is refused with a
+  word why. Dropping someone already on the stage moves them there.
 - **The card menu takes another module's own things** (`api.blocking.setCardActions`): `provider(scene, cardId, card)`
   returns `[{ id, label, run() }]`, asked when a GM opens a card's menu and listed after the stage's own. A player's menu
   never shows them.

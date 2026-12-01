@@ -33,7 +33,7 @@ import { deriveFoundryId } from "../core/ids.mjs";
 import { displayName } from "../core/scene-brief.mjs";
 import { isNameProtected, rawStageId, stagePortraitKey } from "../core/stage-names.mjs";
 import { isDiagnosticName } from "../core/diagnostic-content.mjs";
-import { WAY_IDS, cardActionIds, castPlaced, cueChanges, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
+import { WAY_IDS, cardActionIds, castPlaced, cueChanges, droppedActorPlan, findInCasts, presentOnOpen, waitingInWings, wayOf } from "../core/stage-wings.mjs";
 import { brass } from "./stagecraft-brass-skin.mjs";
 import { hushEngine } from "./audio-engine.mjs";
 import { recordLogEntry } from "./session-log.mjs";
@@ -42,7 +42,7 @@ import { luckLine } from "../core/luck-record.mjs";
 import { stagecraftActive, stagecraftDraws, stagecraftInstalled } from "./stagecraft-gate.mjs";
 import { drawerInset } from "./stage-camera.mjs";
 import { actorForCard } from "./stage-figures.mjs";
-import { isBasicActor, STAGECRAFT_ID as NS, partyUsersFor, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId, diceChoiceOf } from "../core/stagecraft-bridge.mjs";
+import { basicSourceId, isBasicActor, STAGECRAFT_ID as NS, partyUsersFor, STAGES_PATH, KEPT_PATH, applyKept, descriptionFor, entryFor, mirrorCards, sameCards, summonsForTrigger, rawKeyOf, momentMoves, momentsOf, formationRequest, downByHp, cardOfActor, badgesByConditions, cardOfCombatant, placesRecord, withKept, stageRecord, layoutOf, ownsScene, presentKeysOf, voiceKeyByCardId, diceChoiceOf } from "../core/stagecraft-bridge.mjs";
 import { characterOf } from "./player-character.mjs";
 
 // Registered when this file loads, which is before Foundry's init, so Stagecraft finds the skin waiting.
@@ -191,6 +191,52 @@ function castActorIds(briefs) {
   return castActorsPromise;
 }
 
+/**
+ * Which scene person each actor stands for, by actor id: the actor the world sync made for them, and their stage figure
+ * (the basic actor a card's token is given), worked out once. So an actor dropped on the stage from the Actors list comes on
+ * as the person, with their picture and any name held back.
+ */
+let personByActorPromise = null;
+function personByActor(briefs) {
+  personByActorPromise ??= (async () => {
+    const out = new Map();
+    for (const m of briefs.flatMap((b) => b.cast ?? [])) {
+      const key = rawStageId(m);
+      const card = portraitIdFor(m);
+      const ids = await Promise.all([deriveFoundryId(key).catch(() => null), card ? deriveFoundryId(basicSourceId(card)).catch(() => null) : null]);
+      for (const id of ids) if (id && !out.has(id)) out.set(id, key);
+    }
+    return out;
+  })();
+  return personByActorPromise;
+}
+
+/** An actor dropped on the stage from Foundry's Actors list: on where it was dropped, as droppedActorPlan says. */
+async function bringDropped(target, uuid, { at = null, sting = null } = {}) {
+  const actor = await fromUuid(uuid).catch(() => null);
+  const [briefs, own] = await Promise.all([allBriefs(), briefOfScene(target), primeStagePortraits().catch(() => null)]);
+  const byActor = await personByActor(briefs);
+  const plan = droppedActorPlan({
+    actor: actor?.documentName === "Actor" ? { id: actor.id, name: actor.name, img: actor.img, type: actor.type, pack: actor.pack ?? null, isPc: actor.hasPlayerOwner } : null,
+    personKeyOf: (id) => byActor.get(id) ?? null,
+    own,
+    briefs,
+    keyOf: rawStageId
+  });
+  if (plan.kind === "refuse") {
+    const why = { missing: "Missing", compendium: "Compendium", kind: "NotAPerson" }[plan.reason];
+    ui.notifications?.warn(game.i18n.format(["BLANKINHERITANCE", "Wings", "Drop", why].join("."),{ name: actor?.name ?? "" }));
+    return null;
+  }
+  const descriptor = plan.kind === "cast" ? summonDescriptorFor(plan.member, sting ?? plan.member.arrival) : { ...plan.descriptor, sting: sting ?? undefined };
+  // someone already on the stage walks to where they were dropped (the summon only notes the spot, for a later entrance)
+  const card = `summon-${descriptor.id}`;
+  const already = (target.flags?.[NS]?.published?.cards ?? []).some((c) => c.id === card);
+  const result = await summonToStage(target, descriptor, { at });
+  if (already && at) await game.modules.get(NS)?.api?.blocking?.move?.(target, [{ id: card, at }]);
+  return result;
+}
+
 /** What each id the finder last offered stands for, so `stagecraft.bring` can put them on the stage. */
 const foundIds = new Map();
 
@@ -230,10 +276,11 @@ async function findAnyone(scene, query) {
  * descriptor the Runner's Stage key and the entrance chips use, their own arrival unless a way was picked, and standing
  * where they were dropped if they were; or whoever the finder found.
  */
-export async function bringOn({ scene, id, way = null, at = null, found = false } = {}) {
+export async function bringOn({ scene, id, way = null, at = null, found = false, uuid = null } = {}) {
   if (!game.user?.isGM || !scene?.id || !id) return null;
   const target = game.scenes.get(scene.id) ?? scene;
   const sting = wayOf(way);
+  if (uuid) return bringDropped(target, uuid, { at, sting });
   if (found) {
     const hit = foundIds.get(id);
     if (hit?.kind === "cast") return summonToStage(target, summonDescriptorFor(hit.member, sting ?? hit.member.arrival), { at });
