@@ -37,6 +37,10 @@
   "P0/before-you-pour": {
    "hash": "3030906b5424",
    "at": "2026-11-22T00:52:36.264Z"
+  },
+  "P0/before-you-read": {
+   "hash": "d5ea694ca5b4",
+   "at": "2026-11-25T23:29:56.825Z"
   }
  },
  "marks": [
@@ -169,6 +173,48 @@
     "note": "We need to get rid of the Claude attribution in this document. Ideally we don't see 'This is yours' or 'this is mine' or 'Yours to strike' - we take these and naturally fold them into the prose. We can retain the reason for decisions but saying who wrote what isn't really helpful. If I read plot I don't like I'll mark it regardless of who wrote it. This is a complaint about the overall procedure and not this specific bit of text.\n",
     "deleted": false
    }
+  },
+  {
+   "id": "b0e570b4-7883-49c5-a960-a1e2248690b5",
+   "n": 6,
+   "colour": "yellow",
+   "sec": "P0/the-whole-plot-on-one-page",
+   "k": "P0/the-whole-plot-on-one-page#21",
+   "exact": "The clause in the Charter, before Flashback 3. Your players write it at Flashback 3, in Book Two's Chapter 7, and in Book Four the Directorate passes under it. What it must do waits on a question for you: should the clause give command only for the hour of the rift, with the founders, won as allies, handing it over for good at the end? Its wording stays your players'.",
+   "prefix": "ach needed by a different time.\n",
+   "suffix": "Who stays at the rift, before Bo",
+   "figure": null,
+   "sectionTitle": "The whole plot on one page",
+   "note": "",
+   "created": "2026-11-28T13:13:53.546Z",
+   "updated": "2026-11-28T13:14:05.420Z",
+   "status": "open",
+   "deleted": true,
+   "noteId": null,
+   "harvested": null,
+   "did": "",
+   "closed": null
+  },
+  {
+   "id": "f5cfa7f3-383c-4a63-a7e6-21cbc9e30887",
+   "n": 7,
+   "colour": "red",
+   "sec": "P1.1",
+   "k": "P1.1#7",
+   "exact": "The offer was everything he was not: knowledge given to all, by strangers, with his name nowhere on it.",
+   "prefix": "credit for another's invention. ",
+   "suffix": " To want it at all was anathema ",
+   "figure": null,
+   "sectionTitle": "The offer",
+   "note": "Clunky phrasing. The answer is that Amaznen coveted technology so complex and powerful that we was unable to produce himself. Greed and a desire to have things for himself are reason enough. It was too much of a temptation for him and this was the first time that Golarion gods have encountered a spaceship and advanced people, the gods of Golarion assumed they were more powerful. They were wrong.",
+   "created": "2026-11-28T13:16:05.245Z",
+   "updated": "2026-11-28T13:19:30.310Z",
+   "status": "open",
+   "deleted": false,
+   "noteId": null,
+   "harvested": null,
+   "did": "",
+   "closed": null
   }
  ]
 }

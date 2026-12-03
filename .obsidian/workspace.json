@@ -1,0 +1,240 @@
+{
+  "main": {
+    "id": "54a1c6ba44832315",
+    "type": "split",
+    "children": [
+      {
+        "id": "9811c2dfc7ad7d8f",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "e731de1811fb42f0",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "story/DEPTH.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "DEPTH"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "6a4c01c0b2662901",
+    "type": "split",
+    "children": [
+      {
+        "id": "63ff82ae44542122",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "4c8308592d1fe595",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "9c2cbdd7961430c6",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "140a7311470b187a",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "2d2025f9c519c478",
+    "type": "split",
+    "children": [
+      {
+        "id": "69b7e3e14bb75f0c",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3d15b81bda0379b5",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "story/DEPTH.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks"
+            }
+          },
+          {
+            "id": "c6705a8c118c1dd2",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "story/DEPTH.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links"
+            }
+          },
+          {
+            "id": "f2550a2e8586f9f3",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "00c2aaa2a2eeb3da",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "8ebfe052f8525ef3",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "story/DEPTH.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "e731de1811fb42f0",
+  "lastOpenFiles": [
+    "story/proposals/C144-chapters-3-and-4.md.tmp.8760.f0d1a54330f3",
+    "story/archive/editions/DEPTH.before-c144-step3.md",
+    "story/tools/edition/c144-step3.mjs",
+    "story/tools/edition/c144-step3/s5-playing-the-enemy.md",
+    "story/tools/edition/c144-step3",
+    "design/stagecraft/sedWMYpKr",
+    "design/stagecraft/rooms.md.tmp.37004.213249232a43",
+    "story/proposals/C144-chapters-3-and-4.md.tmp.8760.140fb1378ed8",
+    "design/stagecraft/rooms.md.tmp.37004.2c0ad34b39f2",
+    "story/archive/editions/DEPTH.before-c144-step1.md",
+    "story/tools/edition/c144-step1.mjs",
+    "story/map/at-croglang-works.png",
+    "story/map/at-croglang-works.spec.json",
+    "story/map/at-scrapyard.png",
+    "story/map/at-scrapyard.spec.json",
+    "story/proposals/C144-chapters-3-and-4.md.tmp.8760.4aec06d68d2f",
+    "story/archive/editions/DEPTH.before-r4-world-answers.md",
+    "story/tools/edition/r4-world-answers.md",
+    "story/proposals/C144-chapters-3-and-4.md",
+    "design/stagecraft/rooms.md",
+    "reviews/book-one-read-2026-11-26.md",
+    "story/archive/editions/DEPTH.before-inert-12-c143.md",
+    "story/archive/editions/DEPTH.before-bell-street-c141.md",
+    "story/archive/editions/DEPTH.before-feedback-wave1.md",
+    "reviews/feedback-wave-1-2026-11-26.md",
+    "tools/playtest/foundry-data/Data/modules/blank-inheritance/storage/portrait-KqZdqTth0AOizVET.webp",
+    "tools/playtest/foundry-data/Data/modules/blank-inheritance/storage/portrait-Qs9Bl5dDvOiizG4T.webp",
+    "tools/playtest/foundry-data/Data/worlds/blank-inheritance-playtest/assets/scenes/thumb-EknWvLqdTySFhpj7zH5NWg.webp",
+    "tools/playtest/foundry-data/Data/worlds/blank-inheritance-playtest/assets/scenes/thumb-grNo0JVQad99o4dk9909IA.webp",
+    "tools/playtest/foundry-data/Data/worlds/blank-inheritance-playtest/assets/scenes/thumb-hoTRklPqpA6VsoqjzmMGAg.webp",
+    "tools/playtest/foundry-data/Data/worlds/blank-inheritance-playtest/assets/scenes/thumb-k07a74ScwXIin2uKgV3WTw.webp",
+    "tools/playtest/foundry-data/Data/worlds/blank-inheritance-playtest/assets/scenes/thumb-yZaJy_OI-ttrw5AsY0GXLA.webp",
+    "tools/playtest/foundry-data/Data/worlds/blank-inheritance-playtest/assets/scenes/thumb-K6HhTNuU7S1D_6M_ia25Zg.webp",
+    "story/archive/editions/DEPTH.before-founders-c137.md",
+    "attic/story/FOUNDERS.md",
+    "attic/story/RIFTS.md",
+    "story/archive/editions/DEPTH.before-rifts-c137.md",
+    "attic/story/RECOMMENDATIONS.md",
+    "story/archive/editions/DEPTH.before-references-c137.md",
+    "story/references/SF2E-ADVENTURE-COMPARISON.md",
+    "story/references/KINGMAKER.md",
+    "story/references/GM-CORE.md",
+    "attic/reviews/README.md",
+    "attic/design/plot-timeline.md",
+    "attic/quarantine/old-plot/canon/book/haunts/_episode.md",
+    "attic/quarantine/old-plot/canon/book/haunts/12-the-paper-lantern.md"
+  ]
+}

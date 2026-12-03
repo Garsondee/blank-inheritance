@@ -1,7 +1,8 @@
 # Round 1, checked (the Book Agent, 29 November 2026, C160)
 
 Opus 5.5 at high effort, the researched package with the writing guide and two exemplars (the cold open, Dawn):
-about 440 words of prose in three blocks, about three minutes aloud, $0.33.
+538 words of prose in three blocks (counted on 29 Nov: L1 247, L2 153, L3 138; the writer's notes said "about 440"),
+about three and a half minutes aloud, $0.33.
 
 - **Facts hold.** The market at the top of its steps; the mayor on a fish crate, a tanuki in a good suit, belly like a
   temple drum, voice like a foghorn; the cheer *O-ka-be!* (chanted twice, as a crowd would); the new roof by summer and

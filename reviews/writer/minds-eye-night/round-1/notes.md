@@ -1,7 +1,8 @@
 # Round 1, checked (the Book Agent, 29 November 2026, C160)
 
 Opus 5.5 at high effort, the researched package with the writing guide and two exemplars (the cold open, Dawn):
-about 490 words of prose in three blocks, three and a half minutes aloud, $0.24 (35,793 read from the cache).
+527 words of prose in three blocks (counted on 29 Nov; the writer's notes said "about 490"), three and a half minutes
+aloud, $0.24 (35,793 read from the cache).
 
 - **Facts hold.** The tea house on the Slope, closed for the night; the old man at the corner table by the window that
   faces the hill, listening; the window open in all weathers; on the shelf, a photograph of a woman laughing, a cup of
